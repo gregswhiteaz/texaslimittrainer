@@ -1,10 +1,11 @@
 ---
 id: TASK-7.38
 title: Review the heads-up and full-ring preflop charts with the user
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-26T14:18:00Z'
-updated_date: '2026-11-28T18:58:00Z'
+updated_date: '2026-11-28T22:12:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -29,6 +30,16 @@ Follow-up from TASK-7.27 (doc-164). The heads-up and full-ring preflop charts we
 <!-- AC:BEGIN -->
 - [ ] #1 Given the printed heads-up and full-ring charts, When the user reviews them, Then each requested change is recorded on this task and applied (or the charts are approved as they are)
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Apply C-1..C-8 (19 cells, 2 texts) to heads-up.json and full-ring.json (Q-1 A, Q-2 A)
+2. New chart-review acceptance test: no inversions, seat order, changes applied, grid pins, other spots untouched
+3. signoff.md confirms applied cells match the approved list
+
+Full spec: doit/TASK-7.38/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

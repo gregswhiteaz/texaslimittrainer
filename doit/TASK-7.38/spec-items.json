@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/advice/chart-review.acceptance.test.ts::AC#1 the reviewed heads-up and full-ring spots have no dominance inversions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/advice/chart-review.acceptance.test.ts::AC#1 an earlier full-ring seat never continues wider than a later one`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/advice/chart-review.acceptance.test.ts::AC#1 each approved change is applied`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/advice/chart-review.acceptance.test.ts::AC#1 the signed-off heads-up and full-ring grids are pinned`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1",
+    "verification": "command `git diff --stat 6089250e -- src/advice/charts/six-max.json` (empty) and the package's \u00a72 cell",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1",
+    "verification": "manual the Judge re-runs the cell diff against `6089250e` and checks that `signoff.md` exists, that",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1",
+    "verification": "command `npm test && npm run lint && npm run typecheck && npm run test:slow`",
+    "status": "pending"
+  }
+]
