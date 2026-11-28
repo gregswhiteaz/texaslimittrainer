@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-26T14:18:00Z'
-updated_date: '2026-11-28T23:10:00Z'
+updated_date: '2026-11-28T23:35:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -28,7 +28,7 @@ Follow-up from TASK-7.27 (doc-164). The heads-up and full-ring preflop charts we
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the printed heads-up and full-ring charts, When the user reviews them, Then each requested change is recorded on this task and applied (or the charts are approved as they are)
+- [x] #1 Given the printed heads-up and full-ring charts, When the user reviews them, Then each requested change is recorded on this task and applied (or the charts are approved as they are)
 <!-- AC:END -->
 
 ## Implementation Plan

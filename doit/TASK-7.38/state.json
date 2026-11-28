@@ -5,13 +5,21 @@
   "base_commit": "6089250e92afb3ef671d5028702f3ac535e5dac5",
   "started": "2026-11-28T14:46:33",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0
+  },
   "locked_tests": {
     "tests/advice/chart-review.acceptance.test.ts": "f1effd3f21c55d3ec2fe19a5d13f3245529aa917199dcbf6e01e546c899beff1"
   },
@@ -2357,5 +2365,8 @@
   "spec_sha256": "c2397df889fe3494481a4279192911669d831780a1053a35403a488b852b228b",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
