@@ -1,0 +1,28 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/advice/chart-review.acceptance.test.ts:before-token-check-is-literal-only",
+   "severity": "NIT", "file": "tests/advice/chart-review.acceptance.test.ts", "line": 191,
+   "issue": "The `before` column of CHANGES is only used in `expect(before).not.toBe(after)`, which compares two literals in the test. It can only fail if the table itself has a typo, and it never checks the chart.",
+   "evidence": "for (const [size, name, hc, before, after] of CHANGES) { expect(before, ...).not.toBe(after); ... }",
+   "fix": "Optional: keep the before column as documentation and drop the literal-vs-literal assertion, or leave it as a self-check of the table."}
+ ],
+ "summary": "Independent cell diff of heads-up.json and full-ring.json against 6089250e, done with a scratch script: exactly 19 cells and 2 texts changed. Each one matches spec section 5 C-1..C-8 (spot, hand, before and after token). No other keys, spots or texts changed, and six-max.json is byte-identical. The two rewritten texts agree with their grids. UTG+1 raise: QQ+/AK R, JJ R*/C, TT/99/AQs C, AQo C*/F, everything else F. SB limpers: AA-JJ/AK/AQ R, other pairs, suited hands and AJo/KQo complete. The test's A-4 helpers are a faithful copy of six-max-chart.acceptance.test.ts with offsuitOnly=false. The TEXTS strings equal the spec text exactly. Mutation checks were run in a scratch copy of the repo, one vitest at a time. With the base charts, all 4 tests fail. With C-7 reverted alone, the seat-order test fails on its own ('UTG raise AQo continues but UTG+1 raise folds'), and so do the change and pin tests. The pin set is 37 keys (6 HU + 30 FR + FR BB blind-defence), and the reviewed-spot counts (6, 31) and seat-pair count (78) are asserted. Gates fix-4 pass (test, lint, typecheck, scope 3 files / 257 lines). No BLOCKER or MAJOR findings."}
