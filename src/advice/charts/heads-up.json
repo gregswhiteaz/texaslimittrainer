@@ -19,8 +19,8 @@
         "R    R    R    R    R    R    R    R    R    R    R    R    C",
         "R    R    R    R    R    R    R    R    R    R    R    R    C",
         "R    R    R    R    R    C    C    R*/C R    R    R    R    R",
-        "R    R    R    R*/C C    F    F    C    C    R    R    R    C",
-        "R    R    R    C    C    F    F    F    F*/C C    C    R    C",
+        "R    R    R    R*/C C    C    C    C    C    R    R    R    C",
+        "R    R    R    C    C    F    F    F    F    F    F    R    C",
         "R    R    R    C    C    F    F    F    F    F    F    F    R"
       ]
     },
@@ -57,9 +57,9 @@
         "C    C    C    C    C    R    C    C    C    C    C    F    F",
         "C    C    C    C    C    C    R*/C C    C    C    C    F    F",
         "C    C    C    C    C    C    C    C    C    C    C    F    F",
-        "C    C    C    C    C*/F F    F    C    C    C    C    F    F",
-        "C    C    C    F*/C F    F    F    F    C    C    C    F    F",
-        "C    C    C    F    F    F    F    F    F    C    C    F    F",
+        "C    C    C    C    C*/F F    F    F    C    C    C    F    F",
+        "C    C    C    F*/C F    F    F    F    F    C    C    F    F",
+        "C    C    C    F    F    F    F    F    F    F    C    F    F",
         "C    C    F    F    F    F    F    F    F    F    F    C    F",
         "C    C    F    F    F    F    F    F    F    F    F    F    C"
       ]
@@ -76,7 +76,7 @@
         "C    C    C    C    R    C    C    C    C    C    F    F    F",
         "C    C    C    C    C    R*/C C    C    C    C    F    F    F",
         "C    C    C    C    C    C    C    C    C    C    F    F    F",
-        "C    C    C    C    F*/C F    C    C    C    C    F    F    F",
+        "C    C    C    C    F*/C F    F    C    C    C    F    F    F",
         "C    C    C    C    F    F    F    F    C    C    F    F    F",
         "C    C    C*/F F    F    F    F    F    F    C    C    F    F",
         "C    C    F    F    F    F    F    F    F    F    C    F    F",
@@ -119,8 +119,8 @@
         "R    C    C    C    C    C    C    R    C    C    C    C    C",
         "R*/C C    C    C    C    C    C    C    R    C    C    C    C",
         "C    C    C    C    C    C    C    C    C    R    C    C    C",
-        "C    C    C    C    C    F    F    C*/F C    C    R*/C C    C",
-        "C    C    C    C    C    F    F    F    F    C    C    C    C",
+        "C    C    C    C    C    C    C    C    C    C    R*/C C    C",
+        "C    C    C    C    C    F    F    F    F    F    F    C    C",
         "C    C    C    C    C    F    F    F    F    F    F    F    C"
       ]
     }

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-26T14:18:00Z'
-updated_date: '2026-11-28T22:12:00Z'
+updated_date: '2026-11-28T23:10:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -47,4 +47,6 @@ Full spec: doit/TASK-7.38/spec.md
 TASK-7.41 (Q-3, user 2026-11-28): the 18 full-ring re-raise spots (9 re-raise, 9 re-raise-not-mine) were reviewed and signed off there. This task keeps the other 32 full-ring spots and the 6 heads-up spots.
 
 TASK-7.42 (user 2026-11-28): the 4 full-ring blind-defence spots (SB/BB early and late) were reviewed and signed off there; late cells unchanged (the 13 BB blind-defence dominance inversions remain for this task).
+
+User review 2026-11-28 (AC#1): approved change list C-1..C-7 (Q-1 A) and the FR BB blind-defence fix C-8, fold 98o/87o (Q-2 A); the other 29 in-scope spots approved as they are. Build: 19 cells + 2 texts applied, matching the approved list exactly (doit/TASK-7.38/signoff.md); new chart-review acceptance test; gate PASS.
 <!-- SECTION:NOTES:END -->
