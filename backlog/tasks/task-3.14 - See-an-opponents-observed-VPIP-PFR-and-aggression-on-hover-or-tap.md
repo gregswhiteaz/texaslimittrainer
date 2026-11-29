@@ -1,10 +1,11 @@
 ---
 id: TASK-3.14
 title: See an opponent's observed VPIP, PFR and aggression on hover or tap
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-22T17:47:00Z'
+updated_date: '2026-11-29T09:03:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -64,8 +65,21 @@ Plan key: E03-S15 · Dream: limit-holdem-trainer
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Session record observed entries gain optional postflopAggressive/postflopCalls (0 when absent) so aggression survives resume
+2. useTableSession exposes per-bot observed counts as state (keyed by bot id, so replacements start at 0)
+3. Seat stats panel on hover (mouse/pen) or tap: VPIP / PFR / Aggression via shared styleStats/formatStat, '—' below 10 hands, 'over N hands'; closes on pointer leave or tap elsewhere
+4. Unit + Playwright (hover and hasTouch tap, Chromium/WebKit, axe) incl. replacement-bot and 9/10-hand boundaries
+
+Full spec: doit/TASK-3.14/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-6.8 (D-7): bot identity is the never-reused display name (Ava…Ivy, then Jay…Zed, 'Jay 2'…); SessionSeat has no id field — add one only if this story needs more than the name.
+
+Q-1: unlocked TASK-8.6 e2e/observed-resume.spec.ts; noted on owner.
 <!-- SECTION:NOTES:END -->

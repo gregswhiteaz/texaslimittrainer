@@ -2094,7 +2094,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T02:03:57",
+      "event": "unlock",
+      "file": "e2e/observed-resume.spec.ts",
+      "reason": "TASK-3.14 Q-1 (option a, autopilot 2026-11-29): session-record observed entries now carry postflopAggressive and postflopCalls; only the expected-entries helper at :124-125 gains the two fields"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-8.6",
   "spec_sha256": "ae93744650241fc8e39b75c7ed0f09038981fd031fd3569301ecd2ecfd3177db",
   "review_findings": {
@@ -2103,5 +2110,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-156"
+  "doc_id": "doc-156",
+  "relock_pending": [
+    "e2e/observed-resume.spec.ts"
+  ]
 }
