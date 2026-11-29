@@ -1,11 +1,11 @@
 ---
 id: TASK-2.12
 title: See a branded splash while the app loads
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T08:08:00Z'
+updated_date: '2026-11-29T08:09:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-215
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -82,4 +83,12 @@ Full spec: doit/TASK-2.12/spec.md
 AC added from TASK-3.5 follow-up (doc-20).
 
 Build: splash gated on advice worker 'ready' (10 s timeout), error + Retry rebuilding the worker; unloadable data via Playwright init-script blob worker; full e2e 471 pass; gate PASS
+
+Follow-ups: none above the value bar (doc-215).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a branded launch splash: logo, tagline and indeterminate loading bar until the advice worker answers a new 'ready' request (rules engine and strategy charts loaded), then Home opens with no input. On failure or a 10 s timeout it shows an error alert and a focused Retry that builds a fresh worker. Logo file is reused. Verified: npm test 1651 passed, full e2e 471 passed (Chromium+WebKit), judge round 1 PASS 12/12, CI and Visual green. Review: the error line 'TLH Trainer could not load its rules engine and strategy charts.' is new wording (storyboard had none); other assumptions A-1..A-7 in the doc. Risks: splash waits only for strategy data, not IndexedDB reads. 2 MINOR + 1 NIT left unfixed, no follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
