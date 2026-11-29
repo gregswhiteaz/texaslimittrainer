@@ -8,6 +8,7 @@ import {
   type SessionConfig,
   type TableState,
 } from './session';
+import { chipStack, type ChipColour } from './chips';
 import { amountText, amountUnit, type AmountUnit } from './money';
 import type { SessionRecord } from './session-record';
 
@@ -21,6 +22,8 @@ export interface SeatView {
   readonly stack: number;
   /** streetContribution; 0 before the deal. */
   readonly streetAmount: number;
+  /** D-1: the chip stack shown beside the street amount; [] when it is 0. */
+  readonly chips: readonly ChipColour[];
   /** Action-line text; null = no line. */
   readonly action: string | null;
   /** Bot only: hand dealt and not folded. */
@@ -235,13 +238,15 @@ export function tableView(table: TableState): TableViewModel {
   const seats = ordered.map((s): SeatView => {
     const isUser = s.kind === 'user';
     const player = view?.players.find((p) => p.seat === s.seat);
+    const streetAmount = player?.streetContribution ?? 0;
     return {
       seat: s.seat,
       name: s.name,
       isUser,
       style: isUser ? null : s.style,
       stack: player === undefined ? stackBefore(s.seat) : player.stack,
-      streetAmount: player?.streetContribution ?? 0,
+      streetAmount,
+      chips: chipStack(streetAmount, table.stakes.smallBet, table.stakes.bigBet),
       action: view === null ? null : actionLine(view, s.seat, handOver, unit),
       holdsCards: !isUser && player !== undefined && !player.folded,
       isButton: s.seat === button,

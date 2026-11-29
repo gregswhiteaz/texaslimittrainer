@@ -317,7 +317,8 @@ export type TableScene =
   | 'stats-replaced'
   | 'big-pot'
   | 'big-blind-999'
-  | 'sit-and-go-dealt';
+  | 'sit-and-go-dealt'
+  | 'preflop-raise';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */
 export async function openTableScene(page: Page, bundle: string, scene: TableScene): Promise<void> {

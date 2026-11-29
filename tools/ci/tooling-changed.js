@@ -20,6 +20,7 @@ export const TOOLING_DIRS = [
   'tests/toolchain/',
   'tests/support/',
   'e2e/cards.visual.spec.ts-snapshots/',
+  'e2e/table.visual.spec.ts-snapshots/',
 ];
 
 export const TOOLING_FILES = [

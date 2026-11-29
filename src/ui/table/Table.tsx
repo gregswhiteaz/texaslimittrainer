@@ -54,6 +54,7 @@ import { BustDialog } from './BustDialog';
 import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
 import { ReviewPanel } from './ReviewPanel';
+import { ChipStack, DealerButton } from './TableArt';
 import { useTableSession, type TableSessionOptions } from './useTableSession';
 
 export interface ReviewState {
@@ -149,16 +150,14 @@ function SeatMarkers({
   return (
     <>
       {seat.streetAmount > 0 && (
-        <span data-part="street">{`This street ${amountText(seat.streetAmount, unit)}`}</span>
+        <span className="seat-street">
+          <ChipStack chips={seat.chips} />
+          <span data-part="street">{`This street ${amountText(seat.streetAmount, unit)}`}</span>
+        </span>
       )}
       {seat.action !== null && <span data-part="action">{seat.action}</span>}
       {seat.toAct && <span data-part="to-act">To act</span>}
-      {seat.isButton && (
-        <span data-part="dealer" className="dealer-button">
-          <span aria-hidden="true">D</span>
-          <span className="visually-hidden">Dealer button</span>
-        </span>
-      )}
+      {seat.isButton && <DealerButton />}
     </>
   );
 }

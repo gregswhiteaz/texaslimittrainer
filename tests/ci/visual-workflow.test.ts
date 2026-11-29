@@ -5,6 +5,7 @@ import { REPO_ROOT } from '../support/sandbox';
 
 const workflow = readFileSync(join(REPO_ROOT, '.github/workflows/visual.yml'), 'utf8');
 const SNAPSHOTS = join(REPO_ROOT, 'e2e/cards.visual.spec.ts-snapshots');
+const TABLE_SNAPSHOTS = join(REPO_ROOT, 'e2e/table.visual.spec.ts-snapshots');
 
 describe('visual workflow', () => {
   it('triggers on push, pull_request and workflow_dispatch with a boolean update input', () => {
@@ -36,13 +37,14 @@ describe('visual workflow', () => {
     expect(workflow).toContain("      TLH_VISUAL_LINUX: '1'\n");
   });
 
-  it('installs, then runs or regenerates only the card visual spec', () => {
+  it('installs, then runs or regenerates only the card and table visual specs', () => {
     const commands = [...workflow.matchAll(/^\s+run: (npm .+)$/gm)].map((match) => match[1]);
     expect(commands).toEqual([
       'npm ci',
-      'npm run e2e -- e2e/cards.visual.spec.ts',
-      'npm run e2e -- e2e/cards.visual.spec.ts --update-snapshots=all',
+      'npm run e2e -- e2e/cards.visual.spec.ts e2e/table.visual.spec.ts',
+      'npm run e2e -- e2e/cards.visual.spec.ts e2e/table.visual.spec.ts --update-snapshots=all',
     ]);
+    expect(workflow).toContain('          path: e2e/*.visual.spec.ts-snapshots/*-linux.png\n');
   });
 
   it('pins every action to a full commit SHA', () => {
@@ -63,6 +65,13 @@ describe('visual workflow', () => {
     const missing = ['faces-two-colour', 'faces-four-colour', 'card-back']
       .flatMap((name) => ['chromium', 'webkit'].map((project) => `${name}-${project}-linux.png`))
       .filter((file) => !existsSync(join(SNAPSHOTS, file)));
+    expect(missing).toEqual([]);
+  });
+
+  it('has committed macOS baselines for the table snapshot', () => {
+    const missing = ['chromium', 'webkit']
+      .map((project) => `table-preflop-${project}-darwin.png`)
+      .filter((file) => !existsSync(join(TABLE_SNAPSHOTS, file)));
     expect(missing).toEqual([]);
   });
 
