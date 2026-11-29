@@ -1,10 +1,11 @@
 ---
 id: TASK-2.10
 title: Pre-fill Game Config from my last session
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-21T17:02:00Z'
+updated_date: '2026-11-29T01:24:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -63,6 +64,17 @@ Plan key: E02-S10 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure helpers in src/table/last-config.ts (lastConfigOf, parseLastConfig, configPrefill) with stake fallback to $4/$8
+2. Persist one 'lastConfig' record in the IndexedDB meta store on each Start game that opens a Table (not Resume/Cancel)
+3. App reads it at launch; Game Config pre-fills game type, players, stake, preset, per-seat styles; speed stays Rapid
+4. Unit/renderToString tests + Playwright for Resume/Cancel/fresh-install flows; update locked players-choice line 152 (Q-2)
+
+Full spec: doit/TASK-2.10/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
