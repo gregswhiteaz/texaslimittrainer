@@ -1,7 +1,7 @@
 ---
 id: TASK-10.12
 title: See my sit-and-go finishing position in the report
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-212
 parent_task_id: TASK-10
 priority: high
 type: feature
@@ -76,4 +77,12 @@ Full spec: doit/TASK-10.12/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: optional finishingPosition on session record + report, 'Result: 3rd of 6' tile; 1635 unit pass, new e2e pass; gate PASS
+
+Follow-ups: none above the value bar (doc-212).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Sit-and-go reports now show the finishing position as a Result tile (e.g. 3rd of 6, 1st of 9) with no $ result, BB/100 or rebuys. Added an optional finishingPosition to the stored session record and report (persisted format change, validated 1..players, sit-and-go only), plus ordinal helpers. Verified: lint, typecheck, unit and acceptance tests, full e2e 445 passed (Chromium and WebKit, axe), CI and Visual green, judge PASS in round 1. Assumptions to review: A-1 to A-3 and autopilot Q-1 (optional field) and Q-2 (label 'Result'). Risk: nothing writes the field until TASK-5.7. Records with 0-chip seats are still rejected there too.
+<!-- SECTION:FINAL_SUMMARY:END -->
