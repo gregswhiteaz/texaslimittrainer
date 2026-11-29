@@ -1,11 +1,11 @@
 ---
 id: TASK-2.10
 title: Pre-fill Game Config from my last session
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T02:11:00Z'
+updated_date: '2026-11-29T02:12:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-208
 parent_task_id: TASK-2
 priority: high
 type: feature
@@ -84,4 +85,12 @@ AC added from TASK-2.3 follow-up (validate stored stake against CASH_STAKES)
 Q-2: unlocked TASK-2.2's e2e/players-choice.spec.ts for line 152 (auto-accepted recommended).
 
 Build: last-config record in meta store ('lastConfig'), src/table/last-config.ts helpers, Game Config pre-fill via App startTable; 1604 unit + 431 e2e pass; gate PASS
+
+Follow-ups: none above the value bar (see doc-208 'Not tracked').
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Game Config now opens pre-filled from the last started session (game type, size, cash stake, preset, per-row bot styles), saved in the existing meta store under 'lastConfig' on each new Table open (not Resume/Cancel). Fresh install shows Cash/6/$4-$8/Mixed/Rapid; invalid stake falls back to $4/$8; bad records fall back to defaults. Verified: npm test 1604 pass, e2e 431 pass (Chromium+WebKit), judge PASS, 14/14 SPEC items. Review MAJOR (sparse styles bypass) fixed. Assumptions A-1..A-8 to review (Q-1, Q-2 auto-accepted; players-choice.spec.ts line 152 amended). Risks: 2 MINOR + 1 NIT notes, no follow-up tasks.
+<!-- SECTION:FINAL_SUMMARY:END -->
