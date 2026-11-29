@@ -1,9 +1,11 @@
 ---
 id: TASK-3.30
 title: Make the slow 200-rapid-hands pace test survive the user busting
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-29T23:31:00Z'
+updated_date: '2026-11-29T23:40:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -26,3 +28,14 @@ The locked slow test '200 rapid hands with a folding user finish in under 60 min
 - [ ] #1 Given the slow pace suite runs (TLH_SLOW_TESTS=1) When the always-folding user runs out of chips before hand 200 Then the test handles the Rebuy dialog (rebuys) and continues to 200 hands without stalling
 - [ ] #2 Given the test is fixed When it is run three times in a row locally Then it passes every time, with its 60-minute bound and hand count unchanged (no assertion loosened)
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add rebuyButton locator (Out of chips dialog)
+2. toNextHand accepts Rebuy: wait holdMs, click, wait for next hand
+3. Count rebuys in the hands-per-hour annotation; no assertion change
+4. Prove 3 consecutive slow passes (--repeat-each=3)
+
+Full spec: doit/TASK-3.30/spec.md
+<!-- SECTION:PLAN:END -->
