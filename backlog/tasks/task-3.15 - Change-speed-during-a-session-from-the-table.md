@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T12:36:00Z'
+updated_date: '2026-11-29T17:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -83,6 +83,8 @@ Build: Table Speed radio group + withSpeed/setSpeed, speed saved at next hand wr
 Follow-ups: none above the value bar (doc-218).
 
 Locked test tests/ui/table.acceptance.test.tsx amended by TASK-3.17 Q-3 (bot seat stats buttons counted / names allowed; exact counts kept, no checks dropped); unlocked under TASK-3.15 with reason logged.
+
+Locked test tests/ui/table.acceptance.test.tsx amended by TASK-4.3 D-3 (action-log Collapse/Expand toggle counted / allowed; exact counts kept, no checks dropped); unlocked under TASK-3.15 with reason logged — relock after TASK-4.3 merges.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

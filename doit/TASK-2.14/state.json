@@ -1433,6 +1433,12 @@
       "event": "unlock",
       "file": "tests/ui/table-home.acceptance.test.tsx",
       "reason": "TASK-3.17 D-3 (Q-3): count the 5 bot seat stats buttons"
+    },
+    {
+      "t": "2026-11-29T10:54:56",
+      "event": "unlock",
+      "file": "tests/ui/table-home.acceptance.test.tsx",
+      "reason": "TASK-4.3 D-3: count the action-log Collapse/Expand toggle (exact counts kept)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.14",
@@ -1444,5 +1450,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-108",
-  "relock_pending": []
+  "relock_pending": [
+    "tests/ui/table-home.acceptance.test.tsx"
+  ]
 }

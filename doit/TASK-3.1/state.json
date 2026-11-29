@@ -458,6 +458,18 @@
       "event": "unlock",
       "file": "e2e/table.spec.ts",
       "reason": "TASK-3.17 D-3 (Q-3): allow the bot seat stats button names"
+    },
+    {
+      "t": "2026-11-29T10:54:56",
+      "event": "unlock",
+      "file": "tests/ui/table.acceptance.test.tsx",
+      "reason": "TASK-4.3 D-3: count the action-log Collapse/Expand toggle (exact counts kept)"
+    },
+    {
+      "t": "2026-11-29T10:54:57",
+      "event": "unlock",
+      "file": "e2e/table.spec.ts",
+      "reason": "TASK-4.3 D-3: count the action-log Collapse/Expand toggle (exact counts kept)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.1",
@@ -469,5 +481,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": []
+  "relock_pending": [
+    "tests/ui/table.acceptance.test.tsx",
+    "e2e/table.spec.ts"
+  ]
 }

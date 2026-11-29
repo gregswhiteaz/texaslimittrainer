@@ -2652,6 +2652,12 @@
       "event": "unlock",
       "file": "tests/table/action-log.acceptance.test.ts",
       "reason": "CI fix: move the full 1,000-hand hole-card scan into the acceptance loop (strengthen only)"
+    },
+    {
+      "t": "2026-11-29T10:54:57",
+      "event": "unlock",
+      "file": "tests/ui/action-log.acceptance.test.tsx",
+      "reason": "TASK-4.3 D-3: count the action-log Collapse/Expand toggle (exact counts kept)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-4.1",
@@ -2660,7 +2666,9 @@
     "1": 0,
     "2": 0
   },
-  "relock_pending": [],
+  "relock_pending": [
+    "tests/ui/action-log.acceptance.test.tsx"
+  ],
   "judge_results": {
     "1": "FAIL",
     "2": "PASS"

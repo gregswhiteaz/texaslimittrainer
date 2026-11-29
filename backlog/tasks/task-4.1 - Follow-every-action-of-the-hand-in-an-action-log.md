@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T17:43:00Z'
+updated_date: '2026-11-29T17:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -87,6 +87,8 @@ CI red (run 46287588906): no-leak unit test re-ran 1,000 hands under coverage an
 Judge r1 FAIL only on SPEC-11 (CI red, the no-leak unit test timeout). doit.py verdict counted 3 failures for one round because it was run 3 times (verdict is not idempotent); reset item_failures SPEC-11 to 1 — genuine send-back count is 1.
 
 Follow-ups: none in this project. doit.py verdict non-idempotency is a doit-skill tooling issue (outside this repo) — reported to the user, not a backlog task. doc-224.
+
+Locked test tests/ui/action-log.acceptance.test.tsx amended by TASK-4.3 D-3 (action-log Collapse/Expand toggle counted / allowed; exact counts kept, no checks dropped); unlocked under TASK-4.1 with reason logged — relock after TASK-4.3 merges.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
