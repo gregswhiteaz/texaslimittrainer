@@ -1,11 +1,11 @@
 ---
 id: TASK-4.5
 title: See each player's bet as chips in front of their seat
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T20:27:00Z'
+updated_date: '2026-11-29T20:28:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-227
 parent_task_id: TASK-4
 priority: medium
 type: feature
@@ -87,4 +88,12 @@ Full spec: doit/TASK-4.5/spec.md
 AC added from TASK-3.3 follow-up (doc-24).
 
 Build: bet markers in front of seats + won pill at hand end, This-street text screen-reader only, 6/10-seat layout under 3 fonts; recorded deviations: user bet 12 px above seat (clears To act badge), won pill beside top/user seats (corner hit header/board/band), sr-only street text forced to 1x1 box; darwin baselines regenerated; full e2e 569 pass; gate PASS
+
+Follow-ups: none above the value bar. Awaiting user review: the four regenerated table baselines (doc-227).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Bet and won chips now show beside each seat, read from engine state each render; the visible 'This street' line became screen-reader text. Verified: judge round 1 PASS 12/12, full e2e 569 passed, CI + Visual green, live play 15 hands at 6 seats and 10 at 10 seats with no mismatch or overlap. Review: four regenerated table-preflop baselines (chromium/webkit x darwin/linux); autopilot decision Q-1/D-3 (visible street line removed; two locked toBeVisible checks pass only via sr-only text, SPEC-08 adds real chip checks); A-4 (Ava fold-out pill shows $12, uncalled $8 returns to stack); recorded deviations (user bet 12 px above, won pill beside top/user seats, 1x1 sr-only). Follow-up: CSS comment on won-pill placement keyed on betSide (MINOR).
+<!-- SECTION:FINAL_SUMMARY:END -->
