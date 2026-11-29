@@ -615,6 +615,11 @@ export function nextHandDelay(table: TableState, hold = false): number | null {
     : null;
 }
 
+/** REQ-011.3: `table` with config.speed set to `speed`; `table` itself when it already plays at `speed`. */
+export function withSpeed(table: TableState, speed: Speed): TableState {
+  return table.config.speed === speed ? table : { ...table, config: { ...table.config, speed } };
+}
+
 /** The session ready for the next deal: final stacks carried, button one seat on, hand number + 1.
  *  Every seat keeps its chips (REQ-007.4). In cash a user on $0 waits at Rebuy (userBusted) and a bot on $0
  *  is replaced by a new bot of the same style (REQ-007.5): next unused replacement name, a fresh buy-in and the

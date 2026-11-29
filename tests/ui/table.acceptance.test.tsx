@@ -30,7 +30,9 @@ function expectSeatedTable(html: string, stack: string): void {
   expect(html).toMatch(/<section aria-label="Table"/);
   expect(html.match(/<button[\s>]/g)).toHaveLength(1);
   expect(
-    html.replace(/<button type="button" class="table-leave">Leave table<\/button>/, ''),
+    html
+      .replace(/<div role="radiogroup" aria-labelledby="table-speed".*?<\/div>/s, '')
+      .replace(/<button type="button" class="table-leave">Leave table<\/button>/, ''),
   ).not.toMatch(/<(input|select|textarea|a|button)[\s>]/);
   expect(html).not.toMatch(/data-card=/);
 }

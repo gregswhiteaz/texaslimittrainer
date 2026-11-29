@@ -19,10 +19,12 @@ import {
   sitAndGoStopped,
   userBusted,
   userObservedSnapshot,
+  withSpeed,
   type BotTurn,
   type CompletedHand,
   type ObservedCounts,
   type SessionConfig,
+  type Speed,
   type TableState,
   type UserDecision,
 } from '../../table/session';
@@ -152,6 +154,8 @@ export function requestDecisionGrade(
  * written from those entries once they have all resolved, and a failed grade fails the write (A-3).
  * leave() folds the user's hand at once (TASK-10.2), deals nothing more and calls onLeft once the hand is
  * done and its write has settled.
+ * setSpeed() changes table.config.speed (TASK-3.15): a pending bot wait restarts at the new speed (A-1), and
+ * the next hand write stores it (A-2).
  */
 export function useTableSession({
   config,
@@ -179,6 +183,8 @@ export function useTableSession({
   leaving: boolean;
   /** Folds the user's hand (foldUserToLeave) and ends the session after it; a no-op if already leaving. */
   leave: () => void;
+  /** Plays the session at `speed` from the next bot action on; a no-op while leaving. */
+  setSpeed: (speed: Speed) => void;
 } {
   const [table, setTable] = useState(() => resume?.table ?? seatSession(config));
   const reported = useRef<number | null>(null);
@@ -360,6 +366,11 @@ export function useTableSession({
     setTable((t) => foldUserToLeave(t));
   }, []);
 
+  const setSpeed = useCallback((speed: Speed) => {
+    if (leavingRef.current) return;
+    setTable((t) => withSpeed(t, speed));
+  }, []);
+
   return {
     table,
     sessionId,
@@ -370,5 +381,6 @@ export function useTableSession({
     rebuy,
     leaving,
     leave,
+    setSpeed,
   };
 }

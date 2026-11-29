@@ -20,6 +20,7 @@ import {
   TABLE_SIZES,
 } from '../../table/session';
 import { configPrefill, type LastConfig } from '../../table/last-config';
+import { SPEED_LABELS } from '../speed-labels';
 import { useHeadingFocus } from '../useHeadingFocus';
 import { EndSessionDialog, type EndPrompt } from './EndSessionDialog';
 
@@ -39,7 +40,6 @@ const GAME_TYPE_LABELS: Record<GameType, string> = {
   cash: 'Cash game',
   'sit-and-go': 'Sit-and-go',
 };
-const SPEED_LABELS: Record<Speed, string> = { rapid: 'Rapid', realistic: 'Realistic' };
 const STYLE_LABELS: Record<BotStyle, string> = {
   TAG: 'Tight-aggressive',
   'Calling station': 'Calling station',

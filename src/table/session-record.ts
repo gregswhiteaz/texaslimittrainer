@@ -57,7 +57,7 @@ export interface SessionRecord {
   readonly startedAt: string;
   /** ISO-8601 UTC: the last write (the completion time of the last hand). */
   readonly updatedAt: string;
-  /** The starting configuration as played. */
+  /** The configuration as played; speed is the one the session is playing at (TASK-3.15 A-5). */
   readonly config: SessionConfig;
   /** Completed hands; 0 in the start record. */
   readonly handsPlayed: number;

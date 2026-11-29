@@ -30,9 +30,11 @@ import {
   buyIn,
   completedHand,
   handInProgress,
+  SPEEDS,
   userBusted,
   type CompletedHand,
   type ObservedCounts,
+  type Speed,
   type TableState,
 } from '../../table/session';
 import { tableView, type SeatView } from '../../table/table-view';
@@ -43,6 +45,7 @@ import {
   createAdviceWorker as createProductionWorker,
 } from '../advice/advice-client';
 import { CardBack, PlayingCard } from '../cards/PlayingCard';
+import { SPEED_LABELS } from '../speed-labels';
 import { ActionBar } from './ActionBar';
 import { BustDialog } from './BustDialog';
 import { HintCard, type HintStatus } from './HintCard';
@@ -76,6 +79,8 @@ export interface TableViewProps {
   readonly onLeave: () => void;
   /** Pauses to Home (REQ-004.9). The Home button is rendered only when given (A-6). */
   readonly onHome?: () => void;
+  /** Changes the session's speed (REQ-011.3). The Speed control is rendered only when given (D-2). */
+  readonly onSpeedChange?: (speed: Speed) => void;
   /** Non-null while a reviewed hand is held (A-3). Optional: earlier callers render as before. */
   readonly review?: ReviewState | null;
   readonly onDealNext?: () => void;
@@ -93,7 +98,7 @@ export interface TableViewProps {
   readonly onOpenReview?: () => void;
   /** Non-null while the Leave-now dialog is open (TASK-10.2). */
   readonly leavePrompt?: { readonly onConfirm: () => void; readonly onCancel: () => void } | null;
-  /** A-4: header Home and Leave table disabled; no bust dialog, review panel, badge or Deal next. */
+  /** A-4: header Speed, Home and Leave table disabled; no bust dialog, review panel, badge or Deal next. */
   readonly leaving?: boolean;
   readonly leaveRef?: React.Ref<HTMLButtonElement>;
   /** REQ-050.3: style labels on bot seats (default on). */
@@ -281,6 +286,7 @@ export function TableView({
   onAct,
   onLeave,
   onHome,
+  onSpeedChange,
   review = null,
   onDealNext,
   onCloseReview,
@@ -328,6 +334,24 @@ export function TableView({
       <header className="table-header">
         <p className="table-header-line">{model.header}</p>
         <div className="table-header-actions">
+          {onSpeedChange && (
+            <div role="radiogroup" aria-labelledby="table-speed" className="table-speed">
+              <span id="table-speed">Speed</span>
+              {SPEEDS.map((value) => (
+                <label key={value}>
+                  <input
+                    type="radio"
+                    name="table-speed"
+                    value={value}
+                    checked={table.config.speed === value}
+                    disabled={leaving}
+                    onChange={() => onSpeedChange(value)}
+                  />
+                  {SPEED_LABELS[value]}
+                </label>
+              ))}
+            </div>
+          )}
           {onHome && (
             <button type="button" className="table-home" disabled={leaving} onClick={onHome}>
               Home
@@ -497,15 +521,25 @@ export function Table({
     [],
   );
   const [prompting, setPrompting] = useState(false);
-  const { table, sessionId, observedCounts, observed, act, dealNext, rebuy, leaving, leave } =
-    useTableSession({
-      ...options,
-      onHandComplete,
-      onHandGraded,
-      holdNextHand: holdNextHand || review !== null,
-      paused: prompting,
-      onLeft: () => onLeave(sessionId),
-    });
+  const {
+    table,
+    sessionId,
+    observedCounts,
+    observed,
+    act,
+    dealNext,
+    rebuy,
+    leaving,
+    leave,
+    setSpeed,
+  } = useTableSession({
+    ...options,
+    onHandComplete,
+    onHandGraded,
+    holdNextHand: holdNextHand || review !== null,
+    paused: prompting,
+    onLeft: () => onLeave(sessionId),
+  });
 
   const [hint, setHint] = useState(NO_HINT);
   const { createAdviceWorker = createProductionWorker } = options;
@@ -589,6 +623,7 @@ export function Table({
       onAct={onAct}
       onLeave={onLeaveClick}
       onHome={onHome}
+      onSpeedChange={setSpeed}
       review={review}
       onDealNext={onDealNext}
       onCloseReview={closeReview}

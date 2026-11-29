@@ -154,7 +154,11 @@ async function expectDisabledBar(page: Page): Promise<void> {
 }
 
 async function expectNoBuyInControl(page: Page): Promise<void> {
-  await expect(page.locator('input, select, textarea, a')).toHaveCount(0);
+  await expect(page.locator('select, textarea, a')).toHaveCount(0);
+  // The only form fields are the 2 Speed radios (TASK-3.15 D-4).
+  await expect(page.locator('input')).toHaveCount(2);
+  await expect(page.getByRole('radiogroup', { name: 'Speed' }).getByRole('radio')).toHaveCount(2);
+  await expect(page.getByRole('radiogroup', { name: 'Speed' }).locator('input')).toHaveCount(2);
   const names = await page.getByRole('button').allTextContents();
   for (const name of names) expect(name).toMatch(BUTTON_NAME);
 }

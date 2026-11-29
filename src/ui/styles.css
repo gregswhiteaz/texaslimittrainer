@@ -652,7 +652,42 @@ h1[tabindex='-1']:focus {
 
 .table-header-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.table-speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.table-speed label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #4a515c;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.table-speed label:has(input:checked) {
+  padding: 0 11px;
+  border: 2px solid #d7262e;
+}
+
+.table-speed label:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.table-speed input {
+  margin: 0;
+  accent-color: #d7262e;
 }
 
 .table-home,
