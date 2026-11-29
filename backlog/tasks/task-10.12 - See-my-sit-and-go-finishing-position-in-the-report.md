@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T05:48:00Z'
+updated_date: '2026-11-29T06:06:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -71,3 +71,9 @@ Plan key: E10-S11 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-10.12/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: optional finishingPosition on session record + report, 'Result: 3rd of 6' tile; 1635 unit pass, new e2e pass; gate PASS
+<!-- SECTION:NOTES:END -->

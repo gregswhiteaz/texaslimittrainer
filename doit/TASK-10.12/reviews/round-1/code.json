@@ -1,0 +1,33 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"},
+  {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"},
+  {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"},
+  {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "docs/storage/reports.md:code-span-split-across-lines", "severity": "NIT", "file": "docs/storage/reports.md", "line": 119,
+   "issue": "The inline code span `ordinal(position) of players` is wrapped across two lines, with 'players`' starting at column 0. It renders correctly, but reads oddly in the source.",
+   "evidence": "+  plain chips and, if it has a `finishingPosition`, one tile `Result` `3rd of 6` (`ordinal(position) of\n+players`: 1st, ...",
+   "fix": "Reword so the code span fits on one line, e.g. '(`ordinal(position)` of `players`: ...)', and let Prettier rewrap the paragraph."}
+ ],
+ "summary": "The change matches the spec. Both records get an optional finishingPosition. parseSessionRecord checks it after level and parseSessionReport after the cash block. Each rejects it on cash and outside whole 1..players, with the spec'd RangeError messages. sessionReport copies it only for a sit-and-go and omits the property otherwise. ordinal and finishingPositionText follow the spec's rules. reportView adds one 'finish'/'Result' tile and keeps [] for a sit-and-go without the field (A-1). The tests assert exact values and would fail on a broken implementation: they cover a cash record or report carrying the field, a copy on cash, wrong ordinal suffixes, out-of-range values and wrong tile keys. Risk to existing e2e flows is low. Home's snapshot only picks the bb100 tile from reportView (src/table/home-snapshot.ts:66), so the new tile never reaches Home. No code writes finishingPosition yet, so existing sit-and-go flows still get tiles: []. ReportScreen is unchanged. The 5 related vitest files pass locally. The full npm run e2e was not run here and is left to the judge. Only a docs NIT was found."}
