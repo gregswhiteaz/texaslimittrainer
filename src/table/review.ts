@@ -10,6 +10,7 @@ import type { PlayerView } from '../engine/player-view';
 import { actionLabel } from './action-bar';
 import { handName } from './hand-result';
 import type { HandRecordDecision } from './hand-record';
+import { dollars } from './money';
 import { opponentLines, type HintCardView } from './hint';
 import type { CompletedHand } from './session';
 import { positionName } from './table-view';
@@ -198,8 +199,8 @@ export function netResult(hand: Pick<CompletedHand, 'userSeat' | 'result' | 'act
 
 /** 'You won $<n>' (n > 0) | 'You lost $<-n>' (n < 0) | 'You broke even' (0). */
 export function resultText(net: number): string {
-  if (net > 0) return `You won $${net}`;
-  if (net < 0) return `You lost $${-net}`;
+  if (net > 0) return `You won ${dollars(net)}`;
+  if (net < 0) return `You lost ${dollars(-net)}`;
   return 'You broke even';
 }
 

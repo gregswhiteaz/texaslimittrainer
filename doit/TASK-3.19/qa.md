@@ -8,3 +8,7 @@ Under (a), one locked-test edit is needed: `e2e/game-type-choice.spec.ts:95` (ow
 
 ## Defect fixed in scope (spec codebase finding)
 The sit-and-go Table showed `$` on stacks, "This street", pots, action lines and win text. The story description says sit-and-go chip amounts have no `$`, so this story fixes those sites through one `amountUnit(config)`.
+
+## Q-2 Builder BLOCKED: second locked test conflicts with D-4 (orchestrator, autopilot)
+`tests/table/action-bar-limits.acceptance.test.ts` (owner TASK-3.7) builds its expected chip labels without grouping at line 57, so it expects `Raise to 1200`. The spec had missed this test.
+**Answer: auto-accepted (recommended, option a).** Unlock the file under TASK-3.7 and change only line 57 so its expected labels group digits the same way D-4 does, using its own regex rather than `money.ts`. The check stays exact.

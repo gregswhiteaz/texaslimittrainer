@@ -37,6 +37,7 @@ import {
   type Speed,
   type TableState,
 } from '../../table/session';
+import { amountText, type AmountUnit } from '../../table/money';
 import { tableView, type SeatView } from '../../table/table-view';
 import { playerView } from '../../engine/player-view';
 import type { SeatNumber } from '../../engine/hand';
@@ -133,11 +134,17 @@ function SeatStats({ stats }: { readonly stats: OpponentStatsView }): React.JSX.
   );
 }
 
-function SeatMarkers({ seat }: { readonly seat: SeatView }): React.JSX.Element {
+function SeatMarkers({
+  seat,
+  unit,
+}: {
+  readonly seat: SeatView;
+  readonly unit: AmountUnit;
+}): React.JSX.Element {
   return (
     <>
       {seat.streetAmount > 0 && (
-        <span data-part="street">{`This street $${seat.streetAmount}`}</span>
+        <span data-part="street">{`This street ${amountText(seat.streetAmount, unit)}`}</span>
       )}
       {seat.action !== null && <span data-part="action">{seat.action}</span>}
       {seat.toAct && <span data-part="to-act">To act</span>}
@@ -153,6 +160,7 @@ function SeatMarkers({ seat }: { readonly seat: SeatView }): React.JSX.Element {
 
 function Seat({
   seat,
+  unit,
   showStyle,
   stats = null,
   handlers,
@@ -160,6 +168,7 @@ function Seat({
   ref,
 }: {
   readonly seat: SeatView;
+  readonly unit: AmountUnit;
   readonly showStyle: boolean;
   /** The open stats panel's content; null while closed. */
   readonly stats?: OpponentStatsView | null;
@@ -178,9 +187,9 @@ function Seat({
         <span aria-hidden="true"> · </span>
         <span data-part="position">{seat.position}</span>
         <span className="seat-line">
-          Stack <span data-part="stack">{`$${seat.stack}`}</span>
+          Stack <span data-part="stack">{amountText(seat.stack, unit)}</span>
         </span>
-        <SeatMarkers seat={seat} />
+        <SeatMarkers seat={seat} unit={unit} />
         {seat.holeCards !== null && (
           <div role="group" aria-label="Your cards" className="table-cards">
             <PlayingCard card={seat.holeCards[0]} />
@@ -214,9 +223,9 @@ function Seat({
             {' · '}
           </>
         )}
-        <span data-part="stack">{`$${seat.stack}`}</span>
+        <span data-part="stack">{amountText(seat.stack, unit)}</span>
       </span>
-      <SeatMarkers seat={seat} />
+      <SeatMarkers seat={seat} unit={unit} />
       {seat.holdsCards && <CardBack size="small" />}
       {stats !== null && <SeatStats stats={stats} />}
     </li>
@@ -409,7 +418,7 @@ export function TableView({
                   ))}
                 </div>
                 {model.pots.length === 0 ? (
-                  <p className="table-pot">{`Pot $${model.pot}`}</p>
+                  <p className="table-pot">{`Pot ${amountText(model.pot, model.unit)}`}</p>
                 ) : (
                   <ul aria-label="Pots" className="table-pots">
                     {model.pots.map((line) => (
@@ -424,11 +433,17 @@ export function TableView({
               <ul aria-label="Seats" className="table-seats">
                 {model.seats.map((seat) =>
                   seat.isUser ? (
-                    <Seat key={seat.seat} seat={seat} showStyle={showOpponentStyles} />
+                    <Seat
+                      key={seat.seat}
+                      seat={seat}
+                      unit={model.unit}
+                      showStyle={showOpponentStyles}
+                    />
                   ) : (
                     <Seat
                       key={seat.seat}
                       seat={seat}
+                      unit={model.unit}
                       showStyle={showOpponentStyles}
                       stats={
                         open?.seat === seat.seat ? opponentStats(table, observed, seat.seat) : null

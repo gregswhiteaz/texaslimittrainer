@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T13:20:00Z'
+updated_date: '2026-11-29T13:32:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -76,4 +76,6 @@ Full spec: doit/TASK-3.19/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Q-1: unlocked TASK-2.4 e2e/game-type-choice.spec.ts; noted on TASK-2.4 and TASK-3.7.
+
+Build BLOCKED on TASK-3.7 locked action-bar-limits oracle (ungrouped chips); resolved Q-2 option (a): unlocked under TASK-3.7, line 57 only.
 <!-- SECTION:NOTES:END -->

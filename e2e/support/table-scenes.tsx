@@ -18,6 +18,8 @@ import css from '../../src/ui/styles.css?inline';
 import { TableView, type ReviewState } from '../../src/ui/table/Table';
 import {
   BET_ALL_IN,
+  BIG_BLIND_999,
+  BIG_POT,
   CALL_ALL_IN,
   CAPPED_FLOP,
   FLOP_BET,
@@ -30,6 +32,7 @@ import {
   SHOWN_HANDS,
   SIDE_POT_RIVER,
   SIDE_POT_SHOWDOWN,
+  SIT_AND_GO_DEALT,
   SPLIT_SIDE_POT_SHOWDOWN,
   TEN_SEAT_FLOP,
   TEN_SEAT_SHOWDOWN,
@@ -56,6 +59,9 @@ const SCENES: Partial<Record<string, TableState>> = {
   'review-header': REVIEW_LOST_48,
   'review-shown': REVIEW_DEE_MUCKS,
   'review-fold-out': RAISE_TAKES_BLINDS,
+  'big-pot': BIG_POT,
+  'big-blind-999': BIG_BLIND_999,
+  'sit-and-go-dealt': SIT_AND_GO_DEALT,
 };
 /** TASK-3.14's counts (VPIP 3, PFR 2, two postflop bets or raises and two calls) over `handsDealt` hands. */
 const counted = (handsDealt: number): StyleCounts => ({

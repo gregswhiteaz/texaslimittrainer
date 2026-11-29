@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { dollars } from '../../table/money';
 
 export interface BustDialogProps {
   /** The buy-in in dollars. */
@@ -26,7 +27,7 @@ export function BustDialog({ amount, onRebuy, onLeave }: BustDialogProps): React
       }}
     >
       <h2 id="bust-heading">Out of chips</h2>
-      <p>{`Your stack is $0. Rebuy for $${amount} to keep playing, or leave the table.`}</p>
+      <p>{`Your stack is $0. Rebuy for ${dollars(amount)} to keep playing, or leave the table.`}</p>
       <div className="bust-actions">
         <button type="button" className="bust-rebuy" onClick={onRebuy}>
           Rebuy

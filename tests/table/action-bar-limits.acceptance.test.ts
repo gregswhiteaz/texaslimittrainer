@@ -54,7 +54,7 @@ function oracleLabels(hand: HandState, unit: AmountUnit): string[] {
     if (same === undefined) throw new Error(`No ${action.type} with an unlimited stack`);
     const amount = 'amount' in action ? action.amount : 0;
     const fullAmount = 'amount' in same ? same.amount : 0;
-    const money = unit === 'chips' ? String(amount) : `$${amount}`;
+    const money = unit === 'chips' ? String(amount).replace(/\B(?=(\d{3})+$)/g, ',') : `$${amount}`;
     const allIn = amount < fullAmount ? 'all-in ' : '';
     switch (action.type) {
       case 'fold':

@@ -8,6 +8,7 @@ import {
   type SessionConfig,
   type TableState,
 } from './session';
+import { amountText, amountUnit, type AmountUnit } from './money';
 import type { SessionRecord } from './session-record';
 
 export interface SeatView {
@@ -39,7 +40,7 @@ export interface PotLineView {
   /** "Main pot" | "Side pot" | "Side pot 1", "Side pot 2", … (Q-1). */
   readonly label: string;
   readonly amount: number;
-  /** `${label} $${amount}`, e.g. "Main pot $60". */
+  /** Label and amount, e.g. "Main pot $60" (cash) or "Main pot 60" (sit-and-go). */
   readonly text: string;
 }
 export interface TableViewModel {
@@ -57,6 +58,8 @@ export interface TableViewModel {
   readonly street: Street | null;
   readonly actionCount: number;
   readonly handOver: boolean;
+  /** Chips for a sit-and-go, else dollars (D-2). */
+  readonly unit: AmountUnit;
 }
 
 export const GAME_LABEL: Record<GameType, string> = { cash: 'Cash', 'sit-and-go': 'Sit-and-go' };
@@ -64,7 +67,8 @@ export const GAME_LABEL: Record<GameType, string> = { cash: 'Cash', 'sit-and-go'
 /** "$4/$8" for cash; plain chips such as "20/40" for a sit-and-go (REQ-008.7, D-2). */
 export function limitsText(config: SessionConfig): string {
   const { smallBet, bigBet } = tableStake(config);
-  return config.gameType === 'cash' ? `$${smallBet}/$${bigBet}` : `${smallBet}/${bigBet}`;
+  const unit = amountUnit(config);
+  return `${amountText(smallBet, unit)}/${amountText(bigBet, unit)}`;
 }
 
 export function headerText(config: SessionConfig, handNumber: number): string {
@@ -79,22 +83,22 @@ export function resumeSummary(record: SessionRecord): string {
 }
 
 /** Past-tense text of one action record (D-3/Q-2). */
-export function lastActionText(record: ActionRecord): string {
+export function lastActionText(record: ActionRecord, unit: AmountUnit = 'dollars'): string {
   switch (record.type) {
     case 'small-blind':
-      return `Small blind $${record.amount}`;
+      return `Small blind ${amountText(record.amount, unit)}`;
     case 'big-blind':
-      return `Big blind $${record.amount}`;
+      return `Big blind ${amountText(record.amount, unit)}`;
     case 'fold':
       return 'Folded';
     case 'check':
       return 'Checked';
     case 'call':
-      return `Called $${record.amount}`;
+      return `Called ${amountText(record.amount, unit)}`;
     case 'bet':
-      return `Bet $${record.amount}`;
+      return `Bet ${amountText(record.amount, unit)}`;
     case 'raise':
-      return `Raised to $${record.amount}`;
+      return `Raised to ${amountText(record.amount, unit)}`;
   }
 }
 
@@ -181,22 +185,31 @@ export function potLabel(index: number, count: number): string {
 }
 
 /** [] unless view has ≥ 2 pots and the hand is not over (A-1, A-2); street bets go to the last line (D-3). */
-export function potLines(view: PlayerView | null, handOver: boolean): PotLineView[] {
+export function potLines(
+  view: PlayerView | null,
+  handOver: boolean,
+  unit: AmountUnit = 'dollars',
+): PotLineView[] {
   if (view === null || handOver || view.pots.length < 2) return [];
   const bets = view.players.reduce((sum, p) => sum + p.streetContribution, 0);
   const last = view.pots.length - 1;
   return view.pots.map((pot, k): PotLineView => {
     const label = potLabel(k, view.pots.length);
     const amount = pot.amount + (k === last ? bets : 0);
-    return { pot: k, label, amount, text: `${label} $${amount}` };
+    return { pot: k, label, amount, text: `${label} ${amountText(amount, unit)}` };
   });
 }
 
-function actionLine(view: PlayerView, seat: SeatNumber, handOver: boolean): string | null {
+function actionLine(
+  view: PlayerView,
+  seat: SeatNumber,
+  handOver: boolean,
+  unit: AmountUnit,
+): string | null {
   if (view.players.find((p) => p.seat === seat)?.folded === true) return 'Folded';
   const line = view.street === 'showdown' ? 'river' : view.street;
   const last = view.actions.filter((a) => a.seat === seat && a.street === line).at(-1);
-  if (last !== undefined) return lastActionText(last);
+  if (last !== undefined) return lastActionText(last, unit);
   if (handOver || view.toAct === seat) return null;
   return 'Waiting';
 }
@@ -204,6 +217,7 @@ function actionLine(view: PlayerView, seat: SeatNumber, handOver: boolean): stri
 /** The table as the user may see it. Reads the hand only through the user's PlayerView (D-1). */
 export function tableView(table: TableState): TableViewModel {
   const { config } = table;
+  const unit = amountUnit(config);
   const view = table.hand === null ? null : playerView(table.hand, config.userSeat);
   const handOver = view !== null && view.toAct === null;
   const button = view?.button ?? table.button;
@@ -228,7 +242,7 @@ export function tableView(table: TableState): TableViewModel {
       style: isUser ? null : s.style,
       stack: player === undefined ? stackBefore(s.seat) : player.stack,
       streetAmount: player?.streetContribution ?? 0,
-      action: view === null ? null : actionLine(view, s.seat, handOver),
+      action: view === null ? null : actionLine(view, s.seat, handOver, unit),
       holdsCards: !isUser && player !== undefined && !player.folded,
       isButton: s.seat === button,
       toAct: view !== null && view.toAct === s.seat,
@@ -247,9 +261,10 @@ export function tableView(table: TableState): TableViewModel {
     board,
     placeholders: 5 - board.length,
     pot: potTotal(view),
-    pots: potLines(view, handOver),
+    pots: potLines(view, handOver, unit),
     street: view?.street ?? null,
     actionCount: view?.actions.length ?? 0,
     handOver,
+    unit,
   };
 }

@@ -1,6 +1,9 @@
 import { fullBetTarget, type Action } from '../engine/hand';
 import { playerView, type PlayerView } from '../engine/player-view';
+import { amountText, amountUnit, type AmountUnit } from './money';
 import type { TableState } from './session';
+
+export type { AmountUnit } from './money';
 
 export interface ActionButton {
   readonly label: string;
@@ -12,8 +15,6 @@ export interface ActionBarModel {
   readonly buttons: readonly ActionButton[];
 }
 
-/** Cash games print `$4`; a sit-and-go prints plain chips `40`. Neither uses a thousands separator. */
-export type AmountUnit = 'dollars' | 'chips';
 export interface LabelOptions {
   /** The amount is below the full call, bet or raise (REQ-017.3, REQ-017.7). */
   readonly allIn?: boolean;
@@ -30,8 +31,7 @@ const IDLE_BAR: ActionBarModel = Object.freeze({ enabled: false, buttons: IDLE_B
 /** The button text for an engine action; the amount is the engine's, unchanged (D-5). */
 export function actionLabel(action: Action, options: LabelOptions = {}): string {
   const allIn = options.allIn === true ? 'all-in ' : '';
-  const money = (amount: number): string =>
-    options.unit === 'chips' ? String(amount) : `$${amount}`;
+  const money = (amount: number): string => amountText(amount, options.unit ?? 'dollars');
   switch (action.type) {
     case 'fold':
       return 'Fold';
@@ -77,6 +77,5 @@ export function actionBar(view: PlayerView | null, unit: AmountUnit = 'dollars')
 /** Null before the first deal (A-1); else the bar for the user's view, in chips for a sit-and-go, else dollars. */
 export function userActionBar(table: TableState): ActionBarModel | null {
   if (table.hand === null) return null;
-  const unit = table.config.gameType === 'sit-and-go' ? 'chips' : 'dollars';
-  return actionBar(playerView(table.hand, table.config.userSeat), unit);
+  return actionBar(playerView(table.hand, table.config.userSeat), amountUnit(table.config));
 }

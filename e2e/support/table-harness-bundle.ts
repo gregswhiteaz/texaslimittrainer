@@ -311,7 +311,10 @@ export type TableScene =
   | 'stats-20'
   | 'stats-10'
   | 'stats-9'
-  | 'stats-replaced';
+  | 'stats-replaced'
+  | 'big-pot'
+  | 'big-blind-999'
+  | 'sit-and-go-dealt';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */
 export async function openTableScene(page: Page, bundle: string, scene: TableScene): Promise<void> {

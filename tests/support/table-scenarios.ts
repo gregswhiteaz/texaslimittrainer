@@ -8,6 +8,7 @@ import {
   legalActions,
   type HandState,
   type SeatNumber,
+  type Stakes,
 } from '../../src/engine/hand';
 import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
 import { hintedAt, NO_HINT, toggleHint } from '../../src/table/hint';
@@ -304,6 +305,48 @@ export function userTableAfter(
   }
   return table;
 }
+
+/** A default cash table (button 6) dealt at `stakes` from fixedDeck({}), with `stack` at every seat except
+ *  those in `stacks`, then played through `moves`. */
+function stakedTable(
+  stakes: Stakes,
+  stack: number,
+  stacks: Readonly<Record<number, number>>,
+  moves: string,
+): TableState {
+  const session = seatSession();
+  const seats = session.stacks.map(({ seat }) => ({ seat, stack: stacks[seat] ?? stack }));
+  const hand = createHand({ stakes, seats, button: 6, deck: fixedDeck({}) });
+  return {
+    ...session,
+    stakes,
+    stacks: seats,
+    hand: play(hand, moves),
+    replayCode: SCENARIO_CODE,
+  };
+}
+
+/** $2,500/$5,000 blinds; Cal (seat 3) calls, so Dee (seat 4, stack $1,240) faces a $12,500 pot. */
+export const BIG_POT: TableState = stakedTable(
+  { smallBlind: 2500, bigBlind: 5000, smallBet: 5000, bigBet: 10000 },
+  20000,
+  { 4: 1240 },
+  '3:call',
+);
+
+/** $999 big blind: Ben (seat 2, $1,999) posts it and keeps $1,000; the user ($1,000) faces it after two folds. */
+export const BIG_BLIND_999: TableState = stakedTable(
+  { smallBlind: 500, bigBlind: 999, smallBet: 999, bigBet: 1998 },
+  5000,
+  { 2: 1999, 5: 1000 },
+  '3:fold 4:fold',
+);
+
+/** A default sit-and-go just after the first deal: 1,500 chips each, blinds 10/20 posted. */
+export const SIT_AND_GO_DEALT: TableState = dealHand(
+  seatSession({ gameType: 'sit-and-go' }),
+  SCENARIO_CODE,
+);
 
 /** User Ah 9s, Ben Kd 7c; the board runs Ks 9d 4c, 2h, 6s. */
 export const REVIEW_DECK = {

@@ -4,6 +4,7 @@ import type { Recommendation } from '../advice/recommend';
 import type { HandState, SeatNumber } from '../engine/hand';
 import { playerView, type PlayerView } from '../engine/player-view';
 import { actionLabel, isShortAllIn } from './action-bar';
+import { amountUnit } from './money';
 import { nextStep, userObservedSnapshot, type ObservedCounts, type TableState } from './session';
 import { tableView } from './table-view';
 
@@ -122,7 +123,7 @@ export function opponentLines(
 
 /** The card for `rec`, the advice for the user's `view` at `table`. */
 export function hintCard(rec: Recommendation, view: PlayerView, table: TableState): HintCardView {
-  const unit = table.config.gameType === 'sit-and-go' ? 'chips' : 'dollars';
+  const unit = amountUnit(table.config);
   const names = new Map(tableView(table).seats.map((s) => [s.seat, s.name]));
   const action = actionLabel(rec.move, { allIn: isShortAllIn(view, rec.move), unit });
   const opponents = opponentLines(view, rec.basis === 'chart' ? null : rec.opponentBasis, names);

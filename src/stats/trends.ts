@@ -2,6 +2,7 @@ import type { Grade } from '../advice/grade';
 import { referenceSizeOf } from '../advice/preflop';
 import type { ReferenceSize } from '../advice/preflop-chart';
 import type { ActionRecord, HandResult, SeatNumber } from '../engine/hand';
+import { groupDigits } from '../table/money';
 import { netResult } from '../table/review';
 import type { GameType, LineUpName } from '../table/session';
 import { bbPer100, signedTenths } from '../table/session-report';
@@ -536,7 +537,7 @@ export function filterOption<T extends string>(
 
 /** A whole count with comma thousands separators, independent of the browser locale (A-7). */
 export function countText(n: number): string {
-  return String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+  return groupDigits(n);
 }
 
 const counted = (n: number, word: string): string => `${countText(n)} ${word}${n === 1 ? '' : 's'}`;
