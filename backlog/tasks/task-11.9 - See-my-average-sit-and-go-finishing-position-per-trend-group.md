@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-29T06:23:00Z'
+updated_date: '2026-11-29T06:40:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -75,3 +75,9 @@ Plan key: E11-S05 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-11.9/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: per-group sit-and-go rows (count + avg finish) and 'Sit-and-go results' card; recorded deviation: rows use each group's own hand list from groupHands instead of slicing by first/last hand number (wrong across midnight under Day grouping); 1642 unit pass; gate PASS
+<!-- SECTION:NOTES:END -->
