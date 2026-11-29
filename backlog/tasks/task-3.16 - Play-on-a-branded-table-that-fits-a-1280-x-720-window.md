@@ -1,11 +1,11 @@
 ---
 id: TASK-3.16
 title: Play on a branded table that fits a 1280 x 720 window
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T12:22:00Z'
+updated_date: '2026-11-29T12:23:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-219
 parent_task_id: TASK-3
 priority: medium
 type: feature
@@ -102,4 +103,12 @@ Build: branded 1280x720 table (fixed 832 px column, result on felt, theme colour
 CI on Linux (run 46258166698): branded-table 10-seat test 'seats 4 and 5 overlap' in chromium+webkit (passes on macOS); fix brief written for builder (product layout fix, no test loosening).
 
 CI fix: seat boxes capped (bot 190 px, user 312 px, fixed line heights), 8-10 seat angles re-placed; new seat-slots unit test proves >=8 px gaps at caps for 2-10 seats; user seat now 'You'/position on two lines (recorded deviation, qa.md).
+
+Follow-ups: TASK-3.28 (showdown result band wraps hand names/win lines, judge J-1-01, user-visible). Rest not tracked (doc-219).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Table now fits 1280x720 with 10 seats in the TLH theme: fixed 832 px table column (review panel never moves it), result band on the felt, navy Home/Leave, silver bot lines, no red action button, shared e2e helpers in e2e/support. Verified: judge PASS 9/9 ACs, full e2e 499 passed, CI green after a Linux font-overlap fix (seat boxes now capped). Review the assumptions table (Q-1..Q-5, deviations). Risk/follow-up: in showdowns with a shown hand the result band wraps text badly (J-1-01, MEDIUM).
+<!-- SECTION:FINAL_SUMMARY:END -->
