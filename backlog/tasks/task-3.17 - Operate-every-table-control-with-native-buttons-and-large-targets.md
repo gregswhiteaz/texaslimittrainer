@@ -1,11 +1,11 @@
 ---
 id: TASK-3.17
 title: Operate every table control with native buttons and large targets
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T13:07:00Z'
+updated_date: '2026-11-29T13:08:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -20,6 +20,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-220
 parent_task_id: TASK-3
 priority: medium
 type: feature
@@ -86,4 +87,12 @@ AC (keyboard opens/closes seat stats panel) added from TASK-3.14 follow-up.
 Q-3: unlocked 3 locked files (4 locks incl. TASK-3.15 co-owner); noted on owners.
 
 Build: native seat-stats-target button per bot seat (Enter/Space toggle, Escape/blur close), keyboard + 44 px e2e; recorded deviations: overlay inset -1px to match seat outer box; SPEC-04 plays the next hand to its result before checking rebuys (saved after a hand); full e2e 511 pass; gate PASS
+
+Follow-ups: none above the value bar (doc-220). Note: tests/ui/table.acceptance.test.tsx is locked under both TASK-3.1 and TASK-3.15, hence TASK-3.15 in the summary.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Every Table control (action bar, Rebuy, Home, Hint, speed, dialogs) is now keyboard operable with native buttons and at least 44x44 targets. Each bot seat gets a native overlay stats button named "<Name>'s stats" (Enter/Space toggle and pin, Escape or focus-out closes). Verified: branch CI green on f6fc69a6, full e2e 511 passed, judge round 1 PASS 8/8, keyboard-only play checked in the built preview. Review: Q-1 button name, Q-2 keyboard behaviour, Q-3 three locked button-count test edits (TASK-3.1, TASK-3.15 and TASK-2.14 suites). Deviations: overlay inset -1px; SPEC-04 plays the next hand before checking rebuys. Risks: overlay is 2px smaller on a to-act bot seat (focus ring only). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
