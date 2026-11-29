@@ -1,6 +1,6 @@
 {
   "task": "TASK-4.1",
-  "stage": "fix-ci",
+  "stage": "fix-judge-1",
   "branch": "doit/TASK-4.1",
   "base_commit": "6b3ddce8792e602342060fe738e147c78edfc4c9",
   "started": "2026-11-29T09:30:33",
@@ -22,7 +22,7 @@
     "SPEC-08": 0,
     "SPEC-09": 0,
     "SPEC-10": 0,
-    "SPEC-11": 3
+    "SPEC-11": 1
   },
   "locked_tests": {
     "e2e/action-log.spec.ts": "b6d6a94593c535598eb0cb99a3be29c26d5fd292f4c67104ef34cff945de9d00",

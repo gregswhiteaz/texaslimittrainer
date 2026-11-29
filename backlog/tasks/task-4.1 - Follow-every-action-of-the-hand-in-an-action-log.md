@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T17:10:00Z'
+updated_date: '2026-11-29T17:24:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -82,4 +82,6 @@ Full spec: doit/TASK-4.1/spec.md
 Build: action-log.ts formatter over public history, ActionLog panel in the right column (review replaces it while open), 1,000-hand equality test; 7 mutation checks fail as expected; 1687 unit + 531 e2e pass; gate PASS
 
 CI red (run 46287588906): no-leak unit test re-ran 1,000 hands under coverage and timed out (43.6 s); fix brief written (move full sweep into the acceptance loop, small sample in unit test).
+
+Judge r1 FAIL only on SPEC-11 (CI red, the no-leak unit test timeout). doit.py verdict counted 3 failures for one round because it was run 3 times (verdict is not idempotent); reset item_failures SPEC-11 to 1 — genuine send-back count is 1.
 <!-- SECTION:NOTES:END -->
