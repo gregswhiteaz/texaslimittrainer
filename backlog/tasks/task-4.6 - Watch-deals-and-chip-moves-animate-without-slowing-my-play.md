@@ -1,10 +1,11 @@
 ---
 id: TASK-4.6
 title: Watch deals and chip moves animate without slowing my play
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T20:43:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -70,3 +71,13 @@ Plan key: E04-S05 · Dream: limit-holdem-trainer
 - [ ] #13 Story documentation is written and published to Backlog.md
 - [ ] #14 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure src/table/motion.ts: MOTION_MS speed map (Rapid 200, Realistic 500), motionPlan comparing previous vs current table (deals, chips-to-pot, pot-to-winner)
+2. useTableMotion hook: Web Animations over the final-state DOM (decorative only — bar/bot/next-hand timers untouched), ghost chips for chips-to-pot, sequenced hand-end; reduce-motion via matchMedia (checked per start, listener finishes running animations); nothing animates on mount
+3. Unit tests for the plan + e2e table-motion spec (Chromium/WebKit) logging Element.animate durations, speed switch, reduced motion, bar timing
+
+Full spec: doit/TASK-4.6/spec.md
+<!-- SECTION:PLAN:END -->
