@@ -344,6 +344,69 @@ h1[tabindex='-1']:focus {
   font-weight: 600;
 }
 
+.splash-screen {
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.splash-logo {
+  width: 440px;
+  max-width: 90%;
+  height: auto;
+}
+
+.splash-screen p {
+  margin: 0;
+}
+
+.splash-progress {
+  position: relative;
+  width: 320px;
+  max-width: 90%;
+  height: 6px;
+  overflow: hidden;
+  background: #3a3f46;
+  border-radius: 3px;
+}
+
+.splash-progress::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: #d7262e;
+  border-radius: 3px;
+  animation: splash-progress 1.2s ease-in-out infinite;
+}
+
+@keyframes splash-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-progress::before {
+    animation: none;
+  }
+}
+
+.screen .splash-retry {
+  padding: 0 24px;
+  background: #d7262e;
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .config-header {
   display: flex;
   align-items: center;

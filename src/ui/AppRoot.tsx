@@ -3,10 +3,14 @@ import { sharedAdviceClient } from './advice/advice-client';
 import App from './App';
 import { ErrorScreen } from './error/ErrorScreen';
 import { unexpectedFromErrorEvent, unexpectedFromRejection } from './error/unexpected-error';
+import { SplashScreen } from './splash/SplashScreen';
+import { loadStrategy } from './splash/strategy-load';
 
 interface State {
   readonly error: boolean;
   readonly returned: boolean;
+  /** TASK-2.12 D-3: the splash shows until the advice worker is ready; set once per page load (A-3). */
+  readonly launch: 'loading' | 'failed' | 'ready';
 }
 
 /**
@@ -16,9 +20,11 @@ interface State {
  * ignored (A-2).
  */
 export class AppRoot extends Component<object, State> {
-  override state: State = { error: false, returned: false };
+  override state: State = { error: false, returned: false, launch: 'loading' };
   /** Set with the first error and cleared by Return Home, so only that error is logged (A-2, D-4). */
   #showing = false;
+  /** Only the latest load attempt may set `launch` (StrictMode double mount, Retry). */
+  #loadToken = 0;
 
   static getDerivedStateFromError(): Partial<State> {
     return { error: true };
@@ -36,9 +42,11 @@ export class AppRoot extends Component<object, State> {
   override componentDidMount(): void {
     window.addEventListener('error', this.#onError);
     window.addEventListener('unhandledrejection', this.#onRejection);
+    this.#load();
   }
 
   override componentWillUnmount(): void {
+    this.#loadToken++;
     window.removeEventListener('error', this.#onError);
     window.removeEventListener('unhandledrejection', this.#onRejection);
   }
@@ -56,6 +64,22 @@ export class AppRoot extends Component<object, State> {
     this.setState({ error: true });
   }
 
+  readonly #load = (): void => {
+    const token = ++this.#loadToken;
+    this.setState({ launch: 'loading' });
+    loadStrategy().then(
+      () => {
+        if (token !== this.#loadToken) return;
+        this.setState({ launch: 'ready' });
+      },
+      (error: unknown) => {
+        if (token !== this.#loadToken) return;
+        console.error('Strategy data could not be loaded', error);
+        this.setState({ launch: 'failed' });
+      },
+    );
+  };
+
   /** Steps back off the Table's history entry (A-4), starts a fresh advice worker if the old one failed (A-5),
    *  then remounts App on Home with its heading focused. */
   readonly #returnHome = (): void => {
@@ -71,7 +95,9 @@ export class AppRoot extends Component<object, State> {
   };
 
   override render(): React.JSX.Element {
-    const { error, returned } = this.state;
-    return error ? <ErrorScreen onHome={this.#returnHome} /> : <App returned={returned} />;
+    const { error, returned, launch } = this.state;
+    if (error) return <ErrorScreen onHome={this.#returnHome} />;
+    if (launch === 'ready') return <App returned={returned} />;
+    return <SplashScreen failed={launch === 'failed'} onRetry={this.#load} />;
   }
 }
