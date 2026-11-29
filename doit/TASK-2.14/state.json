@@ -29,7 +29,7 @@
     "e2e/history.spec.ts": "8143cdce8e440e451d11f427b6e3c3d4b5e0f4bd4031188bc7824e4439a61202",
     "e2e/home-control.spec.ts": "20bdd58a88d143f8a87161410192b6e885320f5e40f8b28b693b7f56b7a56649",
     "tests/table/session-cap.acceptance.test.ts": "0134bd3515c7d60648aefcf1e2582b61c927473491ca1e2644a9491854001e3a",
-    "tests/ui/table-home.acceptance.test.tsx": "8e7f009ecdc2d778a20d90238f7c959deb41c6b4a70c782a2059d007b8046043"
+    "tests/ui/table-home.acceptance.test.tsx": "ae6ff3664339b7aa00a2629455a5b9d92201d2aca681991e87c10ce999e7be57"
   },
   "test_snapshot": {
     "e2e/history.spec.ts": {
@@ -48,7 +48,7 @@
       "skips": 0
     },
     "tests/ui/table-home.acceptance.test.tsx": {
-      "sha": "8e7f009ecdc2d778a20d90238f7c959deb41c6b4a70c782a2059d007b8046043",
+      "sha": "ae6ff3664339b7aa00a2629455a5b9d92201d2aca681991e87c10ce999e7be57",
       "asserts": 9,
       "skips": 0
     },
@@ -1450,7 +1450,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-108",
-  "relock_pending": [
-    "tests/ui/table-home.acceptance.test.tsx"
-  ]
+  "relock_pending": []
 }

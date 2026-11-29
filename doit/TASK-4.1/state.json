@@ -27,7 +27,7 @@
   "locked_tests": {
     "e2e/action-log.spec.ts": "b6d6a94593c535598eb0cb99a3be29c26d5fd292f4c67104ef34cff945de9d00",
     "tests/table/action-log.acceptance.test.ts": "573f4dd85ba6c874a33f7fa5b4f336a08f3f7371e98b7fa46965ef4345af9a3e",
-    "tests/ui/action-log.acceptance.test.tsx": "6c7b850627a247d1e5c268bd60bd23245b4f51a95e296c8649458189c244a429"
+    "tests/ui/action-log.acceptance.test.tsx": "777d2cf203ed0efcdee428019f579a9dc0c77d7887dfb91528ebe80dbe72e113"
   },
   "test_snapshot": {
     "e2e/action-log.spec.ts": {
@@ -46,8 +46,8 @@
       "skips": 0
     },
     "tests/ui/action-log.acceptance.test.tsx": {
-      "sha": "6c7b850627a247d1e5c268bd60bd23245b4f51a95e296c8649458189c244a429",
-      "asserts": 15,
+      "sha": "777d2cf203ed0efcdee428019f579a9dc0c77d7887dfb91528ebe80dbe72e113",
+      "asserts": 16,
       "skips": 0
     },
     "e2e/action-bar-limits.spec.ts": {
@@ -2666,9 +2666,7 @@
     "1": 0,
     "2": 0
   },
-  "relock_pending": [
-    "tests/ui/action-log.acceptance.test.tsx"
-  ],
+  "relock_pending": [],
   "judge_results": {
     "1": "FAIL",
     "2": "PASS"

@@ -35,13 +35,13 @@
     "SPEC-21": 0
   },
   "locked_tests": {
-    "e2e/table.spec.ts": "fe299ca593b53cc5102d09dd277c0985dc68b5102c3b5d59c86998b461f5b8a7",
+    "e2e/table.spec.ts": "4f2a941e6a7d3a2ac4ff06c711a3b1a88803df8a7a8713baa2fe877add318d4c",
     "tests/table/session.acceptance.test.ts": "b9d35153976070fe581e7d712dd5417c5f5316a4da6dd7bc1c75cfefae5c4524",
-    "tests/ui/table.acceptance.test.tsx": "3458c0ee37a8adc826d083f4981ef9feab98296a9aac2eaaf172bbc5f73ed617"
+    "tests/ui/table.acceptance.test.tsx": "bffbb7fbcbeb9d6e56510deb439dfa4b3c4e7bd524f784aa5ef977c637712b83"
   },
   "test_snapshot": {
     "e2e/table.spec.ts": {
-      "sha": "fe299ca593b53cc5102d09dd277c0985dc68b5102c3b5d59c86998b461f5b8a7",
+      "sha": "4f2a941e6a7d3a2ac4ff06c711a3b1a88803df8a7a8713baa2fe877add318d4c",
       "asserts": 56,
       "skips": 0
     },
@@ -56,7 +56,7 @@
       "skips": 0
     },
     "tests/ui/table.acceptance.test.tsx": {
-      "sha": "3458c0ee37a8adc826d083f4981ef9feab98296a9aac2eaaf172bbc5f73ed617",
+      "sha": "bffbb7fbcbeb9d6e56510deb439dfa4b3c4e7bd524f784aa5ef977c637712b83",
       "asserts": 10,
       "skips": 0
     },
@@ -481,8 +481,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/ui/table.acceptance.test.tsx",
-    "e2e/table.spec.ts"
-  ]
+  "relock_pending": []
 }
