@@ -1,10 +1,11 @@
 ---
 id: TASK-2.16
 title: See a snapshot of my last session on Home and reopen its report
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T02:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -69,3 +70,15 @@ Plan key: E02-S16 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Headless src/table/home-snapshot.ts: findLatestReport (latest endedAt, tie-breaks, skip invalid) and homeSnapshot built from reportView/rateTiles/sessionLeaks
+2. hand-store latestReport(): read-only getAll on reports store, no DB change
+3. HomeScreen 'Last session' panel (storyboard layout, Top leak line, Open session report button) via optional lastSession/onOpenReport props
+4. App re-reads latest report on every Home show; button opens stored report on the existing report screen
+5. Unit/renderToString tests + Playwright incl. relaunch and paused-session cases
+
+Full spec: doit/TASK-2.16/spec.md
+<!-- SECTION:PLAN:END -->
