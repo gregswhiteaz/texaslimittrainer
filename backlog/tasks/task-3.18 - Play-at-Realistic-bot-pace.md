@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T03:45:00Z'
+updated_date: '2026-11-29T03:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -79,4 +79,6 @@ Full spec: doit/TASK-3.18/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build BLOCKED on SPEC-08 'All-in' seat label (no such UI exists); resolved as recorded deviation A-8/Q-4: all-in proven by 'Big blind $4' + stack '$0'. Other recorded deviations in qa.md Q-4.
+
+Build: Realistic pace (800-2900 ms crypto draw, scheduleBotAction, 0 ms while leaving); 1615 unit pass, realistic+rapid e2e pass, slow 200-action run passed 7.5 min; playtest 0 violations; gate PASS
 <!-- SECTION:NOTES:END -->
