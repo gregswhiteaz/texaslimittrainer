@@ -5,13 +5,26 @@
   "base_commit": "b2d204b859635de21591a1caf3fab4feb757dcf6",
   "started": "2026-11-29T12:36:20",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0
+  },
   "locked_tests": {
     "e2e/seat-chips.spec.ts": "8bdb2de1a5352ae7e3e9fde51aa44f2df9c10c7ab1fe4d492da1d79b051d908b",
     "tests/ui/seat-chips.acceptance.test.tsx": "6feec7df50829fb3ba01d3b9474acaf1bbea548dc9c94d0ca4f379c456212eaa"
@@ -2703,5 +2716,8 @@
   "spec_sha256": "a2cdf927818bbeab53d147a2cfb9c4944b4a551c75dd4cafb556dcd1d41d3e8a",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
