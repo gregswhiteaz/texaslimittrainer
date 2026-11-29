@@ -5,13 +5,26 @@
   "base_commit": "90f05fb9e191977e5fcc8cd7f225c367ab89c257",
   "started": "2026-11-29T01:56:28",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0
+  },
   "locked_tests": {
     "e2e/opponent-stats.spec.ts": "4932a3d1f541fc9f6e5d5d98221cf696e2dab721a0065bb4feb007670fbaa1bc",
     "tests/table/opponent-stats.acceptance.test.ts": "6239b768d25f6f9299d95943753c6acdbf108c34031e12ff2ec68619e7afa598"
@@ -2557,5 +2570,8 @@
     "e2e/opponent-stats.spec.ts:touch-pointerleave-check-cannot-fail": [
       "review r1"
     ]
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

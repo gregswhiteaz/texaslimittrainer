@@ -3,72 +3,72 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/table/opponent-stats.acceptance.test.ts::a 20-hand session shows values recomputed from its hand records over 20 hands`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/table/opponent-stats.acceptance.test.ts::nine observed hands show dashes over 9 hands`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/table/opponent-stats.acceptance.test.ts::ten observed hands show percentages`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/table/opponent-stats.acceptance.test.ts::a replacement bot shows dashes over 0 hands`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1, AC#3, AC#4, AC#5, DoD#1, DoD#7",
     "verification": "acceptance `e2e/opponent-stats.spec.ts::hovering a seat shows its observed stats and leaving closes them`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#2, AC#6, DoD#1, DoD#7",
     "verification": "acceptance `e2e/opponent-stats.spec.ts::tapping a seat shows its stats and tapping elsewhere closes them`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#5, AC#6, DoD#1",
     "verification": "unit `tests/table/opponent-stats.test.ts::panel is closed by default and the user's seat has no stats`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, DoD#1",
     "verification": "unit `tests/table/opponent-stats.test.ts::postflop counts are persisted and restored with the session`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1, DoD#1, DoD#7, DoD#8",
     "verification": "integration `e2e/opponent-stats.spec.ts::the live table counts the finished hand`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#5",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#10, DoD#11",
     "verification": "manual CI run on branch `doit/TASK-3.14` and `backlog doc list --plain`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#6, DoD#9, DoD#12",
     "verification": "manual Judge confirms that `git diff --stat main -- src/engine src/bots src/advice src/stats src/playtest` is empty and that no service worker exists",
-    "status": "pending"
+    "status": "pass"
   }
 ]
