@@ -1,10 +1,11 @@
 ---
 id: TASK-4.5
 title: See each player's bet as chips in front of their seat
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-19T00:21:00Z'
+updated_date: '2026-11-29T19:51:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -68,6 +69,17 @@ Plan key: E04-S04 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure bet-marker/won-pill model from engine state: each seat's current-street amount (0 = none), won amounts at hand end (excluding returned bets; split and side pots per winner)
+2. Bet marker (chips + amount) as a child of each seat li, absolutely positioned just outside the seat edge by slot rule; won pill at the winner seat's top-left at hand end; pot line unchanged
+3. Visible 'This street' line removed, kept as screen-reader text (Q-1)
+4. Unit + Playwright for AC scenes (blinds, flop gather $26, fold-out, showdown $122, split $30, side pots $60/$80) incl. 6/10-seat no-overlap layout under default/wide/mono fonts; regenerate the 4 table visual baselines (darwin by builder, linux via Visual workflow) — awaiting user review
+
+Full spec: doit/TASK-4.5/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
