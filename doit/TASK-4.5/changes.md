@@ -16,3 +16,5 @@
 
 No new dependencies. The two `-linux` baselines are left for the orchestrator (Visual workflow, D-2).
 - `doit/TASK-4.5/build-log.md` — build log.
+
+- e2e/table.visual.spec.ts-snapshots/table-preflop-{chromium,webkit}-linux.png — Linux baselines regenerated, committed unchanged by the orchestrator from Visual run 46305333940 (update=true) artifact.
