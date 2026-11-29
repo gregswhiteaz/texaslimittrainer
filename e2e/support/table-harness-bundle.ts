@@ -321,7 +321,8 @@ export type TableScene =
   | 'preflop-raise'
   | 'six-seat-bets'
   | 'ten-seat-bets'
-  | 'kings-showdown';
+  | 'kings-showdown'
+  | 'motion';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */
 export async function openTableScene(page: Page, bundle: string, scene: TableScene): Promise<void> {

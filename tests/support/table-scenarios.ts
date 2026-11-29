@@ -665,3 +665,17 @@ export const SPLIT_SIDE_POT_SHOWDOWN: TableState = (() => {
     },
   };
 })();
+
+const MOTION_MOVES = ['3:fold', '4:fold', '5:raise 6:call 1:fold', '2:fold', '5:bet', '6:fold'];
+
+/**
+ * TASK-4.6: default six seats, one state per table change worth animating (or not). [0] is [1] between hands
+ * (no hand); [1] seat 4 to act; [2] the user to act preflop; [3] bets out on seats 1, 2, 5 and 6, the big
+ * blind to act; [4] the flop, pot $22, the user first to act; [5] the user's $4 bet out; [6] the user wins $22.
+ */
+export const MOTION_HISTORY: readonly TableState[] = ((): TableState[] => {
+  const states = MOTION_MOVES.map((_, i) =>
+    userTableAfter({}, MOTION_MOVES.slice(0, i + 1).join(' ')),
+  );
+  return [{ ...(states[0] as TableState), hand: null }, ...states];
+})();

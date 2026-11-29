@@ -1,4 +1,5 @@
-import { StrictMode, useState } from 'react';
+import { StrictMode, useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { replayCodeFromWords } from '../../src/engine/deck';
 import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
@@ -10,8 +11,10 @@ import {
   countObserved,
   nextHand,
   seatSession,
+  withSpeed,
   type CompletedHand,
   type ObservedCounts,
+  type Speed,
   type TableState,
 } from '../../src/table/session';
 import css from '../../src/ui/styles.css?inline';
@@ -24,6 +27,7 @@ import {
   CAPPED_FLOP,
   FLOP_BET,
   KINGS_SHOWDOWN,
+  MOTION_HISTORY,
   NINE_SEAT_EIGHT_ROWS,
   PREFLOP,
   RAISE_ALL_IN,
@@ -128,7 +132,10 @@ function openReview(table: TableState): ReviewState {
 }
 const root = document.getElementById('root');
 const stats = STATS_SCENES[root?.dataset.scene ?? '']?.();
-const table = SCENES[root?.dataset.scene ?? ''] ?? stats?.table;
+/** TASK-4.6: the motion scene steps through MOTION_HISTORY (window.__tlhStep) with the Speed radios shown. */
+const motion = root?.dataset.scene === 'motion';
+const table =
+  SCENES[root?.dataset.scene ?? ''] ?? stats?.table ?? (motion ? MOTION_HISTORY[0] : undefined);
 const hint = HINTS[root?.dataset.scene ?? ''] ?? null;
 if (!root || table === undefined)
   throw new Error('Table scenes need #root with a known data-scene');
@@ -171,11 +178,34 @@ function Scene({ table }: { readonly table: TableState }): React.JSX.Element {
     />
   );
 }
+declare global {
+  interface Window {
+    /** Commits the motion scene's next MOTION_HISTORY state (layout effects included) before returning. */
+    __tlhStep: () => void;
+  }
+}
+
+function MotionScene(): React.JSX.Element {
+  const [step, setStep] = useState(0);
+  const [speed, setSpeed] = useState<Speed>('rapid');
+  useLayoutEffect(() => {
+    window.__tlhStep = () =>
+      flushSync(() => setStep((i) => Math.min(i + 1, MOTION_HISTORY.length - 1)));
+  }, []);
+  return (
+    <TableView
+      table={withSpeed(MOTION_HISTORY[step] as TableState, speed)}
+      onAct={noop}
+      onLeave={noop}
+      onSpeedChange={setSpeed}
+    />
+  );
+}
 createRoot(root).render(
   <StrictMode>
     <main className="table-screen">
       <h1>Table scene</h1>
-      <Scene table={table} />
+      {motion ? <MotionScene /> : <Scene table={table} />}
     </main>
   </StrictMode>,
 );

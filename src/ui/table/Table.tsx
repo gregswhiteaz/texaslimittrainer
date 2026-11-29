@@ -40,6 +40,7 @@ import {
 } from '../../table/session';
 import { amountText, type AmountUnit } from '../../table/money';
 import { chipStack } from '../../table/chips';
+import { motionFrame } from '../../table/motion';
 import { tableView, type SeatView } from '../../table/table-view';
 import { playerView } from '../../engine/player-view';
 import type { SeatNumber } from '../../engine/hand';
@@ -56,6 +57,7 @@ import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
 import { ReviewPanel } from './ReviewPanel';
 import { DealerButton, SeatChips } from './TableArt';
+import { useTableMotion } from './useTableMotion';
 import { useTableSession, type TableSessionOptions } from './useTableSession';
 
 export interface ReviewState {
@@ -399,6 +401,8 @@ export function TableView({
   const bar = userActionBar(table);
   const result = handResultView(table);
   const won = new Map(result?.winners.map((w) => [w.seat, w.amount]));
+  const ring = useRef<HTMLDivElement>(null);
+  useTableMotion(ring, motionFrame(table, model, result), table.config.speed);
   // TASK-3.29 D-2: 9–10 seats leave the felt little room, so the result becomes a fixed scrolling window.
   const crowded = model.seats.length >= 9;
   // D-2: the open review takes the right column; otherwise the action log does.
@@ -450,7 +454,7 @@ export function TableView({
             data-street={model.street ?? ''}
             data-action-count={model.actionCount}
           >
-            <div className="table-ring" data-crowded={crowded ? '' : undefined}>
+            <div ref={ring} className="table-ring" data-crowded={crowded ? '' : undefined}>
               <div className="table-felt">
                 <div role="group" aria-label="Board" className="table-cards table-board">
                   {model.board.map((card) => (
