@@ -4,7 +4,7 @@ title: Read every sit-and-go chip amount without a $ sign
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T14:16:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -70,3 +70,9 @@ Plan key: E05-S07 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-3.19 (doc-221): the Table now shows grouped chips with no $ via src/table/money.ts (amountUnit/amountText), so AC#1-3 are mostly met already; the remaining gap is the Hand Review panel (judge J-1-02): review.ts calls actionLabel with no unit and resultText always uses dollars(); fix by passing amountUnit(config) through review.ts (covers AC#4/#5).
+<!-- SECTION:NOTES:END -->

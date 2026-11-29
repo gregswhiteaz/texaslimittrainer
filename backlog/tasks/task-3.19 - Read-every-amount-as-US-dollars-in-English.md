@@ -1,11 +1,11 @@
 ---
 id: TASK-3.19
 title: Read every amount as US dollars in English
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T14:15:00Z'
+updated_date: '2026-11-29T14:16:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-221
 parent_task_id: TASK-3
 priority: medium
 type: feature
@@ -80,4 +81,12 @@ Q-1: unlocked TASK-2.4 e2e/game-type-choice.spec.ts; noted on TASK-2.4 and TASK-
 Build BLOCKED on TASK-3.7 locked action-bar-limits oracle (ungrouped chips); resolved Q-2 option (a): unlocked under TASK-3.7, line 57 only.
 
 Build: src/table/money.ts (locale-free groupDigits/dollars/chips/amountUnit) routed through every Table amount site; sit-and-go Table shows grouped chips with no $; English copy-list check on 7 scenes; recorded deviation: TABLE_COPY maps id -> template array; 1678 unit + 513 e2e pass; gate PASS
+
+Follow-ups: TASK-5.3 note (Hand Review still prints $ in sit-and-go, J-1-02; owned by its AC#4/#5); new TASK-10.19 (group thousands on Report/Statistics/Game Config). doc-221.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added src/table/money.ts and routed every Table amount through it: cash reads $1,240, sit-and-go reads grouped chips with no $ (also fixed the sit-and-go Table showing $ on stacks, pots, action lines, win text). Added English copy list fixture and test. Verified: npm test 1678 pass, full e2e 513 pass, CI green (269eed86, 69da2775); judge round 1 failed SPEC-04 (locale test could not fail), fixed, round 2 PASS 9/9. Review: assumptions A-1..A-5, autopilot Q-1 (chips grouped, reverses TASK-3.7 D-4) and Q-2 (two locked tests edited, owners TASK-2.4 and TASK-3.7). Risks: sit-and-go Hand Review still prints $ (TASK-5.3 AC#4/#5); Report/Statistics/Game Config/CLI amounts not grouped.
+<!-- SECTION:FINAL_SUMMARY:END -->

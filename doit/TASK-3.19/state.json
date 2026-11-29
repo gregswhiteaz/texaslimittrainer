@@ -1,6 +1,6 @@
 {
   "task": "TASK-3.19",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-3.19",
   "base_commit": "48019ddf0e77deb6994106cc8b0381efdc53cebc",
   "started": "2026-11-29T06:13:07",
@@ -2629,5 +2629,6 @@
     "SPEC-04": [
       "judge r1"
     ]
-  }
+  },
+  "doc_id": "doc-221"
 }
