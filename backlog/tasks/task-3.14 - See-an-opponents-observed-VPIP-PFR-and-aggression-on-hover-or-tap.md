@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T09:03:00Z'
+updated_date: '2026-11-29T09:28:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -82,4 +82,6 @@ Full spec: doit/TASK-3.14/spec.md
 From TASK-6.8 (D-7): bot identity is the never-reused display name (Ava…Ivy, then Jay…Zed, 'Jay 2'…); SessionSeat has no id field — add one only if this story needs more than the name.
 
 Q-1: unlocked TASK-8.6 e2e/observed-resume.spec.ts; noted on owner.
+
+Build: opponent stats panel (hover/tap, keyed by bot id), observed counts as state, session record keeps postflop counts; 1662 unit + 481 e2e pass; gate PASS
 <!-- SECTION:NOTES:END -->
