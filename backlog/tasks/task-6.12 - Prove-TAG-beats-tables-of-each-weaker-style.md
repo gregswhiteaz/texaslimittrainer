@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T04:22:00Z'
+updated_date: '2026-11-29T04:50:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -83,4 +83,6 @@ AC added from TASK-6.10 follow-up (cross-shard pooling of win rates)
 From TASK-6.25 (doc-130): after bots switched to action ranges and Mixed tables keep their styles, the Maniac wins about +12 BB/100 at the fixed Mixed table because bots fold to it by design. Measure TAG vs Maniac tables with current bots before pinning thresholds. Also: TAG PFR sits only 0.6 above its band floor in Mixed 100k runs.
 
 AC#2 (five Maniacs, REQ-030.2) moved to TASK-6.32 per autopilot Q-3 (recommended B): seed-42 100k run measured TAG -3.85 BB/100 (lower bound -5.08); passing needs shared advice-rule tuning. This task keeps per-seat --lineup, shard pooling, strength workflow and recorded results (Maniac run recorded as FAIL).
+
+Build: per-seat --lineup lists, runner seatStyles, million --strength pooling, manual tag-strength workflow; AC#1 100k Calling stations TAG 10.91 BB/100 (CI 9.74-12.07) PASS; 1629 unit pass; gate PASS
 <!-- SECTION:NOTES:END -->

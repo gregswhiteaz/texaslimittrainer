@@ -1,0 +1,9 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": ".github/workflows/tag-strength.yml:checkout-persists-token", "severity": "NIT",
+   "file": ".github/workflows/tag-strength.yml", "line": 16,
+   "issue": "actions/checkout runs with the default persist-credentials: true, so the read-only GITHUB_TOKEN stays in .git/config while the playtest runs. Nothing in the job needs git credentials after checkout.",
+   "evidence": "No reachable path. The trigger is workflow_dispatch only (no inputs, no pull_request_target), permissions are contents: read, and the only code that runs is the repo's own code at the dispatched ref, which a dispatcher with write access could change anyway.",
+   "fix": "Optional hygiene: add `with: persist-credentials: false` to the checkout step. Match ci.yml if you would rather keep the two workflows the same."}
+ ],
+ "summary": "No reachable vulnerabilities. CLI: --lineup lists are split on commas and every token is checked with Object.hasOwn(STYLE_SLUGS, ...), so prototype keys are rejected. Length must equal --size, seat 1 must be tag, and seatStyleList / runPlaytest re-check the length (RangeError). --strength is a flag, and --hands keeps the anchored ^[0-9]+$ check with a MAX_HANDS cap, so input is bounded. Shard children: tools/playtest/million.ts spawns process.execPath with an argv array and no shell. Shard lineUp values come only from the constant STRENGTH_LINE_UPS, never from user input, so no injection is possible. parseBotRows uses an anchored regex with no nested quantifiers (no ReDoS) on the project's own child stdout; malformed lines are dropped, and the stdout only feeds numeric pooling and output text. Workflow: workflow_dispatch with no inputs (so no ${{ }} expression injection), permissions contents: read, actions pinned to full SHAs, timeout-minutes 90. No new dependencies; seeded bot randomness unchanged and not security-relevant. One NIT (checkout persist-credentials)."}
