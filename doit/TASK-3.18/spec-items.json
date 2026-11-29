@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "unit `tests/table/realistic-pace.test.ts::the realistic draw covers 800 to 2900 whole ms and rapid draws nothing`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, AC#3",
     "verification": "unit `tests/table/bot-pace.test.ts::scheduleBotAction applies at the later of the delay and the decision`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2",
     "verification": "unit `tests/table/realistic-pace.test.ts::realistic and rapid play the same hands from the same replay codes`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1, AC#2, DoD#1",
     "verification": "acceptance `tests/table/realistic-pace.acceptance.test.ts::200 realistic bot actions each wait 0.8 to 3.0 s and spread across the range`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/table/realistic-pace.acceptance.test.ts::after a bot acts into the user's turn no timer is pending`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/table/realistic-pace.acceptance.test.ts::with every other player all-in only the user acts and no bot step occurs`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#1, AC#3, DoD#1, DoD#7, DoD#8",
     "verification": "acceptance `e2e/realistic-pace.spec.ts::each realistic bot action shows after 0.8 s and by 3.0 s of a paused clock and the user's bar enables at once`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `e2e/realistic-pace.spec.ts::with every other player all-in the user's bar enables with no bot delay`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1, AC#2, AC#3, DoD#1",
     "verification": "acceptance `e2e/realistic-pace.spec.ts::200 realistic bot actions in real time wait 0.8 to 3.0 s and the user's bar enables within 100 ms`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#2, DoD#4, DoD#5",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#6",
     "verification": "command `npm run playtest -- --hands 10000 --seed 42 && npm run playtest -- --hands 10000 --seed 42 --game sng`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#10, DoD#11",
     "verification": "manual CI run on branch `doit/TASK-3.18` and `backlog doc list --plain`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#3, DoD#9, DoD#12",
     "verification": "manual Judge confirms the diff adds no strategy text and that E07-S14 and E13-S07 are not Done",
-    "status": "pending"
+    "status": "pass"
   }
 ]
