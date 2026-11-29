@@ -24,3 +24,6 @@
 - `tools/ci/tooling-changed.js` — `'e2e/table.visual.spec.ts-snapshots/'` added to `TOOLING_DIRS`.
 
 No new dependencies.
+
+- e2e/table.visual.spec.ts-snapshots/table-preflop-{chromium,webkit}-linux.png — Linux baselines committed unchanged by the orchestrator from Visual run 46299892050 artifact (D-2).
+- tests/ci/visual-workflow.test.ts — orchestrator: table baseline presence check now covers -linux too (reviewer MINOR).

@@ -68,9 +68,11 @@ describe('visual workflow', () => {
     expect(missing).toEqual([]);
   });
 
-  it('has committed macOS baselines for the table snapshot', () => {
-    const missing = ['chromium', 'webkit']
-      .map((project) => `table-preflop-${project}-darwin.png`)
+  it('has committed macOS and Linux baselines for the table snapshot', () => {
+    const missing = ['darwin', 'linux']
+      .flatMap((os) =>
+        ['chromium', 'webkit'].map((project) => `table-preflop-${project}-${os}.png`),
+      )
       .filter((file) => !existsSync(join(TABLE_SNAPSHOTS, file)));
     expect(missing).toEqual([]);
   });
