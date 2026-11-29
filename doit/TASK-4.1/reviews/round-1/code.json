@@ -1,0 +1,70 @@
+{
+  "reviewer": "code",
+  "round": 1,
+  "rubric": [
+    {"item": "SPEC-01 correctness", "result": "pass"},
+    {"item": "SPEC-01 test strength", "result": "pass"},
+    {"item": "SPEC-02 correctness", "result": "pass"},
+    {"item": "SPEC-02 test strength", "result": "pass"},
+    {"item": "SPEC-03 correctness", "result": "pass"},
+    {"item": "SPEC-03 test strength", "result": "pass"},
+    {"item": "SPEC-04 correctness", "result": "pass"},
+    {"item": "SPEC-04 test strength", "result": "pass"},
+    {"item": "SPEC-05 correctness", "result": "pass"},
+    {"item": "SPEC-05 test strength", "result": "pass"},
+    {"item": "SPEC-06 correctness", "result": "pass"},
+    {"item": "SPEC-06 test strength", "result": "pass"},
+    {"item": "SPEC-07 correctness", "result": "pass"},
+    {"item": "SPEC-07 test strength", "result": "pass"},
+    {"item": "SPEC-08 correctness", "result": "pass"},
+    {"item": "SPEC-08 test strength", "result": "pass"},
+    {"item": "SPEC-09 correctness", "result": "pass"},
+    {"item": "SPEC-09 test strength", "result": "pass"},
+    {"item": "SPEC-10 correctness", "result": "pass"},
+    {"item": "SPEC-10 test strength", "result": "pass"},
+    {"item": "SPEC-11 correctness", "result": "pass"},
+    {"item": "SPEC-11 test strength", "result": "pass"},
+    {"item": "scope", "result": "pass"},
+    {"item": "concision", "result": "pass"},
+    {"item": "clarity", "result": "pass"}
+  ],
+  "findings": [
+    {
+      "fingerprint": "src/table/action-log.ts:redundant-returned-copy",
+      "severity": "MINOR",
+      "file": "src/table/action-log.ts",
+      "line": 130,
+      "issue": "actionLog rebuilds `returned` as a fresh {seat, amount} through a conditional spread. HandResult.returned already has exactly the type PublicHandHistory.returned has (src/engine/hand.ts:79), and tsconfig doesn't enable exactOptionalPropertyTypes.",
+      "evidence": "`...(returned === undefined ? {} : { returned: { seat: returned.seat, amount: returned.amount } })`. The engine type is `readonly returned?: { readonly seat: SeatNumber; readonly amount: number }`.",
+      "fix": "Pass `returned: hand.result?.returned` directly and drop the local and the conditional spread."
+    },
+    {
+      "fingerprint": "src/table/action-log.ts:street-index-offset-implicit",
+      "severity": "MINOR",
+      "file": "src/table/action-log.ts",
+      "line": 77,
+      "issue": "`emitted` is used both as an index into STREETS and as a STREET_ORDER index: STREETS[i] is STREET_ORDER[i + 1], so `indexOf(a.street) > emitted` means 'on this street or later' and `<= emitted` means 'before this street'. This is correct, but a reader has to work out the off-by-one alignment.",
+      "evidence": "Lines 81-84 compare STREET_ORDER indexes against `emitted`, and line 98 passes STREET_ORDER.indexOf(record.street) as the STREETS bound.",
+      "fix": "Name the street's order index explicitly (e.g. `const order = emitted + 1;` and compare `>= order` / `< order`), or add a one-line note that STREETS[i] is STREET_ORDER[i + 1]."
+    },
+    {
+      "fingerprint": "src/ui/table/ActionLog.tsx:resize-recheck-untested",
+      "severity": "MINOR",
+      "file": "src/ui/table/ActionLog.tsx",
+      "line": 29,
+      "issue": "A-6 says the overflow/tabindex check also runs on window resize, but no test exercises it. Removing the resize listener would leave every test green. SPEC-10 doesn't require this check, so it isn't a SPEC violation.",
+      "evidence": "e2e/action-log.spec.ts checks tabindex only after each scene opens. No test calls setViewportSize. ActionLog.tsx shows 33% statement coverage in gates/fix-2.json.",
+      "fix": "Optional: in a non-locked spec, open `flop-bet`, shrink the viewport height until the list overflows, and expect tabindex=\"0\". Or record it as a known gap."
+    },
+    {
+      "fingerprint": "tests/table/action-log.test.ts:duplicated-thousand-hand-loop",
+      "severity": "NIT",
+      "file": "tests/table/action-log.test.ts",
+      "line": 171,
+      "issue": "The 1,000-hand play loop (deal, bot/user stepping, nextHand, rebuy) is copied from the SPEC-04 acceptance test. It doubles that cost (about 3.2 s each) and the two copies can drift apart. The spec asks for SPEC-07 to cover 'every hand of SPEC-04's loop' in the unit file, and the acceptance file is locked, so this is a preference.",
+      "evidence": "tests/table/action-log.test.ts:169-186 and tests/table/action-log.acceptance.test.ts:104-133 contain the same seed words and the same check/call/fold policy.",
+      "fix": "Optional: move the hand loop into a small helper in tests/support (e.g. `playSeededHands(n, onHandEnd)`) used by the unit test. Leave the locked acceptance test as it is."
+    }
+  ],
+  "summary": "Every SPEC item is implemented as specified and its tests would catch a broken implementation. The formatter can only consume public history: PublicHandHistory is built from playerView's actions, board and PublicPlayer (which has no holeCards) plus result.returned, so no hole cards can reach it, and there is an @ts-expect-error type guard plus a token scan over REVIEW_DEE_MUCKS, SHOWDOWN and 1,000 hands. Pot-at-street subtracts `returned` only when no record is on that street or later (A-4). The runout unit test and SPEC-04(e) both fail if that is removed. Blinds use `added` (A-3), and the short-blind test pins amount 1 and all-in. The all-in suffix is checked against an independent stack walk over 1,000 hands. Sit-and-go amounts go through amountUnit. The column swap keeps .table-main at 832 px. The Table.tsx diff is just the showReview ternary. I ran the branded-table, crowded-result, table-controls (TASK-3.17 tab stops), money-format, random-seat, review and action-log e2e specs: 48 passed in Chromium and WebKit, including axe. tabindex is set only while the list overflows: SPEC-10(a) checks it is absent and (b) checks it is present. tests/ui/table-copy.ts is additive only (zero removed lines). The 1,000-hand acceptance test takes about 3.3 s and compares against hand.actions, the board, potTotal(playerView) and result.awards. The locked test hashes match state.json, and the engine/bots/advice/stats diff against main is empty. Findings are MINOR/NIT only."
+}
