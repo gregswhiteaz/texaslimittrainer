@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T01:24:00Z'
+updated_date: '2026-11-29T01:42:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -82,4 +82,6 @@ Full spec: doit/TASK-2.10/spec.md
 AC added from TASK-2.3 follow-up (validate stored stake against CASH_STAKES)
 
 Q-2: unlocked TASK-2.2's e2e/players-choice.spec.ts for line 152 (auto-accepted recommended).
+
+Build: last-config record in meta store ('lastConfig'), src/table/last-config.ts helpers, Game Config pre-fill via App startTable; 1604 unit + 431 e2e pass; gate PASS
 <!-- SECTION:NOTES:END -->
