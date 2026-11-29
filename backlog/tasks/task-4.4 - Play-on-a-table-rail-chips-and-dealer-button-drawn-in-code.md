@@ -1,11 +1,11 @@
 ---
 id: TASK-4.4
 title: Play on a table, rail, chips and dealer button drawn in code
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T19:30:00Z'
+updated_date: '2026-11-29T19:31:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-226
 parent_task_id: TASK-4
 priority: medium
 type: feature
@@ -87,4 +88,12 @@ Full spec: doit/TASK-4.4/spec.md
 AC added from TASK-3.3 follow-up (doc-24).
 
 Build: felt texture, rail, CSS chip stacks, SVG dealer button, image-asset guard, felt/rail pixel e2e, table visual spec with 2 darwin baselines; recorded deviations: rail sample hides .table-seats (seat covered the sample point); image-asset test disables chai truncation so all stray files are named; 1699 unit + 557 e2e pass; gate PASS
+
+Follow-ups: none. Awaiting user review: the four table baselines (doc-226).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Table art drawn in code: textured #2F6B4F felt, flat #24543E rail, three-colour CSS chip stacks (navy big bet, red small bet, silver remainder, max 5) beside each seat's street line, SVG dealer button; logo remains the only image (source and build scans). Verified: lint, typecheck, 1699 unit tests, e2e 557 passed, judge PASS 13/13, CI and Visual green. FOR YOUR REVIEW: the four baselines e2e/table.visual.spec.ts-snapshots/table-preflop-{chromium,webkit}-{darwin,linux}.png (D-2/Q-2), and chip placement Q-1 (TASK-4.5 moves chips in front of seats). Risks: chipStack allocates before slicing (optional clamp, no untrusted path).
+<!-- SECTION:FINAL_SUMMARY:END -->
