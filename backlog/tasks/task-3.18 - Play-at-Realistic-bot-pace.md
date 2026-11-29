@@ -1,10 +1,11 @@
 ---
 id: TASK-3.18
 title: Play at Realistic bot pace
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T03:07:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -62,3 +63,14 @@ Plan key: E03-S18 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Widen Speed to 'rapid' | 'realistic'; botActionDelayMs: Rapid 0 (no draw), Realistic uniform 800-2900 ms from one crypto word (separate from replay/bot RNG, never stored)
+2. Headless scheduleBotAction (src/table/bot-pace.ts): decision starts at once, applied at max(delay, decision time); cancel on pause, redraw on resume; 0 ms while leaving
+3. No delay before the user's turn; all-in-but-user hands never schedule a bot step
+4. Deterministic fake-clock Vitest (200 actions) + Playwright paused-clock checks every push; real wall-clock 200-action run only in opt-in slow group
+
+Full spec: doit/TASK-3.18/spec.md
+<!-- SECTION:PLAN:END -->
