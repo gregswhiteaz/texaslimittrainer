@@ -149,7 +149,7 @@ test('each table size from 2 to 10 starts with that many players and the right a
     await button(page, 'Leave table').click();
     await expect(page.getByRole('heading', { level: 1, name: 'TLH Trainer' })).toBeVisible();
     await page.getByRole('button', { name: /^New game/ }).click();
-    expect(await selectedText(page)).toBe('6 (6-max)');
+    expect(await selectedText(page)).toBe(label);
   }
 
   expect(requests.length).toBeGreaterThan(0);

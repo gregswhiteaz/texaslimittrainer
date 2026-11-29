@@ -1,6 +1,12 @@
 import { trendHand, type TrendData, type TrendHand, type TrendReader } from '../stats/trends';
 import { parseHandRecord, type HandRecord, type HandStore } from '../table/hand-record';
 import {
+  LAST_CONFIG_KEY,
+  parseLastConfig,
+  type LastConfigReader,
+  type LastConfigWriter,
+} from '../table/last-config';
+import {
   findPausedSession,
   isEnded,
   parseSessionRecord,
@@ -38,6 +44,8 @@ export const SETTINGS_KEY = 'settings';
 export const META_STORE = 'meta';
 /** The META_STORE key of the persistent-storage record, { granted: boolean }. */
 export const PERSISTENT_STORAGE_KEY = 'persistentStorage';
+/** The META_STORE key of the last-configuration record (TASK-2.10 D-1), validated by parseLastConfig. */
+export { LAST_CONFIG_KEY };
 
 /** An open blocked by another connection that did not close on `versionchange` (e.g. an older app build). */
 export class UpgradeBlockedError extends Error {
@@ -246,7 +254,9 @@ type AppStore = HandStore &
   SettingsReader &
   SettingsWriter &
   PersistentStorageReader &
-  PersistentStorageWriter;
+  PersistentStorageWriter &
+  LastConfigReader &
+  LastConfigWriter;
 
 /**
  * An IndexedDB HandStore: add-only hand records, one replaceable record per session and one write-once report
@@ -386,6 +396,20 @@ export function openHandStore(
       return completed(
         transaction,
         transaction.objectStore(META_STORE).put({ granted }, PERSISTENT_STORAGE_KEY),
+      );
+    },
+    async readLastConfig() {
+      const value: unknown = await requested((await readOnly(META_STORE)).get(LAST_CONFIG_KEY));
+      return value === undefined ? null : parseLastConfig(value);
+    },
+    async writeLastConfig(last) {
+      const record = parseLastConfig(last);
+      const transaction = (await database()).transaction(META_STORE, 'readwrite', {
+        durability: 'strict',
+      });
+      return completed(
+        transaction,
+        transaction.objectStore(META_STORE).put(record, LAST_CONFIG_KEY),
       );
     },
   };

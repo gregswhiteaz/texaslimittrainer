@@ -10,7 +10,6 @@ import {
   configForGameType,
   configForLineUp,
   configWithSeatStyles,
-  DEFAULT_SESSION_CONFIG,
   randomBotStyles,
   type BotStyle,
   type GameType,
@@ -19,15 +18,19 @@ import {
   type Stake,
   TABLE_SIZES,
 } from '../../table/session';
+import { configPrefill, type LastConfig } from '../../table/last-config';
 import { useHeadingFocus } from '../useHeadingFocus';
 import { EndSessionDialog, type EndPrompt } from './EndSessionDialog';
 
 export interface GameConfigScreenProps {
   readonly config: SessionConfig;
-  readonly onStart: (config: SessionConfig) => void;
+  /** Also gets the chosen preset, which a Custom config does not carry (TASK-2.10 D-4). */
+  readonly onStart: (config: SessionConfig, preset: LineUpPreset) => void;
   readonly onCancel: () => void;
   /** TASK-2.7: while set, the dialog asking to end the paused session is shown. */
   readonly endPrompt?: EndPrompt | null;
+  /** TASK-2.10: the last started session's choices; null or omitted shows `config`'s values. */
+  readonly last?: LastConfig | null;
 }
 
 const GAME_TYPES: readonly GameType[] = ['cash', 'sit-and-go'];
@@ -70,8 +73,6 @@ const stakeKey = (stake: Stake): string => `${stake.smallBet}/${stake.bigBet}`;
 
 type Field = readonly [string, React.ReactNode, React.ReactNode];
 
-const isPreset = (name: string): name is LineUpPreset =>
-  (LINE_UP_PRESETS as readonly string[]).includes(name);
 const isBotStyle = (value: string): value is BotStyle =>
   (BOT_STYLES as readonly string[]).includes(value);
 // TASK-2.9 D-1: one 1-word CSPRNG draw per bot seat (never a 4-word replay-code request).
@@ -86,6 +87,7 @@ export function GameConfigScreen({
   onStart,
   onCancel,
   endPrompt,
+  last,
 }: GameConfigScreenProps): React.JSX.Element {
   const heading = useHeadingFocus(true);
   const start = useRef<HTMLButtonElement>(null);
@@ -99,18 +101,14 @@ export function GameConfigScreen({
       start.current?.focus();
     }
   }, [shown]);
-  const [gameType, setGameType] = useState<GameType>(config.gameType);
-  // A-7: a sit-and-go config carries no stake, so the hidden cash stake starts at the default.
-  const [stake, setStake] = useState<Stake>(
-    config.gameType === 'cash' ? config.stake : DEFAULT_SESSION_CONFIG.stake,
-  );
-  const [players, setPlayers] = useState(config.players);
-  // TASK-2.5 A-1: start at the config's preset, or Mixed when it has none.
-  const [preset, setPreset] = useState<LineUpPreset>(
-    isPreset(config.lineUp) ? config.lineUp : 'Mixed',
-  );
+  // TASK-2.10 D-3: the initial state, from `last` or from `config` (read once on mount).
+  const [prefill] = useState(() => configPrefill(config, last ?? null));
+  const [gameType, setGameType] = useState<GameType>(prefill.gameType);
+  const [stake, setStake] = useState<Stake>(prefill.stake);
+  const [players, setPlayers] = useState(prefill.players);
+  const [preset, setPreset] = useState<LineUpPreset>(prefill.preset);
   // TASK-2.8 A-2: per-seat style edits; a preset or players change discards them.
-  const [edits, setEdits] = useState<Readonly<Record<number, BotStyle>>>({});
+  const [edits, setEdits] = useState<Readonly<Record<number, BotStyle>>>(prefill.edits);
   // TASK-2.9 A-1: a randomise replaces every edit; later row edits apply on top.
   const seated = configWithSeatStyles(configForLineUp(config, players, preset), preset, edits);
   const note = playersNote(players);
@@ -280,7 +278,7 @@ export function GameConfigScreen({
           ref={start}
           type="button"
           className="button-primary"
-          onClick={() => onStart(configForGameType(seated, gameType, stake))}
+          onClick={() => onStart(configForGameType(seated, gameType, stake), preset)}
         >
           Start game
         </button>

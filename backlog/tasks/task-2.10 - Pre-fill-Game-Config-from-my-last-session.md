@@ -80,4 +80,6 @@ Full spec: doit/TASK-2.10/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-2.3 follow-up (validate stored stake against CASH_STAKES)
+
+Q-2: unlocked TASK-2.2's e2e/players-choice.spec.ts for line 152 (auto-accepted recommended).
 <!-- SECTION:NOTES:END -->

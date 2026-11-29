@@ -8,7 +8,9 @@ import {
   type TrendFilter,
   type TrendGrouping,
 } from '../stats/trends';
+import type { LineUpPreset } from '../bots/lineup';
 import { sharedHandStore } from '../storage/hand-store';
+import { lastConfigOf, type LastConfig } from '../table/last-config';
 import { DEFAULT_SESSION_CONFIG, type SessionConfig } from '../table/session';
 import { restoreObserved, restoreSession, type SessionRecord } from '../table/session-record';
 import type { SessionReport } from '../table/session-report';
@@ -57,6 +59,7 @@ type Paused = { readonly record: SessionRecord; readonly summary: string } | nul
 /** TASK-2.7: the open end-session dialog of Game Config, for the paused session `sessionId`. */
 type EndPromptState = {
   readonly config: SessionConfig;
+  readonly preset: LineUpPreset;
   readonly sessionId: string;
   readonly summary: string;
   readonly handsPlayed: number;
@@ -88,6 +91,8 @@ export default function App({
   const [settings, setSettings] = useState<Settings | undefined>(undefined);
   // TASK-12.11: true after the latest settings save failed; cleared by the next change and on opening Settings.
   const [settingsSaveFailed, setSettingsSaveFailed] = useState(false);
+  // TASK-2.10: undefined until the launch read settles (A-6), null when none is stored or the read failed.
+  const [lastConfig, setLastConfig] = useState<LastConfig | null | undefined>(undefined);
   const saver = useRef(
     createSettingsSaver((next) => sharedHandStore().writeSettings(next), DEFAULT_SETTINGS),
   );
@@ -113,6 +118,25 @@ export default function App({
           console.error('Settings could not be read', error);
           saver.current.setSaved(DEFAULT_SETTINGS);
           setSettings(DEFAULT_SETTINGS);
+        },
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    sharedHandStore()
+      .readLastConfig()
+      .then(
+        (stored) => {
+          if (!cancelled) setLastConfig((current) => (current === undefined ? stored : current));
+        },
+        (error: unknown) => {
+          if (cancelled) return;
+          console.error('Last configuration could not be read', error);
+          setLastConfig((current) => (current === undefined ? null : current));
         },
       );
     return () => {
@@ -267,8 +291,19 @@ export default function App({
     });
   };
 
+  /** Opens a new session's Table and saves its choices as the last configuration; a failed save only logs
+   *  (TASK-2.10 A-2, A-7). */
+  const startTable = (config: SessionConfig, preset: LineUpPreset): void => {
+    const last = lastConfigOf(config, preset);
+    setLastConfig(last);
+    void sharedHandStore()
+      .writeLastConfig(last)
+      .catch((error: unknown) => console.error('Last configuration could not be saved', error));
+    openTable({ name: 'table', config });
+  };
+
   /** Start game: reads the paused session at click time (A-3). None → opens the Table; otherwise asks first. */
-  const startGame = (config: SessionConfig): void => {
+  const startGame = (config: SessionConfig, preset: LineUpPreset): void => {
     const request = ++startRequest.current;
     tableWritesSettled()
       .then(() => sharedHandStore().pausedSession())
@@ -276,11 +311,12 @@ export default function App({
         ({ session }) => {
           if (request !== startRequest.current) return;
           if (session === null) {
-            openTable({ name: 'table', config });
+            startTable(config, preset);
             return;
           }
           setEndPrompt({
             config,
+            preset,
             sessionId: session.sessionId,
             summary: resumeSummary(session),
             handsPlayed: session.handsPlayed,
@@ -290,7 +326,7 @@ export default function App({
         (error: unknown) => {
           if (request !== startRequest.current) return;
           console.error('Paused session could not be read', error);
-          openTable({ name: 'table', config });
+          startTable(config, preset);
         },
       );
   };
@@ -307,7 +343,7 @@ export default function App({
         ({ rejected }) => {
           for (const error of rejected) console.error('Session could not be ended', error);
           setEndPrompt(null);
-          openTable({ name: 'table', config: prompt.config });
+          startTable(prompt.config, prompt.preset);
         },
         (error: unknown) => {
           console.error('Paused session could not be ended', error);
@@ -365,9 +401,12 @@ export default function App({
         />
       );
     case 'config':
+      // A-6: the screen reads its initial state once, so it mounts only after the launch read settles.
+      if (lastConfig === undefined) return <main className="screen" aria-busy="true"></main>;
       return (
         <GameConfigScreen
           config={DEFAULT_SESSION_CONFIG}
+          last={lastConfig}
           onCancel={() => {
             startRequest.current++;
             setEndPrompt(null);
