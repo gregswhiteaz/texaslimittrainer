@@ -83,6 +83,8 @@ describe('last configuration (TASK-2.10)', () => {
       [{ ...AC1, styles: ['TAG'] }, 'styles'],
       [{ ...AC1, styles: 'TAG' }, 'styles'],
       [{ ...AC1, styles: [...AC1.styles.slice(1), 'Random'] }, 'styles'],
+      // Sparse arrays of the right length: every() skips holes, so each index must be checked.
+      [{ ...AC1, styles: new Array(AC1.styles.length) }, 'styles'],
     ];
     for (const [value, field] of cases) {
       expect(() => parseLastConfig(value)).toThrow(invalid(field));

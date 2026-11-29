@@ -6,3 +6,6 @@
 - `npx playwright test e2e/last-config.spec.ts e2e/players-choice.spec.ts`: 14 passed (Chromium + WebKit).
 - `npx playwright test` (full): 431 passed, 19 skipped.
 - `npm run format` run. No slow/speed checks added.
+
+## FIX round 1
+- Item 1 (sparse-styles-bypass-validation): fixed. `parseLastConfig` now validates `Array.from(styles).every(...)` so holes become undefined and fail; added a `new Array(AC1.styles.length)` case to `tests/table/last-config.test.ts` expecting RangeError('Invalid last configuration: styles').

@@ -81,7 +81,8 @@ export function parseLastConfig(value: unknown): LastConfig {
   if (
     !Array.isArray(styles) ||
     styles.length !== (players as number) - 1 ||
-    !styles.every((s) => (BOT_STYLES as readonly unknown[]).includes(s))
+    // Array.from fills holes with undefined; every() alone skips holes in a sparse array.
+    !Array.from(styles).every((s) => (BOT_STYLES as readonly unknown[]).includes(s))
   ) {
     throw invalid('styles');
   }
