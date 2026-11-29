@@ -1,9 +1,11 @@
 ---
 id: TASK-6.32
 title: Make TAG beat a table of five Maniacs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-29T04:20:00Z'
+updated_date: '2026-11-29T05:44:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -33,3 +35,9 @@ Split from TASK-6.12 (autopilot Q-3, 2026-11-28). REQ-030.2 requires TAG to win 
 - [ ] #4 Given the five-Rocks and five-Calling-stations strength runs from TASK-6.12, When they are re-run after the change, Then TAG's lower 95% bound is still above 0 for both [REQ-030.1, REQ-030.3]
 - [ ] #5 Given tuning cannot meet AC#1 without breaking AC#2, When that is shown with measurements, Then the user decides whether to revise REQ-030.2 and the decision is recorded
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+doit: parked — needs the user's requirements decision (AC#5): no advice-rule change both beats 5 Maniacs and keeps golden spots/REQ-035.5/REQ-046 WTSD green (v1 passes 100k +2.75, CI +1.30..+4.20, bands OK, but flips 13 golden spots and WTSD 63.5%); Maniac-only retunes break the TAG aggression band. Recommended: option B, reword REQ-030.2 to report-only (no pass bar). Alternatives A (adopt v1 + re-author golden spots + WTSD fix), B2 (lowered bar), C (Maniac retune, measured not viable). See doit/TASK-6.32/spec.md and probe table.
+<!-- SECTION:NOTES:END -->
