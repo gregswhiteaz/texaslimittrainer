@@ -1,8 +1,8 @@
 # Last-configuration record (REQ-012, TASK-2.10)
 
 Game Config opens pre-filled with the choices of the most recently started session, so a similar session needs
-fewer clicks. Speed is not remembered: it shows the config's speed (Rapid) until TASK-2.11 adds the Settings
-default speed.
+fewer clicks. Speed is not remembered: Game Config starts at the Settings default speed (`defaultSpeed`,
+TASK-2.11), never at this record or the last session's speed.
 
 - `src/table/last-config.ts` (headless): the `LastConfig` type, `lastConfigOf(config, preset)`,
   `parseLastConfig(value)`, `configPrefill(config, last)`, `LAST_CONFIG_KEY` and the

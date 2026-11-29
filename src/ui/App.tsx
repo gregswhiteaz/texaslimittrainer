@@ -12,10 +12,10 @@ import type { LineUpPreset } from '../bots/lineup';
 import { sharedHandStore } from '../storage/hand-store';
 import { homeSnapshot } from '../table/home-snapshot';
 import { lastConfigOf, type LastConfig } from '../table/last-config';
-import { DEFAULT_SESSION_CONFIG, type SessionConfig } from '../table/session';
+import type { SessionConfig } from '../table/session';
 import { restoreObserved, restoreSession, type SessionRecord } from '../table/session-record';
 import type { SessionReport } from '../table/session-report';
-import { DEFAULT_SETTINGS, type Settings } from '../table/settings';
+import { DEFAULT_SETTINGS, gameConfigDefaults, type Settings } from '../table/settings';
 import { resumeSummary } from '../table/table-view';
 import { GameConfigScreen } from './config/GameConfigScreen';
 import { HomeScreen } from './home/HomeScreen';
@@ -441,11 +441,13 @@ export default function App({
         />
       );
     case 'config':
-      // A-6: the screen reads its initial state once, so it mounts only after the launch read settles.
-      if (lastConfig === undefined) return <main className="screen" aria-busy="true"></main>;
+      // TASK-2.10 A-6, TASK-2.11 A-1: the screen reads its initial state once, so it mounts only after both
+      // launch reads settle.
+      if (lastConfig === undefined || settings === undefined)
+        return <main className="screen" aria-busy="true"></main>;
       return (
         <GameConfigScreen
-          config={DEFAULT_SESSION_CONFIG}
+          config={gameConfigDefaults(settings)}
           last={lastConfig}
           onCancel={() => {
             startRequest.current++;

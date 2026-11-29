@@ -77,8 +77,11 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
   record is unchanged. A failure of an older write while a newer one is pending is only logged. The message
   clears on the next change and when Settings is opened again; a save that fails after leaving Settings reverts
   the value without a message.
-- Consumers get values from this state: `SettingsScreen` receives `settings` and `onSettingsChange`, and the
-  Table receives `showOpponentStyles` (REQ-050.3: bot seats show no style label when it is `false`).
+- Consumers get values from this state: `SettingsScreen` receives `settings` and `onSettingsChange`, the
+  Table receives `showOpponentStyles` (REQ-050.3: bot seats show no style label when it is `false`), and Game
+  Config reads `defaultSpeed` each time it opens (TASK-2.11): App passes `gameConfigDefaults(settings)`, so the
+  Speed choice starts there and Game Config mounts only after the launch read settles. TASK-12.5 adds the
+  Settings control for `defaultSpeed`.
 
 ## Tests
 

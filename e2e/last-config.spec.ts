@@ -46,6 +46,8 @@ const styleSelect = (page: Page, name: string) =>
   page.getByRole('combobox', { name: `Style for ${name}`, exact: true });
 const opponents = (page: Page) =>
   page.locator('section[aria-labelledby="config-opponents"] li').filter({ hasNotText: /^You/ });
+const speed = (page: Page, name: string) =>
+  page.getByRole('radiogroup', { name: 'Speed' }).getByRole('radio', { name, exact: true });
 const playersSelect = (page: Page) => page.getByLabel('Players at the table');
 const stakeSelect = (page: Page) => page.getByLabel('Stakes (small bet / big bet)');
 const fieldValue = (page: Page, name: string) =>
@@ -138,7 +140,7 @@ async function expectAc1(page: Page): Promise<void> {
   expect(await selectedText(stakeSelect(page))).toBe('$10 / $20');
   await expect(preset(page, 'Tough')).toBeChecked();
   await expect.poll(() => rowTexts(page)).toEqual(AC1_ROWS);
-  await expect(fieldValue(page, 'Speed')).toHaveText('Rapid');
+  await expect(speed(page, 'Rapid')).toBeChecked();
 }
 
 async function expectDefaults(page: Page): Promise<void> {
@@ -147,7 +149,7 @@ async function expectDefaults(page: Page): Promise<void> {
   expect(await selectedText(stakeSelect(page))).toBe('$4 / $8');
   await expect(preset(page, 'Mixed')).toBeChecked();
   await expect.poll(() => rowTexts(page)).toEqual(DEFAULT_ROWS);
-  await expect(fieldValue(page, 'Speed')).toHaveText('Rapid');
+  await expect(speed(page, 'Rapid')).toBeChecked();
 }
 
 /** Sit-and-go, 3 players, Soft: the user sits at seat 3. */

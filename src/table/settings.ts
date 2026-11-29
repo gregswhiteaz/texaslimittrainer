@@ -1,6 +1,8 @@
 // TASK-12.1: the trainer's settings record (REQ-050), stored by src/storage/hand-store.ts. See
 // docs/storage/settings.md.
 
+import { DEFAULT_SESSION_CONFIG, type CashSessionConfig } from './session';
+
 export type DefaultSpeed = 'rapid' | 'realistic';
 
 export interface Settings {
@@ -61,4 +63,9 @@ export function parseSettings(value: unknown): Settings {
     fourColourDeck: record.fourColourDeck as boolean,
     botBanter: record.botBanter as boolean,
   };
+}
+
+/** The config Game Config opens with: the session defaults at the Settings default speed (REQ-011, REQ-012.3). */
+export function gameConfigDefaults(settings: Settings): CashSessionConfig {
+  return { ...DEFAULT_SESSION_CONFIG, speed: settings.defaultSpeed };
 }

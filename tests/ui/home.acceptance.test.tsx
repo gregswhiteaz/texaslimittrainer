@@ -88,6 +88,8 @@ describe('Home and Game Config acceptance', () => {
       '<input ',
       '<input ',
       '<input ',
+      '<input ',
+      '<input ',
     ]);
     expect(html).not.toContain('aria-label="Table"');
   });
