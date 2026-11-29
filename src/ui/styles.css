@@ -800,7 +800,6 @@ h1[tabindex='-1']:focus {
 .seat > [data-part='name'],
 .seat > [data-part='position'],
 .seat > .seat-line,
-.seat-street > [data-part='street'],
 .seat > [data-part='action'] {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -920,11 +919,72 @@ h1[tabindex='-1']:focus {
   display: block;
 }
 
-/* TASK-4.4 D-1: the street line with its chip stack just left of the amount. */
-.seat > .seat-street {
+/* TASK-4.5 A-1, A-2, A-6: a seat's bet sits just outside the seat box on the side facing the felt; its won
+   chips sit in a pill on the seat's top-left corner (A-3). */
+.seat > .seat-chips {
+  position: absolute;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 4px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.seat-chips > [data-part='chip-amount'] {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.seat > .seat-chips[data-part='bet'][data-side='right'] {
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.seat > .seat-chips[data-part='bet'][data-side='left'] {
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.seat > .seat-chips[data-part='bet'][data-side='below'] {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Clear of the "To act" badge, which sticks 11px out of the seat's top edge. */
+.seat > .seat-chips[data-part='bet'][data-side='above'] {
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.seat > .seat-chips[data-part='won'] {
+  top: -11px;
+  left: -10px;
+  padding: 1px 6px;
+  background: rgba(14, 15, 18, 0.75);
+  border-radius: 8px;
+}
+
+/* The top seat's corner would reach the header and the user's the result band, so their pills sit just left
+   of the seat instead. */
+.seat > .seat-chips[data-part='won']:is([data-side='below'], [data-side='above']) {
+  top: 50%;
+  left: auto;
+  right: calc(100% + 6px);
+  transform: translateY(-50%);
+}
+
+/* D-3: the street line is read out but not drawn; a 1 x 1 px box, as .visually-hidden itself. */
+.visually-hidden > [data-part='street'] {
+  display: block;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
 }
 

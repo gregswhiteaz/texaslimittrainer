@@ -1,4 +1,5 @@
 import type { ChipColour } from '../../table/chips';
+import type { BetSide } from '../../table/table-view';
 import { BRAND, CHIP_ART } from '../theme';
 
 export function Chip({ colour }: { readonly colour: ChipColour }): React.JSX.Element {
@@ -24,6 +25,28 @@ export function ChipStack({
         <Chip key={i} colour={colour} />
       ))}
     </span>
+  );
+}
+
+/** A seat's bet (in front of the seat, on `side`) or its winnings (at the seat's left, see styles.css). */
+export function SeatChips({
+  kind,
+  chips,
+  text,
+  side,
+}: {
+  readonly kind: 'bet' | 'won';
+  readonly chips: readonly ChipColour[];
+  readonly text: string;
+  readonly side?: BetSide;
+}): React.JSX.Element {
+  return (
+    <div className="seat-chips" data-part={kind} data-side={side}>
+      <ChipStack chips={chips} />
+      <span data-part="chip-amount" aria-hidden="true">
+        {text}
+      </span>
+    </div>
   );
 }
 

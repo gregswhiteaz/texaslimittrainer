@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Action } from '../../engine/hand';
+import type { Action, Stakes } from '../../engine/hand';
 import { userActionBar } from '../../table/action-bar';
 import { actionLog } from '../../table/action-log';
 import { handResultView, type HandResultView } from '../../table/hand-result';
@@ -39,6 +39,7 @@ import {
   type TableState,
 } from '../../table/session';
 import { amountText, type AmountUnit } from '../../table/money';
+import { chipStack } from '../../table/chips';
 import { tableView, type SeatView } from '../../table/table-view';
 import { playerView } from '../../engine/player-view';
 import type { SeatNumber } from '../../engine/hand';
@@ -54,7 +55,7 @@ import { BustDialog } from './BustDialog';
 import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
 import { ReviewPanel } from './ReviewPanel';
-import { ChipStack, DealerButton } from './TableArt';
+import { DealerButton, SeatChips } from './TableArt';
 import { useTableSession, type TableSessionOptions } from './useTableSession';
 
 export interface ReviewState {
@@ -143,17 +144,38 @@ function SeatStats({ stats }: { readonly stats: OpponentStatsView }): React.JSX.
 function SeatMarkers({
   seat,
   unit,
+  won,
+  stakes,
 }: {
   readonly seat: SeatView;
   readonly unit: AmountUnit;
+  /** The seat's total award once the hand has a result; else 0. */
+  readonly won: number;
+  readonly stakes: Stakes;
 }): React.JSX.Element {
   return (
     <>
       {seat.streetAmount > 0 && (
-        <span className="seat-street">
-          <ChipStack chips={seat.chips} />
-          <span data-part="street">{`This street ${amountText(seat.streetAmount, unit)}`}</span>
-        </span>
+        <>
+          {/* D-3: the amount shows beside the chips; the street line is for screen readers only. */}
+          <span className="visually-hidden">
+            <span data-part="street">{`This street ${amountText(seat.streetAmount, unit)}`}</span>
+          </span>
+          <SeatChips
+            kind="bet"
+            chips={seat.chips}
+            text={amountText(seat.streetAmount, unit)}
+            side={seat.betSide}
+          />
+        </>
+      )}
+      {won > 0 && (
+        <SeatChips
+          kind="won"
+          chips={chipStack(won, stakes.smallBet, stakes.bigBet)}
+          text={amountText(won, unit)}
+          side={seat.betSide}
+        />
       )}
       {seat.action !== null && <span data-part="action">{seat.action}</span>}
       {seat.toAct && <span data-part="to-act">To act</span>}
@@ -165,6 +187,8 @@ function SeatMarkers({
 function Seat({
   seat,
   unit,
+  won,
+  stakes,
   showStyle,
   stats = null,
   handlers,
@@ -173,6 +197,8 @@ function Seat({
 }: {
   readonly seat: SeatView;
   readonly unit: AmountUnit;
+  readonly won: number;
+  readonly stakes: Stakes;
   readonly showStyle: boolean;
   /** The open stats panel's content; null while closed. */
   readonly stats?: OpponentStatsView | null;
@@ -193,7 +219,7 @@ function Seat({
         <span className="seat-line">
           Stack <span data-part="stack">{amountText(seat.stack, unit)}</span>
         </span>
-        <SeatMarkers seat={seat} unit={unit} />
+        <SeatMarkers seat={seat} unit={unit} won={won} stakes={stakes} />
         {seat.holeCards !== null && (
           <div role="group" aria-label="Your cards" className="table-cards">
             <PlayingCard card={seat.holeCards[0]} />
@@ -229,7 +255,7 @@ function Seat({
         )}
         <span data-part="stack">{amountText(seat.stack, unit)}</span>
       </span>
-      <SeatMarkers seat={seat} unit={unit} />
+      <SeatMarkers seat={seat} unit={unit} won={won} stakes={stakes} />
       {seat.holdsCards && <CardBack size="small" />}
       {stats !== null && <SeatStats stats={stats} />}
     </li>
@@ -372,6 +398,7 @@ export function TableView({
   const model = tableView(table);
   const bar = userActionBar(table);
   const result = handResultView(table);
+  const won = new Map(result?.winners.map((w) => [w.seat, w.amount]));
   // TASK-3.29 D-2: 9–10 seats leave the felt little room, so the result becomes a fixed scrolling window.
   const crowded = model.seats.length >= 9;
   // D-2: the open review takes the right column; otherwise the action log does.
@@ -461,6 +488,8 @@ export function TableView({
                       key={seat.seat}
                       seat={seat}
                       unit={model.unit}
+                      won={won.get(seat.seat) ?? 0}
+                      stakes={table.stakes}
                       showStyle={showOpponentStyles}
                     />
                   ) : (
@@ -468,6 +497,8 @@ export function TableView({
                       key={seat.seat}
                       seat={seat}
                       unit={model.unit}
+                      won={won.get(seat.seat) ?? 0}
+                      stakes={table.stakes}
                       showStyle={showOpponentStyles}
                       stats={
                         open?.seat === seat.seat ? opponentStats(table, observed, seat.seat) : null

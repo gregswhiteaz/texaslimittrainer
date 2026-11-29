@@ -318,7 +318,10 @@ export type TableScene =
   | 'big-pot'
   | 'big-blind-999'
   | 'sit-and-go-dealt'
-  | 'preflop-raise';
+  | 'preflop-raise'
+  | 'six-seat-bets'
+  | 'ten-seat-bets'
+  | 'kings-showdown';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */
 export async function openTableScene(page: Page, bundle: string, scene: TableScene): Promise<void> {

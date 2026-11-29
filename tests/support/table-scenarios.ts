@@ -347,6 +347,37 @@ export const AVA_UNCONTESTED: TableState = defaultTableAfter(
   '3:fold 4:fold 5:call 6:fold 1:call 2:check 1:bet 2:fold 5:fold',
 );
 
+const AVA_TURN_FOLD_OUT_MOVES =
+  '3:fold 4:fold 5:call 6:fold 1:call 2:check 1:check 2:check 5:check 1:bet 2:fold 5:fold';
+
+/** Everyone folds to Ava's (seat 1) $8 turn bet: she wins the $12 pot ($8 bet returned), one state per move. */
+export const AVA_TURN_FOLD_OUT_HISTORY: readonly TableState[] = AVA_TURN_FOLD_OUT_MOVES.split(
+  ' ',
+).map((_, i, moves) => defaultTableAfter({}, moves.slice(0, i + 1).join(' ')));
+export const AVA_TURN_FOLD_OUT = AVA_TURN_FOLD_OUT_HISTORY.at(-1) as TableState;
+
+/** Calls every seat in turn until the big blind holds the option (check or raise), so every seat has the big
+ *  blind in. */
+function limpedToBigBlind(dealt: TableState): TableState {
+  let table = dealt;
+  for (;;) {
+    const hand = table.hand as HandState;
+    const call = legalActions(hand).find((a) => a.type === 'call');
+    if (call === undefined) return table;
+    const applied = applyAction(hand, call);
+    if (!applied.ok) throw new Error(applied.error.message);
+    table = { ...table, hand: applied.state };
+  }
+}
+
+/** Default six seats, pinned deal: every seat limps for $4 and the big blind (Ben, seat 2) is to act. */
+export const SIX_SEAT_LIMPED: TableState = limpedToBigBlind(dealHand(seatSession(), SCENARIO_CODE));
+
+/** Ten seats (user seat 5), pinned deal: every seat limps for $4 and the big blind is to act. */
+export const TEN_SEAT_LIMPED: TableState = limpedToBigBlind(
+  dealHand(seatSession(configForPlayers(DEFAULT_SESSION_CONFIG, 10)), SCENARIO_CODE),
+);
+
 /** Ava (Kc Kd) and Ben (Qc Qd) both play the 5c-9c board straight and split the $60 pot. */
 export const SPLIT_STRAIGHT: TableState = defaultTableAfter(
   { 0: 'Kc', 6: 'Kd', 1: 'Qc', 7: 'Qd', 13: '5c', 14: '6d', 15: '7h', 17: '8s', 19: '9c' },

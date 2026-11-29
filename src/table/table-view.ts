@@ -36,6 +36,8 @@ export interface SeatView {
   readonly holeCards: readonly [Card, Card] | null;
   /** Null for the user (bottom centre); else percentages inside the table ring. */
   readonly slot: { readonly left: number; readonly top: number } | null;
+  /** The side of the seat box, facing the felt, where its bet chips show. */
+  readonly betSide: BetSide;
 }
 export interface PotLineView {
   /** Index into PlayerView.pots (0 = main pot). */
@@ -174,6 +176,16 @@ export function slotPosition(slot: number, count: number): { left: number; top: 
   };
 }
 
+export type BetSide = 'above' | 'below' | 'left' | 'right';
+
+/** A-2: the side of slot `slot` (0 = the user) of `count` seats that faces the felt. */
+export function betSide(slot: number, count: number): BetSide {
+  if (slot === 0) return 'above';
+  const { left, top } = slotPosition(slot, count);
+  if (top < 15) return 'below';
+  return left < 50 ? 'right' : 'left';
+}
+
 /** Collected pots plus this street's bets (A-4). */
 export function potTotal(view: PlayerView | null): number {
   if (view === null) return 0;
@@ -239,6 +251,7 @@ export function tableView(table: TableState): TableViewModel {
     const isUser = s.kind === 'user';
     const player = view?.players.find((p) => p.seat === s.seat);
     const streetAmount = player?.streetContribution ?? 0;
+    const slot = seatSlot(s.seat, seatNumbers, config.userSeat);
     return {
       seat: s.seat,
       name: s.name,
@@ -253,9 +266,8 @@ export function tableView(table: TableState): TableViewModel {
       toAct: view !== null && view.toAct === s.seat,
       position: isUser ? positionName(s.seat, seatNumbers, button) : null,
       holeCards: isUser && view !== null ? view.holeCards : null,
-      slot: isUser
-        ? null
-        : slotPosition(seatSlot(s.seat, seatNumbers, config.userSeat), seatNumbers.length),
+      slot: isUser ? null : slotPosition(slot, seatNumbers.length),
+      betSide: betSide(slot, seatNumbers.length),
     };
   });
 

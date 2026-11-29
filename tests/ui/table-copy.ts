@@ -31,6 +31,7 @@ export const TABLE_COPY = {
   dealer: ['Dealer button'],
   'to-act': ['To act'],
   street: ['This street {amount}'],
+  'chip-amount': ['{amount}'],
   'action-line': [
     'Small blind {amount}',
     'Big blind {amount}',
@@ -221,10 +222,10 @@ const HAND_OVER: readonly CopyId[] = [
 /** The ids each scene must show. */
 export const SCENE_COPY: Record<Scene, readonly CopyId[]> = {
   seated: [...BASE, 'heading'],
-  preflop: [...BASE, ...DECISION, 'street'],
-  flop: [...BASE, ...DECISION, 'street'],
+  preflop: [...BASE, ...DECISION, 'street', 'chip-amount'],
+  flop: [...BASE, ...DECISION, 'street', 'chip-amount'],
   turn: [...BASE, ...DECISION],
   river: [...BASE, ...DECISION],
-  showdown: [...BASE, ...HAND_OVER, 'shown-hands', 'shows', 'deal-next'],
-  bust: [...BASE, ...HAND_OVER, 'bust-title', 'bust-text', 'rebuy'],
+  showdown: [...BASE, ...HAND_OVER, 'shown-hands', 'shows', 'deal-next', 'chip-amount'],
+  bust: [...BASE, ...HAND_OVER, 'bust-title', 'bust-text', 'rebuy', 'chip-amount'],
 };

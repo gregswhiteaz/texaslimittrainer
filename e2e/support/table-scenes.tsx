@@ -33,10 +33,12 @@ import {
   SEAT_1_DEALT,
   SHOWN_HANDS,
   SIDE_POT_RIVER,
+  SIX_SEAT_LIMPED,
   SIDE_POT_SHOWDOWN,
   SIT_AND_GO_DEALT,
   SPLIT_SIDE_POT_SHOWDOWN,
   TEN_SEAT_FLOP,
+  TEN_SEAT_LIMPED,
   TEN_SEAT_NINE_ROWS,
   TEN_SEAT_SHOWDOWN,
   TEN_SEAT_SIDE_POT,
@@ -70,6 +72,9 @@ const SCENES: Partial<Record<string, TableState>> = {
   'big-blind-999': BIG_BLIND_999,
   'sit-and-go-dealt': SIT_AND_GO_DEALT,
   'preflop-raise': PREFLOP,
+  'six-seat-bets': SIX_SEAT_LIMPED,
+  'ten-seat-bets': TEN_SEAT_LIMPED,
+  'kings-showdown': KINGS_SHOWDOWN,
 };
 /** TASK-3.14's counts (VPIP 3, PFR 2, two postflop bets or raises and two calls) over `handsDealt` hands. */
 const counted = (handsDealt: number): StyleCounts => ({
