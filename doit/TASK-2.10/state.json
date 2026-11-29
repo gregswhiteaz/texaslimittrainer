@@ -2388,7 +2388,20 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T00:00:43",
+      "event": "unlock",
+      "file": "tests/ui/game-config-prefill.acceptance.test.tsx",
+      "reason": "TASK-2.11 Q-2: speed is a radio group"
+    },
+    {
+      "t": "2026-11-29T00:00:43",
+      "event": "unlock",
+      "file": "e2e/last-config.spec.ts",
+      "reason": "TASK-2.11 Q-2: speed is a radio group"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.10",
   "spec_sha256": "410f9dbb03874e88cb1a4adf85ecf549573b24efa4761a2c616d664b27c670a5",
   "review_findings": {
@@ -2403,5 +2416,9 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-208"
+  "doc_id": "doc-208",
+  "relock_pending": [
+    "tests/ui/game-config-prefill.acceptance.test.tsx",
+    "e2e/last-config.spec.ts"
+  ]
 }

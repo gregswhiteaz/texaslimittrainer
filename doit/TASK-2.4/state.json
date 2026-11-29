@@ -946,6 +946,12 @@
       "event": "unlock",
       "file": "tests/ui/game-config-game-type.acceptance.test.tsx",
       "reason": "TASK-2.9 Q-3 (auto-accepted): Game Config gains a 'Randomise line-up' button \u2014 add it to the button list; no other expected value changes"
+    },
+    {
+      "t": "2026-11-29T00:00:43",
+      "event": "unlock",
+      "file": "tests/ui/game-config-game-type.acceptance.test.tsx",
+      "reason": "TASK-2.11 Q-2: two speed radios"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.4",
@@ -963,6 +969,7 @@
     "e2e/game-type-choice.spec.ts",
     "tests/ui/game-config-game-type.acceptance.test.tsx",
     "e2e/game-type-choice.spec.ts",
+    "tests/ui/game-config-game-type.acceptance.test.tsx",
     "tests/ui/game-config-game-type.acceptance.test.tsx"
   ]
 }

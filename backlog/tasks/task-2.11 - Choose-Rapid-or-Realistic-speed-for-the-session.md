@@ -1,10 +1,11 @@
 ---
 id: TASK-2.11
 title: Choose Rapid or Realistic speed for the session
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T04:05:00Z'
+updated_date: '2026-11-29T07:00:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -66,10 +67,23 @@ Plan key: E02-S11 · Dream: limit-holdem-trainer
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Speed radio group (Rapid, Realistic) on Game Config, pre-filled from Settings defaultSpeed via gameConfigDefaults(settings), never from lastConfig
+2. Chosen speed passed into the started session config; Cancel discards it
+3. Paused-clock Playwright: Realistic and Rapid choices reach the table over the first 10 bot actions; 0 ms bot delay after Leave table at Realistic (AC#7)
+4. Amend five cross-story locked tests for the new radios (Q-2)
+
+Full spec: doit/TASK-2.11/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-12.1 follow-up (doc-141).
 
 AC#7 added from TASK-3.18 follow-up
+
+Q-2: unlocked 5 cross-story locked tests (TASK-2.1, 2.3, 2.4, 2.10 x2) per spec §5; noted on owners.
 <!-- SECTION:NOTES:END -->

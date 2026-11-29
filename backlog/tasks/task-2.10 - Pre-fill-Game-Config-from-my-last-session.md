@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T02:12:00Z'
+updated_date: '2026-11-29T07:00:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -87,6 +87,8 @@ Q-2: unlocked TASK-2.2's e2e/players-choice.spec.ts for line 152 (auto-accepted 
 Build: last-config record in meta store ('lastConfig'), src/table/last-config.ts helpers, Game Config pre-fill via App startTable; 1604 unit + 431 e2e pass; gate PASS
 
 Follow-ups: none above the value bar (see doc-208 'Not tracked').
+
+Locked test tests/ui/game-config-prefill.acceptance.test.tsx and e2e/last-config.spec.ts amended by TASK-2.11 Q-2 (Game Config Speed is now a Rapid/Realistic radio group; expected values updated, no checks dropped); unlocked under TASK-2.10 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
