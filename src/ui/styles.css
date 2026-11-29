@@ -777,36 +777,66 @@ h1[tabindex='-1']:focus {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   min-width: 132px;
+  /* TASK-3.16: width and line heights are capped so seat boxes don't depend on font metrics; slotPosition in
+     src/table/table-view.ts keeps seats this size clear of each other at 10 players. */
+  max-width: 190px;
   min-height: 58px;
-  padding: 8px 12px;
+  padding: 6px 10px;
   background: #1a1d22;
   border: 1px solid #343a43;
   border-radius: 10px;
   color: #f2f3f5;
   font-size: 12px;
+  line-height: 15px;
   white-space: nowrap;
 }
 
+.seat > [data-part='name'],
+.seat > [data-part='position'],
+.seat > .seat-line,
+.seat > [data-part='street'],
+.seat > [data-part='action'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .seat:has(svg[data-card='back']) {
-  padding-right: 50px;
+  padding-right: 46px;
 }
 
 .seat > svg[data-card='back'] {
   position: absolute;
   top: 50%;
-  right: 10px;
+  right: 8px;
   transform: translateY(-50%);
 }
 
 .seat [data-part='name'] {
   font-size: 14px;
   font-weight: 600;
+  line-height: 17px;
 }
 
 .seat-line {
   color: #c9ced6;
+}
+
+/* The style gives way before the stack does. */
+.seat:not(.seat-user) .seat-line {
+  display: flex;
+  white-space: pre;
+}
+
+.seat-line [data-part='style'] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seat-line [data-part='stack'] {
+  flex-shrink: 0;
 }
 
 .seat [data-part='action'] {
@@ -819,6 +849,7 @@ h1[tabindex='-1']:focus {
   bottom: 0;
   transform: translateX(-50%);
   display: block;
+  max-width: 312px;
   padding: 8px 14px;
   border-radius: 12px;
 }
@@ -827,16 +858,20 @@ h1[tabindex='-1']:focus {
   display: block;
 }
 
-.seat-user > [data-part='name'],
-.seat-user > [aria-hidden='true'],
+/* Name and position on their own lines keep the seat narrow enough for its 10-player neighbours. */
+.seat-user > [aria-hidden='true'] {
+  display: none;
+}
+
 .seat-user > [data-part='position'] {
-  display: inline;
   font-size: 14px;
   font-weight: 600;
+  line-height: 17px;
 }
 
 .seat-user .seat-line {
   font-size: 13px;
+  line-height: 16px;
 }
 
 .seat-user:has(.table-cards) {

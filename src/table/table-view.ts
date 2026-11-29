@@ -146,10 +146,25 @@ export function seatSlot(
 
 const round1 = (value: number): number => Math.round(value * 10) / 10;
 
+/** Slot angles (degrees clockwise from the bottom) for 8-10 seats: a wider gap beside the user's seat and tighter
+ *  spacing near the top, so seats at their styles.css size caps stay clear of each other in the 832 x 504 ring. */
+const CROWDED_SLOT_ANGLES: Readonly<Record<number, readonly number[]>> = {
+  8: [74, 106, 138, 180, 222, 254, 286],
+  9: [52, 80, 106, 136, 224, 254, 280, 308],
+  10: [52, 80, 106, 136, 180, 224, 254, 280, 308],
+};
+/** Lowest `top` (%) for a crowded table's top seat, keeping it clear of the header bar. */
+const CROWDED_MIN_TOP = 10;
+
 /** Centre of slot `slot` of `count` on an ellipse; slot 0 is the bottom, then clockwise on screen. */
 export function slotPosition(slot: number, count: number): { left: number; top: number } {
-  const angle = ((90 + (slot * 360) / count) * Math.PI) / 180;
-  return { left: round1(50 + 40 * Math.cos(angle)), top: round1(50 + 42 * Math.sin(angle)) };
+  const crowded = slot > 0 ? CROWDED_SLOT_ANGLES[count]?.[slot - 1] : undefined;
+  const angle = (((crowded ?? (slot * 360) / count) + 90) * Math.PI) / 180;
+  const top = 50 + 42 * Math.sin(angle);
+  return {
+    left: round1(50 + 40 * Math.cos(angle)),
+    top: round1(crowded === undefined ? top : Math.max(CROWDED_MIN_TOP, top)),
+  };
 }
 
 /** Collected pots plus this street's bets (A-4). */

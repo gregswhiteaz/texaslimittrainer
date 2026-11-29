@@ -14,5 +14,8 @@
 - `e2e/next-hand.spec.ts` — locked edit (D-7): helpers imported; `draws` is `replayDraws`.
 - `e2e/review.spec.ts` — locked edit (D-7): helpers imported; "TASK-3.16 moves them" comment removed.
 - `e2e/home.spec.ts` — locked edit (D-7): `countReplayDraws` / `replayDraws` imported; `__replayDraws` global declaration removed.
+- `src/table/table-view.ts` — FIX 1: `slotPosition` uses tuned slot angles for 8-10 seats (wider gap beside the user seat, top seat at least 10% down) so capped seats can't overlap; 2-7 seats unchanged.
+- `src/ui/styles.css` — FIX 1: bot seats capped at 190 px wide with fixed line heights (style text ellipsised before the stack); the user seat capped at 312 px with name and position on separate lines.
+- `tests/table/seat-slots.test.ts` — FIX 1: unit test that seats at their CSS size caps stay at least 8 px apart at 2-10 seats, the 10-seat top seat clears the header, and crowded tables are mirrored.
 
 No new dependencies.

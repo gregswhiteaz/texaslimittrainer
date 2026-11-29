@@ -27,3 +27,8 @@ The edits change no assertion, expected value or test name:
 - `e2e/review.spec.ts` (TASK-9.1)
 - `e2e/home.spec.ts` (TASK-2.1, `countReplayDraws` only)
 **Answer: auto-accepted (recommended).** The orchestrator unlocks each file under every owner and notes it on the owner tasks.
+
+## Recorded deviation (CI fix, orchestrator, 2026-11-29)
+Linux CI showed seats 4 and 5 overlapping at 10 players. The builder capped the seat box sizes so they no longer depend on the font, and re-placed seats for 8–10 players; layouts for 2–7 players are unchanged. Visible effects to review:
+- the user seat shows the name and position on two lines ("You" / "Cutoff")
+- with very wide fonts, a long bot style text can be cut with an ellipsis; the stack always shows in full

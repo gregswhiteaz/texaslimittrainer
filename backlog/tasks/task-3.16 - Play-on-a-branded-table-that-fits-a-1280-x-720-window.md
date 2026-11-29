@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T11:41:00Z'
+updated_date: '2026-11-29T12:09:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -100,4 +100,6 @@ Q-5: unlocked 6 locked e2e specs (7 locks incl. TASK-10.2 co-owner) for helper m
 Build: branded 1280x720 table (fixed 832 px column, result on felt, theme colours, neutral action buttons), e2e helpers consolidated; recorded deviations: new side-pot-held/split-side-pot-held scenes, records harness loads app styles.css (fixes WebKit hover flake in locked review-badge test), 8 px table-screen side padding + 8 px top margin on Deal next hand/badge; full e2e 499 pass; gate PASS (builder scratch screenshots moved out of repo)
 
 CI on Linux (run 46258166698): branded-table 10-seat test 'seats 4 and 5 overlap' in chromium+webkit (passes on macOS); fix brief written for builder (product layout fix, no test loosening).
+
+CI fix: seat boxes capped (bot 190 px, user 312 px, fixed line heights), 8-10 seat angles re-placed; new seat-slots unit test proves >=8 px gaps at caps for 2-10 seats; user seat now 'You'/position on two lines (recorded deviation, qa.md).
 <!-- SECTION:NOTES:END -->
