@@ -4,7 +4,7 @@ title: Choose Rapid or Realistic speed for the session
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T15:55:00Z'
+updated_date: '2026-11-29T04:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -47,6 +47,7 @@ Plan key: E02-S11 · Dream: limit-holdem-trainer
 - [ ] #4 Given Realistic chosen on Game Config, When the started session plays its first 10 bot actions, Then each bot waits between 0.8 s and 3.0 s before acting, showing the chosen speed reached the table [REQ-011.2]
 - [ ] #5 Given Rapid chosen on Game Config, When the started session plays its first 10 bot actions, Then each is displayed within 300 ms of the previous action, showing the chosen speed reached the table [REQ-011.1]
 - [ ] #6 Given a stored default speed (TASK-12.1 settings store), When a new session starts, Then its initial speed comes from readSettings().defaultSpeed
+- [ ] #7 Given Realistic speed and the user leaves the table mid-hand, When bots still have actions to finish, Then each acts with no 0.8-3.0 s delay so the hand ends before Home opens (useTableSession leaving ? 0, TASK-3.18 D-4) [REQ-011.2]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -69,4 +70,6 @@ Plan key: E02-S11 · Dream: limit-holdem-trainer
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-12.1 follow-up (doc-141).
+
+AC#7 added from TASK-3.18 follow-up
 <!-- SECTION:NOTES:END -->

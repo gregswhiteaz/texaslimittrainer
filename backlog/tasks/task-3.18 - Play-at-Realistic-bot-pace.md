@@ -1,11 +1,11 @@
 ---
 id: TASK-3.18
 title: Play at Realistic bot pace
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T04:04:00Z'
+updated_date: '2026-11-29T04:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-210
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -81,4 +82,12 @@ Full spec: doit/TASK-3.18/spec.md
 Build BLOCKED on SPEC-08 'All-in' seat label (no such UI exists); resolved as recorded deviation A-8/Q-4: all-in proven by 'Big blind $4' + stack '$0'. Other recorded deviations in qa.md Q-4.
 
 Build: Realistic pace (800-2900 ms crypto draw, scheduleBotAction, 0 ms while leaving); 1615 unit pass, realistic+rapid e2e pass, slow 200-action run passed 7.5 min; playtest 0 violations; gate PASS
+
+Follow-ups: TASK-2.11 AC#7 (0 ms bot delay while leaving, untested here). Rest not tracked (doc-210).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the Realistic bot pace. Each bot action waits a CSPRNG-drawn 800-2900 ms (separate from replay/bot RNG), via new headless scheduleBotAction. The user's bar enables at once and Rapid is unchanged. Realistic is not yet selectable on Game Config (TASK-2.11). Verified: npm test 1615 pass, lint/typecheck clean, every-push e2e green in Chromium and WebKit, opt-in real-time run of 207 gaps (819-2883 ms), CI 46221999432 and Visual 46221999397 green, judge PASS in 1 round. Assumptions to review: delay range/shape (Q-1), separate CSPRNG word (Q-2), 0 ms bot delay while leaving (Q-3, untested), SPEC-08 all-in proven by Big blind $4 and a $0 stack because no All-in label exists (A-8). Follow-up: D-4 test added to TASK-2.11 as AC#7.
+<!-- SECTION:FINAL_SUMMARY:END -->
