@@ -5,8 +5,18 @@ import {
   openTableHarness,
   stubReplayWords,
 } from './support/table-harness-bundle';
-import { runUntil, runUntilMyTurn } from './support/paused-clock';
-import { expectToAct } from './support/table-locators';
+import { installPausedClock, runFor1000, runUntilMyTurn } from './support/paused-clock';
+import {
+  actionCount,
+  checkOrCall,
+  clickAction,
+  expectToAct,
+  handOver,
+  nextTurn,
+  nextTurnPaused,
+  tableSection,
+  yourActions,
+} from './support/table-locators';
 
 const ORIGIN = 'http://localhost:4173';
 /** Pinned replay code words for every test (A-11): 9e3779b9 00000001 00000002 00000003. */
@@ -65,20 +75,6 @@ function recordTable(): void {
   }).observe(document, { subtree: true, childList: true, attributes: true });
 }
 
-/** Fake timers that only advance through clock.runFor (no timer runs until then). */
-async function installPausedClock(page: Page): Promise<void> {
-  await page.clock.install({ time: 0 });
-  await page.clock.pauseAt(1000);
-}
-
-/**
- * clock.runFor(1000) in 50 ms slices: React commits in a real (unfaked) task, so each bot timer is
- * scheduled only after the previous slice returns.
- */
-async function runFor1000(page: Page): Promise<void> {
-  for (let ms = 0; ms < 1000; ms += 50) await page.clock.runFor(50);
-}
-
 async function openApp(page: Page): Promise<void> {
   await page.addInitScript(stubReplayWords, WORDS);
   await page.addInitScript(recordTable);
@@ -87,9 +83,6 @@ async function openApp(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Start game' }).click();
 }
 
-const tableSection = (page: Page) => page.getByRole('region', { name: 'Table' });
-const yourActions = (page: Page) => page.getByRole('group', { name: 'Your actions' });
-const handOver = (page: Page) => page.getByRole('status').filter({ hasText: 'Hand over' });
 const stackOf = (page: Page, seat: number) =>
   page.locator(`li[data-seat="${seat}"] [data-part="stack"]`);
 
@@ -103,46 +96,10 @@ async function seatRows(page: Page) {
   );
 }
 
-async function actionCount(page: Page): Promise<number> {
-  return Number(await tableSection(page).getAttribute('data-action-count'));
-}
-
 async function userCards(page: Page): Promise<string[]> {
   return page
     .locator('li[data-user] svg[data-card]')
     .evaluateAll((cards) => cards.map((c) => c.getAttribute('data-card') ?? ''));
-}
-
-/** Waits for the user's turn (enabled buttons) or the end of the hand. */
-async function nextTurn(page: Page): Promise<'user' | 'done'> {
-  await page
-    .locator('[aria-label="Your actions"] button:not(:disabled), [role="status"]')
-    .first()
-    .waitFor();
-  return (await handOver(page).count()) > 0 ? 'done' : 'user';
-}
-
-/** Under the paused clock: runs 50 ms slices until the user's turn (enabled buttons) or the end of the hand. */
-async function nextTurnPaused(page: Page): Promise<'user' | 'done'> {
-  const enabled = page.locator('[aria-label="Your actions"] button:not(:disabled)');
-  return runUntil(page, async () => {
-    if ((await enabled.count()) > 0) return 'user';
-    if ((await handOver(page).count()) > 0) return 'done';
-    return null;
-  });
-}
-
-/** Clicks `name` and waits until the click has been applied. */
-async function clickAction(page: Page, name: string): Promise<void> {
-  const before = await actionCount(page);
-  await yourActions(page).getByRole('button', { name, exact: true }).click();
-  await expect.poll(() => actionCount(page)).toBeGreaterThan(before);
-}
-
-async function checkOrCall(page: Page): Promise<void> {
-  const check = yourActions(page).getByRole('button', { name: 'Check', exact: true });
-  const call = yourActions(page).getByRole('button', { name: /^Call \$\d+$/ });
-  await clickAction(page, (await check.count()) > 0 ? 'Check' : ((await call.textContent()) ?? ''));
 }
 
 /** The bar stays on screen with every button disabled (TASK-3.2 D-3/D-4). */

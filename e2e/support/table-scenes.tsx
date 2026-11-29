@@ -49,6 +49,8 @@ const SCENES: Partial<Record<string, TableState>> = {
   'side-pot-river': SIDE_POT_RIVER,
   'side-pot-showdown': SIDE_POT_SHOWDOWN,
   'split-side-pot': SPLIT_SIDE_POT_SHOWDOWN,
+  'side-pot-held': SIDE_POT_SHOWDOWN,
+  'split-side-pot-held': SPLIT_SIDE_POT_SHOWDOWN,
   'ten-seat-hint': TEN_SEAT_FLOP,
   'ten-seat-review': TEN_SEAT_SHOWDOWN,
   'review-header': REVIEW_LOST_48,
@@ -112,7 +114,13 @@ const hint = HINTS[root?.dataset.scene ?? ''] ?? null;
 if (!root || table === undefined)
   throw new Error('Table scenes need #root with a known data-scene');
 const REVIEW_SCENES = ['ten-seat-review', 'review-header', 'review-shown', 'review-fold-out'];
-const review = REVIEW_SCENES.includes(root.dataset.scene ?? '') ? openReview(table) : null;
+/** A closed held review (as after Close review), so Deal next hand shows (TASK-3.16 SPEC-06). */
+const HELD_SCENES = ['side-pot-held', 'split-side-pot-held'];
+const review = REVIEW_SCENES.includes(root.dataset.scene ?? '')
+  ? openReview(table)
+  : HELD_SCENES.includes(root.dataset.scene ?? '')
+    ? { entries: [], open: false }
+    : null;
 
 const style = document.createElement('style');
 style.textContent = css;

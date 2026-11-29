@@ -621,15 +621,20 @@ h1[tabindex='-1']:focus {
 
 .table-screen {
   box-sizing: border-box;
-  max-width: 1040px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 8px 16px 16px;
+  padding: 8px 8px 16px;
 }
 
-.table-screen h1 {
-  margin: 0 0 8px;
-  font-size: 20px;
-  font-weight: 700;
+/* TASK-3.16 D-3: the heading stays in the markup (and takes focus) but the header bar is the top line. */
+.table-screen > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .table-header {
@@ -694,7 +699,7 @@ h1[tabindex='-1']:focus {
 .table-leave {
   min-height: 44px;
   padding: 0 14px;
-  background: none;
+  background: #1f3a6e;
   color: #f2f3f5;
   border: 1px solid #4a515c;
   border-radius: 8px;
@@ -711,18 +716,19 @@ h1[tabindex='-1']:focus {
 
 .table-ring {
   position: relative;
-  margin-bottom: 12px;
-  padding: 68px 96px 72px;
+  margin-bottom: 8px;
+  padding: 56px 96px 76px;
 }
 
 .table-felt {
   box-sizing: border-box;
-  height: 340px;
+  height: 372px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 8px;
+  padding: 0 24px 28px;
   background: #2f6b4f;
   border: 14px solid #24543e;
   border-radius: 200px;
@@ -800,7 +806,7 @@ h1[tabindex='-1']:focus {
 }
 
 .seat-line {
-  color: #a7aeb8;
+  color: #c9ced6;
 }
 
 .seat [data-part='action'] {
@@ -1001,15 +1007,16 @@ h1[tabindex='-1']:focus {
   padding-left: 18px;
 }
 
+/* TASK-3.16 D-4: the result sits on the felt under the board and pot, clear of the side seats. */
 .hand-result {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 12px;
+  max-width: 412px;
   padding: 6px 16px;
-  background: #1a1d22;
+  background: rgba(14, 15, 18, 0.55);
   color: #f2f3f5;
-  border: 1px solid #343a43;
   border-radius: 10px;
 }
 
@@ -1041,8 +1048,8 @@ h1[tabindex='-1']:focus {
 .hand-result li {
   display: flex;
   align-items: center;
-  min-height: 42px;
-  font-size: 16px;
+  min-height: 32px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -1061,15 +1068,12 @@ h1[tabindex='-1']:focus {
 }
 
 .hand-result svg[data-card] {
-  width: 30px;
-  height: 42px;
+  width: 22px;
+  height: 31px;
 }
 
-/* Hand Review (TASK-9.1, A-4): the table column and the review panel side by side. */
-.table-screen:has(.review-panel) {
-  max-width: 1280px;
-}
-
+/* Hand Review (TASK-9.1, A-4; TASK-3.16 D-2): the table column keeps one width at the left, and the review
+   panel takes the right column when it opens. */
 .table-layout {
   display: flex;
   gap: 16px;
@@ -1077,14 +1081,14 @@ h1[tabindex='-1']:focus {
 }
 
 .table-main {
-  flex: 1 1 0;
+  flex: 0 1 832px;
   min-width: 0;
 }
 
 .deal-next {
   display: block;
   min-height: 52px;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
   padding: 0 28px;
   background: #d7262e;
   color: #ffffff;
@@ -1100,7 +1104,7 @@ h1[tabindex='-1']:focus {
 .review-badge {
   display: block;
   min-height: 44px;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
   padding: 0 20px;
   color: #ffffff;
   border: 0;
@@ -1131,6 +1135,9 @@ h1[tabindex='-1']:focus {
 .review-panel {
   flex: 0 0 400px;
   box-sizing: border-box;
+  /* TASK-3.16 D-5: the panel scrolls inside itself, ending at least 24 px above the window's bottom. */
+  max-height: calc(100vh - 106px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;

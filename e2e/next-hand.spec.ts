@@ -1,8 +1,23 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoSeriousAxeViolations } from './support/axe';
-import { runUntil } from './support/paused-clock';
-import { stubReplayWords } from './support/table-harness-bundle';
-import { expectToAct } from './support/table-locators';
+import {
+  axeWithPausedClock,
+  installPausedClock,
+  runUntil,
+  slices,
+  slicesUntil,
+} from './support/paused-clock';
+import { countReplayDraws, replayDraws, stubReplayWords } from './support/table-harness-bundle';
+import {
+  actionCount,
+  checkOrCall,
+  clickAction,
+  enabledActions,
+  expectToAct,
+  handOver,
+  header,
+  tableSection,
+  winnerLines,
+} from './support/table-locators';
 
 const ORIGIN = 'http://localhost:4173';
 /** Pinned replay code words: 9e3779b9 00000001 00000002 00000003 (the same deck every hand). */
@@ -17,19 +32,8 @@ interface ResultRecord {
 
 declare global {
   interface Window {
-    __nextHandDraws: number;
     __result: ResultRecord;
   }
-}
-
-/** Init script (after stubReplayWords): counts replay-code draws, i.e. 4-word Uint32Array requests. */
-function countReplayDraws(): void {
-  const stubbed = crypto.getRandomValues.bind(crypto);
-  window.__nextHandDraws = 0;
-  crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
-    if (array instanceof Uint32Array && array.length === 4) window.__nextHandDraws += 1;
-    return stubbed(array);
-  }) as typeof crypto.getRandomValues;
 }
 
 /** Init script: records when a result appears and when the header text changes. */
@@ -58,103 +62,8 @@ async function openApp(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Start game' }).click();
 }
 
-/** Fake timers that only advance through clock.runFor. */
-async function installPausedClock(page: Page): Promise<void> {
-  await page.clock.install({ time: 0 });
-  await page.clock.pauseAt(1000);
-}
-
-interface TimerWindow {
-  __pausedTimers?: [typeof setTimeout, typeof clearTimeout];
-}
-
-/** Runs in the page: real timers from a Web Worker (untouched by the fake clock) for axe. */
-function useWorkerTimers(): void {
-  const source =
-    'const t = new Map(); onmessage = ({ data: [id, ms] }) => { if (ms === null) { clearTimeout(t.get(id)); t.delete(id); } else t.set(id, setTimeout(() => { t.delete(id); postMessage(id); }, ms)); };';
-  const worker = new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })));
-  const callbacks = new Map<number, () => void>();
-  let next = 1;
-  worker.onmessage = ({ data }: MessageEvent<number>) => {
-    const callback = callbacks.get(data);
-    callbacks.delete(data);
-    callback?.();
-  };
-  (window as TimerWindow).__pausedTimers = [window.setTimeout, window.clearTimeout];
-  window.setTimeout = ((callback: (...args: unknown[]) => void, ms = 0, ...args: unknown[]) => {
-    const id = next++;
-    callbacks.set(id, () => callback(...args));
-    worker.postMessage([id, Number(ms) || 0]);
-    return id;
-  }) as typeof setTimeout;
-  window.clearTimeout = ((id: number) => {
-    callbacks.delete(id);
-    worker.postMessage([id, null]);
-  }) as typeof clearTimeout;
-}
-
-function restorePausedTimers(): void {
-  const timers = (window as TimerWindow).__pausedTimers;
-  if (timers) [window.setTimeout, window.clearTimeout] = timers;
-}
-
-/** axe needs running timers; under the paused clock it gets worker timers for the duration of the scan. */
-async function axeWithPausedClock(page: Page): Promise<void> {
-  await page.evaluate(useWorkerTimers);
-  try {
-    await expectNoSeriousAxeViolations(page);
-  } finally {
-    await page.evaluate(restorePausedTimers);
-  }
-}
-
-const tableSection = (page: Page) => page.getByRole('region', { name: 'Table' });
-const yourActions = (page: Page) => page.getByRole('group', { name: 'Your actions' });
-const enabledActions = (page: Page) =>
-  page.locator('[aria-label="Your actions"] button:not(:disabled)');
-const handOver = (page: Page) => page.getByRole('status').filter({ hasText: 'Hand over' });
-const winnerLines = (page: Page) => handOver(page).locator('li[data-seat]');
-const header = (page: Page) => page.locator('.table-header-line');
-const draws = (page: Page) => page.evaluate(() => window.__nextHandDraws);
+const draws = replayDraws;
 const record = (page: Page) => page.evaluate(() => window.__result);
-
-async function actionCount(page: Page): Promise<number> {
-  return Number(await tableSection(page).getAttribute('data-action-count'));
-}
-
-async function clickAction(page: Page, name: string | RegExp): Promise<void> {
-  const before = await actionCount(page);
-  await yourActions(page)
-    .getByRole('button', { name, exact: typeof name === 'string' })
-    .click();
-  await expect.poll(() => actionCount(page)).toBeGreaterThan(before);
-}
-
-async function checkOrCall(page: Page): Promise<void> {
-  const texts = await yourActions(page).getByRole('button').allTextContents();
-  await clickAction(page, texts.includes('Check') ? 'Check' : /^Call \$\d+$/);
-}
-
-/**
- * Runs 50 ms slices until `done` holds; returns whether it did. With `max`, at most `max` slices; without,
- * runUntil's fake and real-time bounds (throws past them).
- */
-async function slicesUntil(
-  page: Page,
-  done: () => Promise<boolean>,
-  max?: number,
-): Promise<boolean> {
-  if (max === undefined) return runUntil(page, done);
-  for (let slice = 0; slice < max; slice++) {
-    if (await done()) return true;
-    await page.clock.runFor(50);
-  }
-  return done();
-}
-
-async function slices(page: Page, count: number): Promise<void> {
-  for (let slice = 0; slice < count; slice++) await page.clock.runFor(50);
-}
 
 /** Folds at the user's first turn, then runs slices until the result appears. */
 async function foldToResult(page: Page): Promise<void> {

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import react from '@vitejs/plugin-react';
@@ -11,6 +12,7 @@ const RECORDS_ENTRY = fileURLToPath(new URL('./records-harness.tsx', import.meta
 const REALISTIC_ENTRY = fileURLToPath(new URL('./realistic-harness.tsx', import.meta.url));
 const HARNESS_HTML =
   '<!doctype html><html lang="en"><head><title>Table harness</title></head><body><div id="root"></div></body></html>';
+const APP_CSS = readFileSync(new URL('../../src/ui/styles.css', import.meta.url), 'utf8');
 /** Harness pages are served at the app's origin, so workers can start (D-4). */
 const HARNESS_ORIGIN = 'http://localhost:4173';
 
@@ -43,6 +45,7 @@ export interface AdviceRecord {
 declare global {
   interface Window {
     __tlhAdvice: AdviceRecord;
+    __replayDraws: number;
   }
 }
 
@@ -65,6 +68,19 @@ export function stubReplayWords(words: readonly number[]): void {
     return original(array);
   }) as typeof crypto.getRandomValues;
 }
+
+/** Init script (after stubReplayWords): counts replay-code draws, i.e. 4-word Uint32Array requests. */
+export function countReplayDraws(): void {
+  const stubbed = crypto.getRandomValues.bind(crypto);
+  window.__replayDraws = 0;
+  crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
+    if (array instanceof Uint32Array && array.length === 4) window.__replayDraws += 1;
+    return stubbed(array);
+  }) as typeof crypto.getRandomValues;
+}
+
+/** Replay-code draws counted by countReplayDraws. */
+export const replayDraws = (page: Page) => page.evaluate(() => window.__replayDraws);
 
 /**
  * Makes every 2-word Uint32Array request (the session seating, TASK-2.13 D-6) receive `words` (length 2);
@@ -203,6 +219,8 @@ export async function openRecordsHarness(
     'records',
     `<!doctype html><html lang="en"><head><title>Records harness</title></head><body><div id="root" data-store="${store}" data-delay-ms="${delayMs}" data-churn="${churn ? '1' : '0'}" data-auto-open="${autoOpen ? '1' : '0'}"></div></body></html>`,
   );
+  // The app's styles (TASK-3.16): unstyled, an open stats panel pushes the page down under the pointer.
+  await page.addStyleTag({ content: APP_CSS });
   await page.addScriptTag({ content: bundle });
   await page.getByRole('region', { name: 'Table' }).waitFor();
 }
@@ -283,6 +301,8 @@ export type TableScene =
   | 'side-pot-river'
   | 'side-pot-showdown'
   | 'split-side-pot'
+  | 'side-pot-held'
+  | 'split-side-pot-held'
   | 'ten-seat-hint'
   | 'ten-seat-review'
   | 'review-header'

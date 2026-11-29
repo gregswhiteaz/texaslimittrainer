@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { expectNoSeriousAxeViolations } from './support/axe';
 import { buildCardGallery, openCardGallery } from './support/card-gallery-bundle';
 import { runUntilMyTurn } from './support/paused-clock';
-import { stubReplayWords } from './support/table-harness-bundle';
+import { countReplayDraws, replayDraws, stubReplayWords } from './support/table-harness-bundle';
 import { expectToAct } from './support/table-locators';
 
 const ORIGIN = 'http://localhost:4173';
@@ -19,23 +19,7 @@ const BRAND_LOGO = readFileSync(
   fileURLToPath(new URL('../dreams/limit-holdem-trainer/brand/tlh-logo.jpg', import.meta.url)),
 );
 
-declare global {
-  interface Window {
-    __replayDraws: number;
-  }
-}
-
 const sha256 = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
-
-/** Init script (after stubReplayWords): counts replay-code draws, i.e. 4-word Uint32Array requests. */
-function countReplayDraws(): void {
-  const stubbed = crypto.getRandomValues.bind(crypto);
-  window.__replayDraws = 0;
-  crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
-    if (array instanceof Uint32Array && array.length === 4) window.__replayDraws += 1;
-    return stubbed(array);
-  }) as typeof crypto.getRandomValues;
-}
 
 async function openHome(page: Page): Promise<void> {
   await page.addInitScript(stubReplayWords, WORDS);
@@ -48,7 +32,6 @@ const heading = (page: Page, name: string) => page.getByRole('heading', { level:
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const newGame = (page: Page) => page.getByRole('button', { name: /^New game/ });
 const tableSection = (page: Page) => page.getByRole('region', { name: 'Table' });
-const replayDraws = (page: Page) => page.evaluate(() => window.__replayDraws);
 const stackOf = (page: Page, seat: number) =>
   page.locator(`li[data-seat="${seat}"] [data-part="stack"]`);
 

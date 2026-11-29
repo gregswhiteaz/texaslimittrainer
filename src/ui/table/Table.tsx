@@ -397,6 +397,7 @@ export function TableView({
                     ))}
                   </ul>
                 )}
+                {result !== null && <HandResult result={result} />}
               </div>
               <ul aria-label="Seats" className="table-seats">
                 {model.seats.map((seat) =>
@@ -433,7 +434,6 @@ export function TableView({
                 </button>
               </div>
             )}
-            {result !== null && <HandResult result={result} />}
           </section>
           {!leaving && review !== null && result !== null && (
             <button type="button" className="deal-next" ref={dealNextRef} onClick={onDealNext}>
