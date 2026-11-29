@@ -1,10 +1,11 @@
 ---
 id: TASK-3.15
 title: Change speed during a session from the table
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T10:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -59,3 +60,20 @@ Plan key: E03-S14 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure withSpeed(table, speed) in session.ts; useTableSession returns setSpeed (pending bot wait restarts at the new speed)
+2. Table header 'Speed' radio group (Rapid/Realistic) before Home and Leave table, disabled while leaving; SPEED_LABELS shared in src/ui/speed-labels.ts
+3. Speed saved with the session at the next hand write (config.speed = current speed)
+4. Unit + render + paused-clock Playwright (switch mid-hand both ways, stored speed); 2 TASK-3.1 locked-test edits (Q-2)
+
+Full spec: doit/TASK-3.15/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Q-2: unlocked 2 TASK-3.1 locked tests; noted on owner.
+<!-- SECTION:NOTES:END -->

@@ -428,6 +428,18 @@
       "event": "unlock",
       "file": "tests/table/session.acceptance.test.ts",
       "reason": "TASK-7.18 Q-3 (auto-accepted): global testTimeout removed; add one vi.setConfig({ testTimeout: 30_000 }) line only, no assertion touched"
+    },
+    {
+      "t": "2026-11-29T03:05:35",
+      "event": "unlock",
+      "file": "tests/ui/table.acceptance.test.tsx",
+      "reason": "TASK-3.15 D-3/D-4: set aside the Speed radiogroup like Leave table; 1-button count kept"
+    },
+    {
+      "t": "2026-11-29T03:05:35",
+      "event": "unlock",
+      "file": "e2e/table.spec.ts",
+      "reason": "TASK-3.15 D-3/D-4: expectNoBuyInControl allows exactly the 2 Speed radios; select/textarea/a stay 0, BUTTON_NAME unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.1",
@@ -446,6 +458,8 @@
     "tests/table/session.acceptance.test.ts",
     "e2e/table.spec.ts",
     "tests/table/session.acceptance.test.ts",
-    "tests/table/session.acceptance.test.ts"
+    "tests/table/session.acceptance.test.ts",
+    "tests/ui/table.acceptance.test.tsx",
+    "e2e/table.spec.ts"
   ]
 }
