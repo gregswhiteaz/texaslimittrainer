@@ -3,96 +3,96 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#2",
     "verification": "acceptance `tests/playtest/tag-strength.acceptance.test.ts::TAG's lower 95% bound is above 0 against five Calling stations` (opt-in slow, TLH_SLOW_TESTS=1)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2, DoD#2",
     "verification": "acceptance `tests/playtest/tag-strength.acceptance.test.ts::TAG's lower 95% bound is above 0 against five Rocks` (opt-in slow)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1, AC#2, AC#3",
     "verification": "acceptance `tests/playtest/lineup-list.acceptance.test.ts::a per-seat list seats each listed style with preset names`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3, DoD#2",
     "verification": "acceptance `tests/playtest/lineup-list.acceptance.test.ts::an unknown token or a wrong seat count prints the tokens and seat count and exits non-zero`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#3",
     "verification": "unit `tests/playtest/cli.test.ts::per-seat lists leave preset parsing and errors unchanged`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#3",
     "verification": "unit `tests/playtest/cli.test.ts::per-seat lists in replay mode and the Replay line`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#3",
     "verification": "unit `tests/bots/lineup.test.ts::seatStyleList builds user and bot seats` and `tests/playtest/runner.test.ts::seatStyles seats and replaces like a preset`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#4, DoD#2",
     "verification": "acceptance `tests/playtest/million-strength.acceptance.test.ts::the combined report pools each style's BB/100 and CI across shards`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#4",
     "verification": "acceptance `tests/playtest/million-strength.acceptance.test.ts::pooling matches an exact tally of the shards' hands`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#4, AC#1, AC#2",
     "verification": "acceptance `tests/playtest/million-strength.acceptance.test.ts::a TAG lower bound at or below 0 or a missing TAG row fails the run`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#4",
     "verification": "unit `tests/playtest/shards.test.ts::--strength parsing and the strength shard plan`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "AC#4",
     "verification": "unit `tests/playtest/winrate.test.ts::mergeTally equals one tally of both inputs` and `tests/playtest/shards.test.ts::parseBotRows rebuilds tallies from Bot rows`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#1",
     "verification": "acceptance `tests/ci/tag-strength-workflow.acceptance.test.ts::the TAG-strength workflow runs the three strength tables on manual dispatch only`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#2, DoD#3",
     "verification": "unit `tests/playtest/tag-strength.acceptance.test.ts::the strength runs are opt-in and listed in test:slow`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#11",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run playtest -- --hands 10000 --size 6 --seed 42 --lineup tag,maniac,maniac,maniac,maniac,maniac`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-17",
     "verifies": "DoD#8, DoD#9, DoD#10, DoD#12, DoD#13",
     "verification": "manual `grep -rn \"fetch(\\|XMLHttpRequest\\|WebSocket\" src/playtest src/bots` finds nothing; the docs stage publishes the story doc",
-    "status": "pending"
+    "status": "pass"
   }
 ]
