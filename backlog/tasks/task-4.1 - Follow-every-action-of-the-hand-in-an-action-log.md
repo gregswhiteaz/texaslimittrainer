@@ -1,10 +1,11 @@
 ---
 id: TASK-4.1
 title: Follow every action of the hand in an action log
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T16:43:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -63,3 +64,14 @@ Plan key: E04-S01 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure src/table/action-log.ts: public hand history -> log lines (posts/folds/checks/calls/bets/raises to, ' all-in' suffix, street entries with cards and pot), money via amountText; never receives hole cards
+2. ActionLog panel (section 'Action log' + ol, scrolls to newest, focusable only when overflowing) in the right column; replaced by the Hand Review panel while it is open
+3. Log clears on new hand
+4. Unit tests (hand 133 wording, all action kinds, streets, no-leak regression), 1,000-hand seeded equality acceptance test (~2 s, normal suite), e2e in Chromium/WebKit with axe; copy-list entries added
+
+Full spec: doit/TASK-4.1/spec.md
+<!-- SECTION:PLAN:END -->
