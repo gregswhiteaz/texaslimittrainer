@@ -1,7 +1,7 @@
 ---
 id: TASK-3.28
 title: Read the showdown result on the felt without cramped wrapping
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-29T12:23:00Z'
@@ -14,6 +14,8 @@ dependencies:
   - TASK-3.16
 references:
   - doc-219
+documentation:
+  - doc-222
 parent_task_id: TASK-3
 priority: medium
 type: feature
@@ -49,4 +51,12 @@ Full spec: doit/TASK-3.28/spec.md
 Q-1: unlocked TASK-3.26 e2e/side-pot-result.spec.ts; noted on owner.
 
 Build: CSS-only always-stacked result band, nowrap 2-line rows, font-independent heights; new e2e/result-lines.spec.ts under default/wide/mono fonts; full e2e 519 pass; gate PASS. Removed 38 scratch screenshots accidentally committed in the spec commit.
+
+Follow-ups: TASK-3.29 (10-seat big results overlap seats / overflow felt). doc-222.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The felt result band now always stacks: Hand over on top, then one two-line row per winner or shown hand (win/show line over the hand name, cards beside), each line nowrap. CSS only (src/ui/styles.css), plus new e2e/result-lines.spec.ts. Verified: npm test 1678 passed, full e2e 519 passed (Chromium and WebKit), CI green, judge PASS 5/5 with live 10-player play in default and Verdana fonts. Review: no blocking findings (2 NITs). Assumption to review: Q-1 the band always stacks (single pot too), reversing TASK-3.26 A-1; one TASK-3.26 locked test reworded. Follow-up: TASK-3.29 covers large results overlapping seats at 10 seats (J-1-01, J-1-02). Lesson: spec probes must write scratch output outside the repo (38 screenshots were committed, later deleted).
+<!-- SECTION:FINAL_SUMMARY:END -->

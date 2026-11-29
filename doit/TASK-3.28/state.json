@@ -1,6 +1,6 @@
 {
   "task": "TASK-3.28",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-3.28",
   "base_commit": "73708984064d5f99a26b60d3e76c33861bcbe25c",
   "started": "2026-11-29T07:21:36",
@@ -2622,5 +2622,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-222"
 }
