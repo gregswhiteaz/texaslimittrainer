@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T12:23:00Z'
-updated_date: '2026-11-29T14:28:00Z'
+updated_date: '2026-11-29T14:44:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -47,4 +47,6 @@ Full spec: doit/TASK-3.28/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Q-1: unlocked TASK-3.26 e2e/side-pot-result.spec.ts; noted on owner.
+
+Build: CSS-only always-stacked result band, nowrap 2-line rows, font-independent heights; new e2e/result-lines.spec.ts under default/wide/mono fonts; full e2e 519 pass; gate PASS. Removed 38 scratch screenshots accidentally committed in the spec commit.
 <!-- SECTION:NOTES:END -->

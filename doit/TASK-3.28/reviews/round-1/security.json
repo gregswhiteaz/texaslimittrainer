@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "CSS-only production change (src/ui/styles.css: layout rules for .hand-result; no url(), @import, remote fonts or other external resources) plus e2e tests. No test code added under src/. The new e2e/result-lines.spec.ts injects local font-family CSS via addStyleTag and sets textContent (not innerHTML) on test-page spans with constant strings; no network, file, shell or eval sinks. e2e/side-pot-result.spec.ts changes one test's name and assertion only. No new dependencies, inputs, storage or secrets; the 38 scratch screenshots added in the spec commit are removed and none remain in the repo root. Matches spec section 8. No findings."}
