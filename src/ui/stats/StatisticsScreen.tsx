@@ -14,6 +14,11 @@ import {
   LOAD_FAILED_MESSAGE,
   NO_CASH_MESSAGE,
   NO_HANDS_MESSAGE,
+  SNG_AVERAGE_HEADER,
+  SNG_COUNT_HEADER,
+  SNG_GROUP_HEADER,
+  SNG_NOTE,
+  SNG_TITLE,
   TABLE_SIZE_LABEL,
   TABLE_SIZE_OPTIONS,
   bb100ChartLabel,
@@ -21,7 +26,9 @@ import {
   bb100PointLabel,
   chartLabel,
   chartNote,
+  countText,
   filterOption,
+  groupLabel,
   moreCashHandsMessage,
   moreHandsMessage,
   pointLabel,
@@ -270,6 +277,30 @@ export function StatisticsScreen({
         )}
         {bb100?.kind === 'points' && <Bb100Trend points={bb100.points} grouping={grouping} />}
       </section>
+      {view?.sitAndGo && (
+        <section className="panel stats-chart" aria-labelledby="stats-sng-title">
+          <h2 id="stats-sng-title">{SNG_TITLE}</h2>
+          <table className="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">{SNG_GROUP_HEADER}</th>
+                <th scope="col">{SNG_AVERAGE_HEADER}</th>
+                <th scope="col">{SNG_COUNT_HEADER}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {view.sitAndGo.map((row) => (
+                <tr key={row.firstHand}>
+                  <th scope="row">{groupLabel(row)}</th>
+                  <td>{row.average === null ? '—' : row.average.toFixed(1)}</td>
+                  <td>{countText(row.count)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="stats-note">{SNG_NOTE}</p>
+        </section>
+      )}
     </main>
   );
 }

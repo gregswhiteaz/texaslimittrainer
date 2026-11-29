@@ -184,6 +184,29 @@ trends.` and `0 hands over 0 sessions`.
 - The G-2 target is still computed from every stored hand.
 - The selection is not remembered: every opening of Statistics starts at Line-up All.
 
+## Sit-and-go results (TASK-11.9)
+
+A third card, `Sit-and-go results`, after "Big bets won per 100 hands" (REQ-048.5). It has one row per plotted
+Major-error point under the current grouping and filters (`StatisticsView.sitAndGo`, `SitAndGoRow`).
+
+- Finishes: `trendData()` reads `finishes` (sessionId → `finishingPosition`) from every valid stored session record
+  that has one, with or without `endedAt`. A paused or running sit-and-go has none and is not counted (A-1). An
+  invalid record (e.g. a tampered `finishingPosition: 0`) is skipped by `parseSessionRecord`. `filterTrendData`
+  passes `finishes` through.
+- A sit-and-go counts in the group holding its last hand among the filtered hands in `orderHands` order (A-2). A
+  sit-and-go whose hands are all filtered out, or a finish whose session has no stored hand, is never shown.
+- Every 500 hands: only complete groups have rows, so a sit-and-go ending in the trailing remainder is not shown
+  yet (A-3). Session: the session's own row. Day: the local day of its last hand.
+- Average: `bbPer100(Σ positions, 100, count)`, the exact mean rounded half away from zero to tenths, shown with
+  one decimal, e.g. (2+4+2)/3 → `2.7` (A-4). A group with none shows `—` and `0`.
+- Texts: column headers `Group`, `Average finish` and `Sit-and-gos`; the group label (`groupLabel`) is
+  `Hands 501–1,000`, `Session 2, 12 Nov 2026` or `12 Nov 2026`; the note below the table is
+  `Lower is better. 1.0 means you won every sit-and-go.` No players column, since a group can mix table sizes
+  (A-5).
+- Hide rule: the card (and the `sitAndGo` key) is present iff the Major chart has points and a filtered hand is not
+  cash (A-6). So it is absent with no hands, with 1–499 hands per 500, with only cash hands, and under Game type
+  Cash.
+
 ## Tests
 
 - `tests/stats/trends.test.ts`, `tests/stats/trends.acceptance.test.ts`: ordering, grouping, counts, texts,
@@ -225,3 +248,7 @@ trends.` and `0 hands over 0 sessions`.
   × Game type filters and after a Group by change, and a DOM-edited unknown filter value counts as All.
 - `e2e/statistics-speed.spec.ts` (opt-in): the speed check stops its timer when the 6th point is visible
   (non-empty box, not hidden), checked on DOM mutations and animation frames.
+- `tests/stats/sit-and-go-results.acceptance.test.tsx` (TASK-11.9): per-500, per-session and per-day rows, the Cash
+  filter, edge rules, labels and rounding. `tests/storage/sit-and-go-results-3000.acceptance.test.ts` (normal
+  suite): 3,000 stored hands with 12 ended sit-and-gos recomputed from the raw stored values.
+  `e2e/statistics-sit-and-go.spec.ts`: the card in the browser with axe and same-origin requests.

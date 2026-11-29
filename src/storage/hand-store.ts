@@ -221,8 +221,8 @@ function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<Sessi
   });
 }
 
-/** Every valid stored hand as a TrendHand and every valid session's startedAt, from one read-only transaction;
- *  invalid values are skipped (TASK-11.1 A-3). */
+/** Every valid stored hand as a TrendHand and every valid session's startedAt and finishingPosition (TASK-11.9),
+ *  from one read-only transaction; invalid values are skipped (TASK-11.1 A-3). */
 async function trendData(db: IDBDatabase): Promise<TrendData> {
   const transaction = db.transaction([HANDS_STORE, SESSIONS_STORE], 'readonly');
   const [handValues, sessionValues] = await Promise.all([
@@ -238,15 +238,17 @@ async function trendData(db: IDBDatabase): Promise<TrendData> {
     }
   }
   const sessionStarts = new Map<string, string>();
+  const finishes = new Map<string, number>();
   for (const value of sessionValues) {
     try {
-      const { sessionId, startedAt } = parseSessionRecord(value);
+      const { sessionId, startedAt, finishingPosition } = parseSessionRecord(value);
       sessionStarts.set(sessionId, startedAt);
+      if (finishingPosition !== undefined) finishes.set(sessionId, finishingPosition);
     } catch {
       // Skipped (A-3).
     }
   }
-  return { hands, sessionStarts };
+  return { hands, sessionStarts, finishes };
 }
 
 type AppStore = HandStore &
