@@ -1,0 +1,28 @@
+---
+id: TASK-3.30
+title: Make the slow 200-rapid-hands pace test survive the user busting
+status: To Do
+assignee: []
+created_date: '2026-11-29T23:31:00Z'
+labels:
+  - follow-up
+  - dream-limit-holdem-trainer
+milestone: m-2
+dependencies:
+  - TASK-4.6
+parent_task_id: TASK-3
+priority: medium
+ordinal: 284000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The locked slow test '200 rapid hands with a folding user finish in under 60 minutes' (e2e/rapid-pace.spec.ts, owned by TASK-3.13/TASK-3.27) plays an always-folding user. The user busts around hand 160-200, the 'Out of chips' Rebuy dialog appears and the test stalls. Reproduced twice in the TASK-4.6 judge run (hand 168 and hand 194). Pace itself is well above the bar. Found by the TASK-4.6 judge (J-1-01).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the slow pace suite runs (TLH_SLOW_TESTS=1) When the always-folding user runs out of chips before hand 200 Then the test handles the Rebuy dialog (rebuys) and continues to 200 hands without stalling
+- [ ] #2 Given the test is fixed When it is run three times in a row locally Then it passes every time, with its 60-minute bound and hand count unchanged (no assertion loosened)
+<!-- AC:END -->

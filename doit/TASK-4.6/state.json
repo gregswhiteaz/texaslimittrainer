@@ -1,6 +1,6 @@
 {
   "task": "TASK-4.6",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-4.6",
   "base_commit": "7acda01d5661cedf437db9cbe35be12518ca783f",
   "started": "2026-11-29T13:32:46",
@@ -8,7 +8,7 @@
   "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 3,
-  "questions": 0,
+  "questions": 2,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {
@@ -2725,5 +2725,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-228"
 }

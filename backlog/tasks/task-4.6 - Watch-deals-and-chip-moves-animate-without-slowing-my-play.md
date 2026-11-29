@@ -1,11 +1,11 @@
 ---
 id: TASK-4.6
 title: Watch deals and chip moves animate without slowing my play
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T23:30:00Z'
+updated_date: '2026-11-29T23:31:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-228
 parent_task_id: TASK-4
 priority: medium
 type: feature
@@ -86,4 +87,12 @@ Full spec: doit/TASK-4.6/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: motion.ts plan + useTableMotion Web Animations (decorative, reduce-motion aware, sequenced hand end); recorded deviation: SPEC-01 deal count is 6 (seat 3 folded), not 7; full e2e 583 pass; slow 200-rapid-hands test failed once at hand 196 on a random bust (Rebuy dialog), passed on rerun — chance, not animation; gate PASS
+
+Follow-up: TASK-3.30 (slow 200-hand pace test stalls on Rebuy dialog, J-1-01). Judge r1 PASS 9/9.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added animations for card deals, bet chips flying to the pot, and the pot flying to the winner. Rapid is 200 ms and Realistic 500 ms, and the speed is read per animation. They are decoration only, so the action bar, bot pacing and auto-deal are unchanged. Reduce motion turns them off. Verified: npm test 1716 passed, e2e 583 passed, 0 failed, CI green, judge PASS on 9/9 items. Assumptions to review: Q-1 (timing and feel) and Q-2 (chips to pot, then pot to winner), plus A-1..A-6 in the doc. Follow-up: the locked 200 rapid hands test lacks Rebuy handling (J-1-01, predates this task). Risk: the won pill overlaps the Hand over band for up to about 1 s at Realistic (cosmetic).
+<!-- SECTION:FINAL_SUMMARY:END -->
