@@ -25,12 +25,12 @@
     "SPEC-11": 0
   },
   "locked_tests": {
-    "tests/advice/full-ring-re-raise-split.acceptance.test.ts": "5048c2311f073f8dcb362a44e1077cb8fea14e7b366902c0012bfe1f4ffdf473",
+    "tests/advice/full-ring-re-raise-split.acceptance.test.ts": "848e4443f65fefe56d037ed48edd22acbb14b02850acd0599e2f80cca59f3782",
     "tests/golden/preflop.acceptance.test.ts": "a86780cba5a045eacf9ae18f3f132abb019b3ab7f193dbed08bcfda45b6186e4"
   },
   "test_snapshot": {
     "tests/advice/full-ring-re-raise-split.acceptance.test.ts": {
-      "sha": "5048c2311f073f8dcb362a44e1077cb8fea14e7b366902c0012bfe1f4ffdf473",
+      "sha": "848e4443f65fefe56d037ed48edd22acbb14b02850acd0599e2f80cca59f3782",
       "asserts": 39,
       "skips": 0
     },
@@ -2362,7 +2362,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-203",
-  "relock_pending": [
-    "tests/advice/full-ring-re-raise-split.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

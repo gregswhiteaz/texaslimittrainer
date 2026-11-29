@@ -31,14 +31,14 @@
     "SPEC-17": 0
   },
   "locked_tests": {
-    "e2e/home.spec.ts": "963f8c2b3b0e924a3f86019336211efd0320910101bd9b8c882a0a3ef38cc077",
+    "e2e/home.spec.ts": "c4a0b3c7829b92cabd0d89c46cc0c0136512fa168beb6e33a8b5ba5a0a3bce21",
     "tests/table/session-config.acceptance.test.ts": "7316baf85f5614c7c5b20452a3e3f2233b07dbc4e8ca1b019301bf788f248360",
-    "tests/ui/home.acceptance.test.tsx": "1d7bbb1727f9858c6eea1e682775c726d60e65c9afa2dbe8af990b30afd07104"
+    "tests/ui/home.acceptance.test.tsx": "0033faf5ebe146a48f619321d283669d42a7fe6ddaa751d14f773e0e573a033c"
   },
   "test_snapshot": {
     "e2e/home.spec.ts": {
-      "sha": "963f8c2b3b0e924a3f86019336211efd0320910101bd9b8c882a0a3ef38cc077",
-      "asserts": 51,
+      "sha": "c4a0b3c7829b92cabd0d89c46cc0c0136512fa168beb6e33a8b5ba5a0a3bce21",
+      "asserts": 54,
       "skips": 0
     },
     "tests/table/session-config.acceptance.test.ts": {
@@ -52,7 +52,7 @@
       "skips": 0
     },
     "tests/ui/home.acceptance.test.tsx": {
-      "sha": "1d7bbb1727f9858c6eea1e682775c726d60e65c9afa2dbe8af990b30afd07104",
+      "sha": "0033faf5ebe146a48f619321d283669d42a7fe6ddaa751d14f773e0e573a033c",
       "asserts": 18,
       "skips": 0
     },
@@ -505,18 +505,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/ui/home.acceptance.test.tsx",
-    "tests/ui/home.acceptance.test.tsx",
-    "e2e/home.spec.ts",
-    "tests/ui/home.acceptance.test.tsx",
-    "tests/ui/home.acceptance.test.tsx",
-    "e2e/home.spec.ts",
-    "tests/ui/home.acceptance.test.tsx",
-    "tests/ui/home.acceptance.test.tsx",
-    "e2e/home.spec.ts",
-    "tests/ui/home.acceptance.test.tsx",
-    "tests/ui/home.acceptance.test.tsx",
-    "e2e/home.spec.ts"
-  ]
+  "relock_pending": []
 }

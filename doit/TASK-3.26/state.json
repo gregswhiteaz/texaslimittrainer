@@ -22,7 +22,7 @@
   },
   "locked_tests": {
     "e2e/game-type-height.spec.ts": "277085e13bb7985420de713666891503ad91432e7d1728c9c999717dfcb0799c",
-    "e2e/side-pot-result.spec.ts": "c2f0098b6d2feacdd1f502ecc33ba9e9750bb3c38e09805c2411b4932eb49354",
+    "e2e/side-pot-result.spec.ts": "6606992fbcf3b62881f2fdeff4c43db2a30a476ab7b95df08ec4817bcc1ca6e5",
     "tests/ui/split-side-pot.acceptance.test.tsx": "6fcf57c10fcac0b36d7b9ba8a5eef8084a1b4d21312681ed37d2118a7e6d416d"
   },
   "test_snapshot": {
@@ -32,8 +32,8 @@
       "skips": 0
     },
     "e2e/side-pot-result.spec.ts": {
-      "sha": "c2f0098b6d2feacdd1f502ecc33ba9e9750bb3c38e09805c2411b4932eb49354",
-      "asserts": 17,
+      "sha": "6606992fbcf3b62881f2fdeff4c43db2a30a476ab7b95df08ec4817bcc1ca6e5",
+      "asserts": 16,
       "skips": 0
     },
     "tests/ui/split-side-pot.acceptance.test.tsx": {
@@ -2154,7 +2154,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-162",
-  "relock_pending": [
-    "e2e/side-pot-result.spec.ts"
-  ]
+  "relock_pending": []
 }

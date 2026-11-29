@@ -35,18 +35,18 @@
     "SPEC-21": 0
   },
   "locked_tests": {
-    "e2e/table.spec.ts": "02a29c4b0b748f2422e29cc0d15505d9905c82dd28ebfe5a7eeaa6440e33d171",
-    "tests/table/session.acceptance.test.ts": "8749c7d2dfa5834f81c3388b68d65afbb7edef278617b7abd01a5922345c8787",
-    "tests/ui/table.acceptance.test.tsx": "1cc6cdf8ea58eb101966c457c95882fe2055c77d4f2290fa1f6aa7da55fc2599"
+    "e2e/table.spec.ts": "fe299ca593b53cc5102d09dd277c0985dc68b5102c3b5d59c86998b461f5b8a7",
+    "tests/table/session.acceptance.test.ts": "b9d35153976070fe581e7d712dd5417c5f5316a4da6dd7bc1c75cfefae5c4524",
+    "tests/ui/table.acceptance.test.tsx": "3458c0ee37a8adc826d083f4981ef9feab98296a9aac2eaaf172bbc5f73ed617"
   },
   "test_snapshot": {
     "e2e/table.spec.ts": {
-      "sha": "02a29c4b0b748f2422e29cc0d15505d9905c82dd28ebfe5a7eeaa6440e33d171",
-      "asserts": 52,
+      "sha": "fe299ca593b53cc5102d09dd277c0985dc68b5102c3b5d59c86998b461f5b8a7",
+      "asserts": 56,
       "skips": 0
     },
     "tests/table/session.acceptance.test.ts": {
-      "sha": "8749c7d2dfa5834f81c3388b68d65afbb7edef278617b7abd01a5922345c8787",
+      "sha": "b9d35153976070fe581e7d712dd5417c5f5316a4da6dd7bc1c75cfefae5c4524",
       "asserts": 59,
       "skips": 0
     },
@@ -56,8 +56,8 @@
       "skips": 0
     },
     "tests/ui/table.acceptance.test.tsx": {
-      "sha": "1cc6cdf8ea58eb101966c457c95882fe2055c77d4f2290fa1f6aa7da55fc2599",
-      "asserts": 8,
+      "sha": "3458c0ee37a8adc826d083f4981ef9feab98296a9aac2eaaf172bbc5f73ed617",
+      "asserts": 10,
       "skips": 0
     },
     "e2e/axe-helper.spec.ts": {
@@ -469,18 +469,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "e2e/table.spec.ts",
-    "e2e/table.spec.ts",
-    "e2e/table.spec.ts",
-    "tests/table/session.acceptance.test.ts",
-    "e2e/table.spec.ts",
-    "tests/table/session.acceptance.test.ts",
-    "tests/table/session.acceptance.test.ts",
-    "tests/ui/table.acceptance.test.tsx",
-    "e2e/table.spec.ts",
-    "e2e/table.spec.ts",
-    "tests/ui/table.acceptance.test.tsx",
-    "e2e/table.spec.ts"
-  ]
+  "relock_pending": []
 }

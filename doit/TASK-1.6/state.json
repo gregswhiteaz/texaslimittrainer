@@ -29,8 +29,8 @@
     "SPEC-15": 0
   },
   "locked_tests": {
-    "tests/playtest/playtest.acceptance.test.ts": "c1eb9478b462ce08e157ec82855322bff198fde272775f8c231574778f6f90e3",
-    "tests/playtest/runner.acceptance.test.ts": "b0ae65acbc200fb0c73f520f884ed48dbf52acd047f54fa06385a868fe704569"
+    "tests/playtest/playtest.acceptance.test.ts": "3005bb6b7e8300cd75d816b89e3e59d8b3539179ea3aeeb3f135d3c3d386e18c",
+    "tests/playtest/runner.acceptance.test.ts": "cbf8e8cd628a78a8a055e21dd35209b152d67d7dc80333d2d09902451458085b"
   },
   "test_snapshot": {
     "tests/playtest/cli.test.ts": {
@@ -39,7 +39,7 @@
       "skips": 0
     },
     "tests/playtest/playtest.acceptance.test.ts": {
-      "sha": "c1eb9478b462ce08e157ec82855322bff198fde272775f8c231574778f6f90e3",
+      "sha": "3005bb6b7e8300cd75d816b89e3e59d8b3539179ea3aeeb3f135d3c3d386e18c",
       "asserts": 34,
       "skips": 0
     },
@@ -49,7 +49,7 @@
       "skips": 0
     },
     "tests/playtest/runner.acceptance.test.ts": {
-      "sha": "b0ae65acbc200fb0c73f520f884ed48dbf52acd047f54fa06385a868fe704569",
+      "sha": "cbf8e8cd628a78a8a055e21dd35209b152d67d7dc80333d2d09902451458085b",
       "asserts": 27,
       "skips": 0
     },
@@ -320,11 +320,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/playtest/playtest.acceptance.test.ts",
-    "tests/playtest/runner.acceptance.test.ts",
-    "tests/playtest/runner.acceptance.test.ts",
-    "tests/playtest/playtest.acceptance.test.ts",
-    "tests/playtest/runner.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

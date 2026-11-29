@@ -24,17 +24,17 @@
     "SPEC-10": 0
   },
   "locked_tests": {
-    "tests/advice/chart-print.acceptance.test.ts": "b6dcfeef6b7e40db2bd27159b89e6a950a07614584f495898af39dadd8d335d8",
-    "tests/advice/six-max-chart.acceptance.test.ts": "59e568f27d89ad08b37a6037c843246b8c69acbf9fd844eefa80b3b037832dfd"
+    "tests/advice/chart-print.acceptance.test.ts": "ca35aaeccce7157143684bdf693e70017b9f5339f1431e4d8f9490a623c91f79",
+    "tests/advice/six-max-chart.acceptance.test.ts": "b0436ac3ca08cea0d2967d885d925335881dfaca2fb57d777d638c54d5582f71"
   },
   "test_snapshot": {
     "tests/advice/chart-print.acceptance.test.ts": {
-      "sha": "b6dcfeef6b7e40db2bd27159b89e6a950a07614584f495898af39dadd8d335d8",
+      "sha": "ca35aaeccce7157143684bdf693e70017b9f5339f1431e4d8f9490a623c91f79",
       "asserts": 19,
       "skips": 0
     },
     "tests/advice/six-max-chart.acceptance.test.ts": {
-      "sha": "59e568f27d89ad08b37a6037c843246b8c69acbf9fd844eefa80b3b037832dfd",
+      "sha": "b0436ac3ca08cea0d2967d885d925335881dfaca2fb57d777d638c54d5582f71",
       "asserts": 18,
       "skips": 0
     },
@@ -529,10 +529,5 @@
   "judge_results": {
     "2": "PASS"
   },
-  "relock_pending": [
-    "tests/advice/chart-print.acceptance.test.ts",
-    "tests/advice/six-max-chart.acceptance.test.ts",
-    "tests/advice/chart-print.acceptance.test.ts",
-    "tests/advice/six-max-chart.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

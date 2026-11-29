@@ -27,18 +27,18 @@
     "SPEC-13": 0
   },
   "locked_tests": {
-    "e2e/cards.spec.ts": "23e63ef26d74a207844c8e3df0e71e3434b196fcb195d4db427dabe185fd5ff7",
-    "e2e/cards.visual.spec.ts": "d0f5d033eadd24813a77a149db7502eb36622db3ab2d72e008efaec59da24b5c",
+    "e2e/cards.spec.ts": "b0795419a08b87bc8fc6f15a357bef2b0e17936506b2ac0e8017c88a7ef40d5f",
+    "e2e/cards.visual.spec.ts": "46b3ea7d7996992bd4524459accdaa8cbd1a226a33e37ca23fbe228492833065",
     "tests/ui/playing-card.acceptance.test.tsx": "cd2cb4885f402fd0a9e1e17edbf3092d3bc0d22b6c074bfea8c824c6df23b37a"
   },
   "test_snapshot": {
     "e2e/cards.spec.ts": {
-      "sha": "23e63ef26d74a207844c8e3df0e71e3434b196fcb195d4db427dabe185fd5ff7",
-      "asserts": 21,
+      "sha": "b0795419a08b87bc8fc6f15a357bef2b0e17936506b2ac0e8017c88a7ef40d5f",
+      "asserts": 30,
       "skips": 0
     },
     "e2e/cards.visual.spec.ts": {
-      "sha": "d0f5d033eadd24813a77a149db7502eb36622db3ab2d72e008efaec59da24b5c",
+      "sha": "46b3ea7d7996992bd4524459accdaa8cbd1a226a33e37ca23fbe228492833065",
       "asserts": 1,
       "skips": 1
     },
@@ -399,11 +399,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "e2e/cards.spec.ts",
-    "e2e/cards.visual.spec.ts",
-    "tests/ui/playing-card.acceptance.test.tsx",
-    "e2e/cards.spec.ts",
-    "e2e/cards.spec.ts"
-  ]
+  "relock_pending": []
 }

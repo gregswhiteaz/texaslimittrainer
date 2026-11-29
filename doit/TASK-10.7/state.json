@@ -25,13 +25,13 @@
     "SPEC-11": 0
   },
   "locked_tests": {
-    "e2e/report-hints.spec.ts": "d45dd2e7044a8e0ec6062afd3a137f9099605f232c11950ddeb29fe0ffbae05c",
+    "e2e/report-hints.spec.ts": "0aaf3e5bdb15bce20cf6a00d69f10ffe55e7d249c2c024f0b6c3a21571903470",
     "tests/storage/session-end-hints.acceptance.test.ts": "0e330088dce1bcff2a97f7d952e7e31d731bbdaf9d8294e871f74e4621fe439b",
     "tests/ui/report-hints.acceptance.test.tsx": "9d39fa0d6085fbc45e4d93547210e27833d2f931774f2c5c126aaee6e934511e"
   },
   "test_snapshot": {
     "e2e/report-hints.spec.ts": {
-      "sha": "d45dd2e7044a8e0ec6062afd3a137f9099605f232c11950ddeb29fe0ffbae05c",
+      "sha": "0aaf3e5bdb15bce20cf6a00d69f10ffe55e7d249c2c024f0b6c3a21571903470",
       "asserts": 10,
       "skips": 0
     },
@@ -1843,7 +1843,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-132",
-  "relock_pending": [
-    "e2e/report-hints.spec.ts"
-  ]
+  "relock_pending": []
 }

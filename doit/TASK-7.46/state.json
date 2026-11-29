@@ -22,7 +22,7 @@
   },
   "locked_tests": {
     "tests/bots/tag-short-handed.acceptance.test.ts": "3c02374cebdbef041a4823e982a75a6499dcab49389d066157b46f10568a310e",
-    "tests/playtest/check-styles-three-seats.acceptance.test.ts": "d671d5729543abec305856dd03d44067c6509b71823e07b8c8245039088df1eb"
+    "tests/playtest/check-styles-three-seats.acceptance.test.ts": "b03fb8dfd670b12170cca9ff8b4d6712b0f78883bd122582a928352a29307703"
   },
   "test_snapshot": {
     "e2e/action-bar-limits.spec.ts": {
@@ -1201,8 +1201,8 @@
       "skips": 0
     },
     "tests/playtest/check-styles-three-seats.acceptance.test.ts": {
-      "sha": "d671d5729543abec305856dd03d44067c6509b71823e07b8c8245039088df1eb",
-      "asserts": 6,
+      "sha": "b03fb8dfd670b12170cca9ff8b4d6712b0f78883bd122582a928352a29307703",
+      "asserts": 9,
       "skips": 0
     },
     "tests/playtest/check-styles.acceptance.test.ts": {
@@ -2278,7 +2278,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-185",
-  "relock_pending": [
-    "tests/playtest/check-styles-three-seats.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

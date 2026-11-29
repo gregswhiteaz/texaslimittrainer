@@ -22,12 +22,12 @@
     "SPEC-08": 0
   },
   "locked_tests": {
-    "e2e/report-navigation.spec.ts": "9cd39944e41ac2b481d4b1c3b30e50cc7ccb0dccabc8c5eb8ffbc003296b371d",
+    "e2e/report-navigation.spec.ts": "611e8f8e974f43c64ed50ee87c37f2071dd1cd6588330d79bbcf77592b0a662b",
     "tests/ui/report-navigation.acceptance.test.tsx": "640c7d1f2ad26d335f30dac05ea4046d79176af63d8308ecf46f133078cfdc8d"
   },
   "test_snapshot": {
     "e2e/report-navigation.spec.ts": {
-      "sha": "9cd39944e41ac2b481d4b1c3b30e50cc7ccb0dccabc8c5eb8ffbc003296b371d",
+      "sha": "611e8f8e974f43c64ed50ee87c37f2071dd1cd6588330d79bbcf77592b0a662b",
       "asserts": 30,
       "skips": 0
     },
@@ -1944,7 +1944,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-139",
-  "relock_pending": [
-    "e2e/report-navigation.spec.ts"
-  ]
+  "relock_pending": []
 }

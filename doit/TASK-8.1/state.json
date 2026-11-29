@@ -38,7 +38,7 @@
   },
   "locked_tests": {
     "e2e/hint.spec.ts": "27badabfae2fcf166080cab2d2ab867d622de870f392a58ca7243b7ead9b7d53",
-    "tests/advice/value-copy.acceptance.test.ts": "1c6cd256b2dbd35f3d585219f64bd8e2bb0575370d58a07dccd4368d3dee7b48",
+    "tests/advice/value-copy.acceptance.test.ts": "e4df7f2b0e842588234df707c171d82f50ed80e03f74bb0ee92831bc06774aef",
     "tests/ui/hint-toggle.acceptance.test.tsx": "997ec7a188fd1a715f05ed27254a2059cce936791a37b32e465f01e260d3a6be",
     "tests/ui/hint-worker.acceptance.test.ts": "62f10ca3a20972fef017ba4e1b685f6571404e83dad6244be084e16ac917d98b",
     "tests/ui/hint.acceptance.test.tsx": "52dd6202cca097284775a54dc66a41dcaa2b89212b92e7b8feb7d0e51252817c"
@@ -50,7 +50,7 @@
       "skips": 0
     },
     "tests/advice/value-copy.acceptance.test.ts": {
-      "sha": "1c6cd256b2dbd35f3d585219f64bd8e2bb0575370d58a07dccd4368d3dee7b48",
+      "sha": "e4df7f2b0e842588234df707c171d82f50ed80e03f74bb0ee92831bc06774aef",
       "asserts": 7,
       "skips": 0
     },
@@ -1558,7 +1558,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-114",
-  "relock_pending": [
-    "tests/advice/value-copy.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

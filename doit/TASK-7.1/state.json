@@ -30,7 +30,7 @@
     "SPEC-16": 0
   },
   "locked_tests": {
-    "tests/advice/equity.acceptance.test.ts": "7afc27b5796603714bde04e5803157c4d9f7c44299c498512486240405137011"
+    "tests/advice/equity.acceptance.test.ts": "c3286f69e81415ee31c9e639a7f53b5f753973ea5ad78ee1e72c20e9542d303f"
   },
   "test_snapshot": {
     "e2e/axe-helper.spec.ts": {
@@ -49,7 +49,7 @@
       "skips": 0
     },
     "tests/advice/equity.acceptance.test.ts": {
-      "sha": "7afc27b5796603714bde04e5803157c4d9f7c44299c498512486240405137011",
+      "sha": "c3286f69e81415ee31c9e639a7f53b5f753973ea5ad78ee1e72c20e9542d303f",
       "asserts": 24,
       "skips": 0
     },
@@ -185,7 +185,5 @@
     "2": "PASS"
   },
   "doc_id": "doc-8",
-  "relock_pending": [
-    "tests/advice/equity.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

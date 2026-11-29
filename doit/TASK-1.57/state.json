@@ -17,7 +17,7 @@
     "SPEC-03": 0
   },
   "locked_tests": {
-    "e2e/players-choice.spec.ts": "50440a18383acd68829a00f2dbf0cec12e951eac131c31b4404d4cb0fc5c1847"
+    "e2e/players-choice.spec.ts": "b5460aa7f823f8e9df749bf68709eae2298e329772a5cb39e9174862b76b8305"
   },
   "test_snapshot": {
     "e2e/action-bar-limits.spec.ts": {
@@ -176,7 +176,7 @@
       "skips": 0
     },
     "e2e/players-choice.spec.ts": {
-      "sha": "50440a18383acd68829a00f2dbf0cec12e951eac131c31b4404d4cb0fc5c1847",
+      "sha": "b5460aa7f823f8e9df749bf68709eae2298e329772a5cb39e9174862b76b8305",
       "asserts": 33,
       "skips": 0
     },
@@ -2273,7 +2273,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-187",
-  "relock_pending": [
-    "e2e/players-choice.spec.ts"
-  ]
+  "relock_pending": []
 }

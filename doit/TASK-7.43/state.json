@@ -25,15 +25,15 @@
     "SPEC-11": 0
   },
   "locked_tests": {
-    "tests/advice/observed-ranges.acceptance.test.ts": "3c89e99f09f608c0c6ed6ec6708cf2c17aeed16f2a5ebc5ab5f1179e71f9f8c1",
-    "tests/advice/observed-resize.acceptance.test.ts": "8660c503fa8c0d4a967efed968a325862c55794fa2a9870db9cfb0312a6865f1",
+    "tests/advice/observed-ranges.acceptance.test.ts": "4c905b36063cd5c56a3547efdd47d1bb329c1844e26273d3fcd1157a993b717e",
+    "tests/advice/observed-resize.acceptance.test.ts": "54292e086cbf18759be5c17f2f4d9c9422f4d7dec3a072f31a127c0116d8ec48",
     "tests/golden/postflop-lines.acceptance.test.ts": "a99fa6fbae6f804698872cacbbee5a1bccbe6303795fc79ed248f0c54621a721",
-    "tests/ui/review-numbers.acceptance.test.tsx": "ae65b225f63bf430cc74357642ba368d0e970381562549dc9899bd6cf3cae0c8"
+    "tests/ui/review-numbers.acceptance.test.tsx": "72b444e38eaf2b412244ed47c788394fac33097713652a2e0d30d47444fc2283"
   },
   "test_snapshot": {
     "tests/advice/observed-resize.acceptance.test.ts": {
-      "sha": "8660c503fa8c0d4a967efed968a325862c55794fa2a9870db9cfb0312a6865f1",
-      "asserts": 29,
+      "sha": "54292e086cbf18759be5c17f2f4d9c9422f4d7dec3a072f31a127c0116d8ec48",
+      "asserts": 31,
       "skips": 0
     },
     "e2e/action-bar-limits.spec.ts": {
@@ -522,7 +522,7 @@
       "skips": 0
     },
     "tests/advice/observed-ranges.acceptance.test.ts": {
-      "sha": "3c89e99f09f608c0c6ed6ec6708cf2c17aeed16f2a5ebc5ab5f1179e71f9f8c1",
+      "sha": "4c905b36063cd5c56a3547efdd47d1bb329c1844e26273d3fcd1157a993b717e",
       "asserts": 38,
       "skips": 0
     },
@@ -2137,7 +2137,7 @@
       "skips": 0
     },
     "tests/ui/review-numbers.acceptance.test.tsx": {
-      "sha": "ae65b225f63bf430cc74357642ba368d0e970381562549dc9899bd6cf3cae0c8",
+      "sha": "72b444e38eaf2b412244ed47c788394fac33097713652a2e0d30d47444fc2283",
       "asserts": 50,
       "skips": 0
     },
@@ -2252,10 +2252,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-179",
-  "relock_pending": [
-    "tests/advice/observed-resize.acceptance.test.ts",
-    "tests/advice/observed-ranges.acceptance.test.ts",
-    "tests/advice/observed-resize.acceptance.test.ts",
-    "tests/ui/review-numbers.acceptance.test.tsx"
-  ]
+  "relock_pending": []
 }

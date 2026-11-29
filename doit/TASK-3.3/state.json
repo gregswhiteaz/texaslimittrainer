@@ -36,13 +36,13 @@
     "SPEC-22": 0
   },
   "locked_tests": {
-    "e2e/table-display.spec.ts": "a4e06772703118a994dcb50ee45769f8b91ec546ac246622800fa6c416858ce2",
+    "e2e/table-display.spec.ts": "96158e46a67b21066574faabab80e1d550a3f72390ccdcab79a9b2daf91f1c4c",
     "tests/ui/table-display.acceptance.test.tsx": "467925921b15034198b3f2b5f388b9081d8826046003ba58ae34d114ca17d5db"
   },
   "test_snapshot": {
     "e2e/table-display.spec.ts": {
-      "sha": "a4e06772703118a994dcb50ee45769f8b91ec546ac246622800fa6c416858ce2",
-      "asserts": 52,
+      "sha": "96158e46a67b21066574faabab80e1d550a3f72390ccdcab79a9b2daf91f1c4c",
+      "asserts": 47,
       "skips": 0
     },
     "tests/support/table-scenarios.ts": {
@@ -484,12 +484,7 @@
     "1": 5,
     "2": 0
   },
-  "relock_pending": [
-    "e2e/table-display.spec.ts",
-    "e2e/table-display.spec.ts",
-    "e2e/table-display.spec.ts",
-    "e2e/table-display.spec.ts"
-  ],
+  "relock_pending": [],
   "brief_history": {
     "tests/table/table-view.test.ts:position-button-rotation-untested": [
       "review r1"

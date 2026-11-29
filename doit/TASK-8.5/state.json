@@ -17,11 +17,11 @@
     "SPEC-03": 0
   },
   "locked_tests": {
-    "tests/advice/labels.acceptance.test.ts": "8afe9cd0b3c55c32bf09c16916c02416492b47e4d0fce106af489249dd13ac2a"
+    "tests/advice/labels.acceptance.test.ts": "fdc3f6b2c7ad317eafac44b0ac90b88b1b7d195f21b88f948ca1926fd320fef5"
   },
   "test_snapshot": {
     "tests/advice/labels.acceptance.test.ts": {
-      "sha": "8afe9cd0b3c55c32bf09c16916c02416492b47e4d0fce106af489249dd13ac2a",
+      "sha": "fdc3f6b2c7ad317eafac44b0ac90b88b1b7d195f21b88f948ca1926fd320fef5",
       "asserts": 5,
       "skips": 0
     },
@@ -2089,8 +2089,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-155",
-  "relock_pending": [
-    "tests/advice/labels.acceptance.test.ts",
-    "tests/advice/labels.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

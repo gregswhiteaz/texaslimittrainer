@@ -33,7 +33,7 @@
   "locked_tests": {
     "e2e/session-kill.spec.ts": "e4c2865fdf46072ef389718935542536aca2b2931a98f1593b5e92e670a4438b",
     "e2e/session-records.spec.ts": "79dbc13e1a22edc94a6c5c680c60f132028b92eb340ef3efe22542310bb74204",
-    "tests/storage/session-records.acceptance.test.ts": "cdda1c85f3cdaddac6c5422c3b3fda23d5e2d178d99aed28611fb07ce0899a54",
+    "tests/storage/session-records.acceptance.test.ts": "341e3ecab2738cf896088dca5419a902a51df5461642f07b3ba77c6b0864d2e4",
     "tests/table/hand-record-validation.acceptance.test.ts": "b0da0c5c8b28acf87d8d65f0bd3f001433474d9a9b2cb15b24d7ca13ffba5eb8",
     "tests/table/session-restore.acceptance.test.ts": "77b5f21d52971f41d870e594ddc49e9e8544bf5260ef2170b9f28c73f7320cb5"
   },
@@ -49,7 +49,7 @@
       "skips": 0
     },
     "tests/storage/session-records.acceptance.test.ts": {
-      "sha": "cdda1c85f3cdaddac6c5422c3b3fda23d5e2d178d99aed28611fb07ce0899a54",
+      "sha": "341e3ecab2738cf896088dca5419a902a51df5461642f07b3ba77c6b0864d2e4",
       "asserts": 37,
       "skips": 0
     },
@@ -1351,8 +1351,6 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/storage/session-records.acceptance.test.ts"
-  ],
+  "relock_pending": [],
   "doc_id": "doc-105"
 }

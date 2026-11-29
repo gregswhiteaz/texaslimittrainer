@@ -28,18 +28,18 @@
     "SPEC-14": 0
   },
   "locked_tests": {
-    "e2e/review.spec.ts": "27a367a7d495a3b0d9434fac1c6f16a769999d402b008323f37e4f41972d100d",
-    "tests/table/review.acceptance.test.ts": "e22d61de7c3529269e0159f25f328744e4eb4f06389cbacfaba248743c5d1936",
-    "tests/ui/review-panel.acceptance.test.tsx": "722a7632cde6173905ca5e25b08ed6d58adde7d6f567b88d4970ac70b1030d9e"
+    "e2e/review.spec.ts": "3cc8b07d8b10bdef9c709bbe0290d14bcb8cdff31dc04c4a2f93cbe1344f96ae",
+    "tests/table/review.acceptance.test.ts": "35bd12f3e032624593d3a9366dd19e1250f9a0442c66d6fd960ae08cf57cfb36",
+    "tests/ui/review-panel.acceptance.test.tsx": "78e7a7d186c22222d91e953907bdc5f1039ed98b994205b2299417721829d0c7"
   },
   "test_snapshot": {
     "e2e/review.spec.ts": {
-      "sha": "27a367a7d495a3b0d9434fac1c6f16a769999d402b008323f37e4f41972d100d",
-      "asserts": 59,
+      "sha": "3cc8b07d8b10bdef9c709bbe0290d14bcb8cdff31dc04c4a2f93cbe1344f96ae",
+      "asserts": 54,
       "skips": 0
     },
     "tests/table/review.acceptance.test.ts": {
-      "sha": "e22d61de7c3529269e0159f25f328744e4eb4f06389cbacfaba248743c5d1936",
+      "sha": "35bd12f3e032624593d3a9366dd19e1250f9a0442c66d6fd960ae08cf57cfb36",
       "asserts": 21,
       "skips": 0
     },
@@ -49,8 +49,8 @@
       "skips": 0
     },
     "tests/ui/review-panel.acceptance.test.tsx": {
-      "sha": "722a7632cde6173905ca5e25b08ed6d58adde7d6f567b88d4970ac70b1030d9e",
-      "asserts": 24,
+      "sha": "78e7a7d186c22222d91e953907bdc5f1039ed98b994205b2299417721829d0c7",
+      "asserts": 25,
       "skips": 0
     },
     "e2e/action-bar.spec.ts": {
@@ -555,16 +555,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/table/review.acceptance.test.ts",
-    "e2e/review.spec.ts",
-    "e2e/review.spec.ts",
-    "e2e/review.spec.ts",
-    "tests/table/review.acceptance.test.ts",
-    "tests/ui/review-panel.acceptance.test.tsx",
-    "tests/ui/review-panel.acceptance.test.tsx",
-    "tests/table/review.acceptance.test.ts",
-    "e2e/review.spec.ts",
-    "e2e/review.spec.ts"
-  ]
+  "relock_pending": []
 }

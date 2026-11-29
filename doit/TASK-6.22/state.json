@@ -19,7 +19,7 @@
   },
   "locked_tests": {
     "tests/table/bot-step-seeded.acceptance.test.ts": "73daca4e95c17dfec5402495c27c3c47aac7dd0b4d6d7735b129edac67b890b9",
-    "tests/table/session.acceptance.test.ts": "02e3dfe218542b4435d222fed564d6d4a6ae91ce2eedaf3418072ddd0c57cf89"
+    "tests/table/session.acceptance.test.ts": "b9d35153976070fe581e7d712dd5417c5f5316a4da6dd7bc1c75cfefae5c4524"
   },
   "test_snapshot": {
     "tests/table/bot-step-seeded.acceptance.test.ts": {
@@ -1663,7 +1663,7 @@
       "skips": 0
     },
     "tests/table/session.acceptance.test.ts": {
-      "sha": "02e3dfe218542b4435d222fed564d6d4a6ae91ce2eedaf3418072ddd0c57cf89",
+      "sha": "b9d35153976070fe581e7d712dd5417c5f5316a4da6dd7bc1c75cfefae5c4524",
       "asserts": 59,
       "skips": 0
     },
@@ -2060,7 +2060,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-150",
-  "relock_pending": [
-    "tests/table/session.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

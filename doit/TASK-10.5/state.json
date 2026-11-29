@@ -31,7 +31,7 @@
   },
   "locked_tests": {
     "e2e/report-leaks.spec.ts": "23f71a3f9065ae6483966768203c79e25dd1c1bca46c37730298915577fb32d5",
-    "tests/stats/leaks.acceptance.test.ts": "1c14b137ecb1c779762a8515cf92909f8d85b55bb2aa25112c28784f7717cf0e",
+    "tests/stats/leaks.acceptance.test.ts": "dff21a2309a301e32e47798e59bffaa9ba2a3fc887a99a1f3c7aec3effdbab6d",
     "tests/ui/report-leaks.acceptance.test.tsx": "a586c58308175e5f458209aa1e58ea14e0ecec0a109727d28b4adb906ad38be2"
   },
   "test_snapshot": {
@@ -41,8 +41,8 @@
       "skips": 0
     },
     "tests/stats/leaks.acceptance.test.ts": {
-      "sha": "1c14b137ecb1c779762a8515cf92909f8d85b55bb2aa25112c28784f7717cf0e",
-      "asserts": 24,
+      "sha": "dff21a2309a301e32e47798e59bffaa9ba2a3fc887a99a1f3c7aec3effdbab6d",
+      "asserts": 25,
       "skips": 0
     },
     "tests/stats/leaks.test.ts": {
@@ -1803,7 +1803,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-128",
-  "relock_pending": [
-    "tests/stats/leaks.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

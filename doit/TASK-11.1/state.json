@@ -34,12 +34,12 @@
     "SPEC-19": 0
   },
   "locked_tests": {
-    "e2e/play-money.spec.ts": "c4e646c1d1ccc00a6346b636b243fd43776750d141c128272539e1d2ebe9c05a",
+    "e2e/play-money.spec.ts": "045227c4834e5c55658efa7ca18bd51302d0dba6baff624b4e582dd2f49a2721",
     "e2e/statistics.spec.ts": "2c9b4a772231bc874e01644bf806c0a0518bf877ced0eb7bf8e93040f99d0d7a",
     "tests/stats/trend-view.acceptance.test.tsx": "a42cb19c5e89f5fdefa96350cdcadbdbafc56ba8da42e3318e2baf24f140ecd8",
     "tests/stats/trends.acceptance.test.ts": "e723295f371a0214e5b92c320199d3515fe7e2e8f581868c166006d3d2b3054c",
     "tests/ui/home-statistics.acceptance.test.tsx": "1b52901d3a462217fe23c16c0878366b5877d9fcdb8a54548f74cfdda736c968",
-    "tests/ui/screen-list.acceptance.test.ts": "92690b7e0e567b153f77ed794fa5c5d17ee39369c571b377564b0f56ff92fad5",
+    "tests/ui/screen-list.acceptance.test.ts": "ae253d12e9a4ac90fcc30a1a84f7076c53e1d05ef1f52ef1d3d175f34b7ae361",
     "tests/ui/statistics.acceptance.test.tsx": "11fb93fb9c12eebfca23c6224e94f9c1b48b3442013f073235339660007d16d0"
   },
   "test_snapshot": {
@@ -199,8 +199,8 @@
       "skips": 0
     },
     "e2e/play-money.spec.ts": {
-      "sha": "c4e646c1d1ccc00a6346b636b243fd43776750d141c128272539e1d2ebe9c05a",
-      "asserts": 22,
+      "sha": "045227c4834e5c55658efa7ca18bd51302d0dba6baff624b4e582dd2f49a2721",
+      "asserts": 23,
       "skips": 0
     },
     "e2e/players-choice.spec.ts": {
@@ -1854,7 +1854,7 @@
       "skips": 0
     },
     "tests/ui/screen-list.acceptance.test.ts": {
-      "sha": "92690b7e0e567b153f77ed794fa5c5d17ee39369c571b377564b0f56ff92fad5",
+      "sha": "ae253d12e9a4ac90fcc30a1a84f7076c53e1d05ef1f52ef1d3d175f34b7ae361",
       "asserts": 2,
       "skips": 0
     },
@@ -1917,8 +1917,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-134",
-  "relock_pending": [
-    "tests/ui/screen-list.acceptance.test.ts",
-    "e2e/play-money.spec.ts"
-  ]
+  "relock_pending": []
 }

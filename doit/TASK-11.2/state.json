@@ -28,7 +28,7 @@
   },
   "locked_tests": {
     "e2e/statistics-bb100.spec.ts": "39db8cae6d93f51d81e1b90aaead2eaaf381b1fda70e576a20b51a0a546a72b6",
-    "tests/stats/bb100.acceptance.test.tsx": "575102f91d9a95357a21a1e0284f8e85a7ce025d8c8ce594053a06c71a1e9b31"
+    "tests/stats/bb100.acceptance.test.tsx": "cd6e1176721e84269be7b3210dcdb9b9fe1750ffc396dc97e9336068147dfcaa"
   },
   "test_snapshot": {
     "e2e/statistics-bb100.spec.ts": {
@@ -37,7 +37,7 @@
       "skips": 0
     },
     "tests/stats/bb100.acceptance.test.tsx": {
-      "sha": "575102f91d9a95357a21a1e0284f8e85a7ce025d8c8ce594053a06c71a1e9b31",
+      "sha": "cd6e1176721e84269be7b3210dcdb9b9fe1750ffc396dc97e9336068147dfcaa",
       "asserts": 34,
       "skips": 0
     },
@@ -1909,7 +1909,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-135",
-  "relock_pending": [
-    "tests/stats/bb100.acceptance.test.tsx"
-  ]
+  "relock_pending": []
 }

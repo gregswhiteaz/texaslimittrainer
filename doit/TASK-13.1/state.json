@@ -28,12 +28,12 @@
     "SPEC-14": 0
   },
   "locked_tests": {
-    "e2e/error-recovery.spec.ts": "cfeec09dc879d6bc7d12f6ea68b773989a3f1c4903ec5d1d212ddb63a6a61977",
+    "e2e/error-recovery.spec.ts": "a329398cc8ea5ce126fa2e753d7144d2d7226a196c9d5d799078043d1694a194",
     "tests/ui/error-screen.acceptance.test.tsx": "d1838341065c72dd2e067f6509a6d37d87a19af6b29ae78b854e99930be4613b"
   },
   "test_snapshot": {
     "e2e/error-recovery.spec.ts": {
-      "sha": "cfeec09dc879d6bc7d12f6ea68b773989a3f1c4903ec5d1d212ddb63a6a61977",
+      "sha": "a329398cc8ea5ce126fa2e753d7144d2d7226a196c9d5d799078043d1694a194",
       "asserts": 41,
       "skips": 0
     },
@@ -2026,7 +2026,5 @@
     "2": "PASS"
   },
   "doc_id": "doc-143",
-  "relock_pending": [
-    "e2e/error-recovery.spec.ts"
-  ]
+  "relock_pending": []
 }

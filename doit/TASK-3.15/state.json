@@ -27,7 +27,7 @@
   "locked_tests": {
     "e2e/table-speed.spec.ts": "0d8cf259584d431c53b62060eaa88abe3eefbadccc7bbed007519aa7c3fb3c94",
     "tests/ui/table-speed.acceptance.test.tsx": "231d9db88e6f2b9f532801c4c00a76695f823af4d43c40fd9fb70e2d6a814b84",
-    "tests/ui/table.acceptance.test.tsx": "488d78150e96d64e3c4f84d9ca0557ba745cace20446b6f99aa6dbe9c9a15e6d"
+    "tests/ui/table.acceptance.test.tsx": "3458c0ee37a8adc826d083f4981ef9feab98296a9aac2eaaf172bbc5f73ed617"
   },
   "test_snapshot": {
     "e2e/table-speed.spec.ts": {
@@ -2541,8 +2541,8 @@
       "skips": 0
     },
     "tests/ui/table.acceptance.test.tsx": {
-      "sha": "488d78150e96d64e3c4f84d9ca0557ba745cace20446b6f99aa6dbe9c9a15e6d",
-      "asserts": 9,
+      "sha": "3458c0ee37a8adc826d083f4981ef9feab98296a9aac2eaaf172bbc5f73ed617",
+      "asserts": 10,
       "skips": 0
     },
     "tests/ui/unexpected-error.test.ts": {
@@ -2583,7 +2583,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-218",
-  "relock_pending": [
-    "tests/ui/table.acceptance.test.tsx"
-  ]
+  "relock_pending": []
 }

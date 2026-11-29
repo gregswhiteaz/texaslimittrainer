@@ -25,12 +25,12 @@
     "SPEC-11": 0
   },
   "locked_tests": {
-    "tests/advice/observed-reraise.acceptance.test.ts": "92938a5b048a80e8f857038bbb087ffbca410f4a25f0632267b67a40ccae3e1f"
+    "tests/advice/observed-reraise.acceptance.test.ts": "81a59a9beb8f72d77b575298646970fe4f33abec612b110a7b78d21ab04be233"
   },
   "test_snapshot": {
     "tests/advice/observed-reraise.acceptance.test.ts": {
-      "sha": "92938a5b048a80e8f857038bbb087ffbca410f4a25f0632267b67a40ccae3e1f",
-      "asserts": 48,
+      "sha": "81a59a9beb8f72d77b575298646970fe4f33abec612b110a7b78d21ab04be233",
+      "asserts": 49,
       "skips": 0
     },
     "e2e/action-bar-limits.spec.ts": {
@@ -2236,7 +2236,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-180",
-  "relock_pending": [
-    "tests/advice/observed-reraise.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

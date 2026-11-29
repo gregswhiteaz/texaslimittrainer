@@ -32,7 +32,7 @@
   },
   "locked_tests": {
     "e2e/play-money.spec.ts": "045227c4834e5c55658efa7ca18bd51302d0dba6baff624b4e582dd2f49a2721",
-    "e2e/settings.spec.ts": "993dc5aa7178aa015ffc8ab5f3a18f7b70e808156c39d4e1467d2edcc0c8cd5f",
+    "e2e/settings.spec.ts": "ab9e6109275d911fc0dc8e25ad44efea217140219139b12d47e7be2c2f60e1fb",
     "tests/ui/dialog-detector.acceptance.test.ts": "db5fc8601c19730ebfccb2fc326d5e5b5845174662e1c9f0cc740f1b61f2d04a",
     "tests/ui/home-settings.acceptance.test.tsx": "53670a458221d5b0b17dcec1c8b52ae7b60315dc072ab6919380041c22723666",
     "tests/ui/screen-list.acceptance.test.ts": "ae253d12e9a4ac90fcc30a1a84f7076c53e1d05ef1f52ef1d3d175f34b7ae361",
@@ -40,8 +40,8 @@
   },
   "test_snapshot": {
     "e2e/settings.spec.ts": {
-      "sha": "993dc5aa7178aa015ffc8ab5f3a18f7b70e808156c39d4e1467d2edcc0c8cd5f",
-      "asserts": 21,
+      "sha": "ab9e6109275d911fc0dc8e25ad44efea217140219139b12d47e7be2c2f60e1fb",
+      "asserts": 22,
       "skips": 0
     },
     "tests/storage/settings-store.test.ts": {
@@ -2009,9 +2009,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-141",
-  "relock_pending": [
-    "e2e/settings.spec.ts",
-    "e2e/settings.spec.ts",
-    "e2e/settings.spec.ts"
-  ]
+  "relock_pending": []
 }

@@ -38,12 +38,12 @@
     "SPEC-20": 0
   },
   "locked_tests": {
-    "tests/ci/workflow.test.ts": "3da4bb96004686d8151a68562c413e656b52fecf2f95c5bd4c47dcfbf4324b68"
+    "tests/ci/workflow.test.ts": "0a4982c7fb72fe0a7d048e39bb0f2611a2edf1439a251ccb5a0bc2bc564e275c"
   },
   "test_snapshot": {
     "tests/ci/workflow.test.ts": {
-      "sha": "3da4bb96004686d8151a68562c413e656b52fecf2f95c5bd4c47dcfbf4324b68",
-      "asserts": 19,
+      "sha": "0a4982c7fb72fe0a7d048e39bb0f2611a2edf1439a251ccb5a0bc2bc564e275c",
+      "asserts": 41,
       "skips": 0
     },
     "e2e/axe-helper.spec.ts": {
@@ -141,10 +141,5 @@
     "2": "PASS"
   },
   "doc_id": "doc-6",
-  "relock_pending": [
-    "tests/ci/workflow.test.ts",
-    "tests/ci/workflow.test.ts",
-    "tests/ci/workflow.test.ts",
-    "tests/ci/workflow.test.ts"
-  ]
+  "relock_pending": []
 }
