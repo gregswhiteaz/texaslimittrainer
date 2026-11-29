@@ -1,11 +1,11 @@
 ---
 id: TASK-2.16
 title: See a snapshot of my last session on Home and reopen its report
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T02:54:00Z'
+updated_date: '2026-11-29T02:55:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -20,6 +20,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-209
 parent_task_id: TASK-2
 priority: high
 type: feature
@@ -87,4 +88,12 @@ Full spec: doit/TASK-2.16/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: Home 'Last session' panel from latest stored report (home-snapshot.ts, latestReport()), Open session report reopens it; 1609 unit + 439 e2e pass; gate PASS
+
+Branch CI green: CI 46217333514 + Visual 46217333509 on ee5a386a. Follow-ups: none above the value bar (see doc-209 'Not tracked').
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home now shows a 'Last session' snapshot (game, size, stake, hands, BB/100, Major errors /100, top leak or none) of the latest ended session from its stored report, with an Open session report button that reopens it, also after relaunch. Paused sessions are ignored; unreadable reports are skipped and logged. Verified: npm test 1609 passed, e2e 439 passed (Chromium+WebKit), lint/typecheck pass, judge PASS round 1. Review Q-1/A-2..A-6 (panel text/UX, auto-accepted). Risks: two MINOR test-strength notes (3-hand leak guard, untested read-failure path).
+<!-- SECTION:FINAL_SUMMARY:END -->
