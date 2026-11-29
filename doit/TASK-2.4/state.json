@@ -952,6 +952,12 @@
       "event": "unlock",
       "file": "tests/ui/game-config-game-type.acceptance.test.tsx",
       "reason": "TASK-2.11 Q-2: two speed radios"
+    },
+    {
+      "t": "2026-11-29T06:20:44",
+      "event": "unlock",
+      "file": "e2e/game-type-choice.spec.ts",
+      "reason": "TASK-3.19 Q-1: sit-and-go chips grouped, 1500 -> 1,500"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.4",
@@ -970,6 +976,7 @@
     "tests/ui/game-config-game-type.acceptance.test.tsx",
     "e2e/game-type-choice.spec.ts",
     "tests/ui/game-config-game-type.acceptance.test.tsx",
-    "tests/ui/game-config-game-type.acceptance.test.tsx"
+    "tests/ui/game-config-game-type.acceptance.test.tsx",
+    "e2e/game-type-choice.spec.ts"
   ]
 }

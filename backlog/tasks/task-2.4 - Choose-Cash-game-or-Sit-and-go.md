@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T07:00:00Z'
+updated_date: '2026-11-29T13:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -111,6 +111,8 @@ Locked test e2e/game-type-choice.spec.ts edited for TASK-2.8 Q-2 (auto-accepted;
 Locked test tests/ui/game-config-game-type.acceptance.test.tsx edited for TASK-2.9 Q-3 (auto-accepted; button list).
 
 Locked test tests/ui/game-config-game-type.acceptance.test.tsx amended by TASK-2.11 Q-2 (Game Config Speed is now a Rapid/Realistic radio group; expected values updated, no checks dropped); unlocked under TASK-2.4 with reason logged.
+
+Locked test e2e/game-type-choice.spec.ts:95 amended by TASK-3.19 Q-1: toContainText('1500') -> toHaveText('1,500') (stricter); unlocked under TASK-2.4 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

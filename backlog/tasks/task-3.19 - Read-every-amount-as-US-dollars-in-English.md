@@ -1,10 +1,11 @@
 ---
 id: TASK-3.19
 title: Read every amount as US dollars in English
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T13:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -59,3 +60,20 @@ Plan key: E03-S19 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. UI-free src/table/money.ts: groupDigits (locale-independent regex), dollars, chips, amountText, amountUnit(config); countText delegates to groupDigits
+2. Route every Table amount site (seats, This street, pot lines, action lines, action bar, win text, bust dialog, hint, review) through it; sit-and-go shows grouped chips with no $
+3. English copy-list fixture of typed templates checked on renderToString output for seated/preflop/flop/turn/river/showdown/bust scenes
+4. e2e money-format spec (Chromium/WebKit, axe, no network) for AC#1/AC#2 scenes; one TASK-2.4 locked edit (Q-1)
+
+Full spec: doit/TASK-3.19/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Q-1: unlocked TASK-2.4 e2e/game-type-choice.spec.ts; noted on TASK-2.4 and TASK-3.7.
+<!-- SECTION:NOTES:END -->
