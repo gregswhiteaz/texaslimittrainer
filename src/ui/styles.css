@@ -52,11 +52,96 @@ h1[tabindex='-1']:focus {
   border-radius: 12px;
 }
 
+.home-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
 .home-menu {
   display: flex;
+  flex: 1 1 340px;
   flex-direction: column;
   gap: 12px;
   max-width: 508px;
+}
+
+.home-snapshot {
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 508px;
+  padding: 24px;
+  background: #1a1d22;
+  border: 1px solid #343a43;
+  border-radius: 10px;
+}
+
+.home-snapshot h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.snapshot-line {
+  margin: 0;
+  color: #a7aeb8;
+  font-size: 14px;
+}
+
+.snapshot-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+
+.snapshot-tile dt {
+  color: #a7aeb8;
+  font-size: 13px;
+}
+
+.snapshot-tile dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.snapshot-leak {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid #343a43;
+}
+
+.snapshot-leak-label,
+.snapshot-leak-title {
+  display: block;
+}
+
+.snapshot-leak-label {
+  color: #a7aeb8;
+  font-size: 13px;
+}
+
+.snapshot-leak-title {
+  font-size: 15px;
+}
+
+.snapshot-open {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #ff6b70;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.snapshot-open:hover {
+  color: #ff9a9d;
 }
 
 .menu-primary,

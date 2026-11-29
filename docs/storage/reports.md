@@ -9,7 +9,7 @@ paused session (TASK-2.7) also ends sessions, through `endPausedSessions`, witho
   `bbPer100(…)`, `parseSessionReport(…)`, `signedDollars(…)`, `signedTenths(…)`, `reportView(…)`, `rateTiles(…)`, `hintTile(…)` and the
   `SessionEnder` interface.
 - `src/storage/hand-store.ts` (browser): the `reports` store, `endSession(sessionId, endedAt)`,
-  `endPausedSessions(sessionId, endedAt)` and `getReport(sessionId)`.
+  `endPausedSessions(sessionId, endedAt)`, `getReport(sessionId)` and `latestReport()` (TASK-2.16).
 - `src/ui/report/ReportScreen.tsx`: the Session Report screen. `src/ui/App.tsx`: Leave table (`leave`).
 
 ## Database
@@ -146,6 +146,12 @@ unfinished hand is not stored yet, so neither the rebuy nor its chips count.
   `0 ≤ errors ≤ decisions` and `0 ≤ major ≤ errors` (`leakCounts[i].decisions`, `.errors`, `.major`). A
   present `hints` must be an object (field `hints`) with whole `decisions ≥ 0` (`hints.decisions`) and whole
   `0 ≤ hinted ≤ decisions` (`hints.hinted`); it is not cross-checked against `errors` or `leakCounts`.
+- **The latest report (`latestReport`, TASK-2.16).** One read-only `getAll` on `reports`, then
+  `findLatestReport` (`src/table/home-snapshot.ts`): every value is checked with `parseSessionReport`; invalid
+  ones are returned in `rejected`, and of the rest the one with the latest `endedAt` wins, ties going to the
+  later `startedAt`, then the greater `sessionId`. Key order does not matter. It resolves `{ report, rejected }`
+  (`report` null when no valid report is stored). Home's "Last session" panel uses it
+  ([home-snapshot.md](../ui/home-snapshot.md)).
 - **An ended session never shows in Resume.** `findPausedSession` drops records with `endedAt`.
 
 ## Tests
@@ -154,6 +160,8 @@ unfinished hand is not stored yet, so neither the rebuy nor its chips count.
   edges, sit-and-go, 0 hands and `parseSessionReport`.
 - `tests/storage/session-end.acceptance.test.ts` (`fake-indexeddb`): ending and reading after a relaunch,
   0 hands, write-once, a corrupt session and the v2 → v3 upgrade.
+- `tests/storage/latest-report-store.test.ts` (`fake-indexeddb`): `latestReport()` with no report, two ended
+  sessions, an invalid stored value and a relaunch.
 - `tests/storage/end-paused.acceptance.test.ts` (`fake-indexeddb`): `endPausedSessions` with older, 0-hand,
   ended and invalid sessions, and its failures.
 - `tests/ui/report-screen.acceptance.test.tsx`: the Session Report markup.

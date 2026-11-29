@@ -1,4 +1,5 @@
 import { trendHand, type TrendData, type TrendHand, type TrendReader } from '../stats/trends';
+import { findLatestReport, type LatestReportReader } from '../table/home-snapshot';
 import { parseHandRecord, type HandRecord, type HandStore } from '../table/hand-record';
 import {
   LAST_CONFIG_KEY,
@@ -250,6 +251,7 @@ async function trendData(db: IDBDatabase): Promise<TrendData> {
 
 type AppStore = HandStore &
   SessionEnder &
+  LatestReportReader &
   TrendReader &
   SettingsReader &
   SettingsWriter &
@@ -365,6 +367,10 @@ export function openHandStore(
     async getReport(sessionId) {
       const value: unknown = await requested((await readOnly(REPORTS_STORE)).get(sessionId));
       return value === undefined ? null : parseSessionReport(value);
+    },
+    async latestReport() {
+      const values: unknown[] = await requested((await readOnly(REPORTS_STORE)).getAll());
+      return findLatestReport(values);
     },
     async trendData() {
       return trendData(await database());

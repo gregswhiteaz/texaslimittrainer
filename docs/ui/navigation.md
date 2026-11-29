@@ -3,15 +3,15 @@
 The app has six screens (plus the busy screen shown while a session ends, and the error screen), held in `App`'s state (`src/ui/App.tsx`). There are no URL routes, hash fragments
 or deep links: the URL stays `/` on every screen.
 
-| Screen         | Opened by                                                                                                    | Leaves to                                                                                    |
-| -------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Home           | app start; Cancel / ← Home; the Table's Home control or browser Back; Leave table with 0 hands; Back to Home | New game → Game Config; Resume session → Table; Statistics → Statistics; Settings → Settings |
-| Game Config    | New game                                                                                                     | Start game → Table (asks first if a session is paused); Cancel / ← Home → Home               |
-| Table          | Start game (a new session); Resume session                                                                   | Home control or browser Back → Home; Leave table → Session report (or Home)                  |
-| Session report | Leave table (after at least one completed hand)                                                              | View statistics → Statistics; Back to Home → Home                                            |
-| Statistics     | Statistics on Home; View statistics on the Session report                                                    | ← Home → Home                                                                                |
-| Settings       | Settings on Home                                                                                             | ← Home → Home                                                                                |
-| Error screen   | any unexpected error (TASK-13.1)                                                                             | Return Home → Home                                                                           |
+| Screen         | Opened by                                                                                                    | Leaves to                                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Home           | app start; Cancel / ← Home; the Table's Home control or browser Back; Leave table with 0 hands; Back to Home | New game → Game Config; Resume session → Table; Statistics → Statistics; Settings → Settings; Open session report → Session report |
+| Game Config    | New game                                                                                                     | Start game → Table (asks first if a session is paused); Cancel / ← Home → Home                                                     |
+| Table          | Start game (a new session); Resume session                                                                   | Home control or browser Back → Home; Leave table → Session report (or Home)                                                        |
+| Session report | Leave table (after at least one completed hand); Open session report in Home's Last session panel            | View statistics → Statistics; Back to Home → Home                                                                                  |
+| Statistics     | Statistics on Home; View statistics on the Session report                                                    | ← Home → Home                                                                                                                      |
+| Settings       | Settings on Home                                                                                             | ← Home → Home                                                                                                                      |
+| Error screen   | any unexpected error (TASK-13.1)                                                                             | Return Home → Home                                                                                                                 |
 
 Each return to Home moves focus to Home's `TLH Trainer` heading.
 
@@ -41,6 +41,11 @@ focusable and clears on the next change or when Settings is opened again.
 Settings opens only from Home in this slice, so a change applies the next time a Table is shown (New game or
 Resume session). App passes the value to the Table on every render, so a later in-table Settings overlay
 (TASK-12.3) applies it on the next render.
+
+**Last session (TASK-2.16).** When a Session Report is stored, Home shows a `Last session` panel after the Main
+menu; its `Open session report` button opens that stored report on the Session report screen, with its heading
+focused and no history entry. Back to Home and View statistics then work as after Leave table. See
+[home-snapshot.md](home-snapshot.md).
 
 **From the Session report (TASK-11.6).** The report ends with a right-aligned row: `View statistics` (outlined),
 then `Back to Home`. Opening Statistics from the report resets the filters and grouping like Home's entry (All /
@@ -231,6 +236,8 @@ message with Retry for a failed write.
   session, and Start game with no paused session.
 - `e2e/session-report.spec.ts` (every push): Leave table opens the Session report, Back to Home, and a 0-hand
   session opens Home.
+- `tests/ui/home-snapshot.acceptance.test.tsx`, `e2e/home-snapshot.spec.ts` (every push): the Last session
+  panel and Open session report, also after a relaunch.
 - `e2e/statistics.spec.ts` (every push): Home → Statistics → Home, with focus on each heading.
 - `tests/ui/home-settings.acceptance.test.tsx`, `tests/ui/settings.acceptance.test.tsx`: the Settings entry
   and the Settings screen markup and version line.

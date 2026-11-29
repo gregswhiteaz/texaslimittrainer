@@ -10,6 +10,7 @@ import {
 } from '../stats/trends';
 import type { LineUpPreset } from '../bots/lineup';
 import { sharedHandStore } from '../storage/hand-store';
+import { homeSnapshot } from '../table/home-snapshot';
 import { lastConfigOf, type LastConfig } from '../table/last-config';
 import { DEFAULT_SESSION_CONFIG, type SessionConfig } from '../table/session';
 import { restoreObserved, restoreSession, type SessionRecord } from '../table/session-record';
@@ -166,6 +167,36 @@ export default function App({
       cancelled = true;
     };
   }, [onHome]);
+
+  // TASK-2.16 D-3: the latest stored report, read for the Home screen object it is shown on, so a stale result
+  // never shows on a later Home. Reports are write-once, so the one read also serves Open session report (A-7).
+  const home = screen.name === 'home' ? screen : null;
+  const [lastRead, setLastRead] = useState<{
+    readonly home: Screen;
+    readonly report: SessionReport | null;
+  } | null>(null);
+  useEffect(() => {
+    if (home === null) return undefined;
+    let cancelled = false;
+    tableWritesSettled()
+      .then(() => sharedHandStore().latestReport())
+      .then(
+        ({ report, rejected }) => {
+          if (cancelled) return;
+          for (const error of rejected) console.error('Session report could not be read', error);
+          setLastRead({ home, report });
+        },
+        (error: unknown) => {
+          if (cancelled) return;
+          console.error('Last session could not be read', error);
+          setLastRead({ home, report: null });
+        },
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, [home]);
+  const lastReport = lastRead !== null && lastRead.home === screen ? lastRead.report : undefined;
 
   const onStats = screen.name === 'stats';
   useEffect(() => {
@@ -398,6 +429,15 @@ export default function App({
             setSettingsSaveFailed(false);
             setScreen({ name: 'settings' });
           }}
+          lastSession={lastReport && homeSnapshot(lastReport)}
+          onOpenReport={
+            lastReport
+              ? () => {
+                  setPaused(undefined);
+                  setScreen({ name: 'report', report: lastReport });
+                }
+              : undefined
+          }
         />
       );
     case 'config':

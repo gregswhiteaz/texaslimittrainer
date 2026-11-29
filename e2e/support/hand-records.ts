@@ -119,6 +119,45 @@ export function seedStoredSessions(records: unknown[]): Promise<void> {
   });
 }
 
+/** Runs in the page: puts `records` as they are into tlh-trainer/reports (v5) in one transaction. */
+export function seedStoredReports(records: unknown[]): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('tlh-trainer', 5);
+    open.onupgradeneeded = (event) => {
+      if (event.oldVersion < 1) {
+        open.result.createObjectStore('hands', { keyPath: ['sessionId', 'handNumber'] });
+      }
+      if (event.oldVersion < 2) open.result.createObjectStore('sessions', { keyPath: 'sessionId' });
+      if (event.oldVersion < 3) open.result.createObjectStore('reports', { keyPath: 'sessionId' });
+      if (event.oldVersion < 4) {
+        open.result.createObjectStore('settings').put(
+          {
+            defaultSpeed: 'rapid',
+            autoOpenReview: true,
+            showOpponentStyles: true,
+            fourColourDeck: false,
+            botBanter: true,
+          },
+          'settings',
+        );
+      }
+      if (event.oldVersion < 5) open.result.createObjectStore('meta');
+    };
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const transaction = db.transaction('reports', 'readwrite');
+      const store = transaction.objectStore('reports');
+      for (const record of records) store.put(record);
+      transaction.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+      transaction.onerror = () => reject(transaction.error);
+    };
+  });
+}
+
 export const storedRecords = (page: Page): Promise<Record<string, unknown>[]> =>
   page.evaluate(readStore, 'hands') as Promise<Record<string, unknown>[]>;
 
