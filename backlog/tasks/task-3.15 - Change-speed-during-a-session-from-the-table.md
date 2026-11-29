@@ -1,11 +1,11 @@
 ---
 id: TASK-3.15
 title: Change speed during a session from the table
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T10:40:00Z'
+updated_date: '2026-11-29T10:41:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-218
 parent_task_id: TASK-3
 priority: medium
 type: feature
@@ -78,4 +79,12 @@ Full spec: doit/TASK-3.15/spec.md
 Q-2: unlocked 2 TASK-3.1 locked tests; noted on owner.
 
 Build: Table Speed radio group + withSpeed/setSpeed, speed saved at next hand write; recorded deviation: .table-header-actions now wraps for narrow screens; 3 mutation checks fail as expected; full e2e 487 pass; gate PASS
+
+Follow-ups: none above the value bar (doc-218).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Speed radio group (Rapid/Realistic) to the Table header. A change rewrites table.config.speed, so the next bot action uses the new pace (a pending wait restarts at the new speed, same seeded decision) and the session saved after the hand stores it. Verified: npm test 1665 pass, full e2e 487 pass (Chromium+WebKit), 10k playtest 0 violations, CI green on 767c8385, judge PASS 11/11. Review: assumptions A-1..A-5 and autopilot Q-1 (radio group before Home/Leave) and Q-2 (two locked TASK-3.1 test edits) in doc; header actions wrap on narrow screens. Risks: speed change between hands saved only at next hand end; 320 px board overflow pre-existing (not tracked).
+<!-- SECTION:FINAL_SUMMARY:END -->
