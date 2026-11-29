@@ -39,9 +39,12 @@ describe('opponent stats', () => {
     const seats = /<ul aria-label="Seats"[^>]*>(.*?)<\/ul>/s.exec(html)?.[1] ?? '';
     expect(seats).not.toBe('');
     expect(seats).not.toContain('data-part="stats');
-    expect(seats).not.toContain('<button');
+    expect(seats.match(/<button[\s>]/g)).toHaveLength(5);
+    expect(
+      seats.match(/<button type="button" class="seat-stats-target" aria-expanded="false">/g),
+    ).toHaveLength(5);
+    expect(seats).not.toContain('aria-expanded="true"');
     expect(seats).not.toContain('tabindex');
-    expect(seats).not.toContain('aria-expanded');
 
     expect(opponentStats(FLOP_BET, counts, FLOP_BET.config.userSeat)).toBeNull();
     const seated = new Set(FLOP_BET.seats.map((s) => s.seat));

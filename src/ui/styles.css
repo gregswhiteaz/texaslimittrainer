@@ -925,8 +925,29 @@ h1[tabindex='-1']:focus {
   z-index: 2;
 }
 
+/* TASK-3.17 D-1: each bot seat's stats button covers the whole seat box, border included, so its target is the
+   seat's size (at least 132 x 58 px) whatever the font. */
+.seat-stats-target {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.seat-stats-target:focus-visible {
+  outline: 3px solid #f2f3f5;
+  outline-offset: 2px;
+}
+
 .seat-stats {
   position: absolute;
+  z-index: 2;
   top: 100%;
   left: 50%;
   transform: translateX(-50%);

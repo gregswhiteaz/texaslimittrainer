@@ -118,6 +118,8 @@ interface SeatStatsHandlers {
   readonly onPointerEnter: (event: React.PointerEvent) => void;
   readonly onPointerLeave: (event: React.PointerEvent) => void;
   readonly onClick: () => void;
+  /** A-3: a pointer press on the seat doesn't move focus, so blur never closes a panel the click toggles. */
+  readonly onMouseDown: (event: React.MouseEvent) => void;
 }
 
 function SeatStats({ stats }: { readonly stats: OpponentStatsView }): React.JSX.Element {
@@ -154,6 +156,7 @@ function Seat({
   showStyle,
   stats = null,
   handlers,
+  onCloseStats,
   ref,
 }: {
   readonly seat: SeatView;
@@ -161,6 +164,8 @@ function Seat({
   /** The open stats panel's content; null while closed. */
   readonly stats?: OpponentStatsView | null;
   readonly handlers?: SeatStatsHandlers;
+  /** Closes this seat's panel: Escape on, or focus leaving, its stats button (D-2). */
+  readonly onCloseStats?: () => void;
   readonly ref?: React.Ref<HTMLLIElement>;
 }): React.JSX.Element {
   const className = `seat${seat.isUser ? ' seat-user' : ''}${seat.toAct ? ' seat-to-act' : ''}`;
@@ -187,6 +192,20 @@ function Seat({
   }
   return (
     <li ref={ref} data-seat={seat.seat} className={className} style={style} {...handlers}>
+      <button
+        type="button"
+        className="seat-stats-target"
+        aria-expanded={stats !== null}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            onCloseStats?.();
+          }
+        }}
+        onBlur={onCloseStats}
+      >
+        <span className="visually-hidden">{`${seat.name}'s stats`}</span>
+      </button>
       <span data-part="name">{seat.name}</span>
       <span className="seat-line">
         {showStyle && (
@@ -325,7 +344,10 @@ export function TableView({
     },
     onClick: () =>
       setOpen((o) => (o?.seat === seat && o.via === 'tap' ? null : { seat, via: 'tap' })),
+    onMouseDown: (event) => event.preventDefault(),
   });
+  const closeStats = (seat: SeatNumber) => (): void =>
+    setOpen((o) => (o?.seat === seat ? null : o));
   const model = tableView(table);
   const bar = userActionBar(table);
   const result = handResultView(table);
@@ -412,6 +434,7 @@ export function TableView({
                         open?.seat === seat.seat ? opponentStats(table, observed, seat.seat) : null
                       }
                       handlers={handlersFor(seat.seat)}
+                      onCloseStats={closeStats(seat.seat)}
                       ref={open?.seat === seat.seat ? openSeat : undefined}
                     />
                   ),

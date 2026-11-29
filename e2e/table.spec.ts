@@ -26,7 +26,7 @@ const NAMES = ['Ava', 'Ben', 'Cal', 'Dee', 'Eli', 'You'];
 const MIXED_NAMES = ['Ben', 'Cal', 'Dee', 'Eli', 'Ava', 'You'];
 /** The idle (disabled) set plus the exact-amount labels (TASK-3.2 D-4). */
 const BUTTON_NAME =
-  /^(Fold|Check|Call|Raise|Call \$\d+|Bet \$\d+|Raise to \$\d+|Leave table|Hint)$/;
+  /^(Fold|Check|Call|Raise|Call \$\d+|Bet \$\d+|Raise to \$\d+|Leave table|Hint|[A-Z][a-z]+'s stats)$/;
 const BOARD_BY_STREET: Record<string, number> = { preflop: 0, flop: 3, turn: 4, river: 5 };
 
 interface CountChange {
