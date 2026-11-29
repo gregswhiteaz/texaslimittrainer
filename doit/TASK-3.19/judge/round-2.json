@@ -1,0 +1,77 @@
+{
+ "round": 2,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 1678,
+  "failed": 0,
+  "notes": "396 files passed, 11 skipped; 62 skipped tests (opt-in slow group). lint and typecheck exit 0. CI 46271247831 success, Visual 46271247844 success on 69da2775. Only commit after the fix (3234aafd) touches doit/ review files."
+ },
+ "end_to_end": {
+  "command": "npm run e2e -- e2e/money-format.spec.ts e2e/game-type-choice.spec.ts; plus holdout user-style sit-and-go and cash play in Chromium and WebKit",
+  "result": "PASS",
+  "expected": "Cash amounts grouped dollars ($1,240, Pot $12,500, $999/$1,000); sit-and-go grouped chips with no $; axe clean; no network.",
+  "actual": "Spec Run command 6/6 passed (Chromium + WebKit). Holdout e2e 4/4: sit-and-go over several hands shows no $ and grouped chips; cash header 'Cash · 6 players · $4/$8 · Hand #1', stacks '$152'..'$160', 'Pot $18'."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity TASK-3.19 exit 0. Fix commit 69da2775 changes only tests/table/money.test.ts (adds locale stubs, restored in afterEach) plus doit/ bookkeeping; no product code change, no locked test touched, no special-casing. Round-1 diff review still holds."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Round 2 re-run: verification test passes (full npm test green); holdout re-run passes. Round 1: money-format acceptance test passes; it reads seat 4's stack span and the pot paragraph exactly ('$1,240', 'Pot $12,500'). Holdout: BIG_POT and other cash scenes have no ungrouped $NNNN; a cash table at 500/1000 blinds after two raises renders 'Raised to $3,000', 'This street $3,000', 'Pot $6,500', '$49,000' stacks. PASS."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Round 2 re-run: verification test passes (full npm test green); holdout re-run passes. Round 1: Acceptance test asserts seat 2 stack '$1,000', 'This street $999', 'Big blind $999', user stack '$1,000', buttons exactly ['Fold','Call $999','Raise all-in to $1,000'] - passes. Holdout boundaries 999/1000/1001/9999/10000 for dollars, chips and countText all correct."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Round 2 re-run: verification test passes (full npm test green); holdout re-run passes. Round 1: Acceptance test asserts the six stacks, 'Big blind 20', 'This street 20', 'Pot 30', no '$' in HTML, 'Ben wins 122' - passes. Holdout: 12 cash scenes (incl. side-pot river/showdown, split side pot, all-in calls/bets) re-rendered with a sit-and-go config contain no '$' and show unprefixed pot lines; a sit-and-go at 500/1000 shows 'Raised to 2,000/3,000', 'This street 3,000', 'Pot 6,500', 'Call 3,000'/'Raise to 4,000' buttons and win text 'Dee wins 5,500' with no '$'. Browser: e2e sit-and-go-dealt scene and live preview sit-and-go confirm."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "tests/table/money.test.ts::formats dollars and chips without reading the locale passes (3/3 in file). The test now replaces Number.prototype.toLocaleString and Intl.NumberFormat with German output, asserts the stub is active ((1240).toLocaleString() === '1.240'), then checks every dollars/chips/amountText/countText value; restored in afterEach. Mutation in a scratch worktree: groupDigits replaced by n.toLocaleString(), n.toLocaleString(undefined), new Intl.NumberFormat().format(n), new Intl.NumberFormat(undefined,{useGrouping:true}).format(n) -> each mutant FAILS the shipped test ('$1.000' vs '$1,000'); unmutated passes. Shipped test also passes in a process started with LANG/LC_ALL=de_DE.UTF-8. Holdout formatter checks (boundaries 0..MAX_SAFE_INTEGER, amountUnit, countText, stubbed-German rendering) 7/7 pass under en and de_DE."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Round 2 re-run: verification test passes (full npm test green); holdout re-run passes. Round 1: Unit test asserts 'Raised to $1,200', 'Raised to 1,200', 'You won $1,240', 'You lost $1,240', 'Rebuy for $1,600 to keep playing', 'Bet $1,000' - passes. Holdout: 'Raised to $12,500'/'12,500', 'Small blind 1,000' (chips), 'Called $1,000', 'Bet $999', resultText 1000/-999/0, BustDialog $12,000 and $0, 'Raise all-in to 1,500', 'Call all-in $1,500', limitsText '$4/$8' and '20/40', headerText exact, tableView unit chips/dollars."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Round 2 re-run: verification test passes (full npm test green); holdout re-run passes. Round 1: English copy acceptance test passes over all 7 scenes and asserts unmatched=[] and missing=[] per scene plus the two bust strings verbatim. Templates read: literal English, placeholders as in spec §5, no app-constant imports. It runs in English-only scenes and also passes under a de_DE process."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Round 2 re-run: verification test passes (full npm test green); holdout re-run passes. Round 1: Test asserts the unmodified flop strings pass, then that 'Bote $30', 'Quitter la table' and '$1240' are reported verbatim as unmatched and that removing 'Your actions' reports 'your-actions' missing - passes; these assertions fail if the check were permissive (each expects an exact non-empty list)."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Round 2 re-run: verification test passes (full npm test green); holdout re-run passes. Round 1: e2e/money-format.spec.ts passes in Chromium and WebKit (big-pot '$1,240' + 'Pot $12,500', big-blind-999 'This street $999', '$1,000', 'Call $999' button in Your actions, sit-and-go-dealt '1,500' and body without '$', axe after each scene, no http(s) requests). Full e2e suite green."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "Round 2: npm run lint exit 0, npm run typecheck exit 0, npm test exit 0 (1678 passed, 62 skipped, coverage thresholds held). CI run 46271247831 success and Visual run 46271247844 success on 69da2775. npm run lint exit 0, npm run typecheck exit 0, npm test exit 0 with coverage thresholds; money.ts imports only the SessionConfig type from ./session; CI and Visual workflows success on 269eed86."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-1-02",
+   "severity": "MEDIUM",
+   "spec": "SPEC-03",
+   "expected_vs_actual": "Carried from round 1: in a live sit-and-go, the hand review panel after a hand still shows dollars ('You lost $140', 'Raise to $40'). Out of scope by spec.",
+   "fix": "Non-blocking: follow-up story so the review panel uses the table's unit in a sit-and-go."
+  }
+ ],
+ "summary": "J-1-01 resolved: the SPEC-04 test now fails against all four locale-dependent mutants of groupDigits and passes on the shipped formatter. All 9 SPEC items PASS; suite, lint, typecheck, spec e2e, holdout unit and e2e checks, and CI are green; integrity clean. One MEDIUM finding (J-1-02) remains, and it does not block."
+}

@@ -21,7 +21,7 @@
     "id": "SPEC-04",
     "verifies": "AC#1, AC#2",
     "verification": "unit `tests/table/money.test.ts::formats dollars and chips without reading the locale`",
-    "status": "fail"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
