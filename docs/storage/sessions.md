@@ -26,21 +26,22 @@ TASK-2.14) needs to deal the next hand. Home's Resume session entry (TASK-2.6) r
 
 ## Fields
 
-| Field         | Type                                   | Meaning                                                                                                                                                                    |
-| ------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sessionId`   | string, 32 lowercase hex               | The table mount's id, the same as its hand records' `sessionId`                                                                                                            |
-| `startedAt`   | string, ISO-8601 UTC                   | When the table started                                                                                                                                                     |
-| `updatedAt`   | string, ISO-8601 UTC                   | The last write: the start time, then each completed hand's `completedAt`                                                                                                   |
-| `config`      | `SessionConfig`                        | The starting configuration as played: game type, players, stake (cash), line-up, seat names and styles, speed, user seat, starting button                                  |
-| `handsPlayed` | integer 0..`MAX_SESSION_COUNT`         | Completed hands; 0 in the start record                                                                                                                                     |
-| `seats`       | seat entries (below), ascending seat   | The seats ready for the next hand                                                                                                                                          |
-| `button`      | seat 1..10                             | Dealer button of the next hand to be dealt                                                                                                                                 |
-| `rebuys`      | integer 0..`MAX_SESSION_COUNT`         | The user's rebuys, stored with the next completed hand (TASK-3.11 A-1); bot replacements are not rebuys                                                                    |
-| `level`       | integer ≥ 1 \| null                    | null for cash; the sit-and-go level (1 until TASK-5.4)                                                                                                                     |
-| `nextBotName` | integer 0..`MAX_SESSION_COUNT`         | Position of the next replacement bot name (`TableState.nextBotName`)                                                                                                       |
-| `nextBotId`   | integer 1..`MAX_SESSION_COUNT`         | The id the next replacement bot gets (`TableState.nextBotId`)                                                                                                              |
-| `endedAt`     | string, ISO-8601 UTC \| null, optional | When the session was ended. Absent or null = not ended (paused). Written only by `endSession` (Leave table) and `endPausedSessions` (Start game, [reports.md](reports.md)) |
-| `observed`    | observed entries (below), optional     | The seated bots' observed counts this session (TASK-8.6). Absent in start records and records saved before TASK-8.6 = nothing observed                                     |
+| Field               | Type                                   | Meaning                                                                                                                                                                     |
+| ------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessionId`         | string, 32 lowercase hex               | The table mount's id, the same as its hand records' `sessionId`                                                                                                             |
+| `startedAt`         | string, ISO-8601 UTC                   | When the table started                                                                                                                                                      |
+| `updatedAt`         | string, ISO-8601 UTC                   | The last write: the start time, then each completed hand's `completedAt`                                                                                                    |
+| `config`            | `SessionConfig`                        | The starting configuration as played: game type, players, stake (cash), line-up, seat names and styles, speed, user seat, starting button                                   |
+| `handsPlayed`       | integer 0..`MAX_SESSION_COUNT`         | Completed hands; 0 in the start record                                                                                                                                      |
+| `seats`             | seat entries (below), ascending seat   | The seats ready for the next hand                                                                                                                                           |
+| `button`            | seat 1..10                             | Dealer button of the next hand to be dealt                                                                                                                                  |
+| `rebuys`            | integer 0..`MAX_SESSION_COUNT`         | The user's rebuys, stored with the next completed hand (TASK-3.11 A-1); bot replacements are not rebuys                                                                     |
+| `level`             | integer ≥ 1 \| null                    | null for cash; the sit-and-go level (1 until TASK-5.4)                                                                                                                      |
+| `nextBotName`       | integer 0..`MAX_SESSION_COUNT`         | Position of the next replacement bot name (`TableState.nextBotName`)                                                                                                        |
+| `nextBotId`         | integer 1..`MAX_SESSION_COUNT`         | The id the next replacement bot gets (`TableState.nextBotId`)                                                                                                               |
+| `endedAt`           | string, ISO-8601 UTC \| null, optional | When the session was ended. Absent or null = not ended (paused). Written only by `endSession` (Leave table) and `endPausedSessions` (Start game, [reports.md](reports.md))  |
+| `observed`          | observed entries (below), optional     | The seated bots' observed counts this session (TASK-8.6). Absent in start records and records saved before TASK-8.6 = nothing observed                                      |
+| `finishingPosition` | integer, optional                      | Sit-and-go only: the user's finishing position out of `config.players` (TASK-10.12); absent until the sit-and-go ends for the user (written by E05). Copied into the report |
 
 Seat entry: `{ seat, kind: 'user' | 'bot', botId, name, style, stack }`. `botId` and `style` are null for the
 user; a bot's `botId` is unique and below `nextBotId`. `name` is 1–40 characters. `stack` is the seat's chips
@@ -113,6 +114,8 @@ building anything. In order it checks:
   (`Invalid session record: handsPlayed` / `nextBotId` / `nextBotName` / `rebuys`). Without the `nextBotName` cap a
   record could restore and then crash `nextHand` at a later bot bust; now it is rejected when read, so Home
   logs it and shows no Resume entry for it (TASK-2.14);
+- `finishingPosition`, if present (TASK-10.12): only on a sit-and-go and whole in 1..`config.players`, with
+  or without `endedAt` (`Invalid session record: finishingPosition`);
 - `seats`: dense, the same seat numbers and kinds as `config.seats`, valid `botId`s, styles and names;
 - `button` is one of the seats;
 - the engine's `assertChips` on the stakes and stacks: every stack a safe integer of at least 1 and the

@@ -72,6 +72,9 @@ export interface SessionRecord {
   readonly endedAt?: string | null;
   /** Observed counts of the seated bots with at least 1 hand, ascending seat; absent means none (TASK-8.6). */
   readonly observed?: readonly SessionRecordObserved[];
+  /** Sit-and-go only: the user's finishing position, whole 1..config.players; absent until the sit-and-go ends
+   *  for the user (E05). */
+  readonly finishingPosition?: number;
 }
 
 export { MAX_SESSION_COUNT };
@@ -225,6 +228,12 @@ export function parseSessionRecord(value: unknown): SessionRecord {
   const nextBotId = record.nextBotId as number;
   if (config.gameType === 'cash' ? record.level !== null : !isWhole(record.level, 1)) {
     throw invalid('level');
+  }
+  if (
+    Object.hasOwn(record, 'finishingPosition') &&
+    (config.gameType === 'cash' || !isWhole(record.finishingPosition, 1, config.players))
+  ) {
+    throw invalid('finishingPosition');
   }
   const { seats } = record;
   if (!Array.isArray(seats) || seats.length !== config.players) throw invalid('seats');
