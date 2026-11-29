@@ -446,6 +446,18 @@
       "event": "unlock",
       "file": "e2e/table.spec.ts",
       "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
+    },
+    {
+      "t": "2026-11-29T05:36:45",
+      "event": "unlock",
+      "file": "tests/ui/table.acceptance.test.tsx",
+      "reason": "TASK-3.17 D-3 (Q-3): count the 5 bot seat stats buttons"
+    },
+    {
+      "t": "2026-11-29T05:36:45",
+      "event": "unlock",
+      "file": "e2e/table.spec.ts",
+      "reason": "TASK-3.17 D-3 (Q-3): allow the bot seat stats button names"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.1",
@@ -467,6 +479,8 @@
     "tests/table/session.acceptance.test.ts",
     "tests/ui/table.acceptance.test.tsx",
     "e2e/table.spec.ts",
+    "e2e/table.spec.ts",
+    "tests/ui/table.acceptance.test.tsx",
     "e2e/table.spec.ts"
   ]
 }

@@ -1,10 +1,11 @@
 ---
 id: TASK-3.17
 title: Operate every table control with native buttons and large targets
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T09:54:00Z'
+updated_date: '2026-11-29T12:36:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -66,8 +67,21 @@ Plan key: E03-S17 · Dream: limit-holdem-trainer
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Native transparent <button class=seat-stats-target aria-expanded> over each bot seat, named '<Name>'s stats'; seat geometry unchanged
+2. Enter/Space toggle and pin the panel via the existing click toggle; Escape on the button closes it; focus leaving closes it; mouse press doesn't move focus
+3. Playwright: Tab reaches every action button, Leave table, Speed and each stats target; Enter calls, Space folds, bust-dialog Rebuy via Tab+Enter; 44x44 px measurements at 1280x720
+4. Update 3 locked + 1 unlocked button-count tests (Q-3)
+
+Full spec: doit/TASK-3.17/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC (keyboard opens/closes seat stats panel) added from TASK-3.14 follow-up.
+
+Q-3: unlocked 3 locked files (4 locks incl. TASK-3.15 co-owner); noted on owners.
 <!-- SECTION:NOTES:END -->

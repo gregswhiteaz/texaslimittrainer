@@ -2566,7 +2566,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T05:36:45",
+      "event": "unlock",
+      "file": "tests/ui/table.acceptance.test.tsx",
+      "reason": "TASK-3.17 D-3 (Q-3): count the 5 bot seat stats buttons"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.15",
   "spec_sha256": "20baf14e0786371f2505bc6f758f46cd71b750b54d355268e812b2ec2c8ecea5",
   "review_findings": {
@@ -2575,5 +2582,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-218"
+  "doc_id": "doc-218",
+  "relock_pending": [
+    "tests/ui/table.acceptance.test.tsx"
+  ]
 }

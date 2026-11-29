@@ -1427,6 +1427,12 @@
       "event": "unlock",
       "file": "e2e/history.spec.ts",
       "reason": "TASK-2.20 AC#2 (auto-accepted): case (5) runs under the paused clock (drop pausedClock:false and its timeOrigin comment); no assertion removed"
+    },
+    {
+      "t": "2026-11-29T05:36:45",
+      "event": "unlock",
+      "file": "tests/ui/table-home.acceptance.test.tsx",
+      "reason": "TASK-3.17 D-3 (Q-3): count the 5 bot seat stats buttons"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.14",
@@ -1442,6 +1448,7 @@
     "e2e/home-control.spec.ts",
     "e2e/home-control.spec.ts",
     "e2e/home-control.spec.ts",
-    "e2e/history.spec.ts"
+    "e2e/history.spec.ts",
+    "tests/ui/table-home.acceptance.test.tsx"
   ]
 }

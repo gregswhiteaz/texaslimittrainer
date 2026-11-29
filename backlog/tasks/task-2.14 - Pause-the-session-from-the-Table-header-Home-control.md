@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:03:00Z'
-updated_date: '2026-11-25T19:33:00Z'
+updated_date: '2026-11-29T12:36:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -100,6 +100,8 @@ Locked test unlocked for TASK-12.1 Q-1 (DB v4 settings store); DB version and st
 Locked test unlocked for TASK-13.2 Q-1 (DB v5 meta store); version/store names re-pinned.
 
 Locked e2e/history.spec.ts unlocked for TASK-2.20 AC#2: case (5) now runs under the paused clock.
+
+Locked test tests/ui/table-home.acceptance.test.tsx amended by TASK-3.17 Q-3 (bot seat stats buttons counted / names allowed; exact counts kept, no checks dropped); unlocked under TASK-2.14 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
