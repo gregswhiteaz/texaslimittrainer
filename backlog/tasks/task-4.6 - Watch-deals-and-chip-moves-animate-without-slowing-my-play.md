@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T20:43:00Z'
+updated_date: '2026-11-29T21:24:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -81,3 +81,9 @@ Plan key: E04-S05 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-4.6/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: motion.ts plan + useTableMotion Web Animations (decorative, reduce-motion aware, sequenced hand end); recorded deviation: SPEC-01 deal count is 6 (seat 3 folded), not 7; full e2e 583 pass; slow 200-rapid-hands test failed once at hand 196 on a random bust (Rebuy dialog), passed on rerun — chance, not animation; gate PASS
+<!-- SECTION:NOTES:END -->
