@@ -36,8 +36,29 @@ function expectFormats(): void {
   expect(countText(1500)).toBe('1,500');
 }
 
+const realToLocaleString = Number.prototype.toLocaleString;
+const RealNumberFormat = Intl.NumberFormat;
+
+/** Makes the default locale German (`1.240`) for anything that asks the runtime to format a number. */
+function stubGermanLocale(): void {
+  const german = new RealNumberFormat('de-DE');
+  Number.prototype.toLocaleString = function (this: number): string {
+    return german.format(this);
+  };
+  const GermanNumberFormat = function (
+    _locales?: string | string[],
+    options?: Intl.NumberFormatOptions,
+  ): Intl.NumberFormat {
+    return new RealNumberFormat('de-DE', options);
+  } as unknown as typeof Intl.NumberFormat;
+  GermanNumberFormat.supportedLocalesOf = RealNumberFormat.supportedLocalesOf;
+  Intl.NumberFormat = GermanNumberFormat;
+}
+
 describe('money', () => {
   afterEach(() => {
+    Number.prototype.toLocaleString = realToLocaleString;
+    Intl.NumberFormat = RealNumberFormat;
     vi.unstubAllEnvs();
   });
 
@@ -47,6 +68,9 @@ describe('money', () => {
     expect(amountUnit(DEFAULT_SESSION_CONFIG)).toBe('dollars');
     vi.stubEnv('LANG', 'de_DE.UTF-8');
     vi.stubEnv('LC_ALL', 'de_DE.UTF-8');
+    stubGermanLocale();
+    expect((1240).toLocaleString()).toBe('1.240');
+    expect(new Intl.NumberFormat().format(1500)).toBe('1.500');
     expectFormats();
   });
 

@@ -11,7 +11,7 @@
 - `src/stats/trends.ts`: `countText` delegates to `groupDigits`.
 - `tests/support/table-scenarios.ts`: `BIG_POT`, `BIG_BLIND_999`, `SIT_AND_GO_DEALT`, plus a local `stakedTable` builder.
 - `e2e/support/table-scenes.tsx`, `e2e/support/table-harness-bundle.ts`: register scenes `big-pot`, `big-blind-999`, `sit-and-go-dealt`.
-- `tests/table/money.test.ts`: new unit tests (SPEC-04, SPEC-05).
+- `tests/table/money.test.ts`: new unit tests (SPEC-04, SPEC-05); SPEC-04 locale check stubs `Number.prototype.toLocaleString` and `Intl.NumberFormat` to German output (restored in afterEach).
 - `tests/ui/money-format.acceptance.test.tsx`: new (SPEC-01, SPEC-02, SPEC-03).
 - `tests/ui/table-copy.ts`: new English copy list fixture (`TABLE_COPY`, `copyPattern`, `SCENE_COPY`).
 - `tests/ui/english-copy.acceptance.test.tsx`: new (SPEC-06, SPEC-07).

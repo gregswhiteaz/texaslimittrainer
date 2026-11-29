@@ -24,3 +24,7 @@
   - `npx vitest run` (full): 1678 passed, 62 skipped (1740); 396 files passed, 11 skipped.
   - `npm run lint`: clean. `npm run typecheck`: 0 errors.
   - `npm run e2e` (full): 513 passed, 21 skipped.
+
+## FIX round 1
+- Item 1 / J-1-01 (SPEC-04 check cannot fail): fixed. `tests/table/money.test.ts` now replaces `Number.prototype.toLocaleString` and `Intl.NumberFormat` with German (`de-DE`) output, checks the stub is in effect (`1.240`, `1.500`), and runs the format assertions again. The originals come back in afterEach. Proved it: with `groupDigits` mutated to `n.toLocaleString()`, the test fails (`$1.000` vs `$1,000`); with `new Intl.NumberFormat().format(n)`, it also fails. The original `groupDigits` is restored; `git diff src` is empty.
+- Commands: `npx vitest run tests/table/money.test.ts`: 3 passed. eslint on the file: clean. `npm run typecheck`: 0 errors. prettier: applied.
