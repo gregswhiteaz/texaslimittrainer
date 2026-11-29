@@ -1,6 +1,6 @@
 {
   "task": "TASK-4.1",
-  "stage": "fix-judge-1",
+  "stage": "done",
   "branch": "doit/TASK-4.1",
   "base_commit": "6b3ddce8792e602342060fe738e147c78edfc4c9",
   "started": "2026-11-29T09:30:33",
@@ -2669,5 +2669,6 @@
     "SPEC-11": [
       "judge r1"
     ]
-  }
+  },
+  "doc_id": "doc-224"
 }

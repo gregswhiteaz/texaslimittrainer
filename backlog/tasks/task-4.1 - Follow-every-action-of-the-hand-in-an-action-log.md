@@ -1,11 +1,11 @@
 ---
 id: TASK-4.1
 title: Follow every action of the hand in an action log
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T17:42:00Z'
+updated_date: '2026-11-29T17:43:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-224
 parent_task_id: TASK-4
 priority: medium
 type: feature
@@ -84,4 +85,12 @@ Build: action-log.ts formatter over public history, ActionLog panel in the right
 CI red (run 46287588906): no-leak unit test re-ran 1,000 hands under coverage and timed out (43.6 s); fix brief written (move full sweep into the acceptance loop, small sample in unit test).
 
 Judge r1 FAIL only on SPEC-11 (CI red, the no-leak unit test timeout). doit.py verdict counted 3 failures for one round because it was run 3 times (verdict is not idempotent); reset item_failures SPEC-11 to 1 — genuine send-back count is 1.
+
+Follow-ups: none in this project. doit.py verdict non-idempotency is a doit-skill tooling issue (outside this repo) — reported to the user, not a backlog task. doc-224.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added an Action log panel to the Table (right column, replaced by Hand Review while it is open). It lists every action in order, with a flop/turn/river entry showing the new cards and the pot. Built from a pure formatter over public hand history, so hole cards cannot reach it. Verified: 11/11 SPEC items, lint, typecheck, npm test, e2e, CI green; 1,000-hand scan shows only board cards; 108 live-play runs matched the table. Round 1 failed only because the 1,000-hand unit test timed out in CI under coverage, so the full scan moved to the acceptance loop. Review: Q-1 (log replaced by review panel) and Q-2 (' all-in' suffix) were auto-accepted, plus A-1..A-8 in the story doc. Risks: SPEC-07's locked Verification line names only the unit test; the full scan is in tests/table/action-log.acceptance.test.ts. Follow-up: doit.py verdict is not idempotent.
+<!-- SECTION:FINAL_SUMMARY:END -->
