@@ -35,3 +35,18 @@ What makes each new test fail (spot-checked ones marked [run], each mutation rev
   than 400 px or changing the 832 px table column; list not scrolling at 10 seats; log under an open review.
 
 Scope: 9 files as planned; about 900 changed lines vs the 850 budget (tests are most of it).
+
+## FIX (judge round 1: CI timeout in the SPEC-07 unit test)
+- SPEC-11 / J-1-01: fixed. The 1,000-hand card-token scan now runs inside the SPEC-04 acceptance loop
+  (`tests/table/action-log.acceptance.test.ts`, sweeps job, no coverage). The hands are played once, and the scan
+  is added as a strengthening only. The unit test keeps `REVIEW_DEE_MUCKS`, `SHOWDOWN`, the A♥/9♠ check and the
+  `@ts-expect-error` type test. Its loop is now a 50-hand seeded sample that asserts it saw at least one fold, one
+  muck and one showdown. The 30 s timeout is gone (default timeout). No assertion was dropped. SPEC-07's wording
+  ("every hand of SPEC-04's loop") still holds: the scripted scenes and the type test stay in the unit test, and
+  the full sweep lives in the acceptance file.
+- `npx vitest run --coverage tests/table/action-log.test.ts tests/table/action-log.acceptance.test.ts`: 8/8 pass.
+  The SPEC-07 unit test takes 450 ms under coverage (19 s before). The SPEC-04 test takes 9.5 s.
+- Mutation 1 (a folded seat's hole card appended to its fold entry in `actionLog`): fails the SPEC-07 unit test and
+  the SPEC-04 acceptance test, plus SPEC-01/02/03. Reverted.
+- Mutation 2 (a folded hole card appended to street entry text, which only the scan can catch): SPEC-04 fails at
+  the new scan (`expected ['3♥',…] to deeply equal []`). Reverted.

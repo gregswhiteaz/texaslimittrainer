@@ -7,7 +7,7 @@
   "review_round": 1,
   "judge_round": 1,
   "sendbacks": 1,
-  "gate_runs": 2,
+  "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -26,7 +26,7 @@
   },
   "locked_tests": {
     "e2e/action-log.spec.ts": "b6d6a94593c535598eb0cb99a3be29c26d5fd292f4c67104ef34cff945de9d00",
-    "tests/table/action-log.acceptance.test.ts": "e22062519ad000ca500bf0ae79f2e85662897e78f9e21a5c5dd3edcb30d4aedd",
+    "tests/table/action-log.acceptance.test.ts": "573f4dd85ba6c874a33f7fa5b4f336a08f3f7371e98b7fa46965ef4345af9a3e",
     "tests/ui/action-log.acceptance.test.tsx": "6c7b850627a247d1e5c268bd60bd23245b4f51a95e296c8649458189c244a429"
   },
   "test_snapshot": {
@@ -36,8 +36,8 @@
       "skips": 0
     },
     "tests/table/action-log.acceptance.test.ts": {
-      "sha": "e22062519ad000ca500bf0ae79f2e85662897e78f9e21a5c5dd3edcb30d4aedd",
-      "asserts": 29,
+      "sha": "573f4dd85ba6c874a33f7fa5b4f336a08f3f7371e98b7fa46965ef4345af9a3e",
+      "asserts": 30,
       "skips": 0
     },
     "tests/table/action-log.test.ts": {
@@ -2659,9 +2659,7 @@
   "review_findings": {
     "1": 0
   },
-  "relock_pending": [
-    "tests/table/action-log.acceptance.test.ts"
-  ],
+  "relock_pending": [],
   "judge_results": {
     "1": "FAIL"
   },

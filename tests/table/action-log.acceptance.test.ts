@@ -170,6 +170,10 @@ describe('action log acceptance', () => {
         }
       }
       if (hand.result?.returned !== undefined) seen.returned++;
+      // SPEC-07: every card token in the log is one of this hand's board cards.
+      const board = hand.board.map(boardCardText);
+      const tokens = texts(log).flatMap((text) => text.match(/(10|[2-9JQKA])[♣♦♥♠]/g) ?? []);
+      expect(tokens.filter((token) => !board.includes(token))).toEqual([]);
 
       table = nextHand(table);
       if (userBusted(table)) table = rebuy(table);

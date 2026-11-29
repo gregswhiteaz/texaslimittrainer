@@ -166,9 +166,11 @@ describe('action log formatter', () => {
     expectOnlyBoardCards(SHOWDOWN);
     expect(texts(actionLog(SHOWDOWN)).join(' ')).not.toMatch(/A♥|9♠/);
 
-    // The SPEC-04 run: 1,000 seeded hands, the user checks, else calls, else folds.
+    // A 50-hand sample of the SPEC-04 run (the user checks, else calls, else folds); the full 1,000-hand scan
+    // runs in the SPEC-04 acceptance loop.
+    const seen = { fold: 0, muck: 0, showdown: 0 };
     let table = seatSession();
-    for (let i = 1; i <= 1000; i++) {
+    for (let i = 1; i <= 50; i++) {
       table = dealHand(table, replayCodeFromWords([0x4a110c, 1, 2, i]));
       for (let step = nextStep(table); step === 'bot' || step === 'user'; step = nextStep(table)) {
         if (step === 'bot') {
@@ -183,14 +185,24 @@ describe('action log formatter', () => {
         table = applyUserAction(table, action);
       }
       expectOnlyBoardCards(table);
+      const hand = table.hand as HandState;
+      const folds = hand.actions.filter((a) => a.type === 'fold').length;
+      if (folds > 0) seen.fold++;
+      if (hand.result?.endedBy === 'showdown') {
+        seen.showdown++;
+        if (hand.result.showdown.length < hand.players.length - folds) seen.muck++;
+      }
       table = nextHand(table);
       if (userBusted(table)) table = rebuy(table);
     }
+    expect(seen.fold).toBeGreaterThan(0);
+    expect(seen.muck).toBeGreaterThan(0);
+    expect(seen.showdown).toBeGreaterThan(0);
 
     const history: PublicHandHistory = { actions: [], board: [], players: [] };
     // @ts-expect-error The formatter takes no hole cards (D-1).
     logEntries({ ...history, holeCards: [] }, [], 'dollars');
-  }, 30_000);
+  });
 
   it('sit-and-go entries use plain chips and cash amounts are grouped', () => {
     const log = texts(actionLog(SIT_AND_GO_DEALT));
