@@ -5,13 +5,25 @@
   "base_commit": "6b3ddce8792e602342060fe738e147c78edfc4c9",
   "started": "2026-11-29T09:30:33",
   "review_round": 1,
-  "judge_round": 0,
-  "sendbacks": 0,
+  "judge_round": 1,
+  "sendbacks": 1,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 3
+  },
   "locked_tests": {
     "e2e/action-log.spec.ts": "b6d6a94593c535598eb0cb99a3be29c26d5fd292f4c67104ef34cff945de9d00",
     "tests/table/action-log.acceptance.test.ts": "e22062519ad000ca500bf0ae79f2e85662897e78f9e21a5c5dd3edcb30d4aedd",
@@ -2634,10 +2646,28 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T10:10:47",
+      "event": "unlock",
+      "file": "tests/table/action-log.acceptance.test.ts",
+      "reason": "CI fix: move the full 1,000-hand hole-card scan into the acceptance loop (strengthen only)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-4.1",
   "spec_sha256": "519ea00653bf223f3ba82d8f60cc9bd7db218b54d9d827587876c1d20b823a43",
   "review_findings": {
     "1": 0
+  },
+  "relock_pending": [
+    "tests/table/action-log.acceptance.test.ts"
+  ],
+  "judge_results": {
+    "1": "FAIL"
+  },
+  "brief_history": {
+    "SPEC-11": [
+      "judge r1"
+    ]
   }
 }
