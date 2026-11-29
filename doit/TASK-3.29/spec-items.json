@@ -3,36 +3,36 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `e2e/crowded-result.spec.ts::a side-pot result at 10 seats stays on the felt clear of every seat`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `e2e/crowded-result.spec.ts::nine result rows at 10 seats scroll inside the felt and stay reachable`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#1, AC#2",
     "verification": "acceptance `e2e/crowded-result.spec.ts::the longest lines fit the 10-seat result window`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1, AC#2",
     "verification": "acceptance `e2e/crowded-result.spec.ts::small crowded results stay put and 9 seats get the same window`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && git diff --quiet main -- e2e/branded-table.spec.ts e2e/result-lines.spec.ts e2e/side-pot-result.spec.ts e2e/showdown-shown.spec.ts e2e/side-pots.spec.ts tests/table/seat-slots.test.ts src/table/hand-result.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#3",
     "verification": "acceptance `e2e/crowded-result.spec.ts::6-max results keep their layout and get no tab stop`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

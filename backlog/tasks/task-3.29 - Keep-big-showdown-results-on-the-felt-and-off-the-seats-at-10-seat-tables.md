@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T15:11:00Z'
-updated_date: '2026-11-29T15:47:00Z'
+updated_date: '2026-11-29T16:25:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -29,9 +29,9 @@ The result band sits inside the felt after the pot line (TASK-3.16) and stacks r
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a 10-seat table at 1280x720 in Chromium and WebKit, When a showdown result with a Pot winners list is shown, Then the result overlaps no seat and stays inside the felt
-- [ ] #2 Given a 10-seat showdown with one winner and 8 shown hands, When the result is shown at 1280x720, Then every winner and shown hand is visible or reachable, and the result overlaps no seat and stays inside the felt
-- [ ] #3 Given the fix, When the existing 6-max result scenes are shown, Then their layout checks (TASK-3.16, TASK-3.28) still pass unchanged
+- [x] #1 Given a 10-seat table at 1280x720 in Chromium and WebKit, When a showdown result with a Pot winners list is shown, Then the result overlaps no seat and stays inside the felt
+- [x] #2 Given a 10-seat showdown with one winner and 8 shown hands, When the result is shown at 1280x720, Then every winner and shown hand is visible or reachable, and the result overlaps no seat and stays inside the felt
+- [x] #3 Given the fix, When the existing 6-max result scenes are shown, Then their layout checks (TASK-3.16, TASK-3.28) still pass unchanged
 <!-- AC:END -->
 
 ## Implementation Plan
