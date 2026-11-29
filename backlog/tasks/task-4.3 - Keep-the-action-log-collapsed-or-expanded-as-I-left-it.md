@@ -1,11 +1,11 @@
 ---
 id: TASK-4.3
 title: Keep the action log collapsed or expanded as I left it
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T18:34:00Z'
+updated_date: '2026-11-29T18:35:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-225
 parent_task_id: TASK-4
 priority: medium
 type: feature
@@ -83,4 +84,12 @@ Full spec: doit/TASK-4.3/spec.md
 Unlocked 4 locked files (5 locks); relock owners after merge (doit.py relock gap).
 
 Build: meta 'actionLog' {collapsed} preference read at launch in App, Collapse/Expand toggle in the log heading; recorded deviation: e2e/support/table-scenes.tsx wraps TableView in a stateful Scene so the harness toggle works; full e2e 541 pass; gate PASS
+
+Follow-ups: none created. A-5 race guard lacks a shipped test (judge verified it works) — a missing test for working behaviour, below the value bar; recorded in doc-225.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Action log now has a native Collapse/Expand toggle (44 px, aria-expanded). The choice is stored in the IndexedDB meta store, key 'actionLog' {collapsed}, read once at launch and written on each toggle, so it holds across hands, sessions and launches. Verified: 9/9 SPEC items, unit 1691 passed, full e2e 541 passed, CI green, judge PASS round 1. Review: the A-5 launch-read race guard has no shipped test (judge verified it by hand). Assumptions to review: Q-1 storage format, Q-2 wording, four cross-story locked button-count edits (TASK-3.1, 3.15, 2.14, 4.1), collapsed keeps the 400 px column, e2e Scene wrapper deviation.
+<!-- SECTION:FINAL_SUMMARY:END -->
