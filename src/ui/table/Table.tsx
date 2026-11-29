@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Action } from '../../engine/hand';
 import { userActionBar } from '../../table/action-bar';
+import { actionLog } from '../../table/action-log';
 import { handResultView, type HandResultView } from '../../table/hand-result';
 import {
   hintArrived,
@@ -48,6 +49,7 @@ import {
 import { CardBack, PlayingCard } from '../cards/PlayingCard';
 import { SPEED_LABELS } from '../speed-labels';
 import { ActionBar } from './ActionBar';
+import { ActionLog } from './ActionLog';
 import { BustDialog } from './BustDialog';
 import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
@@ -368,6 +370,8 @@ export function TableView({
   const result = handResultView(table);
   // TASK-3.29 D-2: 9–10 seats leave the felt little room, so the result becomes a fixed scrolling window.
   const crowded = model.seats.length >= 9;
+  // D-2: the open review takes the right column; otherwise the action log does.
+  const showReview = !leaving && review?.open === true && review.entries !== null;
   return (
     <>
       <header className="table-header">
@@ -506,13 +510,15 @@ export function TableView({
             </button>
           )}
         </div>
-        {!leaving && review?.open === true && review.entries !== null && (
+        {showReview ? (
           <ReviewPanel
             handNumber={table.handNumber}
             entries={review.entries}
             onClose={onCloseReview}
             {...reviewHeader(table)}
           />
+        ) : (
+          <ActionLog entries={actionLog(table)} />
         )}
       </div>
       {/* Not over a held review (A-3); Continue clears it and the dialog opens (TASK-9.2). */}

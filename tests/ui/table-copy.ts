@@ -71,6 +71,36 @@ export const TABLE_COPY = {
   'bust-title': ['Out of chips'],
   'bust-text': ['Your stack is $0. Rebuy for {dollars} to keep playing, or leave the table.'],
   rebuy: ['Rebuy'],
+  'action-log': ['Action log'],
+  'log-entry': [
+    '{name} posts small blind {amount}',
+    '{name} posts small blind {amount} all-in',
+    '{name} posts big blind {amount}',
+    '{name} posts big blind {amount} all-in',
+    '{name} folds',
+    '{name} checks',
+    '{name} calls {amount}',
+    '{name} calls {amount} all-in',
+    '{name} bets {amount}',
+    '{name} bets {amount} all-in',
+    '{name} raises to {amount}',
+    '{name} raises to {amount} all-in',
+    'You post small blind {amount}',
+    'You post small blind {amount} all-in',
+    'You post big blind {amount}',
+    'You post big blind {amount} all-in',
+    'You fold',
+    'You check',
+    'You call {amount}',
+    'You call {amount} all-in',
+    'You bet {amount}',
+    'You bet {amount} all-in',
+    'You raise to {amount}',
+    'You raise to {amount} all-in',
+    'Flop: {boardCard} {boardCard} {boardCard} (pot {amount})',
+    'Turn: {boardCard} (pot {amount})',
+    'River: {boardCard} (pot {amount})',
+  ],
 } as const satisfies Record<string, readonly string[]>;
 
 export type CopyId = keyof typeof TABLE_COPY;
@@ -115,6 +145,7 @@ function placeholders(ctx: CopyContext): Record<string, string> {
     card: `(${RANKS}) of (clubs|diamonds|hearts|spades)`,
     hand: `(${HAND})`,
     potWin: `${winner}(, ${winner})*`,
+    boardCard: '(10|[2-9JQKA])[♣♦♥♠]',
   };
 }
 
@@ -156,6 +187,7 @@ const BASE: readonly CopyId[] = [
   'stats',
   'dealer-mark',
   'dealer',
+  'action-log',
 ];
 const DECISION: readonly CopyId[] = [
   'action-line',
@@ -166,6 +198,7 @@ const DECISION: readonly CopyId[] = [
   'your-actions',
   'action-button',
   'hint',
+  'log-entry',
 ];
 const HAND_OVER: readonly CopyId[] = [
   'action-line',
@@ -180,6 +213,7 @@ const HAND_OVER: readonly CopyId[] = [
   'win',
   'hand-name',
   'shown-cards',
+  'log-entry',
 ];
 
 /** The ids each scene must show. */

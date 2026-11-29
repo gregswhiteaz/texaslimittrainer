@@ -1261,6 +1261,49 @@ h1[tabindex='-1']:focus {
   border-radius: 10px;
 }
 
+/* Action log (TASK-4.1 D-2): the review panel's right-column box when no review is open; the entries scroll
+   inside it. */
+.action-log {
+  flex: 0 0 400px;
+  box-sizing: border-box;
+  max-height: calc(100vh - 106px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 16px;
+  background: #1a1d22;
+  border: 1px solid #343a43;
+  border-radius: 10px;
+}
+
+.action-log h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.action-log-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.action-log-entries li {
+  padding: 4px 0;
+  border-bottom: 1px solid #2a2f37;
+  color: #c9ced6;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.action-log-entries:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .review-head {
   display: flex;
   justify-content: space-between;
