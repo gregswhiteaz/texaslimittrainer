@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T10:05:00Z'
+updated_date: '2026-11-29T10:29:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -76,4 +76,6 @@ Full spec: doit/TASK-3.15/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Q-2: unlocked 2 TASK-3.1 locked tests; noted on owner.
+
+Build: Table Speed radio group + withSpeed/setSpeed, speed saved at next hand write; recorded deviation: .table-header-actions now wraps for narrow screens; 3 mutation checks fail as expected; full e2e 487 pass; gate PASS
 <!-- SECTION:NOTES:END -->
