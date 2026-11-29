@@ -1,11 +1,11 @@
 ---
 id: TASK-6.12
 title: Prove TAG beats tables of each weaker style
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T05:10:00Z'
+updated_date: '2026-11-29T05:11:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-211
 parent_task_id: TASK-6
 priority: high
 type: feature
@@ -85,4 +86,12 @@ From TASK-6.25 (doc-130): after bots switched to action ranges and Mixed tables 
 AC#2 (five Maniacs, REQ-030.2) moved to TASK-6.32 per autopilot Q-3 (recommended B): seed-42 100k run measured TAG -3.85 BB/100 (lower bound -5.08); passing needs shared advice-rule tuning. This task keeps per-seat --lineup, shard pooling, strength workflow and recorded results (Maniac run recorded as FAIL).
 
 Build: per-seat --lineup lists, runner seatStyles, million --strength pooling, manual tag-strength workflow; AC#1 100k Calling stations TAG 10.91 BB/100 (CI 9.74-12.07) PASS; 1629 unit pass; gate PASS
+
+Follow-ups: TASK-6.32 (five-Maniac pass bar, created at spec time per Q-3). Rest not tracked (doc-211).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added per-seat --lineup lists (tag,maniac,...), playtest:million --strength (pooled shards, TAG lower-bound verdicts, exit 1 unless all pass) and a manual-dispatch tag-strength workflow. Verified: npm test 1629 pass, lint/typecheck clean, CI green, judge 16/16 PASS. Seed-42 100k results: Calling stations TAG 10.91 BB/100 (CI 9.74 to 12.07) PASS; Rocks 5.54 (5.03 to 6.04) PASS; Maniacs -3.85 (-5.08 to -2.61) FAIL. The Maniac AC (REQ-030.2) was split to TASK-6.32 (Q-3, option B, autopilot), so --strength and the workflow exit 1 until it lands. 8 assumptions in the doc to review. Minor: strength verdict computed twice in shards.ts.
+<!-- SECTION:FINAL_SUMMARY:END -->
