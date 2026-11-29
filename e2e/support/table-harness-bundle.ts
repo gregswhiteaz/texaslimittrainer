@@ -47,13 +47,34 @@ declare global {
 }
 
 /**
- * Makes every 4-word Uint32Array request (one replay code) receive `words`; other requests use the
- * real generator (A-11). Runs in the page, via addInitScript or evaluate.
+ * Makes every 4-word Uint32Array request (one replay code) receive `words` and every 2-word request (the
+ * session seating, TASK-2.13 D-6) receive `0, 0`, today's seating; other requests use the real generator
+ * (A-11). Runs in the page, via addInitScript or evaluate.
  */
 export function stubReplayWords(words: readonly number[]): void {
   const original = crypto.getRandomValues.bind(crypto);
   crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
     if (array instanceof Uint32Array && array.length === 4) {
+      array.set(words);
+      return array;
+    }
+    if (array instanceof Uint32Array && array.length === 2) {
+      array.set([0, 0]);
+      return array;
+    }
+    return original(array);
+  }) as typeof crypto.getRandomValues;
+}
+
+/**
+ * Makes every 2-word Uint32Array request (the session seating, TASK-2.13 D-6) receive `words` (length 2);
+ * other requests go to the function it wraps, so added after stubReplayWords it overrides that zero pin.
+ * Runs in the page, via addInitScript or evaluate.
+ */
+export function stubSeatingWords(words: readonly number[]): void {
+  const original = crypto.getRandomValues.bind(crypto);
+  crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
+    if (array instanceof Uint32Array && array.length === 2) {
       array.set(words);
       return array;
     }

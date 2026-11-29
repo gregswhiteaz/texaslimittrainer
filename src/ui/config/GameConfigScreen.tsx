@@ -284,7 +284,7 @@ export function GameConfigScreen({
             ))}
             <li>
               <span className="seat-label">You</span>
-              <span>Seat {seated.userSeat}</span>
+              <span>Seat chosen at random each session</span>
             </li>
           </ul>
         </section>

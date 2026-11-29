@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoSeriousAxeViolations } from './support/axe';
+import { stubSeatingWords } from './support/table-harness-bundle';
 
 const ORIGIN = 'http://localhost:4173';
 const MIXED_ROWS = [
@@ -65,6 +66,7 @@ async function axeWithPausedClock(page: Page): Promise<void> {
 async function openGameConfig(page: Page): Promise<void> {
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
+  await page.addInitScript(stubSeatingWords, [0, 0]);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'TLH Trainer' })).toBeVisible();
   await page.getByRole('button', { name: /^New game/ }).click();

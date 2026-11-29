@@ -115,7 +115,7 @@ describe('Game Config players acceptance', () => {
       const botSeats = Array.from({ length: n - 1 }, (_, i) => ((userSeat + i) % n) + 1);
       expect(seatRows(html)).toEqual([
         ...botSeats.map((seat, i) => [`Seat ${seat}`, BOT_NAMES[i], MIXED_LABELS[i % 4]]),
-        ['You', `Seat ${userSeat}`],
+        ['You', 'Seat chosen at random each session'],
       ]);
     }
   });

@@ -253,6 +253,58 @@ export function botsClockwise(config: SessionConfig): readonly SessionSeat[] {
     .sort((a, b) => distance(a.seat) - distance(b.seat));
 }
 
+/** REQ-010: a session's drawn user seat and starting button. */
+export interface Seating {
+  readonly userSeat: SeatNumber;
+  readonly button: SeatNumber;
+}
+
+/** An exactly uniform integer in 0..n-1 from `nextWord`: words at or above floor(2^32 / n) * n are rejected
+ *  and redrawn, else w % n. RangeError if `n` is not an integer in 1..2^32 or a word is not in 0..2^32-1. */
+export function uniformIndex(n: number, nextWord: () => number): number {
+  if (!Number.isInteger(n) || n < 1 || n > 4294967296) {
+    throw new RangeError('Index range must be a whole number from 1 to 2^32');
+  }
+  const limit = Math.floor(4294967296 / n) * n;
+  for (;;) {
+    const w = nextWord();
+    if (!Number.isInteger(w) || w < 0 || w > 0xffffffff) {
+      throw new RangeError(`Random word out of range: ${String(w)}`);
+    }
+    if (w < limit) return w % n;
+  }
+}
+
+/** REQ-010.1/010.2 (TASK-2.13 D-1): the user seat `a` places clockwise from config.userSeat and the button
+ *  `b` places clockwise from the seat after the user, a then b each from uniformIndex. Words 0, 0 keep
+ *  today's seating. */
+export function drawSeating(config: SessionConfig, nextWord: () => number): Seating {
+  const n = config.players;
+  const a = uniformIndex(n, nextWord);
+  const b = uniformIndex(n, nextWord);
+  const userSeat = ((config.userSeat - 1 + a) % n) + 1;
+  return { userSeat, button: ((userSeat + b) % n) + 1 };
+}
+
+/** `config` rotated so the user sits at seating.userSeat (TASK-2.13 D-3): every seat moves the same number of
+ *  places with its name, kind and style; the button is seating.button. RangeError unless the seats are 1..n
+ *  in order and both seating fields are seats. */
+export function configWithSeating(config: SessionConfig, seating: Seating): SessionConfig {
+  const n = config.players;
+  if (config.seats.length !== n || config.seats.some((s, i) => s.seat !== i + 1)) {
+    throw new RangeError('Seats must be numbered 1 to the table size in ascending order');
+  }
+  const isSeat = (seat: number): boolean => Number.isInteger(seat) && seat >= 1 && seat <= n;
+  if (!isSeat(seating.userSeat) || !isSeat(seating.button)) {
+    throw new RangeError('Seat must be a whole number from 1 to the table size');
+  }
+  const d = (seating.userSeat - config.userSeat + n) % n;
+  const seats = config.seats
+    .map((s): SessionSeat => ({ ...s, seat: ((s.seat - 1 + d) % n) + 1 }))
+    .sort((x, y) => x.seat - y.seat);
+  return { ...config, seats, userSeat: seating.userSeat, button: seating.button };
+}
+
 const MAX_NAME_LENGTH = 40;
 
 function isWholeNumber(value: unknown): value is number {

@@ -53,7 +53,7 @@ describe('Game Config line-up acceptance', () => {
       ['Seat 2', 'Cal', 'Maniac'],
       ['Seat 3', 'Dee', 'Rock'],
       ['Seat 4', 'Eli', 'Tight-aggressive'],
-      ['You', 'Seat 5'],
+      ['You', 'Seat chosen at random each session'],
     ]);
   });
 
@@ -83,7 +83,7 @@ describe('Game Config line-up acceptance', () => {
 
     expect(checkedPresets(html)).toEqual(['Tough']);
     expect(botRows(html)).toEqual([['Seat 1', 'Ava', 'Tight-aggressive']]);
-    expect(seatRows(html).at(-1)).toEqual(['You', 'Seat 2']);
+    expect(seatRows(html).at(-1)).toEqual(['You', 'Seat chosen at random each session']);
   });
 
   it('every preset at 10 players lists 9 rows with distinct names', () => {

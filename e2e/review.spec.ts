@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { expectNoSeriousAxeViolations } from './support/axe';
 import { runUntil } from './support/paused-clock';
+import { stubSeatingWords } from './support/table-harness-bundle';
 
 // Helpers copied from next-hand.spec.ts and table-display.spec.ts; TASK-3.16 moves them into e2e/support.
 
@@ -63,6 +64,7 @@ function recordResults(): void {
 async function openApp(page: Page, sequence: readonly (readonly number[])[]): Promise<void> {
   await page.addInitScript(pinReplayCodes, sequence);
   await page.addInitScript(recordResults);
+  await page.addInitScript(stubSeatingWords, [0, 0]);
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
   await page.getByRole('button', { name: 'Start game' }).click();
