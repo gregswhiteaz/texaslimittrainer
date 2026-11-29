@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T12:23:00Z'
-updated_date: '2026-11-29T14:44:00Z'
+updated_date: '2026-11-29T15:11:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -28,8 +28,8 @@ TASK-3.16 moved the hand result onto the felt, in a band at most 412 px wide. Th
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a showdown result with one winner and at least one shown hand at 1280x720 in Chromium and WebKit, When it is shown on the felt, Then each hand name (e.g. "Pair of kings") and each win line (e.g. "You win $188") is on a single line
-- [ ] #2 Given a side-pot showdown result with Pot winners, Winners and Shown hands at 1280x720, When it is shown with Deal next hand, Then the result still stays on the felt clear of every seat and the board, and the page has no vertical or horizontal scroll
+- [x] #1 Given a showdown result with one winner and at least one shown hand at 1280x720 in Chromium and WebKit, When it is shown on the felt, Then each hand name (e.g. "Pair of kings") and each win line (e.g. "You win $188") is on a single line
+- [x] #2 Given a side-pot showdown result with Pot winners, Winners and Shown hands at 1280x720, When it is shown with Deal next hand, Then the result still stays on the felt clear of every seat and the board, and the page has no vertical or horizontal scroll
 <!-- AC:END -->
 
 ## Implementation Plan
