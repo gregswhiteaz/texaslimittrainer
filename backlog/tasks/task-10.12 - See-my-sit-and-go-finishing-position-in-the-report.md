@@ -1,10 +1,11 @@
 ---
 id: TASK-10.12
 title: See my sit-and-go finishing position in the report
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T05:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,3 +61,13 @@ Plan key: E10-S11 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Optional finishingPosition integer (sit-and-go only, 1..players) on session record and Session Report; parsers validate; no DB_VERSION change
+2. sessionReport copies it; reportView returns a 'Result' tile '3rd of 6' (ordinal helpers exported for TASK-5.9)
+3. Unit + render tests and a Playwright spec opening a seeded stored report from Home (Chromium, WebKit, axe)
+
+Full spec: doit/TASK-10.12/spec.md
+<!-- SECTION:PLAN:END -->

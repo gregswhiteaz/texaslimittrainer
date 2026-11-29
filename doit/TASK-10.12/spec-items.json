@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/table/session-report-finish.acceptance.test.ts::AC#1 a 3rd-of-6 sit-and-go report shows 3rd of 6 and no $ result, BB/100 or rebuys`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `tests/table/session-report-finish.acceptance.test.ts::AC#2 a sit-and-go won at a 9-player table shows 1st of 9`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, AC#2, DoD#1",
+    "verification": "acceptance `tests/ui/report-finish.acceptance.test.tsx::sit-and-go report screen shows the finishing position as the result`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1, AC#2, DoD#4",
+    "verification": "unit `tests/table/session-report-finish.test.ts::ordinal and finishingPositionText`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, DoD#1, DoD#4",
+    "verification": "unit `tests/table/session-report-finish.test.ts::parseSessionReport validates finishingPosition`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, DoD#1, DoD#4",
+    "verification": "unit `tests/table/session-report-finish.test.ts::parseSessionRecord validates finishingPosition`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, DoD#7, DoD#8",
+    "verification": "acceptance `e2e/report-finish.spec.ts::a stored sit-and-go report shows the finishing position as its result`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#2, DoD#4, DoD#5",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#10, DoD#11",
+    "verification": "manual CI run on branch `doit/TASK-10.12` and `backlog doc list --plain`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#3, DoD#6, DoD#9, DoD#12",
+    "verification": "manual Judge confirms `git diff --stat main -- src/engine src/bots src/advice src/stats` is empty and the golden tests pass in `npm test`",
+    "status": "pending"
+  }
+]
