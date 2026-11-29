@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T11:05:00Z'
+updated_date: '2026-11-29T11:41:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -96,4 +96,8 @@ AC added from TASK-2.2 follow-up (10 seats may look crowded)
 AC added from TASK-3.26 follow-up (judge J-1-01, doc-162)
 
 Q-5: unlocked 6 locked e2e specs (7 locks incl. TASK-10.2 co-owner) for helper moves; noted on owners.
+
+Build: branded 1280x720 table (fixed 832 px column, result on felt, theme colours, neutral action buttons), e2e helpers consolidated; recorded deviations: new side-pot-held/split-side-pot-held scenes, records harness loads app styles.css (fixes WebKit hover flake in locked review-badge test), 8 px table-screen side padding + 8 px top margin on Deal next hand/badge; full e2e 499 pass; gate PASS (builder scratch screenshots moved out of repo)
+
+CI on Linux (run 46258166698): branded-table 10-seat test 'seats 4 and 5 overlap' in chromium+webkit (passes on macOS); fix brief written for builder (product layout fix, no test loosening).
 <!-- SECTION:NOTES:END -->

@@ -1,6 +1,6 @@
 {
   "task": "TASK-3.16",
-  "stage": "build",
+  "stage": "fix-ci",
   "branch": "doit/TASK-3.16",
   "base_commit": "995a91c39a81a9ecf599b0a40ed66a5e91c81bc3",
   "started": "2026-11-29T03:52:33",
