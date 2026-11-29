@@ -1,10 +1,11 @@
 ---
 id: TASK-4.4
 title: Play on a table, rail, chips and dealer button drawn in code
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-19T00:21:00Z'
+updated_date: '2026-11-29T18:52:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -67,6 +68,18 @@ Plan key: E04-S03 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/ui/theme.ts BRAND + CHIP_ART; felt gets a subtle two-layer CSS gradient texture over #2f6b4f; rail stays #24543e
+2. Three-colour CSS chip stacks (navy = big bet, red = small bet, silver = remainder; max 5) beside each seat's This street line
+3. Dealer button drawn as a 22 px SVG, keeping data-part=dealer and hidden 'Dealer button' text
+4. Image-asset guard (src/public may only hold the logo) in sweeps; build-output scan in toolchain tests
+5. Felt pixel-sampling e2e (mean/SD/max) in Chromium/WebKit; table snapshot visual spec: macOS baselines by builder, Linux baselines from the Visual workflow — all 4 awaiting user review
+
+Full spec: doit/TASK-4.4/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
