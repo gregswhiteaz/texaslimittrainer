@@ -4,7 +4,7 @@ title: Operate every table control with native buttons and large targets
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T09:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -47,6 +47,7 @@ Plan key: E03-S17 · Dream: limit-holdem-trainer
 - [ ] #3 Given the Fold button has keyboard focus, When the user presses Space, Then the user folds [REQ-057.2]
 - [ ] #4 Given the bust dialog is open, When the user tabs to Rebuy and presses Enter, Then the rebuy happens [REQ-057.2]
 - [ ] #5 Given the Table screen and the bust dialog at 1280 x 720, When Leave table, the speed control, every seat stats target and the dialog buttons are measured, Then each is at least 44 x 44 CSS px [REQ-057.4]
+- [ ] #6 Given a bot seat's stats target has keyboard focus, When the user presses Enter or Space, Then the stats panel (VPIP, PFR, Aggression, over N hands) opens and Escape or moving focus away closes it [REQ-031, REQ-057.2]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -64,3 +65,9 @@ Plan key: E03-S17 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC (keyboard opens/closes seat stats panel) added from TASK-3.14 follow-up.
+<!-- SECTION:NOTES:END -->

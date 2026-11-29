@@ -1,11 +1,11 @@
 ---
 id: TASK-3.14
 title: See an opponent's observed VPIP, PFR and aggression on hover or tap
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T09:53:00Z'
+updated_date: '2026-11-29T09:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-217
 parent_task_id: TASK-3
 priority: medium
 type: feature
@@ -84,4 +85,12 @@ From TASK-6.8 (D-7): bot identity is the never-reused display name (Ava…Ivy, t
 Q-1: unlocked TASK-8.6 e2e/observed-resume.spec.ts; noted on owner.
 
 Build: opponent stats panel (hover/tap, keyed by bot id), observed counts as state, session record keeps postflop counts; 1662 unit + 481 e2e pass; gate PASS
+
+Follow-ups: TASK-3.17 new AC (keyboard opens/closes the seat stats panel). Rest not tracked (doc-217).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Hovering (mouse) or tapping (touch) a bot seat opens a stats panel showing VPIP, PFR, Aggression and "over N hands" from the session's observed counts; "—" below 10 hands; a replacement bot starts at 0. Closes on mouse leave or tap outside. To make aggression survive a resume, the session record now also stores postflopAggressive/postflopCalls per bot (older records load as 0; locked TASK-8.6 e2e helper amended, no assertion loosened). Verified: CI green, judge round 1 PASS 12/12, full e2e 481 passed; review r1 MAJOR (touch test could not fail) fixed in r2. Assumptions to review: Q-1 persisted-format change, Q-2 panel wording, A-1..A-7 in the doc. Risk: panel is pointer-only until TASK-3.17 (keyboard); AC added there.
+<!-- SECTION:FINAL_SUMMARY:END -->
