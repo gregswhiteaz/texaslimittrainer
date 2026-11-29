@@ -1,10 +1,11 @@
 ---
 id: TASK-2.12
 title: See a branded splash while the app loads
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-18T20:51:00Z'
+updated_date: '2026-11-29T07:39:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -63,6 +64,17 @@ Plan key: E02-S12 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Advice worker answers a new 'ready' request; strategy load = worker ready, failure = error/messageerror or 10 s timeout (client disposed)
+2. Splash in AppRoot: reused src/assets/tlh-logo.jpg, tagline, loading text and indeterminate bar; Home opens on ready with no input
+3. Error state: message + Retry (focused) that rebuilds the worker and restarts loading
+4. Playwright init-script fault (blob worker that throws) for unloadable data; no src test hooks, no network requests
+
+Full spec: doit/TASK-2.12/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
