@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T13:32:00Z'
+updated_date: '2026-11-29T13:49:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -78,4 +78,6 @@ Full spec: doit/TASK-3.19/spec.md
 Q-1: unlocked TASK-2.4 e2e/game-type-choice.spec.ts; noted on TASK-2.4 and TASK-3.7.
 
 Build BLOCKED on TASK-3.7 locked action-bar-limits oracle (ungrouped chips); resolved Q-2 option (a): unlocked under TASK-3.7, line 57 only.
+
+Build: src/table/money.ts (locale-free groupDigits/dollars/chips/amountUnit) routed through every Table amount site; sit-and-go Table shows grouped chips with no $; English copy-list check on 7 scenes; recorded deviation: TABLE_COPY maps id -> template array; 1678 unit + 513 e2e pass; gate PASS
 <!-- SECTION:NOTES:END -->
