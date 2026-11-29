@@ -290,6 +290,13 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
   each bot action must appear within 100 ms of fake time (a 400 ms wait is caught), and a
   200-hand model counts the scheduled waits and charges the full 300 ms per bot action.
 
+- Realistic pace: at Realistic each bot waits a fresh random 800–2900 ms before its action
+  shows (one CSPRNG word per bot action, apart from the replay code and bot seeds, never
+  stored), so every gap stays within 0.8–3.0 s; the user's bar enables at once, and after
+  Leave table the remaining bots act with no wait. The real-time check of 200 bot actions
+  (Chromium only) is opt-in: run `npm run e2e:slow`. Every push runs a 200-action fake-clock
+  model and paused-clock checks in the app.
+
 A local `npm test` keeps only slack checks (at least 1,000,000 evals/s, build at most 500 ms,
 equity targets times 20, 2 s per call for the bounded-work equity test). CI (`CI=true`) prints
 the measurements but enforces no speed limit; the bounded-work equity test uses a 10 s ceiling

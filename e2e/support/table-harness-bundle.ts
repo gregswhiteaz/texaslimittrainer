@@ -8,6 +8,7 @@ const SCENES_ENTRY = fileURLToPath(new URL('./table-scenes.tsx', import.meta.url
 const ADVICE_ENTRY = fileURLToPath(new URL('./advice-harness.tsx', import.meta.url));
 const PACE_ENTRY = fileURLToPath(new URL('./pace-harness.tsx', import.meta.url));
 const RECORDS_ENTRY = fileURLToPath(new URL('./records-harness.tsx', import.meta.url));
+const REALISTIC_ENTRY = fileURLToPath(new URL('./realistic-harness.tsx', import.meta.url));
 const HARNESS_HTML =
   '<!doctype html><html lang="en"><head><title>Table harness</title></head><body><div id="root"></div></body></html>';
 /** Harness pages are served at the app's origin, so workers can start (D-4). */
@@ -101,6 +102,11 @@ export function buildPaceHarness(): Promise<string> {
   return buildIife(PACE_ENTRY, 'TlhPaceHarness');
 }
 
+/** Builds the test-only Realistic-speed harness (realistic-harness.tsx) as one IIFE script. */
+export function buildRealisticHarness(): Promise<string> {
+  return buildIife(REALISTIC_ENTRY, 'TlhRealisticHarness');
+}
+
 /** Builds the test-only hand-records harness (records-harness.tsx) as one IIFE script. */
 export function buildRecordsHarness(): Promise<string> {
   return buildIife(RECORDS_ENTRY, 'TlhRecordsHarness');
@@ -132,6 +138,24 @@ export async function openPaceHarness(
 ): Promise<void> {
   await openHarnessPage(page, 'pace', HARNESS_HTML);
   await page.evaluate(stubReplayWords, words);
+  await page.addScriptTag({ content: bundle });
+}
+
+/** The realistic-harness.tsx scenes. */
+export type RealisticScene = 'six-max' | 'heads-up-all-in';
+
+/** Renders the Realistic harness `scene` at the app's origin with replay codes pinned to `words`. */
+export async function openRealisticHarness(
+  page: Page,
+  bundle: string,
+  words: readonly number[],
+  scene: RealisticScene,
+): Promise<void> {
+  await openHarnessPage(page, 'realistic', HARNESS_HTML);
+  await page.evaluate(stubReplayWords, words);
+  await page.evaluate((name) => {
+    document.getElementById('root')?.setAttribute('data-scene', name);
+  }, scene);
   await page.addScriptTag({ content: bundle });
 }
 

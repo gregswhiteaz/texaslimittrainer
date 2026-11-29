@@ -26,6 +26,7 @@ import {
   type TableState,
   type UserDecision,
 } from '../../table/session';
+import { scheduleBotAction } from '../../table/bot-pace';
 import {
   gradedDecisions,
   NO_GRADES,
@@ -136,8 +137,10 @@ export function requestDecisionGrade(
 }
 
 /**
- * Holds the session and runs the deal step one macrotask later and each bot step botActionDelayMs(speed)
- * later (0 at Rapid, REQ-011.1); nothing runs on the user's turn.
+ * Holds the session and runs the deal step one macrotask later. Each bot action shows
+ * botActionDelayMs(speed) after its step is scheduled (0 at Rapid, REQ-011.1; a fresh 800–2900 ms at
+ * Realistic, REQ-011.2), with the decision computed during the wait (scheduleBotAction); 0 while leaving.
+ * Nothing runs on the user's turn.
  * Bot decisions are computed by the app-wide advice worker; replies after unmount or for an old turn are dropped.
  * At mount the session's start record is put in the hand store, unless the session is resumed. After a hand
  * its record and the session's next-hand state are written together, and the next one is dealt NEXT_HAND_DELAY_MS later
@@ -225,26 +228,22 @@ export function useTableSession({
       return () => clearTimeout(timer);
     }
     if (step === 'bot') {
-      let cancelled = false;
-      const timer = setTimeout(() => {
-        const turn = botTurn(table);
-        requestBotDecision(createAdviceWorker, turn).then(
-          (action) => {
-            if (!cancelled) setTable((t) => applyBotDecision(t, turn, action));
-          },
-          (error: unknown) => {
-            if (!cancelled) {
-              setTable(() => {
-                throw error;
-              });
-            }
-          },
-        );
-      }, botActionDelayMs(table.config.speed));
-      return () => {
-        cancelled = true;
-        clearTimeout(timer);
-      };
+      const turnTable = table;
+      let turn: BotTurn | null = null;
+      // The cancel function is the cleanup: a reply after unmount or for an old step is dropped.
+      return scheduleBotAction({
+        // Leaving: bots finish the hand at once (D-4).
+        delayMs: leaving ? 0 : botActionDelayMs(table.config.speed),
+        decide: () => {
+          turn = botTurn(turnTable);
+          return requestBotDecision(createAdviceWorker, turn);
+        },
+        apply: (action) => setTable((t) => applyBotDecision(t, turn as BotTurn, action)),
+        fail: (error) =>
+          setTable(() => {
+            throw error;
+          }),
+      });
     }
     if (step === 'done' && table.handNumber !== reported.current) {
       reported.current = table.handNumber;

@@ -1,0 +1,11 @@
+{
+  "spec": "SPEC-08",
+  "reason": "SPEC-08 requires \"Ava's seat shows `All-in`\", but no seat in the app renders an All-in label. Seat markers (src/ui/table/Table.tsx:100-116 SeatMarkers) show only `This street $n`, the last action text (lastActionText, src/table/table-view.ts:82-99: 'Big blind $4', 'Called $2', ...), `To act` and the dealer button; `allIn` is not read anywhere in src/ui. Adding an All-in marker is a UI change outside this story's scope (spec §2 lists no seat UI change).",
+  "evidence": "grep -rni 'all-in\\|allin' src/ui (excluding tests) finds only action-bar button labels such as 'Call all-in $3'; Seat renders name, style, `$stack`, SeatMarkers and card backs. In the heads-up-all-in scene Ava's seat shows 'Big blind $4' with stack '$0'.",
+  "everything_else": "All other work is done and green: npm test (369 files / 1615 tests pass), lint, typecheck, and npx playwright test e2e/realistic-pace.spec.ts e2e/rapid-pace.spec.ts (both projects; the locked Rapid tests pass unchanged). The SPEC-08 test currently asserts the observable all-in state instead: Ava's seat contains 'Big blind $4' and her stack shows '$0' (e2e/realistic-pace.spec.ts, 'with every other player all-in ...').",
+  "options": [
+    "Log an assumption that SPEC-08's 'shows All-in' means the seat's visible all-in state (Big blind $4 posted, stack $0) and keep the test as written",
+    "Widen scope: add an 'All-in' seat marker in SeatMarkers/table-view (new UI text, needs review of other seat tests and storyboards)",
+    "Drop the All-in bullet from SPEC-08 (AC#4 is still proven by the bar enabling within 100 fake ms and Hand over within 100 fake ms)"
+  ]
+}

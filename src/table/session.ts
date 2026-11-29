@@ -88,12 +88,12 @@ export type GameType = 'cash' | 'sit-and-go';
 /** REQ-009.1, REQ-009.6: the chosen preset's name, or Custom when any bot style differs from that preset's
  *  assignment (another preset's pattern is still Custom). */
 export type LineUpName = 'Mixed' | 'Tough' | 'Soft' | 'Custom';
-/** TASK-2.11 / TASK-3.18 widen: 'realistic'. */
-export type Speed = 'rapid';
+/** REQ-011: Rapid bots act at once; Realistic bots wait a random 0.8–3.0 s (TASK-3.18). */
+export type Speed = 'rapid' | 'realistic';
 /** Every LineUpName. */
 export const LINE_UPS: readonly LineUpName[] = Object.freeze(['Mixed', 'Tough', 'Soft', 'Custom']);
 /** Every Speed. */
-export const SPEEDS: readonly Speed[] = Object.freeze(['rapid']);
+export const SPEEDS: readonly Speed[] = Object.freeze(['rapid', 'realistic']);
 
 interface SessionConfigBase {
   /** 2..10 including the user (REQ-005.2); equals seats.length. */
@@ -521,11 +521,34 @@ export function dealHand(table: TableState, code: ReplayCode): TableState {
 /** REQ-011.1: at Rapid a bot acts on the next scheduler tick; no artificial wait. */
 export const RAPID_BOT_DELAY_MS = 0;
 
-/** ms the table waits before starting a bot's decision at `speed` (TASK-3.18 adds Realistic). */
-export function botActionDelayMs(speed: Speed): number {
+/** REQ-011.2: the shortest Realistic wait before a bot acts. */
+export const REALISTIC_MIN_DELAY_MS = 800;
+/** The longest drawn wait (D-1): 100 ms under REQ-011.2's 3.0 s so the shown gap stays ≤ 3.0 s. */
+export const REALISTIC_MAX_DELAY_MS = 2900;
+const WORD_RANGE = 2 ** 32;
+
+/** 800 + floor(word × 2101 / 2^32): uniform whole ms in [800, 2900]. RangeError unless word is a uint32. */
+export function realisticDelayMs(word: number): number {
+  if (!Number.isInteger(word) || word < 0 || word >= WORD_RANGE) {
+    throw new RangeError(`Delay word must be an integer from 0 to ${WORD_RANGE - 1}, got ${word}`);
+  }
+  const span = REALISTIC_MAX_DELAY_MS - REALISTIC_MIN_DELAY_MS + 1;
+  return REALISTIC_MIN_DELAY_MS + Math.floor((word * span) / WORD_RANGE);
+}
+
+/** One CSPRNG word, apart from the replay-code and bot streams and never stored (D-2). */
+function cryptoWord(): number {
+  return globalThis.crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
+}
+
+/** ms before a bot's action may show at `speed`: 'rapid' → 0 (nextWord not called);
+ *  'realistic' → realisticDelayMs(nextWord()), one call per bot action. */
+export function botActionDelayMs(speed: Speed, nextWord: () => number = cryptoWord): number {
   switch (speed) {
     case 'rapid':
       return RAPID_BOT_DELAY_MS;
+    case 'realistic':
+      return realisticDelayMs(nextWord());
   }
 }
 

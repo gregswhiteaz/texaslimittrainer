@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T03:07:00Z'
+updated_date: '2026-11-29T03:45:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -74,3 +74,9 @@ Plan key: E03-S18 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-3.18/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build BLOCKED on SPEC-08 'All-in' seat label (no such UI exists); resolved as recorded deviation A-8/Q-4: all-in proven by 'Big blind $4' + stack '$0'. Other recorded deviations in qa.md Q-4.
+<!-- SECTION:NOTES:END -->

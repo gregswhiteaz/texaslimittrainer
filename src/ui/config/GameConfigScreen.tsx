@@ -38,7 +38,7 @@ const GAME_TYPE_LABELS: Record<GameType, string> = {
   cash: 'Cash game',
   'sit-and-go': 'Sit-and-go',
 };
-const SPEED_LABELS: Record<Speed, string> = { rapid: 'Rapid' };
+const SPEED_LABELS: Record<Speed, string> = { rapid: 'Rapid', realistic: 'Realistic' };
 const STYLE_LABELS: Record<BotStyle, string> = {
   TAG: 'Tight-aggressive',
   'Calling station': 'Calling station',
