@@ -1,10 +1,11 @@
 ---
 id: TASK-11.9
 title: See my average sit-and-go finishing position per trend group
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-29T06:23:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -63,3 +64,14 @@ Plan key: E11-S05 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. trendData() returns finishes: sessionId -> finishingPosition from valid session records
+2. Statistics view gets optional per-group sit-and-go rows (count + exact 1-dp average), counted in the group holding the SnG's last filtered hand
+3. 'Sit-and-go results' card (Group / Average finish / Sit-and-gos), hidden under Cash filter or with no SnG hands
+4. Unit, render and 3,000-hand fake-IndexedDB recompute test (normal suite) + Playwright
+
+Full spec: doit/TASK-11.9/spec.md
+<!-- SECTION:PLAN:END -->
