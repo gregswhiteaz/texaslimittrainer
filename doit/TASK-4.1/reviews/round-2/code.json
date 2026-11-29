@@ -1,0 +1,43 @@
+{
+  "reviewer": "code",
+  "round": 2,
+  "rubric": [
+    {"item": "SPEC-01 correctness", "result": "pass"},
+    {"item": "SPEC-01 test strength", "result": "pass"},
+    {"item": "SPEC-02 correctness", "result": "pass"},
+    {"item": "SPEC-02 test strength", "result": "pass"},
+    {"item": "SPEC-03 correctness", "result": "pass"},
+    {"item": "SPEC-03 test strength", "result": "pass"},
+    {"item": "SPEC-04 correctness", "result": "pass"},
+    {"item": "SPEC-04 test strength", "result": "pass"},
+    {"item": "SPEC-05 correctness", "result": "pass"},
+    {"item": "SPEC-05 test strength", "result": "pass"},
+    {"item": "SPEC-06 correctness", "result": "pass"},
+    {"item": "SPEC-06 test strength", "result": "pass"},
+    {"item": "SPEC-07 correctness", "result": "pass"},
+    {"item": "SPEC-07 test strength", "result": "pass"},
+    {"item": "SPEC-08 correctness", "result": "pass"},
+    {"item": "SPEC-08 test strength", "result": "pass"},
+    {"item": "SPEC-09 correctness", "result": "pass"},
+    {"item": "SPEC-09 test strength", "result": "pass"},
+    {"item": "SPEC-10 correctness", "result": "pass"},
+    {"item": "SPEC-10 test strength", "result": "pass"},
+    {"item": "SPEC-11 correctness", "result": "pass"},
+    {"item": "SPEC-11 test strength", "result": "pass"},
+    {"item": "scope", "result": "pass"},
+    {"item": "concision", "result": "pass"},
+    {"item": "clarity", "result": "pass"}
+  ],
+  "findings": [
+    {
+      "fingerprint": "doit/TASK-4.1/spec.md:spec07-verification-names-unit-only",
+      "severity": "NIT",
+      "file": "doit/TASK-4.1/spec.md",
+      "line": 281,
+      "issue": "SPEC-07's Verification line still names only the unit test. The 1,000-hand part of the Behaviour (\"every hand of SPEC-04's loop\") is now checked in tests/table/action-log.acceptance.test.ts:173-176, so a reader following the Verification line finds only the 50-hand sample.",
+      "evidence": "spec.md:281 says `unit tests/table/action-log.test.ts::the log never shows a hole card, only board cards`. The unit comment at action-log.test.ts:169-170 points to the acceptance loop, so the trail is there, just not in the spec.",
+      "fix": "Optional, since the spec is locked: mention in build-log/final summary that SPEC-07's 1,000-hand scan is verified by `tests/table/action-log.acceptance.test.ts::1,000 seeded rapid hands ...`."
+    }
+  ],
+  "summary": "Commit 549b1bb8 moves the scan; it does not drop it. The old unit loop (seed words [0x4a110c,1,2,i] with i from 1 to 1000, the check/call/fold user policy, rebuy on bust, and expectOnlyBoardCards on every hand) matches the SPEC-04 acceptance loop exactly. The acceptance file now runs the same token regex and board filter on every one of those 1,000 hands (lines 173-176). That change only adds 4 lines, and the file's other assertions are untouched. The unit test keeps REVIEW_DEE_MUCKS, SHOWDOWN, the explicit A-heart/9-spade check and the @ts-expect-error type test. It runs expectOnlyBoardCards on a 50-hand sample of the same seeded run, plus new coverage assertions that the sample includes a fold, a muck and a showdown. The muck count is valid: engine result.showdown lists only shown hands, so mucked hands are absent from it. The 30 s per-test override was removed. Under coverage, the SPEC-07 unit test now takes 447 ms locally (whole file 0.9 s), down from about 19 s. Mutation checks, run in a scratch copy: (1) appending a folded seat's hole card to its fold text fails both the unit no-leak test and the 1,000-hand acceptance test; (2) appending an unshown, non-user seat's hole card to the river street text, which the wording checks in SPEC-04 (b) don't read, makes the new acceptance scan fail at line 176 (received [\"5♦\"]), and the unit no-leak test fails too. SPEC-07 is still met: its Behaviour (the scenes, every hand of SPEC-04's loop, and the type test) is fully checked across the two files. The fix-3 gate passes test, lint, typecheck and test integrity. Round-1 findings were MINOR/NIT only and none was blocking. The NIT about the duplicated 1,000-hand loop is resolved by this change. No BLOCKER or MAJOR."
+}
