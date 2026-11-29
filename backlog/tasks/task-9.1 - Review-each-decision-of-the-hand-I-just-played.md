@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T00:55:00Z'
+updated_date: '2026-11-29T08:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -105,6 +105,8 @@ Locked test tests/ui/review-panel.acceptance.test.tsx re-pinned for TASK-7.8 Q-3
 Locked tests/ui/review-panel.acceptance.test.tsx unlocked for TASK-9.3 (review now shows numbers; see doit/TASK-9.3/qa.md for the exact, non-loosening edits).
 
 Locked test unlocked for TASK-7.32 (user-approved advice change; expected value re-pinned one-for-one).
+
+Locked test e2e/review.spec.ts amended by TASK-2.13 Q-3 (one stubSeatingWords [0,0] init line pins today seating; no checks dropped); unlocked under TASK-9.1 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

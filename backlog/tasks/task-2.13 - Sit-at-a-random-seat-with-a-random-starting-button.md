@@ -1,10 +1,11 @@
 ---
 id: TASK-2.13
 title: Sit at a random seat with a random starting button
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-18T23:20:00Z'
+updated_date: '2026-11-29T08:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,8 +61,21 @@ Plan key: E02-S13 · Dream: limit-holdem-trainer
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure uniformIndex (rejection sampling) + drawSeating in session.ts: user seat and button drawn uniformly and independently; words 0,0 = today's seating
+2. configWithSeating rotates the line-up so bots keep clockwise order; App.startTable draws once per new session from 2 crypto words (never on resume/rebuy/next hand)
+3. Game Config You row: 'Seat chosen at random each session'
+4. Seeded 1,000-start distribution tests at 2/6/10 players, exact-uniformity proof, AC#3 e2e; stubReplayWords answers 2-word requests with 0,0; 8 locked-test amendments (Q-3)
+
+Full spec: doit/TASK-2.13/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-2.1 follow-up (doc-23).
+
+Q-3: unlocked 8 cross-story locked files (9 locks incl. TASK-1.57 co-owner) per spec; noted on owners.
 <!-- SECTION:NOTES:END -->

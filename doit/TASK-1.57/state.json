@@ -2256,7 +2256,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T01:22:02",
+      "event": "unlock",
+      "file": "e2e/players-choice.spec.ts",
+      "reason": "TASK-2.13 AC#4 (Q-3): You row text"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.57",
   "spec_sha256": "a185bb707242096bfe039f25a53ae7a83bc9d1ad922ee017a989f15366e523e1",
   "review_findings": {
@@ -2265,5 +2272,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-187"
+  "doc_id": "doc-187",
+  "relock_pending": [
+    "e2e/players-choice.spec.ts"
+  ]
 }

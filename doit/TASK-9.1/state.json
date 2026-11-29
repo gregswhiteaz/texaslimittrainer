@@ -532,6 +532,12 @@
       "event": "unlock",
       "file": "tests/table/review.acceptance.test.ts",
       "reason": "TASK-7.32 Q-1/A-3 (user-approved): REVIEW_FOUR river call vs value-raise at 65.2% now grades Minor (margin from 65), re-pin the 4th label"
+    },
+    {
+      "t": "2026-11-29T01:22:02",
+      "event": "unlock",
+      "file": "e2e/review.spec.ts",
+      "reason": "TASK-2.13 AC#1-2 (Q-3): pin seating words 0,0"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-9.1",
@@ -551,6 +557,7 @@
     "tests/table/review.acceptance.test.ts",
     "tests/ui/review-panel.acceptance.test.tsx",
     "tests/ui/review-panel.acceptance.test.tsx",
-    "tests/table/review.acceptance.test.ts"
+    "tests/table/review.acceptance.test.ts",
+    "e2e/review.spec.ts"
   ]
 }

@@ -482,6 +482,12 @@
       "event": "unlock",
       "file": "tests/ui/home.acceptance.test.tsx",
       "reason": "TASK-2.11 Q-2: Game Config speed is now two radios"
+    },
+    {
+      "t": "2026-11-29T01:22:01",
+      "event": "unlock",
+      "file": "tests/ui/home.acceptance.test.tsx",
+      "reason": "TASK-2.13 AC#4 (Q-3): You row text"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.1",
@@ -503,6 +509,7 @@
     "tests/ui/home.acceptance.test.tsx",
     "tests/ui/home.acceptance.test.tsx",
     "e2e/home.spec.ts",
+    "tests/ui/home.acceptance.test.tsx",
     "tests/ui/home.acceptance.test.tsx"
   ]
 }

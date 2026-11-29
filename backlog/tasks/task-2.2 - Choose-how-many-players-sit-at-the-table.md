@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T01:24:00Z'
+updated_date: '2026-11-29T08:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -114,6 +114,10 @@ Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_00
 Locked e2e/players-choice.spec.ts edited by TASK-1.57 (autopilot): added a wait before the table axe scans; no assertion changed.
 
 Locked test e2e/players-choice.spec.ts:152 updated by TASK-2.10 Q-2 (Game Config now pre-fills last started size; expects label instead of 6 (6-max)); unlocked under TASK-2.2 with reason logged.
+
+Locked test tests/ui/game-config-players.acceptance.test.tsx amended by TASK-2.13 Q-3 (You-row text -> Seat chosen at random each session; no checks dropped); unlocked under TASK-2.2 with reason logged.
+
+Locked test e2e/players-choice.spec.ts amended by TASK-2.13 Q-3 (You-row text -> Seat chosen at random each session; no checks dropped); unlocked under TASK-2.2 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

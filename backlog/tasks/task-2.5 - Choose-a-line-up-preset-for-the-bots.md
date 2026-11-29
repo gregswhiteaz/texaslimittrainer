@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-23T01:53:00Z'
+updated_date: '2026-11-29T08:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -93,6 +93,10 @@ Judge R1 PASS 15/15, no findings (all 27 preset×size rows in Chromium/WebKit; 7
 Locked test tests/ui/game-config-lineup.acceptance.test.tsx edited for TASK-2.8 Q-2 (auto-accepted; row parsing/counts only).
 
 Locked test e2e/lineup-choice.spec.ts edited for TASK-2.8 Q-2 (auto-accepted; row parsing/counts only).
+
+Locked test tests/ui/game-config-lineup.acceptance.test.tsx amended by TASK-2.13 Q-3 (You-row text -> Seat chosen at random each session; no checks dropped); unlocked under TASK-2.5 with reason logged.
+
+Locked test e2e/lineup-choice.spec.ts amended by TASK-2.13 Q-3 (one stubSeatingWords [0,0] init line pins today seating; no checks dropped); unlocked under TASK-2.5 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
