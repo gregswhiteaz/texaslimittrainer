@@ -1,0 +1,35 @@
+---
+id: TASK-6.32
+title: Make TAG beat a table of five Maniacs
+status: To Do
+assignee: []
+created_date: '2026-11-29T04:20:00Z'
+labels:
+  - dream-limit-holdem-trainer
+  - follow-up
+milestone: m-2
+dependencies:
+  - TASK-6.12
+references:
+  - dreams/limit-holdem-trainer/requirements.md
+  - doit/TASK-6.12/spec.md
+parent_task_id: TASK-6
+priority: high
+type: feature
+ordinal: 279000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Split from TASK-6.12 (autopilot Q-3, 2026-11-28). REQ-030.2 requires TAG to win at a positive rate against five Maniacs, but at seed 42 over 100,000 6-max hands TAG measured -3.85 BB/100 (lower 95% bound -5.08). Diagnosis (10,000 hands): TAG folds preflop 89% and bleeds blinds (-12.1 BB/100), wins +21.8 at showdown, but loses -7.8 folding on the turn and -4.2 on the river, folding 48% facing a turn bet. Cause: the advice range model drops air from a bettor's range (KEEP, src/advice/ranges.ts:62-67), so a Maniac's bets read as strong. REQ-029.2 forbids bots using observed stats, so the fix must change the shared advice rules, which also changes the user's advice and all four bots. A scratch change (bet keeps all classes, raise also keeps pairs) moved TAG from -2.46 to +2.01 over 10,000 hands, short of the ~+5 needed. TASK-6.25 (doc-130) found the Maniac cannot be made to lose while staying inside its bands. If tuning cannot reach the bar without breaking the bands or golden spots, revising REQ-030.2 is a requirements-level choice for the user.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given `npm run playtest -- --hands 100000 --size 6 --seed 42 --lineup tag,maniac,maniac,maniac,maniac,maniac`, When it completes, Then TAG's BB/100 lower 95% bound is above 0 [REQ-030.2]
+- [ ] #2 Given the advice or TAG changes made for this story, When the style-band checks run on seeds 42, 7 and 1234 and the golden-spot suite runs, Then every band holds and every golden spot passes
+- [ ] #3 Given each changed advice or range rule, When the story doc is read, Then it states the rule change and its justification [REQ-061.2]
+- [ ] #4 Given the five-Rocks and five-Calling-stations strength runs from TASK-6.12, When they are re-run after the change, Then TAG's lower 95% bound is still above 0 for both [REQ-030.1, REQ-030.3]
+- [ ] #5 Given tuning cannot meet AC#1 without breaking AC#2, When that is shown with measurements, Then the user decides whether to revise REQ-030.2 and the decision is recorded
+<!-- AC:END -->

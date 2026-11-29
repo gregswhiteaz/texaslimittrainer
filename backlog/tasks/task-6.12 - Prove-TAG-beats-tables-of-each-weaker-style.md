@@ -1,10 +1,11 @@
 ---
 id: TASK-6.12
 title: Prove TAG beats tables of each weaker style
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T05:57:00Z'
+updated_date: '2026-11-29T04:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -41,10 +42,9 @@ Plan key: E06-S12 · Dream: limit-holdem-trainer
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Given `npm run playtest -- --hands 100000 --size 6 --seed 42 --lineup tag,calling-station,calling-station,calling-station,calling-station,calling-station`, When it completes, Then TAG's BB/100 lower 95% bound is above 0 [REQ-030.1]
-- [ ] #2 Given the same run with five Maniacs (`--lineup tag,maniac,maniac,maniac,maniac,maniac`), When it completes, Then TAG's BB/100 lower 95% bound is above 0 [REQ-030.2]
-- [ ] #3 Given the same run with five Rocks (`--lineup tag,rock,rock,rock,rock,rock`), When it completes, Then TAG's BB/100 lower 95% bound is above 0 [REQ-030.3]
-- [ ] #4 Given `--lineup` with a per-seat list containing a token other than tag, calling-station, maniac or rock, or with a seat count different from `--size`, When the playtest starts, Then it prints the accepted tokens and the expected seat count and exits non-zero without playing [REQ-062.1]
-- [ ] #5 Given a TAG-strength run large enough to need the million tool's shards, When the combined report is printed, Then each style's BB/100 and 95% CI are pooled across shards (not only printed per shard)
+- [ ] #2 Given the same run with five Rocks (`--lineup tag,rock,rock,rock,rock,rock`), When it completes, Then TAG's BB/100 lower 95% bound is above 0 [REQ-030.3]
+- [ ] #3 Given `--lineup` with a per-seat list containing a token other than tag, calling-station, maniac or rock, or with a seat count different from `--size`, When the playtest starts, Then it prints the accepted tokens and the expected seat count and exits non-zero without playing [REQ-062.1]
+- [ ] #4 Given a TAG-strength run large enough to need the million tool's shards, When the combined report is printed, Then each style's BB/100 and 95% CI are pooled across shards (not only printed per shard)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -64,10 +64,23 @@ Plan key: E06-S12 · Dream: limit-holdem-trainer
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Playtest --lineup accepts a per-seat comma list (tag, calling-station, maniac, rock; seat 1 must be tag); wrong token/count prints tokens + expected count and exits non-zero
+2. Runner seatStyles option: busted bots replaced with the same style; reports/replay echo the list
+3. Million tool --strength mode: three line-ups, <=100k-hand shards, pooled BB/100 + 95% CI per style across shards, PASS/FAIL per table
+4. Opt-in slow 100k Calling-station and Rock runs; manual-dispatch tag-strength workflow; Maniac table reported as FAIL until TASK-6.32
+
+Full spec: doit/TASK-6.12/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-6.10 follow-up (cross-shard pooling of win rates)
 
 From TASK-6.25 (doc-130): after bots switched to action ranges and Mixed tables keep their styles, the Maniac wins about +12 BB/100 at the fixed Mixed table because bots fold to it by design. Measure TAG vs Maniac tables with current bots before pinning thresholds. Also: TAG PFR sits only 0.6 above its band floor in Mixed 100k runs.
+
+AC#2 (five Maniacs, REQ-030.2) moved to TASK-6.32 per autopilot Q-3 (recommended B): seed-42 100k run measured TAG -3.85 BB/100 (lower bound -5.08); passing needs shared advice-rule tuning. This task keeps per-seat --lineup, shard pooling, strength workflow and recorded results (Maniac run recorded as FAIL).
 <!-- SECTION:NOTES:END -->
