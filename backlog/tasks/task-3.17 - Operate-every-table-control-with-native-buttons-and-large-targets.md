@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T12:36:00Z'
+updated_date: '2026-11-29T12:55:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -84,4 +84,6 @@ Full spec: doit/TASK-3.17/spec.md
 AC (keyboard opens/closes seat stats panel) added from TASK-3.14 follow-up.
 
 Q-3: unlocked 3 locked files (4 locks incl. TASK-3.15 co-owner); noted on owners.
+
+Build: native seat-stats-target button per bot seat (Enter/Space toggle, Escape/blur close), keyboard + 44 px e2e; recorded deviations: overlay inset -1px to match seat outer box; SPEC-04 plays the next hand to its result before checking rebuys (saved after a hand); full e2e 511 pass; gate PASS
 <!-- SECTION:NOTES:END -->
