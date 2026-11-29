@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T19:51:00Z'
+updated_date: '2026-11-29T20:13:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -85,4 +85,6 @@ Full spec: doit/TASK-4.5/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-3.3 follow-up (doc-24).
+
+Build: bet markers in front of seats + won pill at hand end, This-street text screen-reader only, 6/10-seat layout under 3 fonts; recorded deviations: user bet 12 px above seat (clears To act badge), won pill beside top/user seats (corner hit header/board/band), sr-only street text forced to 1x1 box; darwin baselines regenerated; full e2e 569 pass; gate PASS
 <!-- SECTION:NOTES:END -->
