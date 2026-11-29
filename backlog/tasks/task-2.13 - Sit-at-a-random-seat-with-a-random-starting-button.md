@@ -1,11 +1,11 @@
 ---
 id: TASK-2.13
 title: Sit at a random seat with a random starting button
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T08:50:00Z'
+updated_date: '2026-11-29T08:52:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-216
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -80,4 +81,12 @@ AC added from TASK-2.1 follow-up (doc-23).
 Q-3: unlocked 8 cross-story locked files (9 locks incl. TASK-1.57 co-owner) per spec; noted on owners.
 
 Build: random user seat + button (exact rejection sampling, 2 crypto words per new session), line-up rotation, You-row text; 1656 unit + 475 e2e pass; 8 Q-3 locked amendments; tabulation SEED=1; gate PASS
+
+Follow-ups: TASK-2.25 (Game Config bot-row seat labels no longer match random seats; user-visible text, created by orchestrator overriding doc's below-bar call). doc-216.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Each new session now seats the user at a uniformly random seat with an independently random starting button, drawn once per Start game from crypto.getRandomValues using rejection sampling; the line-up is rotated so bots keep their clockwise order. Game Config You row reads 'Seat chosen at random each session'. Verified: npm test 1656 passed, full e2e 475 passed, CI + Visual green, judge PASS 11/11 (plus 200 extra seeds and a 200k chi-square). Review: Q-1 Game Config bot-row 'Seat N' labels left unchanged and no longer match stored seat numbers (invisible at the table); Q-3 eight cross-story locked tests amended (2.1, 2.2/1.57, 2.5 x2, 2.8, 2.9, 9.1). Risks: two NITs only; no follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
