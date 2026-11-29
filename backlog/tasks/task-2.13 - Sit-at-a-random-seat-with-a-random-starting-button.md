@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T08:22:00Z'
+updated_date: '2026-11-29T08:40:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -78,4 +78,6 @@ Full spec: doit/TASK-2.13/spec.md
 AC added from TASK-2.1 follow-up (doc-23).
 
 Q-3: unlocked 8 cross-story locked files (9 locks incl. TASK-1.57 co-owner) per spec; noted on owners.
+
+Build: random user seat + button (exact rejection sampling, 2 crypto words per new session), line-up rotation, You-row text; 1656 unit + 475 e2e pass; 8 Q-3 locked amendments; tabulation SEED=1; gate PASS
 <!-- SECTION:NOTES:END -->
