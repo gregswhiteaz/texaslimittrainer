@@ -20,6 +20,12 @@ import {
   type SessionReport,
 } from '../table/session-report';
 import {
+  ACTION_LOG_KEY,
+  parseActionLogPreference,
+  type ActionLogPreferenceReader,
+  type ActionLogPreferenceWriter,
+} from './action-log-preference';
+import {
   parsePersistentStorage,
   type PersistentStorageReader,
   type PersistentStorageWriter,
@@ -47,6 +53,8 @@ export const META_STORE = 'meta';
 export const PERSISTENT_STORAGE_KEY = 'persistentStorage';
 /** The META_STORE key of the last-configuration record (TASK-2.10 D-1), validated by parseLastConfig. */
 export { LAST_CONFIG_KEY };
+/** The META_STORE key of the action-log preference record (TASK-4.3 D-1), { collapsed: boolean }. */
+export { ACTION_LOG_KEY };
 
 /** An open blocked by another connection that did not close on `versionchange` (e.g. an older app build). */
 export class UpgradeBlockedError extends Error {
@@ -260,7 +268,9 @@ type AppStore = HandStore &
   PersistentStorageReader &
   PersistentStorageWriter &
   LastConfigReader &
-  LastConfigWriter;
+  LastConfigWriter &
+  ActionLogPreferenceReader &
+  ActionLogPreferenceWriter;
 
 /**
  * An IndexedDB HandStore: add-only hand records, one replaceable record per session and one write-once report
@@ -418,6 +428,19 @@ export function openHandStore(
       return completed(
         transaction,
         transaction.objectStore(META_STORE).put(record, LAST_CONFIG_KEY),
+      );
+    },
+    async readActionLogCollapsed() {
+      const value: unknown = await requested((await readOnly(META_STORE)).get(ACTION_LOG_KEY));
+      return parseActionLogPreference(value);
+    },
+    async writeActionLogCollapsed(collapsed) {
+      const transaction = (await database()).transaction(META_STORE, 'readwrite', {
+        durability: 'strict',
+      });
+      return completed(
+        transaction,
+        transaction.objectStore(META_STORE).put({ collapsed }, ACTION_LOG_KEY),
       );
     },
   };

@@ -108,6 +108,9 @@ export interface TableViewProps {
   readonly showOpponentStyles?: boolean;
   /** The session's observed counts by bot id, for the seat stats panels (TASK-3.14; default none). */
   readonly observed?: ObservedCounts;
+  /** The action log shows only its heading row (TASK-4.3; default expanded). */
+  readonly logCollapsed?: boolean;
+  readonly onLogCollapsedChange?: (collapsed: boolean) => void;
 }
 
 /** The open seat stats panel: opened by hovering (closes on leave) or by a tap or click (pinned, A-3). */
@@ -337,6 +340,8 @@ export function TableView({
   leaveRef,
   showOpponentStyles = true,
   observed = NO_OBSERVED,
+  logCollapsed = false,
+  onLogCollapsedChange,
 }: TableViewProps): React.JSX.Element {
   const [open, setOpen] = useState<OpenStats | null>(null);
   const openSeat = useRef<HTMLLIElement>(null);
@@ -518,7 +523,11 @@ export function TableView({
             {...reviewHeader(table)}
           />
         ) : (
-          <ActionLog entries={actionLog(table)} />
+          <ActionLog
+            entries={actionLog(table)}
+            collapsed={logCollapsed}
+            onCollapsedChange={onLogCollapsedChange}
+          />
         )}
       </div>
       {/* Not over a held review (A-3); Continue clears it and the dialog opens (TASK-9.2). */}
@@ -540,6 +549,9 @@ export type TableProps = TableSessionOptions & {
   readonly autoOpenReview?: boolean;
   /** REQ-050.3: style labels on bot seats (default on). */
   readonly showOpponentStyles?: boolean;
+  /** The action log's collapsed state, held by the caller (TASK-4.3 D-2; default expanded). */
+  readonly logCollapsed?: boolean;
+  readonly onLogCollapsedChange?: (collapsed: boolean) => void;
 };
 
 /** The badge's hand and its stored entries (null until graded). */
@@ -555,6 +567,8 @@ export function Table({
   holdNextHand = false,
   autoOpenReview = true,
   showOpponentStyles = true,
+  logCollapsed = false,
+  onLogCollapsedChange,
   ...options
 }: TableProps): React.JSX.Element {
   const [review, setReview] = useState<HeldReview | null>(null);
@@ -698,6 +712,8 @@ export function Table({
       leaveRef={leaveButton}
       showOpponentStyles={showOpponentStyles}
       observed={observed}
+      logCollapsed={logCollapsed}
+      onLogCollapsedChange={onLogCollapsedChange}
     />
   );
 }

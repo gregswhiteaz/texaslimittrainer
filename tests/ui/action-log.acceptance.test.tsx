@@ -53,7 +53,11 @@ describe('action log screen acceptance', () => {
       'Flop: K♠ 9♦ 4♣ (pot $26)',
       'Ben bets $4',
     ]);
-    expect(section).not.toMatch(/<button[\s>]/);
+    // The one button in the section is the log toggle (TASK-4.3).
+    expect(section.match(/<button[\s>]/g)).toHaveLength(1);
+    expect(section).toContain(
+      '<button type="button" class="action-log-toggle" aria-expanded="true">Collapse</button>',
+    );
     const layout = html.indexOf('<div class="table-layout">');
     const main = html.indexOf('<div class="table-main">');
     const at = html.indexOf(OPEN);

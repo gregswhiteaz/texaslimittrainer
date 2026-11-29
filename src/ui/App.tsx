@@ -153,6 +153,35 @@ export default function App({
     };
   }, []);
 
+  // TASK-4.3 D-2: the action log's collapsed state; a toggle before the launch read settles wins (A-5).
+  const [logCollapsed, setLogCollapsed] = useState(false);
+  const logTouched = useRef(false);
+  useEffect(() => {
+    let cancelled = false;
+    sharedHandStore()
+      .readActionLogCollapsed()
+      .then(
+        (stored) => {
+          if (!cancelled && stored !== null && !logTouched.current) setLogCollapsed(stored);
+        },
+        (error: unknown) => {
+          if (!cancelled) console.error('Action log preference could not be read', error);
+        },
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const changeLogCollapsed = (next: boolean): void => {
+    logTouched.current = true;
+    setLogCollapsed(next);
+    void sharedHandStore()
+      .writeActionLogCollapsed(next)
+      .catch((error: unknown) => {
+        console.error('Action log preference could not be saved', error);
+      });
+  };
+
   const onHome = screen.name === 'home';
   useEffect(() => {
     if (!onHome) return undefined;
@@ -482,6 +511,8 @@ export default function App({
           onLeave={leave}
           onHome={goHome}
           showOpponentStyles={(settings ?? DEFAULT_SETTINGS).showOpponentStyles}
+          logCollapsed={logCollapsed}
+          onLogCollapsedChange={changeLogCollapsed}
         />
       );
     case 'ending':

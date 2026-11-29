@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { replayCodeFromWords } from '../../src/engine/deck';
 import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
@@ -145,21 +145,30 @@ style.textContent = css;
 document.head.append(style);
 
 const noop = (): void => undefined;
+/** The scene's table; the action log toggle works, as App holds it (TASK-4.3). */
+function Scene({ table }: { readonly table: TableState }): React.JSX.Element {
+  const [logCollapsed, setLogCollapsed] = useState(false);
+  return (
+    <TableView
+      table={table}
+      onAct={noop}
+      onLeave={noop}
+      hint={hint}
+      onHint={noop}
+      review={review}
+      onDealNext={noop}
+      onCloseReview={noop}
+      observed={stats?.observed}
+      logCollapsed={logCollapsed}
+      onLogCollapsedChange={setLogCollapsed}
+    />
+  );
+}
 createRoot(root).render(
   <StrictMode>
     <main className="table-screen">
       <h1>Table scene</h1>
-      <TableView
-        table={table}
-        onAct={noop}
-        onLeave={noop}
-        hint={hint}
-        onHint={noop}
-        review={review}
-        onDealNext={noop}
-        onCloseReview={noop}
-        observed={stats?.observed}
-      />
+      <Scene table={table} />
     </main>
   </StrictMode>,
 );

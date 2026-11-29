@@ -13,13 +13,13 @@ Settings warning. Nothing on screen changes in TASK-13.2.
 
 ## Database
 
-| Item         | Value                                                                         |
-| ------------ | ----------------------------------------------------------------------------- |
-| Database     | `tlh-trainer`, version `5` (version 5 adds `meta`)                            |
-| Object store | `meta` (next to `hands`, `sessions`, `reports` and `settings`)                |
-| Key          | out-of-line keys (no `keyPath`); the record has the key `'persistentStorage'` |
-| Other keys   | `'lastConfig'`: the last started Game Config choices (see `last-config.md`)   |
-| Value        | `{ granted: true }` or `{ granted: false }`                                   |
+| Item         | Value                                                                                                                                                                                                                               |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Database     | `tlh-trainer`, version `5` (version 5 adds `meta`)                                                                                                                                                                                  |
+| Object store | `meta` (next to `hands`, `sessions`, `reports` and `settings`)                                                                                                                                                                      |
+| Key          | out-of-line keys (no `keyPath`); the record has the key `'persistentStorage'`                                                                                                                                                       |
+| Other keys   | `'lastConfig'`: the last started Game Config choices (see `last-config.md`); `'actionLog'`: `{ collapsed: boolean }`, the action log's collapsed state (TASK-4.3; none until the first toggle, an invalid record reads as expanded) |
+| Value        | `{ granted: true }` or `{ granted: false }`                                                                                                                                                                                         |
 
 The `if (oldVersion < 5)` step creates the empty store. It runs on a first launch and when an existing version
 1-4 database is upgraded; every other store and record is untouched. No record means "not asked yet".

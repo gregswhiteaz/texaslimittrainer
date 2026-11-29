@@ -72,6 +72,7 @@ export const TABLE_COPY = {
   'bust-text': ['Your stack is $0. Rebuy for {dollars} to keep playing, or leave the table.'],
   rebuy: ['Rebuy'],
   'action-log': ['Action log'],
+  'log-toggle': ['Collapse', 'Expand'],
   'log-entry': [
     '{name} posts small blind {amount}',
     '{name} posts small blind {amount} all-in',
@@ -188,6 +189,7 @@ const BASE: readonly CopyId[] = [
   'dealer-mark',
   'dealer',
   'action-log',
+  'log-toggle',
 ];
 const DECISION: readonly CopyId[] = [
   'action-line',

@@ -1283,6 +1283,33 @@ h1[tabindex='-1']:focus {
   font-weight: 600;
 }
 
+/* TASK-4.3: the heading and its Collapse / Expand toggle on one row. */
+.action-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-log-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: none;
+  color: #f2f3f5;
+  border: 1px solid #4a515c;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-log-toggle:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .action-log-entries {
   list-style: none;
   margin: 0;
