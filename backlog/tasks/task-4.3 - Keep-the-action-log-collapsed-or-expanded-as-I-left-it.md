@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T17:54:00Z'
+updated_date: '2026-11-29T18:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -81,4 +81,6 @@ Full spec: doit/TASK-4.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Unlocked 4 locked files (5 locks); relock owners after merge (doit.py relock gap).
+
+Build: meta 'actionLog' {collapsed} preference read at launch in App, Collapse/Expand toggle in the log heading; recorded deviation: e2e/support/table-scenes.tsx wraps TableView in a stateful Scene so the harness toggle works; full e2e 541 pass; gate PASS
 <!-- SECTION:NOTES:END -->
