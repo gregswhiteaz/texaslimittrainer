@@ -11,6 +11,6 @@
 - `tests/table/observed-record.test.ts` — unit expectations gain the two new entry fields (D-4).
 - `tests/table/opponent-stats.acceptance.test.ts` — new: SPEC-01..04.
 - `tests/table/opponent-stats.test.ts` — new: SPEC-07, SPEC-08.
-- `e2e/opponent-stats.spec.ts` — new: SPEC-05, SPEC-06, SPEC-09.
+- `e2e/opponent-stats.spec.ts` — new: SPEC-05, SPEC-06, SPEC-09; FIX r1: touch test taps the pinned seat again (closes), then reopens.
 
 No new dependencies.

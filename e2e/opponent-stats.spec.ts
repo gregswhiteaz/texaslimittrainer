@@ -116,6 +116,13 @@ test.describe('touch', () => {
     await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 300)));
     await expect(ben).toBeVisible();
 
+    // Tapping the pinned seat again closes it (needs touch pointerenter/pointerleave ignored).
+    await seat(page, 2).tap();
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 300)));
+    await expect(panels(page)).toHaveCount(0);
+    await seat(page, 2).tap();
+    await expect(ben).toBeVisible();
+
     await board(page).tap();
     await expect(panels(page)).toHaveCount(0);
 

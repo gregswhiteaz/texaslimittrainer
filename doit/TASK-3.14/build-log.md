@@ -6,3 +6,7 @@
 - `npm run format`; `npm run lint` clean; `npm run typecheck` clean.
 - `npm test`: 388 files passed / 11 skipped; 1662 tests passed / 62 skipped; coverage thresholds hold.
 - `npm run e2e`: 481 passed, 21 skipped (Chromium + WebKit). New spec also passed `--repeat-each=3` (18/18).
+
+## FIX r1 (2026-11-29)
+- Item 1 (touch-pointerleave-check-cannot-fail): fixed — touch test now taps pinned seat 2 again, waits 300 ms, asserts 0 panels, then retaps to reopen before the board tap. With the A-4 touch filter removed it fails at e2e/opponent-stats.spec.ts:122 (Expected 0, Received 1) in Chromium and WebKit; filter restored.
+- `npx playwright test e2e/opponent-stats.spec.ts`: 6 passed; touch test `--repeat-each=3`: 6/6 passed. Lint clean.

@@ -7,19 +7,19 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/opponent-stats.spec.ts": "2ae50e6fe01b840e57c44cdc8c224faaf02a99056a68c873f855a72cf16e9863",
+    "e2e/opponent-stats.spec.ts": "4932a3d1f541fc9f6e5d5d98221cf696e2dab721a0065bb4feb007670fbaa1bc",
     "tests/table/opponent-stats.acceptance.test.ts": "6239b768d25f6f9299d95943753c6acdbf108c34031e12ff2ec68619e7afa598"
   },
   "test_snapshot": {
     "e2e/opponent-stats.spec.ts": {
-      "sha": "2ae50e6fe01b840e57c44cdc8c224faaf02a99056a68c873f855a72cf16e9863",
-      "asserts": 26,
+      "sha": "4932a3d1f541fc9f6e5d5d98221cf696e2dab721a0065bb4feb007670fbaa1bc",
+      "asserts": 28,
       "skips": 0
     },
     "tests/table/opponent-stats.acceptance.test.ts": {
@@ -2551,9 +2551,7 @@
   "review_findings": {
     "1": 1
   },
-  "relock_pending": [
-    "e2e/opponent-stats.spec.ts"
-  ],
+  "relock_pending": [],
   "brief_history": {
     "e2e/opponent-stats.spec.ts:touch-pointerleave-check-cannot-fail": [
       "review r1"
