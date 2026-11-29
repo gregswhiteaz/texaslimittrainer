@@ -1067,8 +1067,9 @@ h1[tabindex='-1']:focus {
 .hand-result {
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  gap: 16px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
   max-width: 412px;
   padding: 6px 16px;
   background: rgba(14, 15, 18, 0.55);
@@ -1082,14 +1083,8 @@ h1[tabindex='-1']:focus {
   color: #a7aeb8;
   font-size: 14px;
   font-weight: 600;
+  line-height: 16px;
   white-space: nowrap;
-}
-
-/* With side pots (TASK-3.26, A-1) the title and each list take their own full-width row. */
-.hand-result:has(> ul[aria-label='Pot winners']) {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
 }
 
 .hand-result ul {
@@ -1121,6 +1116,42 @@ h1[tabindex='-1']:focus {
 .hand-result .table-cards {
   gap: 4px;
   margin-left: 12px;
+}
+
+/* TASK-3.28 D-1: each winner or shown hand is a row of two unwrapped lines (win/show line over the hand
+   name) with its cards beside them. */
+.hand-result :is(ul[aria-label='Winners'], ul[aria-label='Shown hands']) {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.hand-result :is(ul[aria-label='Winners'], ul[aria-label='Shown hands']) > li {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 32px;
+  line-height: 16px;
+}
+
+.hand-result :is(ul[aria-label='Winners'], ul[aria-label='Shown hands']) > li > [data-part] {
+  grid-column: 1;
+  white-space: nowrap;
+}
+
+.hand-result
+  :is(ul[aria-label='Winners'], ul[aria-label='Shown hands'])
+  > li
+  > [aria-hidden='true'] {
+  display: none;
+}
+
+.hand-result :is(ul[aria-label='Winners'], ul[aria-label='Shown hands']) > li > .table-cards {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin-left: 0;
 }
 
 .hand-result svg[data-card] {

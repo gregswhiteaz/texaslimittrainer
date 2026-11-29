@@ -88,7 +88,7 @@ test('the side-pot result keeps Hand over on one line and gives every line full 
   await expectFullWidthResult(page, testInfo, 'split-side-pot', 'split-side-pot-result.png');
 });
 
-test('a single-pot result stays on one row', async ({ page }) => {
+test('a single-pot result puts Hand over above the Winners list', async ({ page }) => {
   await openTableScene(page, scenes, 'shown-hands');
   await expect(page.getByRole('list', { name: 'Pot winners' })).toHaveCount(0);
   const title = await page.locator('.hand-result-title').boundingBox();
@@ -96,8 +96,7 @@ test('a single-pot result stays on one row', async ({ page }) => {
   expect(title).not.toBeNull();
   expect(winners).not.toBeNull();
   if (title === null || winners === null) return;
-  expect(title.y).toBeLessThan(winners.y + winners.height);
-  expect(winners.y).toBeLessThan(title.y + title.height);
+  expect(title.y + title.height).toBeLessThanOrEqual(winners.y + 0.5);
 });
 
 test('a split side pot reads Side pot $81 · Ben wins $41, Ava wins $40', async ({ page }) => {
