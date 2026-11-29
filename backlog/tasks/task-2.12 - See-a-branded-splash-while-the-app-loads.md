@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T07:39:00Z'
+updated_date: '2026-11-29T07:56:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -80,4 +80,6 @@ Full spec: doit/TASK-2.12/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-3.5 follow-up (doc-20).
+
+Build: splash gated on advice worker 'ready' (10 s timeout), error + Retry rebuilding the worker; unloadable data via Playwright init-script blob worker; full e2e 471 pass; gate PASS
 <!-- SECTION:NOTES:END -->
