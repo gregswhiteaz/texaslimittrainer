@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T21:24:00Z'
+updated_date: '2026-11-29T23:30:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -45,31 +45,31 @@ Plan key: E04-S05 · Dream: limit-holdem-trainer
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given reduce-motion is off, When cards are dealt, bet chips move to the pot at the end of a street and the pot moves to the winner, Then each of the three events runs an animation [REQ-069.1]
-- [ ] #2 Given Rapid speed, When each animation of dealing, chips to the pot and pot to the winner is timed in Chromium and WebKit, Then each lasts at most 250 ms [REQ-069.2]
-- [ ] #3 Given Realistic speed, When each animation of dealing, chips to the pot and pot to the winner is timed in Chromium and WebKit, Then each lasts at most 600 ms [REQ-069.2]
-- [ ] #4 Given the speed is changed from Rapid to Realistic during a session, When the next deal is animated, Then it uses the Realistic limit of at most 600 ms [REQ-069.2]
-- [ ] #5 Given the browser emulates prefers-reduced-motion: reduce, When a hand is dealt, a street ends and the hand ends, Then no CSS transition or animation runs and each change is shown in its final state in the next frame [REQ-069.3]
-- [ ] #6 Given Rapid speed and the user is first to act on the flop, When the flop is dealt, Then the action bar is enabled no more than 250 ms after the flop deal starts; and at Realistic no more than 600 ms after [REQ-069.4]
-- [ ] #7 Given an animation is running when the user's turn begins, When the bar becomes enabled, Then the delay caused by the animation is at most that animation's measured duration [REQ-069.4]
+- [x] #1 Given reduce-motion is off, When cards are dealt, bet chips move to the pot at the end of a street and the pot moves to the winner, Then each of the three events runs an animation [REQ-069.1]
+- [x] #2 Given Rapid speed, When each animation of dealing, chips to the pot and pot to the winner is timed in Chromium and WebKit, Then each lasts at most 250 ms [REQ-069.2]
+- [x] #3 Given Realistic speed, When each animation of dealing, chips to the pot and pot to the winner is timed in Chromium and WebKit, Then each lasts at most 600 ms [REQ-069.2]
+- [x] #4 Given the speed is changed from Rapid to Realistic during a session, When the next deal is animated, Then it uses the Realistic limit of at most 600 ms [REQ-069.2]
+- [x] #5 Given the browser emulates prefers-reduced-motion: reduce, When a hand is dealt, a street ends and the hand ends, Then no CSS transition or animation runs and each change is shown in its final state in the next frame [REQ-069.3]
+- [x] #6 Given Rapid speed and the user is first to act on the flop, When the flop is dealt, Then the action bar is enabled no more than 250 ms after the flop deal starts; and at Realistic no more than 600 ms after [REQ-069.4]
+- [x] #7 Given an animation is running when the user's turn begins, When the bar becomes enabled, Then the delay caused by the animation is at most that animation's measured duration [REQ-069.4]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 With animations on at Rapid, E03-S13's bot-pacing check still passes: each bot action is displayed within 300 ms of the previous action [REQ-011.1]
-- [ ] #2 With animations on at Rapid, the Hand Review panel not opening and the user folding every hand, 200 hands complete in under 60 minutes (REQ-024 fit criterion)
-- [ ] #3 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
-- [ ] #4 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]
-- [ ] #5 The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]
-- [ ] #6 Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]
-- [ ] #7 Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]
-- [ ] #8 Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]
-- [ ] #9 Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]
-- [ ] #10 No new network requests beyond the app's own files [REQ-058.1]
-- [ ] #11 Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]
-- [ ] #12 CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]
-- [ ] #13 Story documentation is written and published to Backlog.md
-- [ ] #14 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
+- [x] #1 With animations on at Rapid, E03-S13's bot-pacing check still passes: each bot action is displayed within 300 ms of the previous action [REQ-011.1]
+- [x] #2 With animations on at Rapid, the Hand Review panel not opening and the user folding every hand, 200 hands complete in under 60 minutes (REQ-024 fit criterion)
+- [x] #3 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
+- [x] #4 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]
+- [x] #5 The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]
+- [x] #6 Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]
+- [x] #7 Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]
+- [x] #8 Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]
+- [x] #9 Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]
+- [x] #10 No new network requests beyond the app's own files [REQ-058.1]
+- [x] #11 Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]
+- [x] #12 CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]
+- [x] #13 Story documentation is written and published to Backlog.md
+- [x] #14 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
 ## Implementation Plan
