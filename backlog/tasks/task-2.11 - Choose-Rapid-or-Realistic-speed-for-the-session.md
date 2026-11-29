@@ -1,11 +1,11 @@
 ---
 id: TASK-2.11
 title: Choose Rapid or Realistic speed for the session
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T07:28:00Z'
+updated_date: '2026-11-29T07:29:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-214
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -88,4 +89,12 @@ AC#7 added from TASK-3.18 follow-up
 Q-2: unlocked 5 cross-story locked tests (TASK-2.1, 2.3, 2.4, 2.10 x2) per spec §5; noted on owners.
 
 Build: Speed radio group on Game Config from Settings defaultSpeed, chosen speed reaches the session; App waits for settings + lastConfig reads; 1645 unit + 461 e2e pass; 5 locked tests amended per Q-2 (plus one locator helper line in e2e/last-config.spec.ts); gate PASS
+
+Follow-ups: none (Settings control for defaultSpeed owned by TASK-12.5; doc-214).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Game Config now offers Speed as a Rapid/Realistic radio group, pre-filled from the Settings default speed (Rapid on first use), never from the last session. The chosen speed reaches the table and is stored with the session; leaving mid-hand at Realistic finishes without bot delay (AC#7). Verified: judge round 1 PASS 12/12, e2e 461 passed, CI green on 7b36f68d. Review: Speed as radios (Q-1) and five amended earlier-story locked tests, expected values only (Q-2), plus assumptions A-1 to A-6. Risks: no Settings control yet (TASK-12.5).
+<!-- SECTION:FINAL_SUMMARY:END -->
