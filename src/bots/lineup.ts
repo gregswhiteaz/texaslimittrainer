@@ -84,6 +84,23 @@ export function seatLineUp(
   });
 }
 
+/** Seat 1 the user, seat k+1 bot k named BOT_NAMES[k - 1] with styles[k - 1]. Throws RangeError unless 1 to 9
+ *  styles are given. */
+export function seatStyleList(styles: readonly StyleName[]): readonly LineUpSeat[] {
+  if (styles.length < 1 || styles.length > BOT_NAMES.length) {
+    throw new RangeError('A per-seat line-up needs 1 to 9 bot styles');
+  }
+  return [
+    { seat: 1, kind: 'user', style: null, name: null },
+    ...styles.map((style, i): LineUpSeat => ({
+      seat: i + 2,
+      kind: 'bot',
+      style,
+      name: BOT_NAMES[i] as string,
+    })),
+  ];
+}
+
 /** Checks the §5 seat invariants and returns the user's seat. Throws RangeError on malformed seats. */
 function checkedUserSeat(seats: readonly LineUpSeat[]): number {
   if (seats.length === 0 || seats.some((s, i) => s.seat !== i + 1)) {

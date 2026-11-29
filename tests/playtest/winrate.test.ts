@@ -1,3 +1,4 @@
+import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { LineUpSeat } from '../../src/bots/lineup';
 import { main } from '../../src/playtest/cli';
@@ -6,6 +7,7 @@ import {
   addResult,
   BotResults,
   formatBotResults,
+  mergeTally,
   newTally,
   winRate,
   winRateOfTally,
@@ -146,5 +148,39 @@ describe('winrate', () => {
     const replay = capture(['--replay-code', handReplayCode(42, 1), '--size', '6']);
     expect(replay.code).toBe(0);
     expect(replay.out.split('\n').some((line) => line.startsWith('Bot'))).toBe(false);
+  });
+});
+
+describe('mergeTally', () => {
+  const tallyOf = (results: readonly number[]) => {
+    const tally = newTally();
+    for (const result of results) addResult(tally, result);
+    return tally;
+  };
+  const close = (actual: number, expected: number) =>
+    Math.abs(actual - expected) <= 1e-9 * Math.max(1, Math.abs(expected));
+
+  it('mergeTally equals one tally of both inputs', () => {
+    const results = fc.array(fc.integer({ min: -2000, max: 2000 }), { maxLength: 60 });
+    fc.assert(
+      fc.property(results, results, (first, second) => {
+        const a = tallyOf(first);
+        const b = tallyOf(second);
+        const before = [{ ...a }, { ...b }];
+        const merged = mergeTally(a, b);
+        const whole = tallyOf([...first, ...second]);
+        expect([a, b]).toEqual(before);
+        expect(merged).not.toBe(a);
+        expect(merged).not.toBe(b);
+        expect(merged.hands).toBe(whole.hands);
+        expect(close(merged.mean, whole.mean)).toBe(true);
+        expect(close(merged.m2, whole.m2)).toBe(true);
+      }),
+    );
+    const x = tallyOf([3, -8, 4]);
+    expect(mergeTally(newTally(), x)).toEqual(x);
+    expect(mergeTally(x, newTally())).toEqual(x);
+    expect(mergeTally(newTally(), x)).not.toBe(x);
+    expect(mergeTally(newTally(), newTally())).toEqual(newTally());
   });
 });

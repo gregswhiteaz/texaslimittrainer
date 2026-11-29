@@ -1,0 +1,73 @@
+{
+  "task": "TASK-6.12",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 1076,
+  "changed_files": [
+    ".github/workflows/tag-strength.yml",
+    "README.md",
+    "package.json",
+    "src/bots/lineup.ts",
+    "src/playtest/cli.ts",
+    "src/playtest/runner.ts",
+    "src/playtest/shards.ts",
+    "src/playtest/winrate.ts",
+    "tests/bots/lineup.test.ts",
+    "tests/ci/tag-strength-workflow.acceptance.test.ts",
+    "tests/playtest/cli.test.ts",
+    "tests/playtest/lineup-list.acceptance.test.ts",
+    "tests/playtest/million-strength.acceptance.test.ts",
+    "tests/playtest/runner.test.ts",
+    "tests/playtest/shards.test.ts",
+    "tests/playtest/tag-strength.acceptance.test.ts",
+    "tests/playtest/winrate.test.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n 322               \n  shards.ts        |     100 |     99.4 |     100 |     100 | 311               \n  style-check.ts   |     100 |    97.29 |     100 |     100 | 113,124           \n stats             |     100 |    99.09 |     100 |     100 |                   \n  leaks.ts         |     100 |    98.61 |     100 |     100 | 207-210           \n  trends.ts        |     100 |    99.08 |     100 |     100 | 246               \n storage           |   96.49 |    93.15 |   93.33 |   97.07 |                   \n  hand-store.ts    |   96.07 |    91.66 |   92.85 |   96.75 | ...04-206,215,428 \n table             |   98.84 |    97.71 |     100 |   99.59 |                   \n  bot-pace.ts      |     100 |     90.9 |     100 |     100 | 58                \n  ...ion-record.ts |    92.7 |    88.78 |     100 |   97.22 | 212,227,245       \n  session.ts       |   98.64 |    96.65 |     100 |   99.59 | 289               \n ui                |   15.69 |     8.46 |    3.84 |   17.99 |                   \n  App.tsx          |   16.45 |     9.73 |    1.51 |    18.9 | ...01-410,421-514 \n  AppRoot.tsx      |       0 |        0 |       0 |       0 | 19-75             \n  ...adingFocus.ts |    37.5 |        0 |      50 |   42.85 | 10-13             \n ui/advice         |   94.73 |    96.42 |   93.33 |   95.91 |                   \n  advice-client.ts |   96.29 |    96.29 |    92.3 |   97.87 | 139               \n  advice.worker.ts |       0 |      100 |     100 |       0 | 3                 \n ui/config         |   59.03 |    44.73 |   44.82 |   63.88 |                   \n  ...ionDialog.tsx |   30.76 |    16.66 |      20 |      40 | 26-28,36-58       \n  ...figScreen.tsx |   64.28 |    57.69 |      50 |   67.74 | ...53-254,281-292 \n ui/settings       |      80 |     87.5 |    87.5 |   85.71 |                   \n  ...ngsScreen.tsx |      50 |    83.33 |   66.66 |      60 | 59-60             \n ui/stats          |   88.88 |      100 |    82.6 |    86.2 |                   \n  ...icsScreen.tsx |   88.88 |      100 |    82.6 |    86.2 | 175,194,213,231   \n ui/table          |   39.25 |    62.17 |   38.31 |   43.58 |                   \n  ActionBar.tsx    |      75 |       50 |     100 |     100 | 19                \n  BustDialog.tsx   |   33.33 |        0 |      25 |   42.85 | 14-15,22-25       \n  HintCard.tsx     |     100 |    91.66 |     100 |     100 | 23                \n  LeaveDialog.tsx  |   44.44 |        0 |   33.33 |      50 | 15-17,32          \n  Table.tsx        |      46 |    77.39 |   38.88 |   51.68 | ...92,497-503,521 \n  ...bleSession.ts |   28.46 |    33.33 |      25 |   30.17 | ...42-348,353-356 \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 92.61% ( 5857/6324 )\nBranches     : 93.06% ( 4225/4540 )\nFunctions    : 88.49% ( 1285/1452 )\nLines        : 92.92% ( 4929/5304 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@0.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@0.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "1076 changed lines vs budget 900 (fail above 1800)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "warn",
+      "detail": "17 files vs budget 12"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "4 acceptance test file(s) locked; 483 test files snapshotted"
+    }
+  ]
+}

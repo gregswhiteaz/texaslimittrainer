@@ -10,10 +10,12 @@ import {
   type EarlierShowdown,
   type SeatPolicy,
 } from '../../src/engine/player-view';
+import { seatStyleList } from '../../src/bots/lineup';
 import {
   randomMovePolicy,
   scriptedPolicy,
   seatGenerator,
+  seatStylesPolicyFactory,
   seededTagPolicy,
 } from '../../src/playtest/policy';
 import {
@@ -580,5 +582,34 @@ describe('playtest runner units', () => {
     expect(diverged.violations).toBeGreaterThan(0);
     expect(diverged.violation?.action).toEqual({ seat: 1, type: 'check' });
     expect(diverged.violation?.violations.map((v) => v.invariant)).toEqual(['legal-action']);
+  });
+
+  it('seatStyles seats and replaces like a preset', () => {
+    // Seed 0 busts a Maniac within 50 hands (seed 3 does not).
+    const seatStyles = ['Maniac', 'Maniac'] as const;
+    const hands: PlayedHand[] = [];
+    runPlaytest({ hands: 50, seed: 0, size: 3, seatStyles }, (hand) => hands.push(hand));
+    expect(hands).toHaveLength(50);
+    for (const hand of hands) {
+      expect(hand.lineUp?.map((s) => s.style)).toEqual([null, 'Maniac', 'Maniac']);
+      expect(hand.lineUp?.[0]).toEqual({ seat: 1, kind: 'user', style: null, name: null });
+    }
+    expect(hands[0]?.lineUp?.map((s) => s.name)).toEqual([null, 'Ava', 'Ben']);
+    const replaced = hands.flatMap((hand) => hand.replaced ?? []);
+    expect(replaced.length).toBeGreaterThan(0);
+    expect(replaced.every((seat) => seat === 2 || seat === 3)).toBe(true);
+    const names = new Set(hands.flatMap((hand) => hand.lineUp?.map((s) => s.name) ?? []));
+    expect(names.size).toBe(3 + replaced.length);
+
+    const seamed: PlayedHand[] = [];
+    runPlaytest({ hands: 50, seed: 0, size: 3 }, (hand) => seamed.push(hand), {
+      makePolicy: seatStylesPolicyFactory(seatStyleList([...seatStyles])),
+    });
+    expect(hands.map((hand) => hand.final)).toEqual(seamed.map((hand) => hand.final));
+
+    expect(() => runPlaytest({ hands: 1, seed: 0, size: 3, seatStyles, lineUp: 'Mixed' })).toThrow(
+      RangeError,
+    );
+    expect(() => runPlaytest({ hands: 1, seed: 0, size: 4, seatStyles })).toThrow(RangeError);
   });
 });

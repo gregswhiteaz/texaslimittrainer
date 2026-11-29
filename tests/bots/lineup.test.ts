@@ -8,6 +8,7 @@ import {
   lineUpSessionConfig,
   resolveLineUpName,
   seatLineUp,
+  seatStyleList,
   type LineUpPreset,
   type LineUpSeat,
 } from '../../src/bots/lineup';
@@ -238,5 +239,25 @@ describe('replacement bots', () => {
       expect(() => replacementName(position)).toThrow(positionError);
       expect(() => nextReplacementName(position, [])).toThrow(positionError);
     }
+  });
+});
+
+describe('seatStyleList', () => {
+  it('seatStyleList builds user and bot seats', () => {
+    expect(seatStyleList(['Maniac', 'Rock'])).toEqual([
+      { seat: 1, kind: 'user', style: null, name: null },
+      { seat: 2, kind: 'bot', style: 'Maniac', name: 'Ava' },
+      { seat: 3, kind: 'bot', style: 'Rock', name: 'Ben' },
+    ]);
+    const nine = seatStyleList(Array<StyleName>(9).fill('Calling station'));
+    expect(nine.map((s) => s.name)).toEqual([null, ...BOT_NAMES]);
+    expect(nine.map((s) => s.seat)).toEqual(Array.from({ length: 10 }, (_, i) => i + 1));
+    // The same names a preset gives its bots at the same table size.
+    expect(seatStyleList(['TAG', 'TAG', 'TAG']).map((s) => s.name)).toEqual(
+      seatLineUp('Mixed', 4, 1).map((s) => s.name),
+    );
+    const error = new RangeError('A per-seat line-up needs 1 to 9 bot styles');
+    expect(() => seatStyleList([])).toThrow(error);
+    expect(() => seatStyleList(Array<StyleName>(10).fill('Rock'))).toThrow(error);
   });
 });

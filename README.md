@@ -137,6 +137,25 @@ unexpected report, 2 usage error. The full run takes about 8 s on the reference 
 has no schedule. Start it with `gh workflow run million.yml --ref main` (GitHub only dispatches
 workflows whose file is on the default branch). A violation or failed shard fails the run.
 
+### TAG strength
+
+`npm run playtest -- --lineup` takes a line-up preset (`mixed`, `tough`, `soft`) or one style per
+seat, comma-separated, from `tag`, `calling-station`, `maniac` and `rock`. A list needs exactly
+`--size` styles and starts with `tag` (seat 1 plays the user), e.g.
+`npm run playtest -- --hands 100000 --size 6 --seed 42 --lineup tag,rock,rock,rock,rock,rock`.
+Any other token or seat count is rejected (exit 2) with the accepted tokens and the expected seat
+count, and no hand is played.
+
+`npm run playtest:million -- --strength` plays TAG against five Calling stations, five Maniacs and
+five Rocks at table size 6: 300,000 cash hands by default (`--hands <6-1000000000>`), split evenly
+over the three tables, at most 100,000 hands per shard, seeds 42 up within each table. After the
+shard reports, the combined report pools each style's BB/100 and 95% confidence interval across a
+table's shards (`Pooled for line-up …` lines) and prints one `TAG strength for line-up …` line per
+table, `PASS` when TAG's pooled lower 95% bound is above 0 BB/100. The run exits 0 only when every
+shard and every table passes. `.github/workflows/tag-strength.yml` runs it on manual dispatch only
+(90-minute limit): `gh workflow run tag-strength.yml --ref main`. Until TASK-6.32 makes TAG beat the
+five-Maniac table, that table fails, so the run exits 1.
+
 ### Card visual baselines
 
 `.github/workflows/visual.yml` (the `Visual` check) runs on every push and pull request. It runs

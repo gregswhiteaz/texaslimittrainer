@@ -8,7 +8,7 @@ import {
   type HandState,
   type SeatConfig,
 } from '../../src/engine/hand';
-import { seatLineUp } from '../../src/bots/lineup';
+import { seatLineUp, seatStyleList } from '../../src/bots/lineup';
 import { describeAction } from '../../src/engine/invariants';
 import { formatHand, formatReport, main, parseArgs, USAGE } from '../../src/playtest/cli';
 import {
@@ -108,10 +108,10 @@ describe('playtest CLI', () => {
 
     expect(capture(['--help'])).toEqual({ code: 0, out: USAGE, err: '' });
     expect(USAGE).toBe(
-      'Usage: npm run playtest -- [--hands <1-1000000000>] [--seed <0-9007199254740991>] [--size <2-10>] [--game <cash|sng>] [--lineup <mixed|tough|soft>] [--check-styles] [--check-advice]\n' +
-        '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
+      'Usage: npm run playtest -- [--hands <1-1000000000>] [--seed <0-9007199254740991>] [--size <2-10>] [--game <cash|sng>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--check-styles] [--check-advice]\n' +
+        '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
         'Defaults: --hands 10000 --seed 42 --size 6 --button 1 --game cash; --stacks gives every seat $160 (cash) or 1500 (sng)\n' +
-        "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles; without it every seat plays TAG\n" +
+        "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles, or the listed style of each seat (seat 1 must be tag); without it every seat plays TAG\n" +
         "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band and every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged); the bands are judged over 100,000 hands (REQ-027), so shorter runs can fail from sample noise\n" +
         '--check-advice: recompute the advice and grade at every decision point and exit 1 if any recomputation differs from the first\n',
     );
@@ -626,7 +626,7 @@ describe('playtest CLI', () => {
     }
     const usage = USAGE.split('\n');
     expect(usage[0]).toMatch(
-      / \[--lineup <mixed\|tough\|soft>\] \[--check-styles\] \[--check-advice\]$/,
+      / \[--lineup <mixed\|tough\|soft\|style of each seat, comma-separated: tag\|calling-station\|maniac\|rock>\] \[--check-styles\] \[--check-advice\]$/,
     );
     expect(usage[4]).toBe(
       "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band and every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged); the bands are judged over 100,000 hands (REQ-027), so shorter runs can fail from sample noise",
@@ -642,6 +642,109 @@ describe('playtest CLI', () => {
     expect(capture(['--hands', '3', '--size', '3']).out).toContain(
       'Options: --hands 3 --seed 42 --size 3\n',
     );
+  });
+});
+
+describe('per-seat --lineup lists', () => {
+  const listError = (size: number) => ({
+    kind: 'error',
+    message: `Error: --lineup with one style per seat needs exactly ${size} styles for --size ${size}, comma-separated, each tag, calling-station, maniac or rock, starting with tag for seat 1 (the user).`,
+  });
+
+  it('per-seat lists leave preset parsing and errors unchanged', () => {
+    const badLineUp = { kind: 'error', message: 'Error: --lineup must be mixed, tough or soft.' };
+    for (const value of ['loose', 'Tough', 'custom', '', 'toString', 'TAG', 'joker']) {
+      expect(parseArgs(['--lineup', value])).toEqual(badLineUp);
+    }
+    for (const [name, lineUp] of [
+      ['mixed', 'Mixed'],
+      ['tough', 'Tough'],
+      ['soft', 'Soft'],
+    ] as const) {
+      expect(parseArgs(['--lineup', name])).toEqual({
+        kind: 'run',
+        options: { hands: 10000, seed: 42, size: 6, game: 'cash', lineUp },
+      });
+    }
+    expect(USAGE.split('\n')[0]?.endsWith(' [--check-styles] [--check-advice]')).toBe(true);
+
+    expect(parseArgs(['--size', '3', '--lineup', 'tag,calling-station,rock'])).toEqual({
+      kind: 'run',
+      options: {
+        hands: 10000,
+        seed: 42,
+        size: 3,
+        game: 'cash',
+        seatStyles: ['Calling station', 'Rock'],
+      },
+    });
+    expect(parseArgs(['--size', '2', '--lineup', 'tag,rock'])).toMatchObject({
+      options: { seatStyles: ['Rock'] },
+    });
+    for (const [list, size] of [
+      ['tag', 6],
+      ['rock', 6],
+      ['tag,TAG,rock', 3],
+      ['tag,,rock', 3],
+      ['tag,rock,', 3],
+      ['tag,toString,rock', 3],
+      ['maniac,maniac', 2],
+      ['tag,rock', 3],
+      ['tag,rock,rock', 2],
+    ] as const) {
+      expect(parseArgs(['--size', String(size), '--lineup', list])).toEqual(listError(size));
+    }
+    expect(parseArgs(['--size', '11', '--lineup', 'tag,rock'])).toEqual({
+      kind: 'error',
+      message: 'Error: --size must be a whole number from 2 to 10.',
+    });
+  });
+
+  it('per-seat lists in replay mode and the Replay line', () => {
+    const argv = ['--replay-code', VALID_CODE, '--size', '3', '--lineup', 'tag,maniac,rock'];
+    expect(parseArgs(argv)).toEqual({
+      kind: 'replay',
+      replayCode: VALID_CODE,
+      size: 3,
+      button: 1,
+      game: 'cash',
+      stacks: [160, 160, 160],
+      seatStyles: ['Maniac', 'Rock'],
+    });
+    const replay = capture(argv);
+    expect(replay.code).toBe(0);
+    expect(replay.out).toContain(
+      `Options: --replay-code ${VALID_CODE} --size 3 --button 1 --lineup tag,maniac,rock\n`,
+    );
+    expect(replay.out).toContain(
+      'Line-up: tag,maniac,rock, seat 1 plays the user, seat 2 Ava (Maniac), seat 3 Ben (Rock)\n',
+    );
+    // The replayed hand is the one a preset with the same seat styles plays.
+    const preset = capture([
+      ...['--replay-code', VALID_CODE, '--size', '3', '--lineup', 'mixed'],
+      ...['--styles', 'maniac,rock'],
+    ]);
+    const handOf = (out: string) => out.slice(out.indexOf('Hand 1:'));
+    expect(handOf(replay.out)).toBe(handOf(preset.out));
+    expect(parseArgs([...argv.slice(0, 4), '--lineup', 'tag,maniac'])).toEqual(listError(3));
+
+    const stylesError =
+      'Error: --styles is only valid with a --lineup preset, not a per-seat list.';
+    for (const withStyles of [
+      [...argv, '--styles', 'maniac,rock'],
+      ['--size', '3', '--lineup', 'tag,maniac,rock', '--styles', 'maniac,rock'],
+    ]) {
+      expect(capture(withStyles)).toEqual({ code: 2, out: '', err: `${stylesError}\n${USAGE}` });
+    }
+
+    const faulty = capture(
+      ['--hands', '2', '--seed', '1', '--size', '3', '--lineup', 'tag,rock,maniac'],
+      { makePolicy: () => (view) => ({ seat: view.seat, type: 'raise', amount: 999 }) },
+    );
+    expect(faulty.code).toBe(1);
+    expect(faulty.out).toMatch(/^Replay: npm run playtest -- .* --lineup tag,rock,maniac$/m);
+    expect(faulty.out).toMatch(/^Bots replaced: \d+$/m);
+    expect(seatStyleList(['Rock', 'Maniac']).map((s) => s.style)).toEqual([null, 'Rock', 'Maniac']);
   });
 });
 

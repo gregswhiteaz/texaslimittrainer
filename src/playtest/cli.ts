@@ -1,4 +1,4 @@
-import { seatLineUp, type LineUpPreset, type LineUpSeat } from '../bots/lineup';
+import { seatLineUp, seatStyleList, type LineUpPreset, type LineUpSeat } from '../bots/lineup';
 import type { StyleName } from '../bots/style';
 import { formatCard } from '../engine/cards';
 import { isReplayCode, type ReplayCode } from '../engine/deck';
@@ -48,15 +48,17 @@ export type ParsedArgs =
       readonly lineUp?: LineUpPreset;
       /** --styles: the style of each seat 2..size (only with lineUp). */
       readonly styles?: readonly StyleName[];
+      /** A per-seat --lineup list: the styles of seats 2..size (never with lineUp). */
+      readonly seatStyles?: readonly StyleName[];
     }
   | { readonly kind: 'help' }
   | { readonly kind: 'error'; readonly message: string };
 
 export const USAGE =
-  'Usage: npm run playtest -- [--hands <1-1000000000>] [--seed <0-9007199254740991>] [--size <2-10>] [--game <cash|sng>] [--lineup <mixed|tough|soft>] [--check-styles] [--check-advice]\n' +
-  '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
+  'Usage: npm run playtest -- [--hands <1-1000000000>] [--seed <0-9007199254740991>] [--size <2-10>] [--game <cash|sng>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--check-styles] [--check-advice]\n' +
+  '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
   'Defaults: --hands 10000 --seed 42 --size 6 --button 1 --game cash; --stacks gives every seat $160 (cash) or 1500 (sng)\n' +
-  "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles; without it every seat plays TAG\n" +
+  "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles, or the listed style of each seat (seat 1 must be tag); without it every seat plays TAG\n" +
   "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band and every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged); the bands are judged over 100,000 hands (REQ-027), so shorter runs can fail from sample noise\n" +
   '--check-advice: recompute the advice and grade at every decision point and exit 1 if any recomputation differs from the first\n';
 
@@ -90,6 +92,10 @@ const STYLE_SLUGS: Readonly<Record<string, StyleName>> = {
 const styleSlug = (style: StyleName): string =>
   Object.keys(STYLE_SLUGS).find((slug) => STYLE_SLUGS[slug] === style) as string;
 const SIZE_ERROR = 'Error: --size must be a whole number from 2 to 10.';
+const STYLES_LIST_ERROR =
+  'Error: --styles is only valid with a --lineup preset, not a per-seat list.';
+const listError = (size: number): string =>
+  `Error: --lineup with one style per seat needs exactly ${size} styles for --size ${size}, comma-separated, each tag, calling-station, maniac or rock, starting with tag for seat 1 (the user).`;
 const STYLES_ONLY_ERROR = 'Error: --styles is only valid with --replay-code and --lineup.';
 const STYLES_ERROR =
   'Error: --styles must list tag, calling-station, maniac or rock for each seat from 2 to the table size.';
@@ -107,6 +113,17 @@ function parseStacks(text: string, size: number): number[] | undefined {
     stacks.filter((stack) => stack > 0).length >= 2 &&
     total <= Number.MAX_SAFE_INTEGER;
   return ok ? stacks : undefined;
+}
+
+/** The styles of seats 2..size if `text` lists one valid token per seat starting with tag, else undefined. */
+function parseSeatList(text: string, size: number): StyleName[] | undefined {
+  const tokens = text.split(',');
+  // hasOwn: a prototype key such as 'toString' is not a token.
+  const ok =
+    tokens.length === size &&
+    tokens[0] === 'tag' &&
+    tokens.every((token) => Object.hasOwn(STYLE_SLUGS, token));
+  return ok ? tokens.slice(1).map((token) => STYLE_SLUGS[token] as StyleName) : undefined;
 }
 
 export function parseArgs(argv: readonly string[]): ParsedArgs {
@@ -157,16 +174,27 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
   const game = values.get('--game') ?? 'cash';
   if (game !== 'cash' && game !== 'sng') return error('Error: --game must be cash or sng.');
   const lineUpText = values.get('--lineup');
+  // A-1: a comma or a lone style token makes a per-seat list.
+  const listText =
+    lineUpText !== undefined && (lineUpText.includes(',') || Object.hasOwn(STYLE_SLUGS, lineUpText))
+      ? lineUpText
+      : undefined;
   // hasOwn: a prototype key such as 'toString' is not a line-up.
   const lineUp =
-    lineUpText !== undefined && Object.hasOwn(LINE_UPS, lineUpText)
+    lineUpText !== undefined && listText === undefined && Object.hasOwn(LINE_UPS, lineUpText)
       ? LINE_UPS[lineUpText]
       : undefined;
-  if (lineUpText !== undefined && lineUp === undefined) {
+  if (lineUpText !== undefined && listText === undefined && lineUp === undefined) {
     return error('Error: --lineup must be mixed, tough or soft.');
   }
-  const withLineUp = lineUp === undefined ? {} : { lineUp };
+  if (listText !== undefined && values.has('--styles')) return error(STYLES_LIST_ERROR);
   const size = whole('--size', 6, 2, 10);
+  /** `{lineUp}` or `{seatStyles}` for a valid --lineup at `n` seats, {} without one, undefined for a bad list. */
+  const lineUpFields = (n: number) => {
+    if (listText === undefined) return lineUp === undefined ? {} : { lineUp };
+    const seatStyles = parseSeatList(listText, n);
+    return seatStyles === undefined ? undefined : { seatStyles };
+  };
   const replayCode = values.get('--replay-code');
   if (replayCode !== undefined) {
     if (checkStyles) return error('Error: --check-styles is only valid without --replay-code.');
@@ -180,6 +208,8 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
       );
     }
     if (size === undefined) return error(SIZE_ERROR);
+    const withLineUp = lineUpFields(size);
+    if (withLineUp === undefined) return error(listError(size));
     const button = whole('--button', 1, 1, size);
     if (button === undefined) {
       return error('Error: --button must be a seat number from 1 to the table size.');
@@ -215,6 +245,8 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
     return error('Error: --seed must be a whole number from 0 to 9007199254740991.');
   }
   if (size === undefined) return error(SIZE_ERROR);
+  const withLineUp = lineUpFields(size);
+  if (withLineUp === undefined) return error(listError(size));
   const run = { kind: 'run', options: { hands, seed, size, game, ...withLineUp } } as const;
   return {
     ...run,
@@ -373,16 +405,23 @@ export function main(
     return 0;
   }
   const preset = parsed.kind === 'run' ? parsed.options.lineUp : parsed.lineUp;
-  const lineUpName = preset?.toLowerCase();
+  const seatStyles = parsed.kind === 'run' ? parsed.options.seatStyles : parsed.seatStyles;
+  // A-3: a per-seat list is echoed as its own text.
+  const lineUpName =
+    seatStyles === undefined
+      ? preset?.toLowerCase()
+      : ['tag', ...seatStyles.map(styleSlug)].join(',');
   const option = lineUpOption(lineUpName);
-  /** The preset's seats at `size`, with `styles` (seats 2..size) when given. */
+  /** The line-up's seats at `size`, with `styles` (seats 2..size) when given. */
   const seatsAt = (size: number, styles?: readonly StyleName[]) =>
-    seatLineUp(preset as LineUpPreset, size, 1).map((s, i) =>
-      styles === undefined || i === 0 ? s : { ...s, style: styles[i - 1] as StyleName },
-    );
+    seatStyles !== undefined
+      ? seatStyleList(seatStyles)
+      : seatLineUp(preset as LineUpPreset, size, 1).map((s, i) =>
+          styles === undefined || i === 0 ? s : { ...s, style: styles[i - 1] as StyleName },
+        );
   const table = (size: number, game: GameType, styles?: readonly StyleName[]) =>
     tableLine(size, game) +
-    (preset === undefined ? '' : lineUpLines(seatsAt(size, styles), String(lineUpName)));
+    (lineUpName === undefined ? '' : lineUpLines(seatsAt(size, styles), lineUpName));
   let header = 'TLH Trainer playtest\n';
   let summary: PlaytestSummary;
   let replaced: number | undefined;
@@ -419,7 +458,7 @@ export function main(
         ? { ...seams, onAction: composeChecks(seams.onAction ?? checkStep, ...hooks) }
         : seams,
     );
-    if (preset !== undefined && game === 'cash') replaced = count;
+    if (lineUpName !== undefined && game === 'cash') replaced = count;
     const styleReport = formatStyleReport(styles.counts(), styles.mixed(), checking, bands);
     stylesPassed = styleReport.passed;
     header += styleReport.text;
@@ -433,7 +472,7 @@ export function main(
     }
   } else {
     const { replayCode, size, button, game, stacks, styles } = parsed;
-    const seats = preset === undefined ? undefined : seatsAt(size, styles);
+    const seats = lineUpName === undefined ? undefined : seatsAt(size, styles);
     const handSeams =
       seats === undefined || seams.makePolicy !== undefined
         ? seams

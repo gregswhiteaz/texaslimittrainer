@@ -17,6 +17,19 @@ export function addResult(tally: Tally, result: number): void {
   tally.m2 += d * (result - tally.mean);
 }
 
+/** A new tally equal to one tally of a's and b's results (Chan et al. parallel combination). */
+export function mergeTally(a: Tally, b: Tally): Tally {
+  if (a.hands === 0) return { ...b };
+  if (b.hands === 0) return { ...a };
+  const hands = a.hands + b.hands;
+  const delta = b.mean - a.mean;
+  return {
+    hands,
+    mean: a.mean + (delta * b.hands) / hands,
+    m2: a.m2 + b.m2 + (delta * delta * a.hands * b.hands) / hands,
+  };
+}
+
 export interface WinRate {
   readonly hands: number;
   readonly bbPer100: number;
@@ -98,7 +111,7 @@ export class BotResults {
 }
 
 /** `toFixed(2)`, with `-0.00` shown as `0.00` (A-6). */
-function fixed(value: number): string {
+export function fixed(value: number): string {
   const text = value.toFixed(2);
   return text === '-0.00' ? '0.00' : text;
 }

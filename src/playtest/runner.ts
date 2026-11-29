@@ -33,9 +33,11 @@ import {
 import {
   nextReplacementName,
   seatLineUp,
+  seatStyleList,
   type LineUpPreset,
   type LineUpSeat,
 } from '../bots/lineup';
+import type { StyleName } from '../bots/style';
 import { seatStylesPolicyFactory, seededTagPolicy } from './policy';
 
 export { MAX_BETS_PER_STREET };
@@ -72,6 +74,8 @@ export interface PlaytestOptions {
    *  that busts is replaced by a new bot of the same style (REQ-007.5). An explicit seams.makePolicy wins.
    *  Default: defaultPolicyFactory. */
   readonly lineUp?: LineUpPreset;
+  /** The styles of seats 2..size (seatStyleList), seated and replaced as lineUp's are. Not with lineUp. */
+  readonly seatStyles?: readonly StyleName[];
   /** Passed to every hand as HandSetup.userPolicy. Default: none. */
   readonly userPolicy?: PolicyFactory;
 }
@@ -351,9 +355,17 @@ export function runPlaytest(
   onHand?: (hand: PlayedHand) => void,
   seams: PlaytestSeams = {},
 ): PlaytestSummary {
-  const { hands, seed, size, game = 'cash', lineUp, userPolicy } = options;
+  const { hands, seed, size, game = 'cash', lineUp, seatStyles, userPolicy } = options;
   const rules = GAMES[game];
-  const preset = lineUp === undefined ? undefined : seatLineUp(lineUp, size, 1);
+  if (seatStyles !== undefined && (lineUp !== undefined || seatStyles.length !== size - 1)) {
+    throw new RangeError('seatStyles needs size - 1 styles and no lineUp');
+  }
+  const preset =
+    lineUp !== undefined
+      ? seatLineUp(lineUp, size, 1)
+      : seatStyles !== undefined
+        ? seatStyleList(seatStyles)
+        : undefined;
   function* play(): Generator<PlayedHand> {
     let setup: HandSetup = { game };
     let button = 1;
@@ -384,7 +396,7 @@ export function runPlaytest(
         continue;
       }
       const stackOf = (seat: SeatNumber) => final.players.find((p) => p.seat === seat)?.stack ?? 0;
-      if (seats !== undefined && lineUp !== undefined && rules.rebuy) {
+      if (seats !== undefined && rules.rebuy) {
         for (const { seat, kind, style } of seats) {
           if (kind !== 'bot' || stackOf(seat) !== 0) continue;
           const names = seats.flatMap((s) => (s.name === null ? [] : [s.name]));
