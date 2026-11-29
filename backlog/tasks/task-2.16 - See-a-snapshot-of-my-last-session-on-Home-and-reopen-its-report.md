@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T02:22:00Z'
+updated_date: '2026-11-29T02:46:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -82,3 +82,9 @@ Plan key: E02-S16 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-2.16/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: Home 'Last session' panel from latest stored report (home-snapshot.ts, latestReport()), Open session report reopens it; 1609 unit + 439 e2e pass; gate PASS
+<!-- SECTION:NOTES:END -->

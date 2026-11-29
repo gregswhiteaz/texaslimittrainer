@@ -1,0 +1,30 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/table/home-snapshot.test.ts:played-reports-never-reach-a-leak", "severity": "MINOR",
+   "file": "tests/table/home-snapshot.test.ts", "line": 165,
+   "issue": "With the 3-hand pools every leakCounts category of the played cash and sit-and-go reports has at most 3 decisions, below the 8-spot leak minimum, so on generated data the topLeak check only ever compares 'none' with 'none'. The played-report guard asserts `r.errors !== undefined` rather than that the cash report has decisions, which is what SPEC-06 asks for.",
+   "evidence": "Probe of playedReport(cashPool({4,8},3)) gives hints.decisions 15, errors {major 6, minor 2}, cash.bbPer100 0, and leakCounts with decisions 1-3 per category. The test still meets SPEC-06 as written: it builds one cash report with decisions and one sit-and-go report through sessionReport, compares the bb100 value (here the '0.0' zero edge), the major value, the hands value and the line against reportView/rateTiles, and LATEST already covers a real first-ranked leak. So the 3-hand cut still proves SPEC-06.",
+   "fix": "Replace the guard with `expect(played[0]?.hints?.decisions).toBeGreaterThan(0)` (and the same for the sit-and-go report) so the 'with decisions' condition is asserted directly. Optionally add a note that the real-leak ranking is covered by LATEST."},
+  {"fingerprint": "src/ui/App.tsx:read-failure-path-untested", "severity": "MINOR",
+   "file": "src/ui/App.tsx", "line": 189,
+   "issue": "The A-7 path where the latestReport read itself rejects (logs 'Last session could not be read', no panel, Home still works) has no test. No SPEC item names it, but section 7 lists it as an edge case.",
+   "evidence": "No test in e2e/home-snapshot.spec.ts or tests/ makes latestReport reject. SPEC-09 covers only invalid values, which resolve with rejected entries.",
+   "fix": "Optional: add an e2e case that blocks the IndexedDB open (for example, an init script that makes indexedDB.open fail) and asserts the console error and that New game still works. Or leave it to the judge, since the spec does not require it."}
+ ],
+ "summary": "The implementation matches the spec. findLatestReport/isLater apply A-1 regardless of input order and never throw. homeSnapshot reuses reportView, rateTiles, sessionLeaks and GAME_LABEL, with no re-implemented rounding. latestReport is a single read-only getAll with no schema change. HomeScreen renders identical markup when lastSession is undefined or null. App keys the read to the Home screen object (D-3) and opens the report it already read, with no history entry. Every test asserts the specified values and would fail if the behaviour broke: the store test uses a greater id for the earlier report so 'last element' would fail, and the e2e test compares against the stored record and the report screen after a relaunch. I re-ran the 4 unit/render files (7 passed) and e2e/home-snapshot.spec.ts (8 passed, Chromium and WebKit). The 3-hand cut in the SPEC-06 played-report check still proves SPEC-06 (a cash report with 15 decisions and a sit-and-go report, both built by sessionReport), though on generated data the topLeak comparison is always 'none' (MINOR). No BLOCKER or MAJOR findings."}
