@@ -1,6 +1,6 @@
 {
   "task": "TASK-4.1",
-  "stage": "build",
+  "stage": "fix-ci",
   "branch": "doit/TASK-4.1",
   "base_commit": "6b3ddce8792e602342060fe738e147c78edfc4c9",
   "started": "2026-11-29T09:30:33",
