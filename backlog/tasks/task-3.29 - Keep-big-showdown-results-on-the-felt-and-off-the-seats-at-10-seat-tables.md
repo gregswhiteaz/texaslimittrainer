@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T15:11:00Z'
-updated_date: '2026-11-29T15:26:00Z'
+updated_date: '2026-11-29T15:47:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -48,4 +48,6 @@ Full spec: doit/TASK-3.29/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Also on this branch: commit 66711895 relocks ~110 stale cross-story unlocks (relock_pending on done tasks).
+
+Build: data-crowded at 9+ seats, board pinned, scrolling 330x136 result window (focusable only when scrollable), 3 new checkdown scenes; recorded deviation: checkdownTable takes (name, players, fixed, rows, stacks?, moves?) to self-check row counts; full e2e 529 pass; gate PASS
 <!-- SECTION:NOTES:END -->

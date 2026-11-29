@@ -1,0 +1,31 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "e2e/crowded-result.spec.ts:scroll-cue-untested",
+   "severity": "MINOR", "file": "e2e/crowded-result.spec.ts", "line": 111,
+   "issue": "No test checks the always-visible scrollbar (A-4, the only cue that more rows exist). Playwright's headless Chromium starts with --hide-scrollbars, so the Chromium project never draws the 6 px scrollbar and never uses up its width. Only WebKit checks the 312 px row budget with the scrollbar drawn.",
+   "evidence": "Probe (scratchpad): band offsetWidth - clientWidth = 0 in default Chromium and 6 in WebKit. With launchOptions.ignoreDefaultArgs ['--hide-scrollbars'], Chromium gives 6 and crowded-result.spec.ts still passes 5/5. So the CSS works in both engines, but deleting the ::-webkit-scrollbar rules would leave every test green.",
+   "fix": "In expectScrolls, assert band.offsetWidth - band.clientWidth === 6 on WebKit, or on both browsers if the Chromium project drops --hide-scrollbars for this spec. The spec is locked, so this needs a follow-up or an approved unlock."},
+  {"fingerprint": "src/ui/table/Table.tsx:focusable-status-unnamed",
+   "severity": "NIT", "file": "src/ui/table/Table.tsx", "line": 243,
+   "issue": "The scrolling result becomes a tab stop with role=status and no accessible name. axe passes, and a screen reader reads its contents on focus, so this is acceptable. A name would tell keyboard users what the tab stop is.",
+   "evidence": "<div role=\"status\" className=\"hand-result\" tabIndex={scrolls ? 0 : undefined}>; the spec says no other markup change.",
+   "fix": "Leave it as is (the spec forbids other markup). If wanted later, add aria-label=\"Hand result\" when scrolls is true."}
+ ],
+ "summary": "The change matches the spec. Crowded rules apply only when the table has 9 or more seats and a result shows: the felt rule keys on .table-ring[data-crowded] > .table-felt:has(> .hand-result), and every new rule needs data-crowded, so 6 to 8 seats are untouched. tabIndex follows A-3: crowded, and Pot winners + Winners + Shown hands is at least 4. The checkDown refactor keeps TEN_SEAT_SHOWDOWN the same, and checkdownTable follows the existing userTableAfter pattern. The rows argument (the recorded deviation) is the build-time count check the spec asks for. All 34 tests in crowded/branded/result-lines/side-pot-result pass in chromium and webkit. The SPEC-05 git diff --quiet main shows the locked files are byte-identical. Old-CSS check (removing data-crowded at runtime puts back main's CSS exactly): on ten-seat-side-pot the band spans 226-638 x 253-461 and meets lower side seats 4 and 6, as well as the board meeting seats 1/9/10. The width rises to 412 > 330.5. The side-pot test therefore fails on old CSS through the seat check and the width check too, not only the board check. nine-rows and nine-seat leave the felt and push the board under the top seats on old CSS. The scrollbar draws 6 px in WebKit and in Chromium once --hide-scrollbars is off. The relock commit 66711895 changes only relock_pending, locked_tests and test_snapshot in 65 existing state.json files, plus the new TASK-3.29 state.json. Every relock_pending is cleared, and every one of the 104 changed locked_tests hashes matches that file's content at the commit. No blockers or majors."}
