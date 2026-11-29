@@ -1,6 +1,6 @@
 {
   "task": "TASK-11.9",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-11.9",
   "base_commit": "654b7f68b0e252724c7b64d3d2d9714214f22612",
   "started": "2026-11-28T23:18:13",
@@ -2489,5 +2489,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-213"
 }

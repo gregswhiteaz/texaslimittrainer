@@ -1,11 +1,11 @@
 ---
 id: TASK-11.9
 title: See my average sit-and-go finishing position per trend group
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-29T06:48:00Z'
+updated_date: '2026-11-29T06:49:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-213
 parent_task_id: TASK-11
 priority: high
 type: feature
@@ -80,4 +81,12 @@ Full spec: doit/TASK-11.9/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: per-group sit-and-go rows (count + avg finish) and 'Sit-and-go results' card; recorded deviation: rows use each group's own hand list from groupHands instead of slicing by first/last hand number (wrong across midnight under Day grouping); 1642 unit pass; gate PASS
+
+Follow-ups: none above the value bar (doc-213).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The Statistics screen now has a 'Sit-and-go results' card: per trend group (per 500 hands, session or day) the average finishing position of ended sit-and-gos (one decimal) and their count, hidden under the Cash filter. Finishes come from stored session records via trendData().finishes. Verified: npm test 1642 passed, coverage 92.66%, e2e 447 passed (Chromium+WebKit, axe), judge PASS round 1, CI and Visual green. Review: Q-1 card texts/layout auto-accepted; assumptions A-1..A-6 (ended = has finishingPosition; per-500 shows complete groups only). Deviation: rows use each group's own hand list so Day grouping counts a midnight-spanning sit-and-go on its last hand's day. Non-blocking: pointLabel duplicates groupLabel (MINOR), sitAndGoRows callback param (NIT). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
