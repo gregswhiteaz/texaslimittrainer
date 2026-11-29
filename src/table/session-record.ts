@@ -42,6 +42,10 @@ export interface SessionRecordObserved {
   readonly vpipHands: number;
   /** Of those, hands with a preflop raise (PFR numerator): whole 0..vpipHands. */
   readonly pfrHands: number;
+  /** Postflop bets and raises (aggression numerator): whole ≥ 0; always written, 0 when absent (TASK-3.14 D-4). */
+  readonly postflopAggressive?: number;
+  /** Postflop calls: whole ≥ 0; always written, 0 when absent (TASK-3.14 D-4). */
+  readonly postflopCalls?: number;
 }
 
 /** A session as stored in IndexedDB (REQ-052.3): the state ready for the next hand (D-3). Never holds a hand
@@ -115,6 +119,8 @@ function observedEntries(table: TableState, counts: ObservedCounts): SessionReco
       hands: c.handsDealt,
       vpipHands: c.voluntary,
       pfrHands: c.preflopRaised,
+      postflopAggressive: c.postflopAggressive,
+      postflopCalls: c.postflopCalls,
     });
   }
   return entries;
@@ -282,19 +288,25 @@ function observedField(observed: unknown, botIds: ReadonlySet<unknown>, handsPla
     whole(entry.hands, `${field}.hands`, 1, handsPlayed);
     whole(entry.vpipHands, `${field}.vpipHands`, 0, entry.hands as number);
     whole(entry.pfrHands, `${field}.pfrHands`, 0, entry.vpipHands as number);
+    for (const key of ['postflopAggressive', 'postflopCalls'] as const) {
+      if (Object.hasOwn(entry, key)) whole(entry[key], `${field}.${key}`, 0);
+    }
   }
 }
 
 /** parseSessionRecord, then its observed counts by bot id ({} when `observed` is absent). Only handsDealt,
- *  voluntary and preflopRaised are stored; the other counts are 0 (A-5). */
+ *  voluntary, preflopRaised and the two postflop counts (0 when absent, TASK-3.14 D-4) are stored; the other
+ *  counts are 0 (A-5). */
 export function restoreObserved(value: unknown): ObservedCounts {
   const counts: Record<number, StyleCounts> = {};
-  for (const { botId, hands, vpipHands, pfrHands } of parseSessionRecord(value).observed ?? []) {
-    counts[botId] = {
+  for (const entry of parseSessionRecord(value).observed ?? []) {
+    counts[entry.botId] = {
       ...EMPTY_STYLE_COUNTS,
-      handsDealt: hands,
-      voluntary: vpipHands,
-      preflopRaised: pfrHands,
+      handsDealt: entry.hands,
+      voluntary: entry.vpipHands,
+      preflopRaised: entry.pfrHands,
+      postflopAggressive: entry.postflopAggressive ?? 0,
+      postflopCalls: entry.postflopCalls ?? 0,
     };
   }
   return counts;

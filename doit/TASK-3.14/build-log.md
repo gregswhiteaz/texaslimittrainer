@@ -1,0 +1,8 @@
+## BUILD (2026-11-29)
+- Implemented `opponentStats`, D-4 record fields, D-2 `observed` render state, seat stats panel (hover/tap, A-3/A-4) and styles; stats scenes for e2e.
+- Amended locked `e2e/observed-resume.spec.ts` expected-entries helper only (Q-1), and `tests/table/observed-record.test.ts` expectations.
+- SPEC-01: code family `[n, 86, 86, 86]` — no bot busts in 20 hands (asserted).
+- e2e note: Chromium sends no pointerleave after `setContent` replaces the document under the pointer, so the hover test opens each further scene in a fresh page.
+- `npm run format`; `npm run lint` clean; `npm run typecheck` clean.
+- `npm test`: 388 files passed / 11 skipped; 1662 tests passed / 62 skipped; coverage thresholds hold.
+- `npm run e2e`: 481 passed, 21 skipped (Chromium + WebKit). New spec also passed `--repeat-each=3` (18/18).

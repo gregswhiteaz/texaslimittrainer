@@ -844,6 +844,28 @@ h1[tabindex='-1']:focus {
   font-weight: 700;
 }
 
+/* TASK-3.14 A-6: the open stats panel sits just below its seat, above the felt and the other seats. */
+.seat:has(.seat-stats) {
+  z-index: 2;
+}
+
+.seat-stats {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: #1a1d22;
+  border: 1px solid #4a515c;
+  border-radius: 8px;
+  color: #f2f3f5;
+  font-size: 13px;
+}
+
 .action-bar {
   display: flex;
   flex-wrap: wrap;

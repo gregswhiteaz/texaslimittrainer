@@ -1,9 +1,19 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { replayCodeFromWords } from '../../src/engine/deck';
+import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
 import { decisionRecord } from '../../src/table/hand-record';
 import type { HintCardView } from '../../src/table/hint';
 import { storedReviewEntries } from '../../src/table/review';
-import { completedHand, type CompletedHand, type TableState } from '../../src/table/session';
+import {
+  completedHand,
+  countObserved,
+  nextHand,
+  seatSession,
+  type CompletedHand,
+  type ObservedCounts,
+  type TableState,
+} from '../../src/table/session';
 import css from '../../src/ui/styles.css?inline';
 import { TableView, type ReviewState } from '../../src/ui/table/Table';
 import {
@@ -11,6 +21,7 @@ import {
   CALL_ALL_IN,
   CAPPED_FLOP,
   FLOP_BET,
+  KINGS_SHOWDOWN,
   RAISE_ALL_IN,
   RAISE_TAKES_BLINDS,
   REVIEW_DEE_MUCKS,
@@ -22,7 +33,9 @@ import {
   SPLIT_SIDE_POT_SHOWDOWN,
   TEN_SEAT_FLOP,
   TEN_SEAT_SHOWDOWN,
+  withFinalStacks,
 } from '../../tests/support/table-scenarios';
+import { playSession } from '../../tests/support/session-play';
 
 // Test-only page (D-8): never imported by the app, built and injected by table-harness-bundle.ts.
 const SCENES: Partial<Record<string, TableState>> = {
@@ -42,6 +55,36 @@ const SCENES: Partial<Record<string, TableState>> = {
   'review-shown': REVIEW_DEE_MUCKS,
   'review-fold-out': RAISE_TAKES_BLINDS,
 };
+/** TASK-3.14's counts (VPIP 3, PFR 2, two postflop bets or raises and two calls) over `handsDealt` hands. */
+const counted = (handsDealt: number): StyleCounts => ({
+  ...EMPTY_STYLE_COUNTS,
+  handsDealt,
+  voluntary: 3,
+  preflopRaised: 2,
+  postflopAggressive: 2,
+  postflopCalls: 2,
+});
+/** The table ready for hand 21 of a headless default session and its observed counts (TASK-3.14 SPEC-01). */
+function after20Hands(): { table: TableState; observed: ObservedCounts } {
+  const played = playSession(seatSession(), 20, (n) => replayCodeFromWords([n, 86, 86, 86]));
+  const observed = played.reduce<ObservedCounts>(
+    (counts, done) => countObserved(counts, completedHand(done) as CompletedHand),
+    {},
+  );
+  return { table: nextHand(played.at(-1) as TableState), observed };
+}
+/** Stats scenes (TASK-3.14), built only when shown. Ben (seat 2) is bot id 2 at KINGS_SHOWDOWN's next hand;
+ *  in stats-replaced, Cal (seat 3, bot id 3) busted and Jay replaces him. */
+const STATS_SCENES: Partial<Record<string, () => { table: TableState; observed: ObservedCounts }>> =
+  {
+    'stats-20': after20Hands,
+    'stats-10': () => ({ table: nextHand(KINGS_SHOWDOWN), observed: { 2: counted(10) } }),
+    'stats-9': () => ({ table: nextHand(KINGS_SHOWDOWN), observed: { 2: counted(9) } }),
+    'stats-replaced': () => ({
+      table: nextHand(withFinalStacks([160, 222, 0, 160, 96, 165])),
+      observed: { 3: counted(25) },
+    }),
+  };
 /** A ready card as long as a real three-sentence one with nine opponent lines (layout only, SPEC-17). */
 const TEN_SEAT_CARD: HintCardView = {
   action: 'Check',
@@ -63,7 +106,8 @@ function openReview(table: TableState): ReviewState {
   return { entries: storedReviewEntries(hand, hand.userDecisions.map(decisionRecord)), open: true };
 }
 const root = document.getElementById('root');
-const table = SCENES[root?.dataset.scene ?? ''];
+const stats = STATS_SCENES[root?.dataset.scene ?? '']?.();
+const table = SCENES[root?.dataset.scene ?? ''] ?? stats?.table;
 const hint = HINTS[root?.dataset.scene ?? ''] ?? null;
 if (!root || table === undefined)
   throw new Error('Table scenes need #root with a known data-scene');
@@ -88,6 +132,7 @@ createRoot(root).render(
         review={review}
         onDealNext={noop}
         onCloseReview={noop}
+        observed={stats?.observed}
       />
     </main>
   </StrictMode>,

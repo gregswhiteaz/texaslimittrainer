@@ -287,7 +287,11 @@ export type TableScene =
   | 'ten-seat-review'
   | 'review-header'
   | 'review-shown'
-  | 'review-fold-out';
+  | 'review-fold-out'
+  | 'stats-20'
+  | 'stats-10'
+  | 'stats-9'
+  | 'stats-replaced';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */
 export async function openTableScene(page: Page, bundle: string, scene: TableScene): Promise<void> {

@@ -14,6 +14,7 @@ import {
   type HintCardView,
 } from '../../table/hint';
 import type { HandRecordDecision } from '../../table/hand-record';
+import { opponentStats, type OpponentStatsView } from '../../table/opponent-stats';
 import {
   afterHandReview,
   reviewBadge as summaryBadge,
@@ -31,10 +32,12 @@ import {
   handInProgress,
   userBusted,
   type CompletedHand,
+  type ObservedCounts,
   type TableState,
 } from '../../table/session';
 import { tableView, type SeatView } from '../../table/table-view';
 import { playerView } from '../../engine/player-view';
+import type { SeatNumber } from '../../engine/hand';
 import {
   sharedAdviceClient,
   createAdviceWorker as createProductionWorker,
@@ -95,6 +98,32 @@ export interface TableViewProps {
   readonly leaveRef?: React.Ref<HTMLButtonElement>;
   /** REQ-050.3: style labels on bot seats (default on). */
   readonly showOpponentStyles?: boolean;
+  /** The session's observed counts by bot id, for the seat stats panels (TASK-3.14; default none). */
+  readonly observed?: ObservedCounts;
+}
+
+/** The open seat stats panel: opened by hovering (closes on leave) or by a tap or click (pinned, A-3). */
+interface OpenStats {
+  readonly seat: SeatNumber;
+  readonly via: 'hover' | 'tap';
+}
+
+/** Pointer handlers of a bot seat's stats panel. Hover ignores touch, which fires pointerleave after a tap (A-4). */
+interface SeatStatsHandlers {
+  readonly onPointerEnter: (event: React.PointerEvent) => void;
+  readonly onPointerLeave: (event: React.PointerEvent) => void;
+  readonly onClick: () => void;
+}
+
+function SeatStats({ stats }: { readonly stats: OpponentStatsView }): React.JSX.Element {
+  return (
+    <div className="seat-stats" role="group" aria-label={`${stats.name}'s stats`} data-part="stats">
+      <span data-part="stats-vpip">{stats.vpip}</span>
+      <span data-part="stats-pfr">{stats.pfr}</span>
+      <span data-part="stats-aggression">{stats.aggression}</span>
+      <span data-part="stats-hands">{stats.handsText}</span>
+    </div>
+  );
 }
 
 function SeatMarkers({ seat }: { readonly seat: SeatView }): React.JSX.Element {
@@ -118,9 +147,16 @@ function SeatMarkers({ seat }: { readonly seat: SeatView }): React.JSX.Element {
 function Seat({
   seat,
   showStyle,
+  stats = null,
+  handlers,
+  ref,
 }: {
   readonly seat: SeatView;
   readonly showStyle: boolean;
+  /** The open stats panel's content; null while closed. */
+  readonly stats?: OpponentStatsView | null;
+  readonly handlers?: SeatStatsHandlers;
+  readonly ref?: React.Ref<HTMLLIElement>;
 }): React.JSX.Element {
   const className = `seat${seat.isUser ? ' seat-user' : ''}${seat.toAct ? ' seat-to-act' : ''}`;
   const style =
@@ -145,7 +181,7 @@ function Seat({
     );
   }
   return (
-    <li data-seat={seat.seat} className={className} style={style}>
+    <li ref={ref} data-seat={seat.seat} className={className} style={style} {...handlers}>
       <span data-part="name">{seat.name}</span>
       <span className="seat-line">
         {showStyle && (
@@ -158,6 +194,7 @@ function Seat({
       </span>
       <SeatMarkers seat={seat} />
       {seat.holdsCards && <CardBack size="small" />}
+      {stats !== null && <SeatStats stats={stats} />}
     </li>
   );
 }
@@ -235,7 +272,10 @@ function reviewHeader(table: TableState): {
     : { summary: reviewSummary(hand, table.handNumber), shown: shownOpponents(hand) };
 }
 
-/** Presentational table (D-7): everything shown comes from tableView. */
+const NO_OBSERVED: ObservedCounts = {};
+
+/** Presentational table (D-7): everything shown comes from tableView, and the seat stats panels from
+ *  opponentStats (TASK-3.14). */
 export function TableView({
   table,
   onAct,
@@ -254,7 +294,32 @@ export function TableView({
   leaving = false,
   leaveRef,
   showOpponentStyles = true,
+  observed = NO_OBSERVED,
 }: TableViewProps): React.JSX.Element {
+  const [open, setOpen] = useState<OpenStats | null>(null);
+  const openSeat = useRef<HTMLLIElement>(null);
+  // A pinned panel closes on a pointerdown anywhere outside its seat.
+  useEffect(() => {
+    if (open?.via !== 'tap') return undefined;
+    const close = (event: PointerEvent): void => {
+      if (!(event.target instanceof Node && openSeat.current?.contains(event.target)))
+        setOpen(null);
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [open]);
+  const handlersFor = (seat: SeatNumber): SeatStatsHandlers => ({
+    onPointerEnter: (event) => {
+      if (event.pointerType !== 'touch') setOpen({ seat, via: 'hover' });
+    },
+    onPointerLeave: (event) => {
+      if (event.pointerType !== 'touch') {
+        setOpen((o) => (o?.seat === seat && o.via === 'hover' ? null : o));
+      }
+    },
+    onClick: () =>
+      setOpen((o) => (o?.seat === seat && o.via === 'tap' ? null : { seat, via: 'tap' })),
+  });
   const model = tableView(table);
   const bar = userActionBar(table);
   const result = handResultView(table);
@@ -310,9 +375,22 @@ export function TableView({
                 )}
               </div>
               <ul aria-label="Seats" className="table-seats">
-                {model.seats.map((seat) => (
-                  <Seat key={seat.seat} seat={seat} showStyle={showOpponentStyles} />
-                ))}
+                {model.seats.map((seat) =>
+                  seat.isUser ? (
+                    <Seat key={seat.seat} seat={seat} showStyle={showOpponentStyles} />
+                  ) : (
+                    <Seat
+                      key={seat.seat}
+                      seat={seat}
+                      showStyle={showOpponentStyles}
+                      stats={
+                        open?.seat === seat.seat ? opponentStats(table, observed, seat.seat) : null
+                      }
+                      handlers={handlersFor(seat.seat)}
+                      ref={open?.seat === seat.seat ? openSeat : undefined}
+                    />
+                  ),
+                )}
               </ul>
             </div>
             {hint !== null && <HintCard status={hint.status} card={hint.card} />}
@@ -419,7 +497,7 @@ export function Table({
     [],
   );
   const [prompting, setPrompting] = useState(false);
-  const { table, sessionId, observedCounts, act, dealNext, rebuy, leaving, leave } =
+  const { table, sessionId, observedCounts, observed, act, dealNext, rebuy, leaving, leave } =
     useTableSession({
       ...options,
       onHandComplete,
@@ -524,6 +602,7 @@ export function Table({
       leaving={leaving}
       leaveRef={leaveButton}
       showOpponentStyles={showOpponentStyles}
+      observed={observed}
     />
   );
 }

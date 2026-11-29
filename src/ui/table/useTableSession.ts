@@ -170,6 +170,8 @@ export function useTableSession({
   sessionId: string;
   /** The session's observed counts so far (read in event handlers, e.g. the hint request). */
   observedCounts: () => ObservedCounts;
+  /** The same counts as render state, set once a finished hand is counted (TASK-3.14 D-2). */
+  observed: ObservedCounts;
   act: (action: Action, hinted?: boolean) => void;
   dealNext: () => void;
   rebuy: () => void;
@@ -180,8 +182,9 @@ export function useTableSession({
 } {
   const [table, setTable] = useState(() => resume?.table ?? seatSession(config));
   const reported = useRef<number | null>(null);
-  // Read only in callbacks and updaters, so a ref: the counts never change what is rendered.
-  const observed = useRef<ObservedCounts>(resume?.observed ?? {});
+  // Read in callbacks and updaters; `shownObserved` is its copy for rendering (TASK-3.14 D-2).
+  const [shownObserved, setShownObserved] = useState<ObservedCounts>(resume?.observed ?? {});
+  const observed = useRef(shownObserved);
   const [sessionId] = useState(() => resume?.sessionId ?? newSessionId());
   const [startedAt] = useState(() => resume?.startedAt ?? new Date());
   // The start record (A-3): written once per mount from the seated table; each hand's write waits for it.
@@ -254,6 +257,7 @@ export function useTableSession({
         // Counted now so the stored record and the next hint use the same counts (TASK-8.6 A-6).
         const counts = countObserved(observed.current, done);
         observed.current = counts;
+        queueMicrotask(() => setShownObserved(counts));
         write.current = gradedDecisions(grades.current, table).then((decisions) => {
           gradedCallback.current?.(done, decisions);
           const { record, session } = handWrite(
@@ -356,5 +360,15 @@ export function useTableSession({
     setTable((t) => foldUserToLeave(t));
   }, []);
 
-  return { table, sessionId, observedCounts, act, dealNext, rebuy, leaving, leave };
+  return {
+    table,
+    sessionId,
+    observedCounts,
+    observed: shownObserved,
+    act,
+    dealNext,
+    rebuy,
+    leaving,
+    leave,
+  };
 }
