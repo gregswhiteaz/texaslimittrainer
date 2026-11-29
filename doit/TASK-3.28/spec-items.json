@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/result-lines.spec.ts::each hand name and win line in a showdown result sits on one line`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/result-lines.spec.ts::the longest win line and hand name still fit on one line`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/result-lines.spec.ts::a side-pot result with Deal next hand stays on the felt in every font`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/side-pot-result.spec.ts::a single-pot result puts Hand over above the Winners list`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#2",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && git diff --quiet main -- e2e/branded-table.spec.ts e2e/showdown-shown.spec.ts e2e/side-pots.spec.ts tests/ui/felt-result.test.tsx tests/ui/hand-result.acceptance.test.tsx tests/ui/hand-result-shown.acceptance.test.tsx src/ui/table/Table.tsx src/table/hand-result.ts`",
+    "status": "pending"
+  }
+]

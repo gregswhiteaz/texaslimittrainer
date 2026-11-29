@@ -2137,7 +2137,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T07:28:46",
+      "event": "unlock",
+      "file": "e2e/side-pot-result.spec.ts",
+      "reason": "TASK-3.28 Q-1: single-pot result now stacks Hand over above Winners; only the 'single-pot result stays on one row' test changes"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.26",
   "spec_sha256": "126e7f4c36de6b0974ee92f53cefe8dad980c1d348ca3f1d990803a218b91a38",
   "review_findings": {
@@ -2146,5 +2153,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-162"
+  "doc_id": "doc-162",
+  "relock_pending": [
+    "e2e/side-pot-result.spec.ts"
+  ]
 }

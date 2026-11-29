@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-21T19:29:00Z'
-updated_date: '2026-11-26T13:03:00Z'
+updated_date: '2026-11-29T14:28:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -55,6 +55,8 @@ Build: side-pot result stacks (Hand over one line); Table renders PotResultView 
 Judge r1 PASS (7/7 SPEC items; screenshots checked in Chromium and WebKit)
 
 Follow-ups: AC added to TASK-3.16 (side-pot result fits above the 720 px fold).
+
+Locked test e2e/side-pot-result.spec.ts 'a single-pot result stays on one row' replaced by TASK-3.28 Q-1 with 'a single-pot result puts Hand over above the Winners list' (reverses A-1: band now always stacks); unlocked under TASK-3.26 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
