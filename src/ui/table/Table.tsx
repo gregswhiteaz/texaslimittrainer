@@ -232,9 +232,15 @@ function Seat({
   );
 }
 
-function HandResult({ result }: { readonly result: HandResultView }): React.JSX.Element {
+function HandResult({
+  result,
+  scrolls,
+}: {
+  readonly result: HandResultView;
+  readonly scrolls: boolean;
+}): React.JSX.Element {
   return (
-    <div role="status" className="hand-result">
+    <div role="status" className="hand-result" tabIndex={scrolls ? 0 : undefined}>
       <p className="hand-result-title">Hand over</p>
       {result.pots !== undefined && (
         <ul aria-label="Pot winners">
@@ -360,6 +366,8 @@ export function TableView({
   const model = tableView(table);
   const bar = userActionBar(table);
   const result = handResultView(table);
+  // TASK-3.29 D-2: 9–10 seats leave the felt little room, so the result becomes a fixed scrolling window.
+  const crowded = model.seats.length >= 9;
   return (
     <>
       <header className="table-header">
@@ -407,7 +415,7 @@ export function TableView({
             data-street={model.street ?? ''}
             data-action-count={model.actionCount}
           >
-            <div className="table-ring">
+            <div className="table-ring" data-crowded={crowded ? '' : undefined}>
               <div className="table-felt">
                 <div role="group" aria-label="Board" className="table-cards table-board">
                   {model.board.map((card) => (
@@ -428,7 +436,15 @@ export function TableView({
                     ))}
                   </ul>
                 )}
-                {result !== null && <HandResult result={result} />}
+                {result !== null && (
+                  <HandResult
+                    result={result}
+                    scrolls={
+                      crowded &&
+                      (result.pots?.length ?? 0) + result.winners.length + result.shown.length >= 4
+                    }
+                  />
+                )}
               </div>
               <ul aria-label="Seats" className="table-seats">
                 {model.seats.map((seat) =>

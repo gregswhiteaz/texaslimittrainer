@@ -1159,6 +1159,32 @@ h1[tabindex='-1']:focus {
   height: 31px;
 }
 
+/* TASK-3.29 D-1: at 9–10 seats the board stays pinned clear of the top seats and the result is a 330 x 136
+   window ("Hand over" plus 3 rows) between the lower side seats; extra rows scroll behind an always-visible
+   scrollbar. scrollbar-width / scrollbar-color are left unset so Chromium honours ::-webkit-scrollbar. */
+.table-ring[data-crowded] > .table-felt:has(> .hand-result) {
+  justify-content: flex-start;
+  gap: 6px;
+  padding-top: 64px;
+}
+
+.table-ring[data-crowded] .hand-result {
+  flex-shrink: 0;
+  max-width: 330px;
+  max-height: 136px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.table-ring[data-crowded] .hand-result::-webkit-scrollbar {
+  width: 6px;
+}
+
+.table-ring[data-crowded] .hand-result::-webkit-scrollbar-thumb {
+  background: #a7aeb8;
+  border-radius: 3px;
+}
+
 /* Hand Review (TASK-9.1, A-4; TASK-3.16 D-2): the table column keeps one width at the left, and the review
    panel takes the right column when it opens. */
 .table-layout {

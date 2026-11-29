@@ -11,6 +11,7 @@ import {
   type Stakes,
 } from '../../src/engine/hand';
 import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
+import { handResultView, type HandResultView } from '../../src/table/hand-result';
 import { hintedAt, NO_HINT, toggleHint } from '../../src/table/hint';
 import {
   DEFAULT_SESSION_CONFIG,
@@ -186,25 +187,32 @@ export const TEN_SEAT_FLOP: TableState = ((): TableState => {
   }
 })();
 
-/** Ten seats (user seat 5), pinned deal: every seat calls or checks on every street to a showdown; the user's
- *  four decisions (preflop call, then flop, turn and river checks) are recorded without a snapshot. */
-export const TEN_SEAT_SHOWDOWN: TableState = ((): TableState => {
-  let table = dealHand(seatSession(configForPlayers(DEFAULT_SESSION_CONFIG, 10)), SCENARIO_CODE);
+/** Calls or checks every seat to the end of `table`'s hand; the user's moves go through applyUserAction and are
+ *  recorded without a snapshot. `name` labels the error. */
+function checkDown(table: TableState, name: string): TableState {
+  let state = table;
   for (;;) {
-    const hand = table.hand as HandState;
-    if (hand.result !== null) return table;
+    const hand = state.hand as HandState;
+    if (hand.result !== null) return state;
     const legal = legalActions(hand);
     const action = legal.find((a) => a.type === 'check') ?? legal.find((a) => a.type === 'call');
-    if (action === undefined) throw new Error('TEN_SEAT_SHOWDOWN: no check or call');
-    if (hand.toAct === table.config.userSeat) {
-      table = applyUserAction(table, action);
+    if (action === undefined) throw new Error(`${name}: no check or call`);
+    if (hand.toAct === state.config.userSeat) {
+      state = applyUserAction(state, action);
       continue;
     }
     const applied = applyAction(hand, action);
     if (!applied.ok) throw new Error(applied.error.message);
-    table = { ...table, hand: applied.state };
+    state = { ...state, hand: applied.state };
   }
-})();
+}
+
+/** Ten seats (user seat 5), pinned deal: every seat calls or checks on every street to a showdown; the user's
+ *  four decisions (preflop call, then flop, turn and river checks) are recorded without a snapshot. */
+export const TEN_SEAT_SHOWDOWN: TableState = checkDown(
+  dealHand(seatSession(configForPlayers(DEFAULT_SESSION_CONFIG, 10)), SCENARIO_CODE),
+  'TEN_SEAT_SHOWDOWN',
+);
 
 /** Six seats with the user at seat 1 (the small blind, as button is 6); bots TAG. */
 export const SEAT_1_CONFIG: SessionConfig = resolveSessionConfig({
@@ -229,6 +237,88 @@ export function fixedDeck(fixed: Readonly<Record<number, string>>): Card[] {
   const rest = Array.from({ length: 52 }, (_, card) => card).filter((card) => !taken.has(card));
   return Array.from({ length: 52 }, (_, index) => placed.get(index) ?? (rest.shift() as Card));
 }
+
+/**
+ * `players` seats (configForPlayers: user at seat 5 or less, button the seat after) at their starting stack (or
+ * `stacks[seat]`), dealt from fixedDeck(fixed), played through the bots' opening `moves` and then checked down.
+ * Throws unless the result has `rows` Pot winners, Winners and Shown hands items.
+ */
+function checkdownTable(
+  name: string,
+  players: number,
+  fixed: Readonly<Record<number, string>>,
+  rows: { readonly pots: number; readonly winners: number; readonly shown: number },
+  stacks: Readonly<Record<number, number>> = {},
+  moves = '',
+): TableState {
+  const session = seatSession(configForPlayers(DEFAULT_SESSION_CONFIG, players));
+  const seats = session.stacks.map(({ seat, stack }) => ({ seat, stack: stacks[seat] ?? stack }));
+  const hand = createHand({
+    stakes: session.stakes,
+    seats,
+    button: session.button,
+    deck: fixedDeck(fixed),
+  });
+  const table = checkDown(
+    {
+      ...session,
+      stacks: seats,
+      hand: moves === '' ? hand : play(hand, moves),
+      replayCode: SCENARIO_CODE,
+    },
+    name,
+  );
+  const result = handResultView(table) as HandResultView;
+  const counted = {
+    pots: result.pots?.length ?? 0,
+    winners: result.winners.length,
+    shown: result.shown.length,
+  };
+  if (JSON.stringify(counted) !== JSON.stringify(rows)) {
+    throw new Error(`${name}: rows ${JSON.stringify(counted)}`);
+  }
+  return table;
+}
+
+/** Ten seats checked down on 7c 8d 9h Tc Js: the first eight in showdown order show the board straight, You
+ *  (seat 5, ninth) win with Qd (queen-high straight) and the button mucks. 1 winner and 8 shown hands. */
+export const TEN_SEAT_NINE_ROWS: TableState = checkdownTable(
+  'TEN_SEAT_NINE_ROWS',
+  10,
+  { 8: 'Qd', 21: '7c', 22: '8d', 23: '9h', 25: 'Tc', 27: 'Js' },
+  { pots: 0, winners: 1, shown: 8 },
+);
+
+/** TEN_SEAT_NINE_ROWS at nine seats: You (seat 5, eighth in showdown order) win; 1 winner and 7 shown hands. */
+export const NINE_SEAT_EIGHT_ROWS: TableState = checkdownTable(
+  'NINE_SEAT_EIGHT_ROWS',
+  9,
+  { 7: 'Qd', 19: '7c', 20: '8d', 21: '9h', 23: 'Tc', 25: 'Js' },
+  { pots: 0, winners: 1, shown: 7 },
+);
+
+/** Ten seats: Hal (seat 9, $6) is all-in preflop for less than seat 10's raise to $10, which everyone calls;
+ *  checked down on 8c Jd Qh Ks 9c. Hal's set of kings wins the $60 main pot, You (seat 5, aces) the $36 side
+ *  pot, and Fay (seat 7) shows queens; the rest muck. */
+export const TEN_SEAT_SIDE_POT: TableState = checkdownTable(
+  'TEN_SEAT_SIDE_POT',
+  10,
+  {
+    0: 'Qc',
+    2: 'Kd',
+    12: 'Kh',
+    8: 'Ac',
+    18: 'Ad',
+    21: '8c',
+    22: 'Jd',
+    23: 'Qh',
+    25: 'Ks',
+    27: '9c',
+  },
+  { pots: 2, winners: 2, shown: 1 },
+  { 9: 6 },
+  '9:raise 10:raise',
+);
 
 /** Default six seats at $160, button 6, hand 1, dealt from fixedDeck(fixed) and played through `moves`; the
  *  user's moves are recorded as decisions, as in a live session. */

@@ -24,6 +24,7 @@ import {
   CAPPED_FLOP,
   FLOP_BET,
   KINGS_SHOWDOWN,
+  NINE_SEAT_EIGHT_ROWS,
   RAISE_ALL_IN,
   RAISE_TAKES_BLINDS,
   REVIEW_DEE_MUCKS,
@@ -35,7 +36,9 @@ import {
   SIT_AND_GO_DEALT,
   SPLIT_SIDE_POT_SHOWDOWN,
   TEN_SEAT_FLOP,
+  TEN_SEAT_NINE_ROWS,
   TEN_SEAT_SHOWDOWN,
+  TEN_SEAT_SIDE_POT,
   withFinalStacks,
 } from '../../tests/support/table-scenarios';
 import { playSession } from '../../tests/support/session-play';
@@ -56,6 +59,9 @@ const SCENES: Partial<Record<string, TableState>> = {
   'split-side-pot-held': SPLIT_SIDE_POT_SHOWDOWN,
   'ten-seat-hint': TEN_SEAT_FLOP,
   'ten-seat-review': TEN_SEAT_SHOWDOWN,
+  'ten-seat-nine-rows': TEN_SEAT_NINE_ROWS,
+  'ten-seat-side-pot': TEN_SEAT_SIDE_POT,
+  'nine-seat-eight-rows': NINE_SEAT_EIGHT_ROWS,
   'review-header': REVIEW_LOST_48,
   'review-shown': REVIEW_DEE_MUCKS,
   'review-fold-out': RAISE_TAKES_BLINDS,
@@ -121,7 +127,13 @@ if (!root || table === undefined)
   throw new Error('Table scenes need #root with a known data-scene');
 const REVIEW_SCENES = ['ten-seat-review', 'review-header', 'review-shown', 'review-fold-out'];
 /** A closed held review (as after Close review), so Deal next hand shows (TASK-3.16 SPEC-06). */
-const HELD_SCENES = ['side-pot-held', 'split-side-pot-held'];
+const HELD_SCENES = [
+  'side-pot-held',
+  'split-side-pot-held',
+  'ten-seat-nine-rows',
+  'ten-seat-side-pot',
+  'nine-seat-eight-rows',
+];
 const review = REVIEW_SCENES.includes(root.dataset.scene ?? '')
   ? openReview(table)
   : HELD_SCENES.includes(root.dataset.scene ?? '')
