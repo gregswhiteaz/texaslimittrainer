@@ -1726,6 +1726,12 @@
       "event": "unlock",
       "file": "e2e/leave-mid-hand.spec.ts",
       "reason": "TASK-10.13 Q-4: user approved adding an in-flight worker-reply wait and second clock advance (AC#4); no assertion loosened"
+    },
+    {
+      "t": "2026-11-29T04:05:38",
+      "event": "unlock",
+      "file": "e2e/table-display.spec.ts",
+      "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-10.2",
@@ -1740,6 +1746,7 @@
   "relock_pending": [
     "e2e/play-money.spec.ts",
     "e2e/play-money.spec.ts",
-    "e2e/leave-mid-hand.spec.ts"
+    "e2e/leave-mid-hand.spec.ts",
+    "e2e/table-display.spec.ts"
   ]
 }

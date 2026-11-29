@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T10:05:00Z'
+updated_date: '2026-11-29T11:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -105,6 +105,8 @@ Locked tests/table/session.acceptance.test.ts unlocked for TASK-6.22 Q-1 (expect
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
 
 Locked tests tests/ui/table.acceptance.test.tsx and e2e/table.spec.ts amended by TASK-3.15 Q-2: allow the Table Speed radiogroup (2 radios); still assert no buy-in control, button counts unchanged; unlocked under TASK-3.1 with reasons logged.
+
+Locked test e2e/table.spec.ts amended by TASK-3.16 Q-5: duplicated helpers moved to e2e/support (no assertion, expected value or test name changed); unlocked under TASK-3.1 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

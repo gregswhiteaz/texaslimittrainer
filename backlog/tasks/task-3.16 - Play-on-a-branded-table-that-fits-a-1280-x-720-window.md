@@ -1,10 +1,11 @@
 ---
 id: TASK-3.16
 title: Play on a branded table that fits a 1280 x 720 window
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T13:03:00Z'
+updated_date: '2026-11-29T11:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -66,6 +67,17 @@ Plan key: E03-S16 · Dream: limit-holdem-trainer
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Table layout at 1280x720 per storyboards: 832 px table column fixed left, right column reserved for the review panel (max-height, scrolls inside); page h1 visually hidden on Table
+2. Hand result moved onto the felt after the pot line, compact rows so side-pot results fit; felt 372 px
+3. Theme: charcoal bg, felt #2F6B4F, red accent never on action buttons, navy Home/Leave buttons, silver bot style/stack line
+4. Playwright layout checks (10 seats, every street, side pots, open review) in Chromium/WebKit; move duplicated e2e helpers to e2e/support (6 locked specs, Q-5)
+
+Full spec: doit/TASK-3.16/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -82,4 +94,6 @@ AC added from TASK-9.1 follow-up (doc-26).
 AC added from TASK-2.2 follow-up (10 seats may look crowded)
 
 AC added from TASK-3.26 follow-up (judge J-1-01, doc-162)
+
+Q-5: unlocked 6 locked e2e specs (7 locks incl. TASK-10.2 co-owner) for helper moves; noted on owners.
 <!-- SECTION:NOTES:END -->

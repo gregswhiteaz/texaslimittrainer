@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-23T00:00:00Z'
+updated_date: '2026-11-29T11:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -92,6 +92,8 @@ Locked e2e test unlocked for TASK-1.52 Q-1 (user-approved; clock-advance only).
 Locked e2e test unlocked for TASK-1.52 Q-2 (user-approved; clock-advance loop bound only).
 
 Locked test e2e/action-bar.spec.ts edited for TASK-2.5 (Q-3 user-approved re-pin).
+
+Locked test e2e/action-bar.spec.ts amended by TASK-3.16 Q-5: duplicated helpers moved to e2e/support (no assertion, expected value or test name changed); unlocked under TASK-3.2 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

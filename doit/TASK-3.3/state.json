@@ -470,6 +470,12 @@
       "event": "unlock",
       "file": "e2e/table-display.spec.ts",
       "reason": "TASK-10.2 D-5: Leave table mid-hand now opens a confirm dialog (new LeaveDialog registered/visited; mid-hand leave confirms and expects the report); nothing loosened"
+    },
+    {
+      "t": "2026-11-29T04:05:38",
+      "event": "unlock",
+      "file": "e2e/table-display.spec.ts",
+      "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.3",
@@ -479,6 +485,7 @@
     "2": 0
   },
   "relock_pending": [
+    "e2e/table-display.spec.ts",
     "e2e/table-display.spec.ts",
     "e2e/table-display.spec.ts",
     "e2e/table-display.spec.ts"

@@ -488,6 +488,12 @@
       "event": "unlock",
       "file": "tests/ui/home.acceptance.test.tsx",
       "reason": "TASK-2.13 AC#4 (Q-3): You row text"
+    },
+    {
+      "t": "2026-11-29T04:05:39",
+      "event": "unlock",
+      "file": "e2e/home.spec.ts",
+      "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.1",
@@ -510,6 +516,7 @@
     "tests/ui/home.acceptance.test.tsx",
     "e2e/home.spec.ts",
     "tests/ui/home.acceptance.test.tsx",
-    "tests/ui/home.acceptance.test.tsx"
+    "tests/ui/home.acceptance.test.tsx",
+    "e2e/home.spec.ts"
   ]
 }

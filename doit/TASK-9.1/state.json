@@ -538,6 +538,12 @@
       "event": "unlock",
       "file": "e2e/review.spec.ts",
       "reason": "TASK-2.13 AC#1-2 (Q-3): pin seating words 0,0"
+    },
+    {
+      "t": "2026-11-29T04:05:39",
+      "event": "unlock",
+      "file": "e2e/review.spec.ts",
+      "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-9.1",
@@ -558,6 +564,7 @@
     "tests/ui/review-panel.acceptance.test.tsx",
     "tests/ui/review-panel.acceptance.test.tsx",
     "tests/table/review.acceptance.test.ts",
+    "e2e/review.spec.ts",
     "e2e/review.spec.ts"
   ]
 }

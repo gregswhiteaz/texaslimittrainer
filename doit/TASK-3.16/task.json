@@ -1,0 +1,512 @@
+{
+  "id": "TASK-3.16",
+  "title": "Play on a branded table that fits a 1280 x 720 window",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-holdem-trainer"
+  ],
+  "milestone": "m-2",
+  "parentTaskId": "TASK-3",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 9,
+  "references": [
+    "dreams/limit-holdem-trainer/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 123000,
+  "createdAt": "2026-11-17T22:46:00Z",
+  "updatedAt": "2026-11-26T13:03:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-3.16 - Play-on-a-branded-table-that-fits-a-1280-x-720-window.md",
+  "description": "As a learner, I want the Table screen to fit a 1280 x 720 window in the TLH dark theme, so that the table looks calm and on-brand and I never scroll sideways to see the action.\n\nTable screen layout per the Table storyboard: oval green felt seen from above, seats around the rail, user at bottom centre, board and pot in the middle, action bar along the bottom. Theme: charcoal backgrounds, red primary accent, navy and silver secondary colours, green felt (logo on Splash, Home and app icon is E02/E13). Money and language formatting is E03-S19; felt and chip art is E04.\n\n## Requirements covered\n- REQ-060 (Should): Compatibility and look \u2014 TLH Trainer shall run and install as a PWA in the latest two major versions of Chrome and Safari on macOS at window sizes of 1280 \u00d7 720 and larger, using the branded dark theme.\n\nCovers: REQ-060\n\nPlan key: E03-S16 \u00b7 Dream: limit-holdem-trainer",
+  "dependencies": [
+    "TASK-3.3",
+    "TASK-3.5"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-3.16",
+    "nodes": [
+      {
+        "id": "TASK-3.16",
+        "title": "Play on a branded table that fits a 1280 x 720 window",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap the strict TypeScript project with one-command checks",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Rank showdown hands by real poker hand rankings",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Deal every hand from a seeded shuffle with a replay code",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Play a complete fixed-limit hand from blinds to showdown",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Give each deciding seat only its own view of the hand",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Run seeded bot-only hands from the command line",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Run every check in GitHub Actions on each push and pull request",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 6,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-3",
+        "title": "Play hands at the table",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-3.1",
+        "title": "Play a complete hand against TAG bots at a default 6-max table in the browser",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-3.3",
+        "title": "See every seat, the board, the pot and the button at a glance",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-3.5",
+        "title": "Read big-index cards drawn in code",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-4",
+        "title": "Follow the action at a glance",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-4.4",
+        "title": "Play on a table, rail, chips and dealer button drawn in code",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-4.5",
+        "title": "See each player's bet as chips in front of their seat",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-4.6",
+        "title": "Watch deals and chip moves animate without slowing my play",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-5",
+        "title": "Play a sit-and-go",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-5.3",
+        "title": "Read every sit-and-go chip amount without a $ sign",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-6.1",
+        "title": "Face TAG bots that act from the advice engine",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7.1",
+        "title": "Compute a hand's equity against opponent hands",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7.2",
+        "title": "Recommend a preflop action from the 6-max chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7.3",
+        "title": "Recommend call or fold after the flop from equity and pot odds",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-13",
+        "title": "Rely on a private offline app",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-13.12",
+        "title": "Install TLH Trainer to the Dock from Chrome or Safari",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.16"
+      },
+      {
+        "from": "TASK-3.1",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-3.1",
+        "to": "TASK-3.5"
+      },
+      {
+        "from": "TASK-3.1",
+        "to": "TASK-6.1"
+      },
+      {
+        "from": "TASK-3.3",
+        "to": "TASK-3.1"
+      },
+      {
+        "from": "TASK-3.3",
+        "to": "TASK-3.5"
+      },
+      {
+        "from": "TASK-3.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-3.16",
+        "to": "TASK-3.3"
+      },
+      {
+        "from": "TASK-3.16",
+        "to": "TASK-3.5"
+      },
+      {
+        "from": "TASK-4",
+        "to": "TASK-4.4"
+      },
+      {
+        "from": "TASK-4",
+        "to": "TASK-4.5"
+      },
+      {
+        "from": "TASK-4",
+        "to": "TASK-4.6"
+      },
+      {
+        "from": "TASK-4.4",
+        "to": "TASK-3.16"
+      },
+      {
+        "from": "TASK-4.5",
+        "to": "TASK-4.4"
+      },
+      {
+        "from": "TASK-4.6",
+        "to": "TASK-4.5"
+      },
+      {
+        "from": "TASK-5",
+        "to": "TASK-5.3"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-4.5"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-7.2"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-7.1",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-7.2",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-7.3",
+        "to": "TASK-7.1"
+      },
+      {
+        "from": "TASK-7.3",
+        "to": "TASK-7.2"
+      },
+      {
+        "from": "TASK-13",
+        "to": "TASK-13.12"
+      },
+      {
+        "from": "TASK-13.12",
+        "to": "TASK-4.4"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a 10-seat table at a 1280 x 720 window in Chromium and WebKit, When any street of a hand is shown, Then the page has no horizontal scrolling and every seat, the board, the pot and the action bar are fully visible [REQ-060.1]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the Table screen, When its computed styles are checked, Then the page background is the theme's charcoal, the felt base colour is #2F6B4F, the primary action accent is red #D7262E and secondary elements use navy #1F3A6E or silver #C9CED6 [REQ-060.3]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the Table styling, When the action bar is styled, Then the decision on which action button (if any) carries the red primary accent is recorded and applied, keeping the learner from being nudged toward one action",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given the action bar moves below the felt, When it renders, Then its group keeps the accessible name 'Your actions' (or e2e/table.spec.ts and e2e/action-bar.spec.ts are updated together), the helpers duplicated between those two specs move to e2e/support/, and the unreachable '?? \"\"' fallback in checkOrCall is removed",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given a 10-seat table at 1280x720, When it renders, Then every seat fits without overlap or horizontal scroll using slotPosition, and the e2e locator helpers (e2e/support/table-locators.ts) and the helpers duplicated across table specs live in one module",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given the branded table, When a hand ends, Then the result is shown on the felt as in the Review storyboard, and the duplicated e2e helpers (installPausedClock, runFor1000, axeWithPausedClock, nextTurnPaused, countReplayDraws) live in e2e/support/",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Given the Hand Review panel is open at 1280x720, When the Table screen is shown, Then the table, the open panel, the result and Deal next hand all fit without vertical scrolling, the table keeps the same width when the panel opens and closes, and the helpers copied into e2e/review.spec.ts live in e2e/support/",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Given a 10-player table (TASK-2.2), When it is shown in a 1280 x 720 window, Then all 10 seats with names, stacks and position labels are visible without overlap or sideways scrolling",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Given a side-pot hand result (title plus Pot winners, Winners and Shown hands rows) at 1280x720 in Chromium and WebKit, When it is shown with Deal next hand, Then the whole block and the button are visible without vertical scrolling",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "No new network requests beyond the app's own files [REQ-058.1]",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]",
+      "checked": false
+    },
+    {
+      "index": 10,
+      "text": "CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]",
+      "checked": false
+    },
+    {
+      "index": 11,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    },
+    {
+      "index": 12,
+      "text": "Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "AC added from TASK-3.2 follow-up (doc-22).\n\nAC added from TASK-3.2 follow-up (doc-22).\n\nAC added from TASK-3.3 follow-up (doc-24).\n\nAC added from TASK-3.4 follow-up (doc-25).\n\nAC added from TASK-9.1 follow-up (doc-26).\n\nAC added from TASK-2.2 follow-up (10 seats may look crowded)\n\nAC added from TASK-3.26 follow-up (judge J-1-01, doc-162)",
+  "comments": [],
+  "finalSummary": null
+}
