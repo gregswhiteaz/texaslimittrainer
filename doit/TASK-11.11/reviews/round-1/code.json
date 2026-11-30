@@ -1,0 +1,29 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "doit/TASK-11.11/gates/build-1.json:line-budget-exceeded", "severity": "MINOR",
+   "file": "doit/TASK-11.11/gates/build-1.json", "line": 5,
+   "issue": "The change is 697 lines, over the spec's 650-line scope budget (spec.md:37). Every file is in scope, and the extra lines are tests and docs, not unrequested behaviour.",
+   "evidence": "gates/build-1.json changed_lines=697; spec.md §2 'Scope budget: files=8, lines=650'. The gate still passed.",
+   "fix": "Nothing needs to change in the code. Record the overrun in the build log or accept it at judge time."},
+  {"fingerprint": "dreams/limit-holdem-trainer/storyboards/Stats.dc.html:empty-verdict-placeholder", "severity": "NIT",
+   "file": "dreams/limit-holdem-trainer/storyboards/Stats.dc.html", "line": 53,
+   "issue": "The BB/100 chart entry carries verdict: '' only so that the sc-if is false. Together with hint-placeholder-val=true, the design tool may still show a placeholder verdict in the BB/100 card.",
+   "evidence": "sc-if value=\"{{c.verdict}}\" hint-placeholder-val=\"{{ true }}\"; the second chart has verdict: ''",
+   "fix": "Drop hint-placeholder-val, or put the verdict outside the sc-for under the Major card only."}
+ ],
+ "summary": "All SPEC items are implemented correctly and their tests would catch the obvious breakages. g2Target behaviour is unchanged: it still returns null below 1,000 hands and bbPer100(sum of unhintedMajors over indices 0..999, 2, 1000), and the locked TASK-11.3 g2-target acceptance tests pass. g2Verdict sums ordered indices 0..999 and 4000..4999 of orderHands(all), so filters and grouping do not affect it. It counts unhintedMajors, so hinted decisions are excluded. met = 2*later <= baseline on exact counts, so a baseline of 0 is met only when later is 0. The verdict renders after the chart or message whenever view.g2Verdict is present, so it also shows in the no-hands, more-hands and points states, and never while loading or after a failed read. Tests cover the exact-half boundary (62/31 met, 62/32 not met, 63/31, 61/31), the 0/0 and 0/1 cases, window edges 1000/1001 and 4000/4001, hands beyond 5,000, ordering by session start rather than sessionId or input order, the hinted-vs-unhinted control, every filter and grouping against an independent recompute from the records, and the e2e Heads-up empty-card case. The three vitest files pass locally (31 tests). No BLOCKER or MAJOR findings."}

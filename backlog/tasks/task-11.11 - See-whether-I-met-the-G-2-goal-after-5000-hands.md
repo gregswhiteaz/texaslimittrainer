@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T19:37:00Z'
+updated_date: '2026-11-30T19:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -81,4 +81,6 @@ Full spec: doit/TASK-11.11/spec.md
 From TASK-11.3 (spec scope note): the G-2 'met' check should compare the exact rate, not the rounded tenths value shown on the target line.
 
 AC added from TASK-11.3 follow-up (doc-136): Major caption keeps '(G-2)', BB/100 caption dropped '(G-3)' in TASK-11.2.
+
+Build: G-2 verdict line in the Major-error card once 5,000 hands are stored (hands 4,001-5,000 unhinted Major rate vs half the first-1,000 rate); BB/100 caption gains (G-3); e2e seeds 5,000 records in ~6.5 s per test; gate PASS
 <!-- SECTION:NOTES:END -->
