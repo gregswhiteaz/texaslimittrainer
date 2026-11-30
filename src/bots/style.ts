@@ -65,6 +65,7 @@ export interface PostflopValue {
   readonly justification: string;
 }
 
+/** Fixed for the session (REQ-029.1): parseStyle deep-freezes it, so any runtime write throws a TypeError. */
 export interface BotStyleData {
   readonly style: StyleName;
   readonly description: string;
@@ -278,14 +279,38 @@ export function parseStyle(
   }
 
   if (problems.length > 0) throw new StyleValidationError(fileName, problems);
-  return {
+  for (const spot of mixedSpots.values()) Object.freeze(spot);
+  for (const deviation of deviations) Object.freeze(deviation);
+  for (const spot of startingRange ?? []) {
+    freezeCollection(spot.hands as Set<HandClass>);
+    Object.freeze(spot);
+  }
+  if (startingRange) Object.freeze(startingRange);
+  if (postflopValue) Object.freeze(postflopValue);
+  return Object.freeze({
     style: style as StyleName,
     description: raw.description as string,
-    mixedSpots,
-    deviations,
+    mixedSpots: freezeCollection(mixedSpots),
+    deviations: Object.freeze(deviations),
     startingRange,
     postflopValue,
-  };
+  });
+}
+
+const FIXED_MESSAGE = 'Bot style data is fixed for the session (REQ-029.1)';
+
+function refuseWrite(): never {
+  throw new TypeError(FIXED_MESSAGE);
+}
+
+/** Object.freeze doesn't stop Map/Set mutators, so shadow them with non-enumerable throwing own properties
+ *  (non-enumerable keeps toEqual against another parse unchanged). */
+function freezeCollection<T extends Map<unknown, unknown> | Set<unknown>>(c: T): T {
+  const mutators = c instanceof Map ? ['set', 'delete', 'clear'] : ['add', 'delete', 'clear'];
+  for (const name of mutators) {
+    Object.defineProperty(c, name, { value: refuseWrite, enumerable: false });
+  }
+  return Object.freeze(c);
 }
 
 const RANGE_POSITIONS: readonly Position[] = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
