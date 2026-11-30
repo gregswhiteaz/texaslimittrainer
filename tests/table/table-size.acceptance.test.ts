@@ -90,7 +90,7 @@ describe('Table size acceptance', () => {
         expect(view.header).toBe(
           base.gameType === 'cash'
             ? `Cash · ${n} players · $4/$8 · Hand #1`
-            : `Sit-and-go · ${n} players · 20/40 · Hand #1`,
+            : `Sit-and-go · ${n} players · Level 1 · 20/40 · 10 hands to next level · Hand #1`,
         );
       }
     }

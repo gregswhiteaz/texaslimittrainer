@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
   applyAction,
   createHand,
@@ -11,6 +12,7 @@ import {
 import { playerView } from '../../src/engine/player-view';
 import {
   HANDS_PER_LEVEL,
+  handsToNextLevel,
   SIT_AND_GO_LEVELS,
   SIT_AND_GO_STARTING_CHIPS,
   sitAndGoLevel,
@@ -156,5 +158,33 @@ describe('sit-and-go engine', () => {
     expect(handStakes(sng, 24)).toBe(SIT_AND_GO_LEVELS[2]);
     expect(tableLevel(DEFAULT_SESSION_CONFIG, 50)).toBeNull();
     expect(handStakes(DEFAULT_SESSION_CONFIG, 50)).toEqual(stakesFor(DEFAULT_SESSION_CONFIG.stake));
+  });
+
+  it('handsToNextLevel counts the hands left in the current level', () => {
+    for (const [hand, remaining] of [
+      [1, 10],
+      [9, 2],
+      [10, 1],
+      [11, 10],
+      [21, 10],
+      [24, 7],
+      [25, 6],
+      [30, 1],
+      [31, 10],
+      [81, 10],
+      [90, 1],
+      [91, null],
+      [100, null],
+      [1e9, null],
+    ] as const) {
+      expect(handsToNextLevel(hand), String(hand)).toBe(remaining);
+    }
+    for (const hand of [0, -1, 1.5, NaN]) {
+      expect(() => handsToNextLevel(hand), String(hand)).toThrow(
+        new RangeError('Invalid hand number'),
+      );
+    }
+    const source = readFileSync(new URL('../../src/engine/sit-and-go.ts', import.meta.url), 'utf8');
+    expect(source.match(/^import .*$/gm)).toEqual(["import type { Stakes } from './hand';"]);
   });
 });

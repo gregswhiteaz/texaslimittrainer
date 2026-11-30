@@ -1,6 +1,7 @@
 import type { Card } from '../engine/cards';
 import type { ActionRecord, SeatNumber, Street } from '../engine/hand';
 import { playerView, type PlayerView } from '../engine/player-view';
+import { handsToNextLevel, SIT_AND_GO_LEVELS, sitAndGoLevel } from '../engine/sit-and-go';
 import {
   handStakes,
   sitAndGoEmptySeat,
@@ -53,7 +54,7 @@ export interface PotLineView {
   readonly text: string;
 }
 export interface TableViewModel {
-  /** "Cash · 6 players · $4/$8 · Hand #1" */
+  /** "Cash · 6 players · $4/$8 · Hand #1"; "Sit-and-go · 6 players · Level 3 · 40/80 · 7 hands to next level · Hand #24" */
   readonly header: string;
   /** Bots ascending by seat, then the user. */
   readonly seats: readonly SeatView[];
@@ -81,7 +82,23 @@ export function limitsText(config: SessionConfig, handNumber = 1): string {
 }
 
 export function headerText(config: SessionConfig, handNumber: number): string {
-  return `${GAME_LABEL[config.gameType]} · ${config.players} players · ${limitsText(config, handNumber)} · Hand #${handNumber}`;
+  const limits = limitsText(config, handNumber);
+  if (config.gameType === 'cash') {
+    return `${GAME_LABEL.cash} · ${config.players} players · ${limits} · Hand #${handNumber}`;
+  }
+  const level = sitAndGoLevel(handNumber);
+  const remaining = handsToNextLevel(handNumber);
+  const segments = [
+    GAME_LABEL[config.gameType],
+    `${config.players} players`,
+    level === SIT_AND_GO_LEVELS.length ? `Level ${level} (final)` : `Level ${level}`,
+    limits,
+  ];
+  if (remaining !== null) {
+    segments.push(remaining === 1 ? '1 hand to next level' : `${remaining} hands to next level`);
+  }
+  segments.push(`Hand #${handNumber}`);
+  return segments.join(' · ');
 }
 
 /** Home's Resume subtitle: "Cash · 6 players · $4/$8 · 132 hands · paused"; "1 hand" for one (D-2). */

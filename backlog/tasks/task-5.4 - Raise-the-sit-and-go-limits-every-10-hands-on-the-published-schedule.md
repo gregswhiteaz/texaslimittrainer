@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T13:25:00Z'
+updated_date: '2026-11-30T13:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -94,6 +94,8 @@ From TASK-5.7/5.8: e2e seeds in e2e/sit-and-go-finish.spec.ts and e2e/sit-and-go
 Build: sit-and-go level = min(ceil(hand/10),10) drives stakes in deal/next/restore; records store the live level (AC#8); playtest per-sng levels + CLI --level (Q-1); TASK-1.16 games test re-pinned (Q-3); TASK-5.8/5.11 e2e seeds re-pinned for levels 3/4 (Q-4); gate PASS
 
 Follow-up: TASK-5.5 AC#6 (between-hands header shows the next level; nextHand stakes untested).
+
+TASK-5.5 Q-1: locked header test unlocked; sit-and-go header expectation re-pinned (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

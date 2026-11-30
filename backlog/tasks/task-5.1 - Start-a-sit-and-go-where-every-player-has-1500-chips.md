@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T02:18:00Z'
+updated_date: '2026-11-30T13:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -91,6 +91,8 @@ AC added from TASK-2.4 follow-up
 Build: engine sit-and-go module (1,500 chips, level schedule), gameType/level on HandConfig/HandState/PlayerView, playtest uses engine constants (sng output hash unchanged); gate PASS
 
 Follow-up: TASK-5.4 AC#8 (session/hand record level must come from the live level, not hardcoded 1).
+
+TASK-5.5 Q-1: locked header test unlocked; sit-and-go header expectation re-pinned (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

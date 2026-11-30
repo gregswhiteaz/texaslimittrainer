@@ -8,7 +8,12 @@
 
 export const TABLE_COPY = {
   heading: ['TLH Trainer'],
-  header: ['{game} · {int} players · {amount}/{amount} · Hand #{int}'],
+  header: [
+    '{game} · {int} players · {amount}/{amount} · Hand #{int}',
+    'Sit-and-go · {int} players · Level {int} · {amount}/{amount} · {int} hands to next level · Hand #{int}',
+    'Sit-and-go · {int} players · Level {int} · {amount}/{amount} · 1 hand to next level · Hand #{int}',
+    'Sit-and-go · {int} players · Level {int} (final) · {amount}/{amount} · Hand #{int}',
+  ],
   speed: ['Speed'],
   rapid: ['Rapid'],
   realistic: ['Realistic'],

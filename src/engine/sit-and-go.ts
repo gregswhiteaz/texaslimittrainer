@@ -40,3 +40,12 @@ export function sitAndGoStakes(level: number): Stakes {
   if (!Number.isSafeInteger(level) || level < 1) throw new RangeError('Invalid level');
   return SIT_AND_GO_LEVELS[Math.min(level, SIT_AND_GO_LEVELS.length) - 1] as Stakes;
 }
+
+/**
+ * Hands of the current level not yet completed, including hand `handNumber`; null at the final level.
+ * Throws RangeError('Invalid hand number') like `sitAndGoLevel`.
+ */
+export function handsToNextLevel(handNumber: number): number | null {
+  const level = sitAndGoLevel(handNumber);
+  return level === SIT_AND_GO_LEVELS.length ? null : level * HANDS_PER_LEVEL - handNumber + 1;
+}

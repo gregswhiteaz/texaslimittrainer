@@ -279,7 +279,7 @@ describe('sit-and-go levels acceptance', () => {
   it("the header and Resume limits show the current level's limits", () => {
     const seated = seatSession({ gameType: 'sit-and-go' });
     expect(tableView({ ...seated, handNumber: 24 }).header).toBe(
-      'Sit-and-go · 6 players · 40/80 · Hand #24',
+      'Sit-and-go · 6 players · Level 3 · 40/80 · 7 hands to next level · Hand #24',
     );
     expect(resumeSummary(sessionRecord({ ...seated, handNumber: 31 }, META))).toBe(
       'Sit-and-go · 6 players · 60/120 · 30 hands · paused',

@@ -19,8 +19,10 @@ test('Start game opens a 6-player sit-and-go at 1,500 chips that posts blinds 10
   await expect(page.getByLabel('Players at the table')).toHaveValue('6');
   await page.getByRole('button', { name: 'Start game', exact: true }).click();
 
-  // (a) The header names the game, the table size and the level-1 limits.
-  await expect(header(page)).toHaveText(/^Sit-and-go · 6 players · 20\/40 · Hand #1/);
+  // (a) The header names the game, the table size, level 1, its limits and the hands to the next level.
+  await expect(header(page)).toHaveText(
+    /^Sit-and-go · 6 players · Level 1 · 20\/40 · 10 hands to next level · Hand #1/,
+  );
 
   // (b) You and 5 bots, each at 1,500 chips before anything is played.
   await expect(seatItems(page)).toHaveCount(6);
