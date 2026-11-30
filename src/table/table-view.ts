@@ -101,11 +101,18 @@ export function headerText(config: SessionConfig, handNumber: number): string {
   return segments.join(' · ');
 }
 
-/** Home's Resume subtitle: "Cash · 6 players · $4/$8 · 132 hands · paused"; "1 hand" for one (D-2). */
+/**
+ * Home's Resume subtitle: "Cash · 6 players · $4/$8 · 132 hands · paused";
+ * "Sit-and-go · 6 players · Level 3 · 24 hands · paused" (REQ-002.6, level of the next hand); "1 hand" for one.
+ */
 export function resumeSummary(record: SessionRecord): string {
   const { config, handsPlayed } = record;
   const hands = handsPlayed === 1 ? '1 hand' : `${handsPlayed} hands`;
-  return `${GAME_LABEL[config.gameType]} · ${config.players} players · ${limitsText(config, handsPlayed + 1)} · ${hands} · paused`;
+  const stake =
+    config.gameType === 'cash'
+      ? limitsText(config, handsPlayed + 1)
+      : `Level ${sitAndGoLevel(handsPlayed + 1)}`;
+  return `${GAME_LABEL[config.gameType]} · ${config.players} players · ${stake} · ${hands} · paused`;
 }
 
 /** Past-tense text of one action record (D-3/Q-2). */

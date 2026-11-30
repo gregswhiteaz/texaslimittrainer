@@ -282,7 +282,7 @@ describe('sit-and-go levels acceptance', () => {
       'Sit-and-go · 6 players · Level 3 · 40/80 · 7 hands to next level · Hand #24',
     );
     expect(resumeSummary(sessionRecord({ ...seated, handNumber: 31 }, META))).toBe(
-      'Sit-and-go · 6 players · 60/120 · 30 hands · paused',
+      'Sit-and-go · 6 players · Level 4 · 30 hands · paused',
     );
     expect(tableView({ ...seatSession(), handNumber: 24 }).header).toBe(
       'Cash · 6 players · $4/$8 · Hand #24',
