@@ -1,7 +1,7 @@
 ---
 id: TASK-11.11
 title: See whether I met the G-2 goal after 5,000 hands
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-250
 parent_task_id: TASK-11
 priority: medium
 type: feature
@@ -84,3 +85,9 @@ AC added from TASK-11.3 follow-up (doc-136): Major caption keeps '(G-2)', BB/100
 
 Build: G-2 verdict line in the Major-error card once 5,000 hands are stored (hands 4,001-5,000 unhinted Major rate vs half the first-1,000 rate); BB/100 caption gains (G-3); e2e seeds 5,000 records in ~6.5 s per test; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+G-2 verdict added to the Statistics screen: from 5,000 stored hands, the last line of the Major-error card says goal met or not met with the first-1,000 and hands 4,001-5,000 unhinted Major rates; nothing below 5,000 hands; filters and grouping do not change it. BB/100 caption now reads 'Dashed line: break-even (G-3)' so both captions keep their goal tag. Verified: npm test 1854 passed, new acceptance, unit and e2e (Chromium and WebKit) pass, judge round 1 PASS 12/12 with independent seeds and a 47/23 vs 47/24 boundary check; review 1 round, nothing blocking. Assumptions to review: Q-1 wording, Q-2 placement, Q-3 caption convention (the user's choice in AC#6, auto-accepted), A-1 to A-7. Risks: line budget 697 vs 650; a tampered database can give an implausible rate (pre-existing, local only).
+<!-- SECTION:FINAL_SUMMARY:END -->
