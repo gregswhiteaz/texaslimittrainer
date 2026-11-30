@@ -1,11 +1,11 @@
 ---
 id: TASK-5.9
 title: See my last sit-and-go's finishing position in the Home snapshot
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T07:42:00Z'
+updated_date: '2026-11-30T07:43:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-235
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -74,4 +75,12 @@ Full spec: doit/TASK-5.9/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: Home snapshot adds a 'Result' tile (finishing position from reportView) for a sit-and-go; gate PASS
+
+Follow-up: TASK-5.12 (finished sit-and-go left before its report opened is never ended/reported).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home's Last session panel now shows a sit-and-go's finishing position as a 'Result' tile (e.g. '3rd of 6'), taken from the report's own text via homeSnapshot (src/table/home-snapshot.ts); cash and position-less reports are unchanged. Verified: judge round 1 PASS 9/9 incl. Chromium and WebKit, review 1 round with no blockers. Assumptions to review: A-1..A-4, D-1, D-2, Q-1 label 'Result'. Risks/follow-ups: sit-and-go left via Home within 1.5 s has no report and does not show (TASK-5.12); diff 492 lines vs 320 budget from copied test fixtures.
+<!-- SECTION:FINAL_SUMMARY:END -->
