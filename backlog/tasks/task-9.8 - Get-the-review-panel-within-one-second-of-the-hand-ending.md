@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T17:03:00Z'
+updated_date: '2026-11-30T17:19:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -75,4 +75,6 @@ Full spec: doit/TASK-9.8/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-9.3 follow-up (doc-117: grade requests queue ahead of bot requests in the shared worker).
+
+Build: opt-in Chromium review-speed test (e2e:slow only). Measured on Apple M4 Pro, Playwright Chromium: review panel p95 29.97 ms over 200 hands (2p 29.73, 6p 30.17, 10p 29.30; limit 1000 ms); 10-seat contention: longest bot wait 6.8 ms over 370 bot requests, 44 behind a grade (limit 400 ms). REVIEW_PANEL_LIMIT_MS=1 run fails. gate PASS
 <!-- SECTION:NOTES:END -->
