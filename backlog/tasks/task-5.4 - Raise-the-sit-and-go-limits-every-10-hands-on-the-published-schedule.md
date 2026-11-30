@@ -4,7 +4,7 @@ title: Raise the sit-and-go limits every 10 hands on the published schedule
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-21T09:25:00Z'
+updated_date: '2026-11-30T02:17:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -50,6 +50,7 @@ Plan key: E05-S02 · Dream: limit-holdem-trainer
 - [ ] #5 Given a sit-and-go at level 3 where the user has 790 chips (under 10 big bets of 80), When advice is requested for the user's decision, Then it includes the short-stack note; and Given the same stack of 790 at level 2 (big bet 60), Then no short-stack note is included [REQ-041.2]
 - [ ] #6 Given `npm run playtest -- --game sng --size 9 --hands 10000 --seed 7`, When it runs, Then every hand's blinds and bet sizes match the level for its hand number and zero invariant violations are reported [REQ-008.2, REQ-008.3]
 - [ ] #7 Given the sit-and-go playtest, When it runs, Then a test pins coverage of more than one completed sit-and-go (another seed or smaller --size), since seed 42 at 10,000 hands completes only one (TASK-1.16 Q-6)
+- [ ] #8 Given a sit-and-go has reached level 3, When its stored session record is read, Then the record's level is 3, read from the live level and not the hardcoded 1 (src/table/session-record.ts and src/table/hand-record.ts currently write level 1 for every sit-and-go)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -72,4 +73,6 @@ Plan key: E05-S02 · Dream: limit-holdem-trainer
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-1.16 follow-up (multi-restart sng coverage)
+
+AC#8 added from TASK-5.1 follow-up
 <!-- SECTION:NOTES:END -->

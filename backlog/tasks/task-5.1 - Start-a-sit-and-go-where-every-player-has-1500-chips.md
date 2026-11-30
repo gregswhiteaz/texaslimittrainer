@@ -1,11 +1,11 @@
 ---
 id: TASK-5.1
 title: Start a sit-and-go where every player has 1,500 chips
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T02:17:00Z'
+updated_date: '2026-11-30T02:18:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-230
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -88,4 +89,12 @@ Follow-up from TASK-1.5 (doc-13): PlayerView cannot show game type or sit-and-go
 AC added from TASK-2.4 follow-up
 
 Build: engine sit-and-go module (1,500 chips, level schedule), gameType/level on HandConfig/HandState/PlayerView, playtest uses engine constants (sng output hash unchanged); gate PASS
+
+Follow-up: TASK-5.4 AC#8 (session/hand record level must come from the live level, not hardcoded 1).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Sit-and-go start now reads one engine definition (1,500 chips, level-1 limits 20/40, blinds 10/20, via src/engine/sit-and-go.ts). Game type and level are carried on HandConfig, HandState and PlayerView, and the playtest's duplicate constants are removed. Verified: judge round 1 passed 15 of 15 SPEC items, with unit, acceptance and Playwright tests, 10,000-hand playtest runs that are clean and byte-identical, and one review round with no blocking findings. Assumptions to review: Q-1, Q-2 and A-1 to A-8 (always-present view fields, an additive edit to a TASK-1.5 locked test, 10,000-hand checks opt-in). Follow-up: TASK-5.4 should read the live level in hand-record.ts:239 and session-record.ts:158. The line budget was 628 against 520, mostly tests.
+<!-- SECTION:FINAL_SUMMARY:END -->
