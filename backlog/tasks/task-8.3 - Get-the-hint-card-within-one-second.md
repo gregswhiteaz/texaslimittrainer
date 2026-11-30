@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T11:43:00Z'
+updated_date: '2026-11-30T11:59:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -73,3 +73,9 @@ Plan key: E08-S04 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-8.3/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: opt-in Chromium hint-speed test (e2e:slow only). Measured on Apple M4 Pro, Playwright Chromium: p95 31.60 ms over 200 hints (2p 31.60, 6p 31.90, 10p 31.40; limit 1000 ms); no main-thread task > 100 ms during 3 multiway river hints; HINT_CARD_LIMIT_MS=1 run fails with the p95 line. gate PASS
+<!-- SECTION:NOTES:END -->
