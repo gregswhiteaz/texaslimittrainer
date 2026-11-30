@@ -1,4 +1,5 @@
 import type { PlayerView } from '../engine/player-view';
+import { SHORT_STACK_NOTE } from './explanations';
 import { recommendPostflop, type PostflopOptions, type PostflopRecommendation } from './postflop';
 import {
   recommendPreflop,
@@ -33,7 +34,21 @@ export function approximateLabel(dealtIn: number): ApproximateLabel | null {
 export type Recommendation = (PreflopRecommendation | PostflopRecommendation) & {
   /** approximateLabel(view.players.length) (REQ-041.1). */
   readonly approximateLabel: ApproximateLabel | null;
+  /** shortStackNote(view); present only when it is not null (REQ-041.2). */
+  readonly shortStackNote?: string;
 };
+
+/** Big bets of the current level below which sit-and-go advice adds SHORT_STACK_NOTE (REQ-041.2). */
+export const SHORT_STACK_BIG_BETS = 10;
+
+/** SHORT_STACK_NOTE when `view` is a sit-and-go and the viewer's chips behind (`stack`) are below
+ *  SHORT_STACK_BIG_BETS × stakes.bigBet; else null. */
+export function shortStackNote(view: PlayerView): string | null {
+  if (view.gameType !== 'sit-and-go') return null;
+  const hero = view.players.find((p) => p.seat === view.seat);
+  if (hero === undefined) return null;
+  return hero.stack < SHORT_STACK_BIG_BETS * view.stakes.bigBet ? SHORT_STACK_NOTE : null;
+}
 export type RecommendOptions = PreflopOptions & PostflopOptions;
 
 /**
@@ -77,5 +92,7 @@ export function recommend<O extends object = RecommendOptions>(
     view.street === 'preflop'
       ? recommendPreflop(view, advice)
       : recommendPostflop<PostflopOptions>(view, advice);
-  return { ...leaf, approximateLabel: approximateLabel(view.players.length) };
+  const labelled = { ...leaf, approximateLabel: approximateLabel(view.players.length) };
+  const note = shortStackNote(view);
+  return note === null ? labelled : { ...labelled, shortStackNote: note };
 }

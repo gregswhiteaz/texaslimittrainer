@@ -66,7 +66,10 @@ export interface PostflopRecommendation {
   readonly requiredCountsRiverBet: boolean;
   /** Chips the hero must add to call; 0 when nothing is owed. */
   readonly callAmount: number;
-  /** Chips in the middle before the hero acts (all pots + all street contributions). */
+  /**
+   * Chips in the middle before the hero acts (all pots + all street contributions). On a short all-in call
+   * (call < owed), only the chips the hero can win: hero's total + Σ others' min(total, hero's total + call).
+   */
   readonly pot: number;
   /** Live opponents the equity was computed against (1..9). */
   readonly opponents: number;
@@ -140,9 +143,6 @@ export function recommendPostflop<O extends object = PostflopOptions>(
 
   const hero = view.players.find((p) => p.seat === view.seat) as PublicPlayer;
   const owed = view.currentBet - hero.streetContribution;
-  const pot =
-    view.pots.reduce((sum, p) => sum + p.amount, 0) +
-    view.players.reduce((sum, p) => sum + p.streetContribution, 0);
   let callAmount = 0;
   if (owed > 0) {
     const call = view.legalActions.find((a) => a.type === 'call');
@@ -151,6 +151,18 @@ export function recommendPostflop<O extends object = PostflopOptions>(
     }
     callAmount = call.amount;
   }
+  // A short all-in call can win only each player's chips up to the hero's final contribution.
+  const heroLevel = hero.totalContribution + callAmount;
+  const pot =
+    callAmount < owed
+      ? view.players.reduce(
+          (sum, p) =>
+            sum +
+            (p.seat === view.seat ? p.totalContribution : Math.min(p.totalContribution, heroLevel)),
+          0,
+        )
+      : view.pots.reduce((sum, p) => sum + p.amount, 0) +
+        view.players.reduce((sum, p) => sum + p.streetContribution, 0);
 
   const run = (opponents: readonly Range[]) =>
     equity({ hero: view.holeCards, board: view.board, opponents });
