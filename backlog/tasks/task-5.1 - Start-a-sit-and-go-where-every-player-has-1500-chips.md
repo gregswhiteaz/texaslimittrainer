@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T01:28:00Z'
+updated_date: '2026-11-30T02:00:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -86,4 +86,6 @@ Full spec: doit/TASK-5.1/spec.md
 Follow-up from TASK-1.5 (doc-13): PlayerView cannot show game type or sit-and-go level until HandConfig carries them; add both to HandConfig and PlayerView here.
 
 AC added from TASK-2.4 follow-up
+
+Build: engine sit-and-go module (1,500 chips, level schedule), gameType/level on HandConfig/HandState/PlayerView, playtest uses engine constants (sng output hash unchanged); gate PASS
 <!-- SECTION:NOTES:END -->
