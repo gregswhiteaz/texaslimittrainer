@@ -1732,6 +1732,12 @@
       "event": "unlock",
       "file": "e2e/table-display.spec.ts",
       "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
+    },
+    {
+      "t": "2026-11-30T16:20:05",
+      "event": "unlock",
+      "file": "e2e/play-money.spec.ts",
+      "reason": "TASK-13.3 Q-5: the play-money walk visits the save-failed dialog"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-10.2",
@@ -1743,5 +1749,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-125",
-  "relock_pending": []
+  "relock_pending": [
+    "e2e/play-money.spec.ts"
+  ]
 }

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-24T13:09:00Z'
-updated_date: '2026-11-26T08:56:00Z'
+updated_date: '2026-11-30T23:20:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -55,6 +55,8 @@ Build: grade requests get a no-op catch (pending keeps the original promise); gr
 Judge r1 PASS (6/6 SPEC items)
 
 Follow-ups: AC added to TASK-13.3 (Retry re-requests grades after a grade-caused write failure).
+
+TASK-13.3 Q-5: locked test(s) re-pinned for the save-failed dialog (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

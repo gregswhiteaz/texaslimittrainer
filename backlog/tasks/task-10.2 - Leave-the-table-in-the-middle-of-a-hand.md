@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T11:05:00Z'
+updated_date: '2026-11-30T23:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -95,6 +95,8 @@ Locked test(s) unlocked for TASK-11.1 Q-4 (Statistics screen added to Home, rout
 Locked test(s) unlocked for TASK-12.1 Q-5 (Settings added to Home, route list and play-money walk; e2e DB helpers at v4).
 
 Locked test e2e/table-display.spec.ts amended by TASK-3.16 Q-5: duplicated helpers moved to e2e/support (no assertion, expected value or test name changed); unlocked under TASK-10.2 with reason logged.
+
+TASK-13.3 Q-5: locked test(s) re-pinned for the save-failed dialog (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

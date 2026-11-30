@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T22:29:00Z'
+updated_date: '2026-11-30T23:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -98,6 +98,8 @@ Locked e2e/settings.spec.ts unlocked for TASK-12.2 Q-2 (control list gains the o
 Locked e2e/settings.spec.ts Tab-order expectation re-pinned by TASK-12.10 (autopilot Q-2).
 
 TASK-12.5 Q-4: locked Settings test(s) re-pinned for the Default speed radios (no assertion dropped).
+
+TASK-13.3 Q-5: locked test(s) re-pinned for the save-failed dialog (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

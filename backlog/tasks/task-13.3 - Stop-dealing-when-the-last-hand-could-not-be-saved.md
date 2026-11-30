@@ -1,10 +1,11 @@
 ---
 id: TASK-13.3
 title: Stop dealing when the last hand could not be saved
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T08:56:00Z'
+updated_date: '2026-11-30T23:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -67,6 +68,17 @@ Plan key: E13-S03 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Save state in useTableSession: a failed hand write shows the modal 'Last hand not saved' dialog (Retry / Leave table); no deal until saved
+2. Retry re-writes the same record (failed grades re-requested only); on success normal next-hand flow
+3. Bust and sit-and-go end wait for the save; Leave table makes no extra attempt (Q-4)
+4. Playwright-only write-fault injection; acceptance + e2e; locked re-pins (Q-5); layout 1280x720 wide fonts
+
+Full spec: doit/TASK-13.3/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
