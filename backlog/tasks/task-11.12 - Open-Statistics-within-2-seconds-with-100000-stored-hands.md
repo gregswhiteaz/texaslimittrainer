@@ -1,10 +1,11 @@
 ---
 id: TASK-11.12
 title: Open Statistics within 2 seconds with 100,000 stored hands
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T20:20:00Z'
+updated_date: '2026-11-30T21:11:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -68,6 +69,17 @@ Plan key: E11-S12 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Trend summary chunks (v1) in meta store ['trendSummary', sessionId, chunk], up to 500 rows; written with each hand; built and saved for older hands on first open; bad/old chunks rebuilt
+2. trendData reads summaries + keys instead of every full record
+3. Loop-based scale helpers (no Math.max/min spreads)
+4. Opt-in Chromium p95 test at 100k hands/400 sessions (e2e:slow) + 100k storage test (test:slow); every-push correctness at ~1,500 hands and failure-output unit test
+
+Full spec: doit/TASK-11.12/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
