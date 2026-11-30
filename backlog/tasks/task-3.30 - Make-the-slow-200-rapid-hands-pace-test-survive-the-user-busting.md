@@ -1,17 +1,19 @@
 ---
 id: TASK-3.30
 title: Make the slow 200-rapid-hands pace test survive the user busting
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-29T23:31:00Z'
-updated_date: '2026-11-30T01:13:00Z'
+updated_date: '2026-11-30T01:14:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
 milestone: m-2
 dependencies:
   - TASK-4.6
+documentation:
+  - doc-229
 parent_task_id: TASK-3
 priority: medium
 ordinal: 284000
@@ -47,3 +49,9 @@ Deviation (build): spec rule 3 raced (Rebuy clicked for hand n+1's bust while wa
 
 Build: rebuy on Out of chips dialog in toNextHand (race-guarded); 3x slow proof 3/3 pass, rebuys 0/1/1; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The slow 200-rapid-hands test now clicks Rebuy in the Out of chips dialog (test-only change in e2e/rapid-pace.spec.ts, 29 lines, no assertion changed, expect count 27). Rebuy is clicked only when the next hand's header is not yet visible, which fixes a race found in the build phase. Verified: judge's 3x slow run passed 3/3 (rebuys 1/1/1, ~1930 hands/hour), builder's 3/3 (0/1/1); npm test 1716 passed; CI green. Review: assumptions to check are Q-1 (editing the locked file under TASK-3.13/3.27) and the spec-rule-3 deviation. Risk: one MINOR note, the guard is undocumented in the comment; not tracked.
+<!-- SECTION:FINAL_SUMMARY:END -->

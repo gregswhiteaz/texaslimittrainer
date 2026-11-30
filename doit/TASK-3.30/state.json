@@ -1,6 +1,6 @@
 {
   "task": "TASK-3.30",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-3.30",
   "base_commit": "de07c1934c59558c8e173dc8b3ae2396e52b9273",
   "started": "2026-11-29T16:36:23",
@@ -8,8 +8,8 @@
   "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 1,
+  "assumptions": 3,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -2727,5 +2727,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-229"
 }
