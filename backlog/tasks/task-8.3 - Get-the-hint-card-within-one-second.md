@@ -1,11 +1,11 @@
 ---
 id: TASK-8.3
 title: Get the hint card within one second
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T12:18:00Z'
+updated_date: '2026-11-30T12:19:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-241
 parent_task_id: TASK-8
 priority: medium
 type: feature
@@ -81,3 +82,9 @@ Build: opt-in Chromium hint-speed test (e2e:slow only). Measured on Apple M4 Pro
 
 Measurement browser: Playwright Chromium 159.0.8154.6 (Apple M4 Pro).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added opt-in Chromium timing tests (e2e/hint-speed.spec.ts, e2e:slow only) plus unit-tested helpers; no src/ changes. Measured on Apple M4 Pro, Chromium 159.0.8154.6: hint card p95 31.60 ms over 200 hints (limit 1000 ms), no long task over 100 ms in 3 multiway river hints. HINT_CARD_LIMIT_MS=1 fails visibly. Judge round 1 PASS 9/9, npm test 1793 pass, CI green. Review assumptions A-1 to A-11 (all reversible). Risks: liveness check could be vacuous on slower machines (MINOR); hand caps looser than stated.
+<!-- SECTION:FINAL_SUMMARY:END -->
