@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T17:51:00Z'
+updated_date: '2026-11-30T18:04:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -71,3 +71,9 @@ Plan key: E09-S08 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-9.9/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: review entries derive approximateLabel/shortStackNote from each decision's view and show them like the hint card (Q-1 a); no stored-format change (A-1); gate PASS
+<!-- SECTION:NOTES:END -->
