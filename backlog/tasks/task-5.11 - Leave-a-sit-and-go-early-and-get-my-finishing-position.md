@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-30T07:53:00Z'
+updated_date: '2026-11-30T08:08:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -71,3 +71,9 @@ Plan key: E05-S10 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-5.11/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: withLeftFinishingPosition applied in hand-store ended(); leaving (or ending from Home) a sit-and-go stores 1 + bots holding chips; gate PASS
+<!-- SECTION:NOTES:END -->
