@@ -1,10 +1,11 @@
 ---
 id: TASK-9.9
 title: See approximate and short-stack labels in review entries
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T17:51:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,3 +61,13 @@ Plan key: E09-S08 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. storedReviewEntries derives approximateLabel/shortStackNote from each decision's view (no stored-format change)
+2. ReviewPanel renders the label under the You/Advice line and the note after the explanation (Q-1 a)
+3. raiseThenFold fixture; acceptance + unit tests; deterministic e2e review scenes (5/6/8-seat, short stack) at 1280x720 with wide fonts
+
+Full spec: doit/TASK-9.9/spec.md
+<!-- SECTION:PLAN:END -->
