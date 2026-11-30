@@ -1,11 +1,11 @@
 ---
 id: TASK-6.14
 title: Keep each bot's style fixed whatever the user does
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T09:44:00Z'
+updated_date: '2026-11-30T09:45:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-238
 parent_task_id: TASK-6
 priority: medium
 type: feature
@@ -78,3 +79,9 @@ Full spec: doit/TASK-6.14/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: parseStyle deep-freezes style data (mutators throw); acceptance tests for AC#1/AC#2 (500 hands every push, 5,000 opt-in); 10k mixed playtest output byte-identical; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Bot style data is now deeply frozen at runtime in parseStyle (Map/Set mutators throw), so styles cannot change during a session (REQ-029.1). Added acceptance tests for both ACs (AC#2 re-evaluates hand 1-3 decision points after a long always-raise run, 500 hands by default, 5,000 in test:slow) and a freeze unit test. Verified: npm test 1775 passed, judge 7/7, 10,000-hand playtest byte-identical to main, holdout mutants caught. Review A-1 to A-4. Risks: change is 384 lines vs 320 budget (test code); freeze is a bug guard, not a security control. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
