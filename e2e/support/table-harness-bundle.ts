@@ -11,6 +11,7 @@ const PACE_ENTRY = fileURLToPath(new URL('./pace-harness.tsx', import.meta.url))
 const RECORDS_ENTRY = fileURLToPath(new URL('./records-harness.tsx', import.meta.url));
 const REALISTIC_ENTRY = fileURLToPath(new URL('./realistic-harness.tsx', import.meta.url));
 const BOT_SPEED_ENTRY = fileURLToPath(new URL('./bot-speed-harness.ts', import.meta.url));
+const HINT_SPEED_ENTRY = fileURLToPath(new URL('./hint-speed-harness.tsx', import.meta.url));
 const HARNESS_HTML =
   '<!doctype html><html lang="en"><head><title>Table harness</title></head><body><div id="root"></div></body></html>';
 const APP_CSS = readFileSync(new URL('../../src/ui/styles.css', import.meta.url), 'utf8');
@@ -43,9 +44,25 @@ export interface AdviceRecord {
   events: AdviceEvent[];
 }
 
+/** One Hint click (TASK-8.3 A-3), in the page's performance.now() timebase. */
+export interface HintSpeedSample {
+  players: number;
+  /** section[aria-label="Table"] data-street at the click. */
+  street: string;
+  /** The click's event.timeStamp. */
+  clickAt: number;
+  /** rAF timestamp after [data-part="hint-action"] appears; null until then. */
+  paintedAt: number | null;
+}
+export interface HintSpeedRecord {
+  hints: HintSpeedSample[];
+  longTasks: { start: number; duration: number }[];
+}
+
 declare global {
   interface Window {
     __tlhAdvice: AdviceRecord;
+    __tlhHintSpeed: HintSpeedRecord;
     __replayDraws: number;
   }
 }
@@ -143,6 +160,11 @@ export function buildPaceHarness(): Promise<string> {
 /** Builds the test-only bot decision timing harness (bot-speed-harness.ts) as one IIFE script. */
 export function buildBotSpeedHarness(): Promise<string> {
   return buildIife(BOT_SPEED_ENTRY, 'TlhBotSpeedHarness');
+}
+
+/** Builds the test-only hint timing harness (hint-speed-harness.tsx) as one IIFE script. */
+export function buildHintSpeedHarness(): Promise<string> {
+  return buildIife(HINT_SPEED_ENTRY, 'TlhHintSpeedHarness');
 }
 
 /** Builds the test-only Realistic-speed harness (realistic-harness.tsx) as one IIFE script. */
@@ -273,6 +295,66 @@ export function instrumentAdvice(): void {
   };
   document.addEventListener('pointerover', onEvent, { capture: true });
   window.addEventListener('resize', onEvent);
+}
+
+/**
+ * Init script for the hint timing harness (TASK-8.3 A-3, A-10): creates window.__tlhHintSpeed, records long
+ * tasks (when supported), each click on the Hint toggle, and the first frame after its ready card appears.
+ */
+export function instrumentHintSpeed(): void {
+  const record: HintSpeedRecord = { hints: [], longTasks: [] };
+  window.__tlhHintSpeed = record;
+  if (PerformanceObserver.supportedEntryTypes.includes('longtask')) {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        record.longTasks.push({ start: entry.startTime, duration: entry.duration });
+      }
+    }).observe({ type: 'longtask', buffered: true });
+  }
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target;
+      const toggle = target instanceof Element ? target.closest('button.hint-toggle') : null;
+      if (toggle === null || toggle.textContent !== 'Hint') return;
+      record.hints.push({
+        players: Number(document.getElementById('root')?.dataset.players),
+        street:
+          document.querySelector('section[aria-label="Table"]')?.getAttribute('data-street') ?? '',
+        clickAt: event.timeStamp,
+        paintedAt: null,
+      });
+    },
+    { capture: true },
+  );
+  let shown = false;
+  new MutationObserver(() => {
+    const present = document.querySelector('[data-part="hint-action"]') !== null;
+    if (present && !shown) {
+      requestAnimationFrame((at) => {
+        const pending = record.hints.findLast((h) => h.paintedAt === null);
+        if (pending !== undefined) pending.paintedAt = at;
+      });
+    }
+    shown = present;
+  }).observe(document, { subtree: true, childList: true });
+}
+
+/** Renders the hint timing harness at the app's origin with `players` seats (TASK-8.3 A-2). */
+export async function openHintSpeedHarness(
+  page: Page,
+  bundle: string,
+  players: number,
+): Promise<void> {
+  await page.addInitScript(instrumentHintSpeed);
+  await openHarnessPage(
+    page,
+    'hint-speed',
+    `<!doctype html><html lang="en"><head><title>Hint speed</title></head><body><div id="root" data-players="${players}"></div></body></html>`,
+  );
+  await page.addStyleTag({ content: APP_CSS });
+  await page.addScriptTag({ content: bundle });
+  await page.getByRole('region', { name: 'Table' }).waitFor();
 }
 
 /**

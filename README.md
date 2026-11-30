@@ -318,6 +318,13 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
   run `npm run e2e:slow`. Set `BOT_DECISION_LIMIT_MS` to try another limit (for example `0.01`
   to see it fail).
 
+- Hint card: the hint card shows at most 1.0 s after clicking Hint at the 95th percentile, over
+  200 hints spanning preflop to river at 2, 6 and 10 players, timed from the click to the first
+  frame after the ready card appears. While a multiway river hint is computed, no main-thread
+  task runs longer than 100 ms. These Playwright checks (Chromium only) print the p95 overall
+  and per table size and are opt-in: run `npm run e2e:slow`. Set `HINT_CARD_LIMIT_MS` to try
+  another limit (for example `1` to see it fail).
+
 - Realistic pace: at Realistic each bot waits a fresh random 800–2900 ms before its action
   shows (one CSPRNG word per bot action, apart from the replay code and bot seeds, never
   stored), so every gap stays within 0.8–3.0 s; the user's bar enables at once, and after
