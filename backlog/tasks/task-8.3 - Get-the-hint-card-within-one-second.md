@@ -1,10 +1,11 @@
 ---
 id: TASK-8.3
 title: Get the hint card within one second
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T11:43:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -61,3 +62,14 @@ Plan key: E08-S04 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure helpers (tests/support/hint-speed.ts) reusing bot-speed p95/cellQuotas; every-push unit test proves failure output
+2. Harness page with real Table + production advice worker
+3. e2e/hint-speed.spec.ts opt-in Chromium: 200 Hint clicks over 2/6/10 x 4 streets (p95 <= 1.0 s); multiway-river long-task check (no task > 100 ms)
+4. e2e:slow + README bullet
+
+Full spec: doit/TASK-8.3/spec.md
+<!-- SECTION:PLAN:END -->
