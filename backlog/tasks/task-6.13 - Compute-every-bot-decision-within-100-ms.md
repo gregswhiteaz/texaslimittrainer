@@ -1,11 +1,11 @@
 ---
 id: TASK-6.13
 title: Compute every bot decision within 100 ms
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T09:01:00Z'
+updated_date: '2026-11-30T09:02:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-237
 parent_task_id: TASK-6
 priority: medium
 type: feature
@@ -79,3 +80,9 @@ Full spec: doit/TASK-6.13/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: opt-in Chromium bot-speed test (e2e:slow only). Measured p95 on Apple M4 Pro, Playwright Chromium 159.0.8154.6, 200 decisions/style: TAG 0.50 ms, Calling station 1.40 ms, Maniac 0.80 ms, Rock 0.50 ms (limit 100 ms). BOT_DECISION_LIMIT_MS=0.01 run fails and prints each style's p95 (AC#2). gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added an opt-in Playwright timing test (npm run e2e:slow) for bot decisions: 200 decisions per style over all streets and sizes 2/6/10, failing and naming any style whose p95 exceeds 100 ms. Test-only, with no src/ changes. Measured on Apple M4 Pro, Playwright Chromium 159.0.8154.6: p95 TAG 0.50, Calling station 1.40, Maniac 0.80, Rock 0.50 ms (limit 100); the judge's all-points check had a 4.2 ms max. A forced BOT_DECISION_LIMIT_MS=0.01 run failed and printed every p95 (AC#2). npm test passed (1770 tests), the judge passed 8 of 8, and review had no blocking findings. Assumptions A-1 to A-7 need review (Chromium as 'latest Chrome', per-style tables, nearest-rank p95, main-thread timing without the postMessage round trip). Risk: the test is opt-in and not in CI, so a regression only shows when the slow group is run.
+<!-- SECTION:FINAL_SUMMARY:END -->
