@@ -19,7 +19,7 @@ import {
   rebuy,
   resolveSessionConfig,
   seatSession,
-  sitAndGoStopped,
+  sitAndGoOver,
   stakesFor,
   userBusted,
   type TableState,
@@ -185,34 +185,36 @@ describe('short stack acceptance', () => {
     expect(nextStep(nextHand(withFinalStacks(cases[0] as number[], SIT_AND_GO)))).toBe('deal');
   });
 
-  it('a sit-and-go with a seat on 0 deals nothing more', () => {
-    const stopped = new RangeError('The sit-and-go has stopped: a seat has no chips');
-    for (const final of [
-      [0, 1979, 1500, 1500, 1500, 2521],
-      [1500, 1500, 1500, 1500, 0, 2521],
-      [0, 0, 3000, 1500, 1500, 2521],
-    ]) {
-      const done = withFinalStacks(final, SIT_AND_GO);
-      expect(sitAndGoStopped(done)).toBe(true);
-      expect(nextHandDelay(done)).toBeNull();
+  it('a sit-and-go plays on past a bot on 0 and deals nothing more once it is over', () => {
+    const over = new RangeError('The sit-and-go is over');
+    for (const [final, ended] of [
+      [[0, 1979, 1500, 1500, 1500, 2521], false],
+      [[1500, 1500, 1500, 1500, 0, 2521], true],
+      [[0, 0, 3000, 1500, 1500, 2521], false],
+    ] as const) {
+      const done = withFinalStacks([...final], SIT_AND_GO);
+      expect(sitAndGoOver(done)).toBe(ended);
+      expect(nextHandDelay(done)).toBe(ended ? null : 1500);
       expect(nextHandDelay(done, true)).toBeNull();
-      expect(dealAfterDone(done, CODE)).toBe(done);
+      expect(dealAfterDone(done, CODE) === done).toBe(ended);
       const next = nextHand(done);
-      expect(sitAndGoStopped(next)).toBe(true);
-      expect(nextStep(next)).toBe('stopped');
+      expect(sitAndGoOver(next)).toBe(ended);
+      expect(nextStep(next)).toBe(ended ? 'over' : 'deal');
       expect(nextHandDelay(next)).toBeNull();
-      expect(() => dealHand(next, CODE)).toThrow(stopped);
+      if (ended) expect(() => dealHand(next, CODE)).toThrow(over);
+      else
+        expect(dealHand(next, CODE).hand?.players).toHaveLength(final.filter((s) => s > 0).length);
     }
 
     const live = withFinalStacks([479, 1500, 1500, 1500, 1500, 2521], SIT_AND_GO);
-    expect(sitAndGoStopped(live)).toBe(false);
+    expect(sitAndGoOver(live)).toBe(false);
     expect(nextHandDelay(live)).toBe(1500);
     const midHand = dealHand(seatSession({ gameType: 'sit-and-go' }), CODE);
     expect(nextStep(midHand)).not.toBe('done');
-    expect(sitAndGoStopped(midHand)).toBe(false);
-    expect(sitAndGoStopped(withFinalStacks(BUST))).toBe(false);
-    expect(sitAndGoStopped(nextHand(withFinalStacks(BUST)))).toBe(false);
-    expect(sitAndGoStopped(seatSession())).toBe(false);
+    expect(sitAndGoOver(midHand)).toBe(false);
+    expect(sitAndGoOver(withFinalStacks(BUST))).toBe(false);
+    expect(sitAndGoOver(nextHand(withFinalStacks(BUST)))).toBe(false);
+    expect(sitAndGoOver(seatSession())).toBe(false);
   });
 
   it('rebuy never counts past MAX_SESSION_COUNT', () => {

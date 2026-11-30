@@ -31,6 +31,7 @@ import {
   buyIn,
   completedHand,
   handInProgress,
+  sitAndGoOver,
   SPEEDS,
   userBusted,
   type CompletedHand,
@@ -212,6 +213,13 @@ function Seat({
   const className = `seat${seat.isUser ? ' seat-user' : ''}${seat.toAct ? ' seat-to-act' : ''}`;
   const style =
     seat.slot === null ? undefined : { left: `${seat.slot.left}%`, top: `${seat.slot.top}%` };
+  if (seat.empty === true) {
+    return (
+      <li data-seat={seat.seat} data-empty="" className="seat seat-empty" style={style}>
+        <span className="visually-hidden">Empty seat</span>
+      </li>
+    );
+  }
   if (seat.isUser) {
     return (
       <li data-seat={seat.seat} data-user="" className={className}>
@@ -532,7 +540,7 @@ export function TableView({
               </div>
             )}
           </section>
-          {!leaving && review !== null && result !== null && (
+          {!leaving && review !== null && result !== null && !sitAndGoOver(table) && (
             <button type="button" className="deal-next" ref={dealNextRef} onClick={onDealNext}>
               {userBusted(table) ? 'Continue' : 'Deal next hand'}
             </button>

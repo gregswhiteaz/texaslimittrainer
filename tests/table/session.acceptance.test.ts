@@ -40,7 +40,7 @@ const foldFirst: UserChoice = (table, index) => {
 
 interface Played {
   table: TableState;
-  steps: ('deal' | 'bot' | 'user' | 'rebuy' | 'stopped')[];
+  steps: ('deal' | 'bot' | 'user' | 'rebuy' | 'over')[];
   botSteps: { before: HandState; after: HandState }[];
 }
 

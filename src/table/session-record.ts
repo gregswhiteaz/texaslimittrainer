@@ -28,7 +28,8 @@ export interface SessionRecordSeat {
   /** null iff kind === 'user'. */
   readonly style: BotStyle | null;
   /** Chips before the next hand: a safe integer of at least 1, except 0 for the user seat of a cash session
-   *  waiting at Rebuy / Leave table (D-1). */
+   *  waiting at Rebuy / Leave table (D-1) and for any sit-and-go seat (an empty seat or a busted user,
+   *  TASK-5.2 D-3). */
   readonly stack: number;
 }
 
@@ -264,8 +265,9 @@ export function parseSessionRecord(value: unknown): SessionRecord {
     }
     if (!isSeatName(seat.name)) throw invalid(`${field}.name`);
     // The stack rules are createHand's (assertChips below), with its messages. A cash user on 0 is busted,
-    // waiting at Rebuy / Leave table (D-1), and is the one seat left out.
-    if (config.gameType === 'cash' && seat.kind === 'user' && seat.stack === 0) continue;
+    // waiting at Rebuy / Leave table (D-1), and a sit-and-go seat on 0 is empty or busted (TASK-5.2 D-3); both
+    // are left out.
+    if (seat.stack === 0 && (config.gameType === 'sit-and-go' || seat.kind === 'user')) continue;
     chips.push({ seat: expected.seat, stack: seat.stack as number });
   }
   if (!config.seats.some(({ seat }) => seat === record.button)) throw invalid('button');

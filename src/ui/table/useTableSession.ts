@@ -16,7 +16,7 @@ import {
   nextStep,
   rebuy as rebuyTable,
   seatSession,
-  sitAndGoStopped,
+  sitAndGoOver,
   userBusted,
   userObservedSnapshot,
   withSpeed,
@@ -84,9 +84,9 @@ function newSessionId(): string {
 }
 
 /** The deal after a done hand (auto-deal and Deal next hand): `t` unchanged unless the hand is done and the
- *  user is not busted (A-3) and the sit-and-go has not stopped (TASK-3.21 D-1). */
+ *  user is not busted (A-3) and the sit-and-go is not over (TASK-5.2 D-2). */
 export function dealAfterDone(t: TableState, code: ReplayCode): TableState {
-  return nextStep(t) === 'done' && !userBusted(t) && !sitAndGoStopped(t)
+  return nextStep(t) === 'done' && !userBusted(t) && !sitAndGoOver(t)
     ? dealHand(nextHand(t), code)
     : t;
 }

@@ -86,7 +86,7 @@ describe('bust continue acceptance', () => {
     for (const table of [
       withFinalStacks([160, 222, 160, 160, 1, 165]),
       REVIEW_FOUR,
-      withFinalStacks(BUST, sitAndGo),
+      withFinalStacks([0, 1979, 1500, 1500, 1500, 2521], sitAndGo),
     ]) {
       const html = render(table, HELD);
       expect(countOf(html, DEAL_NEXT)).toBe(1);

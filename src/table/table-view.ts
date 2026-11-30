@@ -2,6 +2,7 @@ import type { Card } from '../engine/cards';
 import type { ActionRecord, SeatNumber, Street } from '../engine/hand';
 import { playerView, type PlayerView } from '../engine/player-view';
 import {
+  sitAndGoEmptySeat,
   tableStake,
   type BotStyle,
   type GameType,
@@ -38,6 +39,9 @@ export interface SeatView {
   readonly slot: { readonly left: number; readonly top: number } | null;
   /** The side of the seat box, facing the felt, where its bet chips show. */
   readonly betSide: BetSide;
+  /** Sit-and-go bot seat whose bot has busted (sitAndGoEmptySeat): no name, style, stack or cards (TASK-5.2
+   *  A-2). Absent otherwise. */
+  readonly empty?: true;
 }
 export interface PotLineView {
   /** Index into PlayerView.pots (0 = main pot). */
@@ -236,7 +240,15 @@ export function tableView(table: TableState): TableViewModel {
   const view = table.hand === null ? null : playerView(table.hand, config.userSeat);
   const handOver = view !== null && view.toAct === null;
   const button = view?.button ?? table.button;
-  const seatNumbers = (view?.players ?? config.seats).map((p) => p.seat);
+  // Slots count every seat so none moves when a bot busts; position names count only the seats in play (A-3).
+  const slotSeats = config.seats.map((s) => s.seat);
+  const positionSeats =
+    view?.players.map((p) => p.seat) ??
+    table.seats.filter((s) => !sitAndGoEmptySeat(table, s.seat)).map((s) => s.seat);
+  const position =
+    positionSeats.length >= 2 && positionSeats.includes(button)
+      ? positionName(config.userSeat, positionSeats, button)
+      : null;
   const ordered = [
     ...table.seats.filter((s) => s.kind === 'bot'),
     ...table.seats.filter((s) => s.kind === 'user'),
@@ -249,25 +261,28 @@ export function tableView(table: TableState): TableViewModel {
 
   const seats = ordered.map((s): SeatView => {
     const isUser = s.kind === 'user';
+    // A-2: an empty seat shows no name, style, stack (its stack before the deal is 0) or cards.
+    const empty = sitAndGoEmptySeat(table, s.seat);
     const player = view?.players.find((p) => p.seat === s.seat);
     const streetAmount = player?.streetContribution ?? 0;
-    const slot = seatSlot(s.seat, seatNumbers, config.userSeat);
+    const slot = seatSlot(s.seat, slotSeats, config.userSeat);
     return {
       seat: s.seat,
-      name: s.name,
+      name: empty ? '' : s.name,
       isUser,
-      style: isUser ? null : s.style,
+      style: isUser || empty ? null : s.style,
       stack: player === undefined ? stackBefore(s.seat) : player.stack,
       streetAmount,
       chips: chipStack(streetAmount, table.stakes.smallBet, table.stakes.bigBet),
-      action: view === null ? null : actionLine(view, s.seat, handOver, unit),
+      action: view === null || empty ? null : actionLine(view, s.seat, handOver, unit),
       holdsCards: !isUser && player !== undefined && !player.folded,
-      isButton: s.seat === button,
+      isButton: !empty && s.seat === button,
       toAct: view !== null && view.toAct === s.seat,
-      position: isUser ? positionName(s.seat, seatNumbers, button) : null,
+      position: isUser ? position : null,
       holeCards: isUser && view !== null ? view.holeCards : null,
-      slot: isUser ? null : slotPosition(slot, seatNumbers.length),
-      betSide: betSide(slot, seatNumbers.length),
+      slot: isUser ? null : slotPosition(slot, slotSeats.length),
+      betSide: betSide(slot, slotSeats.length),
+      ...(empty ? { empty: true } : {}),
     };
   });
 

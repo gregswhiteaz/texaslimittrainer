@@ -15,11 +15,13 @@ import { handResultView, type HandResultView } from '../../src/table/hand-result
 import { hintedAt, NO_HINT, toggleHint } from '../../src/table/hint';
 import {
   DEFAULT_SESSION_CONFIG,
+  SIT_AND_GO_LEVEL_1,
   USER_SEAT,
   applyUserAction,
   configForPlayers,
   dealHand,
   initialBotIds,
+  nextHand,
   resolveSessionConfig,
   seatSession,
   stakesFor,
@@ -466,6 +468,23 @@ export const BIG_BLIND_999: TableState = stakedTable(
 /** A default sit-and-go just after the first deal: 1,500 chips each, blinds 10/20 posted. */
 export const SIT_AND_GO_DEALT: TableState = dealHand(
   seatSession({ gameType: 'sit-and-go' }),
+  SCENARIO_CODE,
+);
+
+/** KINGS_SHOWDOWN's finished hand (button 6) as a default sit-and-go at level 1, with final `stacks`. */
+export function sitAndGoFinished(stacks: number[]): TableState {
+  const sitAndGo: TableState = {
+    ...KINGS_SHOWDOWN,
+    config: resolveSessionConfig({ gameType: 'sit-and-go' }),
+    stakes: stakesFor(SIT_AND_GO_LEVEL_1),
+  };
+  return withFinalStacks(stacks, sitAndGo);
+}
+
+/** TASK-5.2: the sit-and-go hand dealt after Ava (bot seat 1) busted: seat 1 is empty, seats 2-6 are dealt in
+ *  with the button on seat 2, and the user (seat 5) is first to act. */
+export const SIT_AND_GO_EMPTY_SEAT: TableState = dealHand(
+  nextHand(sitAndGoFinished([0, 1979, 1500, 1500, 1500, 2521])),
   SCENARIO_CODE,
 );
 

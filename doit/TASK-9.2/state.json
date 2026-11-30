@@ -1551,6 +1551,12 @@
       "event": "unlock",
       "file": "e2e/bust-continue.spec.ts",
       "reason": "TASK-10.1 D-4: Leave table now ends the session and opens the Session Report (replace the interim pause expectation; nothing loosened)"
+    },
+    {
+      "t": "2026-11-29T19:49:35",
+      "event": "unlock",
+      "file": "tests/ui/bust-continue.acceptance.test.tsx",
+      "reason": "TASK-5.2 Q-5 (AC#7/SPEC-07): sit-and-go case re-pinned to a bot-only bust; the dead Deal next hand after a user bust is removed; no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-9.2",
@@ -1562,5 +1568,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-116",
-  "relock_pending": []
+  "relock_pending": [
+    "tests/ui/bust-continue.acceptance.test.tsx"
+  ]
 }

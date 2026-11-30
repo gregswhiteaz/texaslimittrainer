@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T02:32:00Z'
+updated_date: '2026-11-30T02:49:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -87,4 +87,6 @@ Full spec: doit/TASK-5.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-3.21 follow-up (interim sit-and-go stop, doc-110).
+
+Build block resolved (Q-5): TASK-9.2 locked bust-continue test re-pinned; also rebuy.acceptance line 205 re-pinned (stored sng record with user on 0 now parses, SPEC-08).
 <!-- SECTION:NOTES:END -->

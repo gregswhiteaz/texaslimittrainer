@@ -318,6 +318,7 @@ export type TableScene =
   | 'big-pot'
   | 'big-blind-999'
   | 'sit-and-go-dealt'
+  | 'sit-and-go-empty-seat'
   | 'preflop-raise'
   | 'six-seat-bets'
   | 'ten-seat-bets'

@@ -797,6 +797,12 @@ h1[tabindex='-1']:focus {
   white-space: nowrap;
 }
 
+/* TASK-5.2 D-4: a busted sit-and-go bot's seat keeps its slot and size as a faint outline. */
+.seat-empty {
+  background: transparent;
+  border: 1px dashed rgb(201 206 214 / 35%);
+}
+
 .seat > [data-part='name'],
 .seat > [data-part='position'],
 .seat > .seat-line,

@@ -6,6 +6,7 @@ import {
   createHand,
   forceFold,
   legalActions,
+  nextButton,
   type Action,
   type ActionRecord,
   type GameType,
@@ -459,8 +460,8 @@ export interface TableState {
   readonly rebuys: number;
 }
 /** 'rebuy': no hand is dealt and the user is busted, so nothing is dealt until the user rebuys (D-4).
- *  'stopped': a sit-and-go seat is on 0, so nothing more is dealt (TASK-3.21 D-1, until TASK-5.2/5.7). */
-export type NextStep = 'deal' | 'bot' | 'user' | 'done' | 'rebuy' | 'stopped';
+ *  'over': no hand is dealt and the sit-and-go is over (sitAndGoOver), so nothing more is dealt (TASK-5.2 D-2). */
+export type NextStep = 'deal' | 'bot' | 'user' | 'done' | 'rebuy' | 'over';
 
 /** handsPlayed, nextBotId, nextBotName and rebuys are at most this, so hand numbers, bot ids, replacement-name
  *  positions and rebuy counts stay safe integers (A-3). */
@@ -510,13 +511,27 @@ export function userBusted(table: TableState): boolean {
   return hand.result !== null && hand.players.find((p) => p.seat === config.userSeat)?.stack === 0;
 }
 
-/** TASK-3.21 D-1: true iff the game is a sit-and-go and some seat has 0 chips between hands: the final stacks
- *  of a finished hand, or the stacks before the deal when no hand is dealt. Always false mid-hand (A-6). */
-export function sitAndGoStopped(table: TableState): boolean {
+/** TASK-5.2 A-1: true iff the game is a sit-and-go and `seat` is a bot seat whose bot has busted: not dealt
+ *  into the current hand, or on 0 when no hand is dealt. A seat that busts mid-hand is empty only after
+ *  nextHand. */
+export function sitAndGoEmptySeat(table: TableState, seat: SeatNumber): boolean {
   const { config, hand } = table;
   if (config.gameType !== 'sit-and-go') return false;
-  if (hand === null) return table.stacks.some((s) => s.stack === 0);
-  return hand.result !== null && hand.players.some((p) => p.stack === 0);
+  if (table.seats.find((s) => s.seat === seat)?.kind !== 'bot') return false;
+  if (hand !== null) return !hand.players.some((p) => p.seat === seat);
+  return table.stacks.find((s) => s.seat === seat)?.stack === 0;
+}
+
+/** TASK-5.2 D-2: true iff the game is a sit-and-go and, between hands, the user has 0 chips or fewer than 2
+ *  seats have chips: the final stacks of a finished hand, or the stacks before the deal when no hand is dealt.
+ *  Always false mid-hand. */
+export function sitAndGoOver(table: TableState): boolean {
+  const { config, hand } = table;
+  if (config.gameType !== 'sit-and-go') return false;
+  if (hand !== null && hand.result === null) return false;
+  const stacks = hand === null ? table.stacks : hand.players;
+  const userStack = stacks.find((s) => s.seat === config.userSeat)?.stack;
+  return userStack === 0 || stacks.filter((s) => s.stack > 0).length < 2;
 }
 
 /** REQ-007.2: the busted user's stack set to the buy-in and one more rebuy counted; nothing else changes.
@@ -544,7 +559,7 @@ export function nextStep(table: TableState): NextStep {
   const { hand } = table;
   if (hand === null) {
     if (userBusted(table)) return 'rebuy';
-    return sitAndGoStopped(table) ? 'stopped' : 'deal';
+    return sitAndGoOver(table) ? 'over' : 'deal';
   }
   if (hand.result !== null) return 'done';
   return hand.toAct === table.config.userSeat ? 'user' : 'bot';
@@ -568,12 +583,16 @@ export function foldUserToLeave(table: TableState): TableState {
 
 export function dealHand(table: TableState, code: ReplayCode): TableState {
   const step = nextStep(table);
-  if (step === 'stopped') throw new RangeError('The sit-and-go has stopped: a seat has no chips');
+  if (step === 'over') throw new RangeError('The sit-and-go is over');
   if (step === 'rebuy') throw new RangeError('The user has no chips: rebuy first');
   if (step !== 'deal') throw new RangeError('Not a deal step');
   const hand = createHand({
     stakes: table.stakes,
-    seats: table.stacks,
+    // TASK-5.2: a sit-and-go deals only the seats with chips; an empty seat sits out.
+    seats:
+      table.config.gameType === 'sit-and-go'
+        ? table.stacks.filter((s) => s.stack > 0)
+        : table.stacks,
     button: table.button,
     deck: shuffledDeck(code),
     gameType: table.config.gameType,
@@ -620,9 +639,9 @@ export function botActionDelayMs(speed: Speed, nextWord: () => number = cryptoWo
 export const NEXT_HAND_DELAY_MS = 1500;
 
 /** ms until the next hand is dealt: NEXT_HAND_DELAY_MS when the hand is done, not held, did not bust the
- *  user and did not stop the sit-and-go; else null. */
+ *  user and did not end the sit-and-go; else null. */
 export function nextHandDelay(table: TableState, hold = false): number | null {
-  return nextStep(table) === 'done' && !hold && !userBusted(table) && !sitAndGoStopped(table)
+  return nextStep(table) === 'done' && !hold && !userBusted(table) && !sitAndGoOver(table)
     ? NEXT_HAND_DELAY_MS
     : null;
 }
@@ -635,7 +654,8 @@ export function withSpeed(table: TableState, speed: Speed): TableState {
 /** The session ready for the next deal: final stacks carried, button one seat on, hand number + 1.
  *  Every seat keeps its chips (REQ-007.4). In cash a user on $0 waits at Rebuy (userBusted) and a bot on $0
  *  is replaced by a new bot of the same style (REQ-007.5): next unused replacement name, a fresh buy-in and the
- *  next bot id. A sit-and-go seat on 0 stops the sit-and-go (sitAndGoStopped). */
+ *  next bot id. In a sit-and-go a bot on 0 leaves its seat empty (sitAndGoEmptySeat) and the button moves to
+ *  the next seat with chips (nextButton); it stays put once fewer than 2 seats have chips (TASK-5.2 A-4). */
 export function nextHand(table: TableState): TableState {
   const { hand, config } = table;
   if (nextStep(table) !== 'done' || hand === null) throw new RangeError('Not a next-hand step');
@@ -643,7 +663,9 @@ export function nextHand(table: TableState): TableState {
   let nextBotName = table.nextBotName;
   let botIds = table.botIds;
   let nextBotId = table.nextBotId;
-  const stacks = hand.players.map(({ seat, stack }) => {
+  const stacks = table.stacks.map(({ seat, stack: before }) => {
+    // A seat not dealt in (a sit-and-go empty seat) keeps its 0.
+    const stack = hand.players.find((p) => p.seat === seat)?.stack ?? before;
     const current = seats.find((s) => s.seat === seat) as SessionSeat;
     if (config.gameType === 'cash' && current.kind === 'bot') {
       if (stack > 0) return { seat, stack };
@@ -659,11 +681,17 @@ export function nextHand(table: TableState): TableState {
       return { seat, stack: buyIn(config.stake) };
     }
     // Carried as is (REQ-007.4): a short seat plays its chips, a cash user on $0 waits at Rebuy / Leave table
-    // (REQ-007.2) and a sit-and-go seat on 0 stops the sit-and-go (D-1).
+    // (REQ-007.2) and a sit-and-go seat on 0 stays empty (TASK-5.2).
     return { seat, stack };
   });
-  const order = seats.map((s) => s.seat);
-  const button = order[(order.indexOf(hand.button) + 1) % order.length] as SeatNumber;
+  let button: SeatNumber;
+  if (config.gameType === 'sit-and-go') {
+    button =
+      stacks.filter((s) => s.stack > 0).length >= 2 ? nextButton(stacks, hand.button) : hand.button;
+  } else {
+    const order = seats.map((s) => s.seat);
+    button = order[(order.indexOf(hand.button) + 1) % order.length] as SeatNumber;
+  }
   return {
     ...table,
     seats,
@@ -830,11 +858,13 @@ export function completedHand(table: TableState): CompletedHand | null {
     replayCode,
     stakes: hand.stakes,
     button: hand.button,
-    seats: table.seats.map((s) => ({
-      ...s,
-      startingStack: dealtIn(s.seat).startingStack,
-      botId: table.botIds[s.seat] ?? null,
-    })),
+    seats: table.seats
+      .filter((s) => hand.players.some((p) => p.seat === s.seat))
+      .map((s) => ({
+        ...s,
+        startingStack: dealtIn(s.seat).startingStack,
+        botId: table.botIds[s.seat] ?? null,
+      })),
     userSeat,
     userHoleCards: [user.holeCards[0], user.holeCards[1]],
     actions: hand.actions,
