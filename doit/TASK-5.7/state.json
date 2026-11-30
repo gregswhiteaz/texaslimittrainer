@@ -1,6 +1,6 @@
 {
   "task": "TASK-5.7",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-5.7",
   "base_commit": "d1c9532b8a37b16e78437e096d90dbee0e9d76cf",
   "started": "2026-11-29T21:08:10",
@@ -9,7 +9,7 @@
   "sendbacks": 0,
   "gate_runs": 1,
   "questions": 0,
-  "assumptions": 0,
+  "assumptions": 7,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -2795,5 +2795,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-232"
 }

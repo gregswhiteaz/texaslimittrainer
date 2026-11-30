@@ -3,11 +3,11 @@ id: TASK-5.7
 title: >-
   Finish a sit-and-go by busting or winning all the chips and see my finishing
   position
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T04:52:00Z'
+updated_date: '2026-11-30T04:53:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -20,6 +20,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-232
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -93,3 +94,9 @@ Deviation (build): SPEC-09 'no $' read as no money amount/prize anywhere on the 
 
 Build: finishing position on the final write, Session Report 1.5 s after the final hand via the Leave path (endedAt set), finished sessions not offered for Resume; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Sit-and-go end is built: when the user busts or wins every chip, no further hand is dealt, no rebuy is offered, and 1.5 s later (review panel closed) the Session Report opens with the finishing position (3rd of 6, 2nd of 2, 1st of 9). The session record stores finishingPosition; a finished session is never offered for Resume. Verified: judge PASS 13/13, npm test 1747 passed, golden 300/300, 10k-hand playtest 0 violations, Playwright 591 passed (new spec in Chromium and WebKit, axe clean), plus a manual browser run. Assumptions to review: A-1 to A-7 in the doc, and D-build-1 (SPEC-09 'no $' read as no $ in the header and Result list and no money amount or 'prize' on the report, because of the existing W$SD label). Risks: the common bust where the user made decisions has no automatic report until TASK-5.8 (Leave table is the interim route); table chips may still show $ (TASK-5.3); the hook-level hold test belongs to TASK-5.8 AC#3. A session left by pressing Home inside the 1.5 s window stays unended with no report but still counts in Statistics.
+<!-- SECTION:FINAL_SUMMARY:END -->
