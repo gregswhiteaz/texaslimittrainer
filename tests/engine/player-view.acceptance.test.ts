@@ -57,7 +57,7 @@ const LIMP_6: Step[] = [
 const CHECK_AROUND: Step[] = [2, 3, 4, 5, 6, 1].map((seat) => [seat, 'check']);
 
 const VIEW_KEYS =
-  'seat holeCards stakes button street board players pots currentBet betCount toAct actions legalActions earlierShowdowns'.split(
+  'seat holeCards stakes button street board players pots currentBet betCount toAct actions legalActions earlierShowdowns gameType level'.split(
     ' ',
   );
 const PLAYER_KEYS =
@@ -135,6 +135,8 @@ describe('player-view acceptance', () => {
         { seat: 3, type: 'bet', amount: 4 },
       ],
       earlierShowdowns: earlier,
+      gameType: 'cash',
+      level: null,
     });
     expect(view.board).not.toContain(at(12));
 

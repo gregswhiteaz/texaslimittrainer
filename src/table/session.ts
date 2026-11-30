@@ -8,6 +8,7 @@ import {
   legalActions,
   type Action,
   type ActionRecord,
+  type GameType,
   type HandResult,
   type HandState,
   type PlayerState,
@@ -22,6 +23,7 @@ import {
   type SeatPolicy,
 } from '../engine/player-view';
 import { botDecisionSeed, botRandom } from '../engine/bot-random';
+import { SIT_AND_GO_STARTING_CHIPS, sitAndGoStakes } from '../engine/sit-and-go';
 import type { ObservedOpponent } from '../advice/ranges';
 import {
   addStyleCounts,
@@ -84,7 +86,7 @@ export const DEFAULT_SEATS: readonly SessionSeat[] = ['Ava', 'Ben', 'Cal', 'Dee'
 );
 
 /** REQ-005.1: a cash game carries a stake; a sit-and-go has none (D-3). */
-export type GameType = 'cash' | 'sit-and-go';
+export type { GameType };
 /** REQ-009.1, REQ-009.6: the chosen preset's name, or Custom when any bot style differs from that preset's
  *  assignment (another preset's pattern is still Custom). */
 export type LineUpName = 'Mixed' | 'Tough' | 'Soft' | 'Custom';
@@ -127,9 +129,17 @@ export const DEFAULT_SESSION_CONFIG: CashSessionConfig = {
 };
 
 /** REQ-008.1: every sit-and-go seat starts with 1,500 chips. */
-export const SIT_AND_GO_STARTING_CHIPS = 1500;
-/** REQ-008.2 level 1 (blinds 10/20); fixed until TASK-5.4 adds the level schedule. */
-export const SIT_AND_GO_LEVEL_1: Stake = Object.freeze({ smallBet: 20, bigBet: 40 });
+export { SIT_AND_GO_STARTING_CHIPS };
+/** REQ-008.2 level 1 (blinds 10/20), read from the engine's level schedule. */
+export const SIT_AND_GO_LEVEL_1: Stake = Object.freeze({
+  smallBet: sitAndGoStakes(1).smallBet,
+  bigBet: sitAndGoStakes(1).bigBet,
+});
+
+/** The level the next hand is dealt at: null in cash; 1 in a sit-and-go until TASK-5.4. */
+export function tableLevel(config: SessionConfig): number | null {
+  return config.gameType === 'cash' ? null : 1;
+}
 
 /** The limits the table plays: the cash stake, or the sit-and-go level-1 limits. */
 export function tableStake(config: SessionConfig): Stake {
@@ -566,6 +576,8 @@ export function dealHand(table: TableState, code: ReplayCode): TableState {
     seats: table.stacks,
     button: table.button,
     deck: shuffledDeck(code),
+    gameType: table.config.gameType,
+    level: tableLevel(table.config),
   });
   return { ...table, hand, replayCode: code };
 }

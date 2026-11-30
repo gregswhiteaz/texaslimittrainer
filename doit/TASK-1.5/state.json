@@ -230,6 +230,12 @@
       "event": "unlock",
       "file": "tests/engine/player-view.property.test.ts",
       "reason": "TASK-7.18 Q-3 (auto-accepted): global testTimeout removed; add one vi.setConfig({ testTimeout: 30_000 }) line only, no assertion touched"
+    },
+    {
+      "t": "2026-11-29T18:28:59",
+      "event": "unlock",
+      "file": "tests/engine/player-view.acceptance.test.ts",
+      "reason": "TASK-5.1 Q-2 (AC#6): PlayerView gains gameType and level; add the two keys and their cash values, no other assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.5",
@@ -241,5 +247,7 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": []
+  "relock_pending": [
+    "tests/engine/player-view.acceptance.test.ts"
+  ]
 }

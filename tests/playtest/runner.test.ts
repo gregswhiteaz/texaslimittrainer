@@ -32,12 +32,11 @@ import {
   PLAYTEST_USER_SEAT,
   recordStacks,
   replayWithBots,
-  SNG_STAKES,
-  SNG_STARTING_CHIPS,
   type ActionHook,
   type PlayedHand,
   type PolicyFactory,
 } from '../../src/playtest/runner';
+import { SIT_AND_GO_STARTING_CHIPS, sitAndGoStakes } from '../../src/engine/sit-and-go';
 import { FAULTS, MAX_ACTIONS_PER_HAND } from '../support/faulty-engine';
 
 const draws = (code: string, seat: number) => {
@@ -320,10 +319,12 @@ describe('playtest runner units', () => {
     expect(handReplayCode(42, 1, 'sng')).toBe('000000000000002a0000000100000001');
     expect(handReplayCode(42, 1, 'cash')).toBe(handReplayCode(42, 1));
     expect(GAMES.sng).toEqual({
-      stakes: SNG_STAKES,
-      startingStack: SNG_STARTING_CHIPS,
+      stakes: sitAndGoStakes(1),
+      startingStack: SIT_AND_GO_STARTING_CHIPS,
       rebuy: false,
       codeWord: 1,
+      gameType: 'sit-and-go',
+      level: 1,
     });
 
     // Seats with 0 are not dealt in; the record keeps the table size and game.
@@ -332,7 +333,12 @@ describe('playtest runner units', () => {
       { seat: 2, stack: 900 },
       { seat: 4, stack: 2100 },
     ]);
-    expect(sng.record).toMatchObject({ game: 'sng', size: 4, stakes: SNG_STAKES, button: 2 });
+    expect(sng.record).toMatchObject({
+      game: 'sng',
+      size: 4,
+      stakes: sitAndGoStakes(1),
+      button: 2,
+    });
     expect(sng.dealViolations).toEqual([]);
 
     // A violating hand restarts the table: button 1, every seat at the starting stack. The flag is on the

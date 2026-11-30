@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+import {
+  applyAction,
+  createHand,
+  forceFold,
+  legalActions,
+  type Action,
+  type HandConfig,
+  type HandState,
+} from '../../src/engine/hand';
+import { playerView } from '../../src/engine/player-view';
+import {
+  SIT_AND_GO_LEVELS,
+  SIT_AND_GO_STARTING_CHIPS,
+  sitAndGoStakes,
+} from '../../src/engine/sit-and-go';
+import { DEFAULT_SESSION_CONFIG, seatSession, tableLevel } from '../../src/table/session';
+
+const LEVEL_1 = { smallBlind: 10, bigBlind: 20, smallBet: 20, bigBet: 40 };
+const DECK = Array.from({ length: 52 }, (_, i) => i);
+const BASE: HandConfig = {
+  stakes: LEVEL_1,
+  seats: [1, 2, 3, 4, 5, 6].map((seat) => ({ seat, stack: 1500 })),
+  button: 1,
+  deck: DECK,
+};
+
+const hand = (extra: Record<string, unknown>): HandState =>
+  createHand({ ...BASE, ...extra } as HandConfig);
+
+function act(state: HandState, type: Action['type']): HandState {
+  const action = legalActions(state).find((a) => a.type === type);
+  if (action === undefined) throw new Error(`Cannot ${type}`);
+  const result = applyAction(state, action);
+  if (!result.ok) throw new Error(result.error.message);
+  return result.state;
+}
+
+describe('sit-and-go engine', () => {
+  it('createHand defaults to cash and validates game type and level', () => {
+    const cash = createHand(BASE);
+    expect([cash.gameType, cash.level]).toEqual(['cash', null]);
+    const explicit = hand({ gameType: 'cash', level: null });
+    expect([explicit.gameType, explicit.level]).toEqual(['cash', null]);
+    const sng = hand({ gameType: 'sit-and-go', level: 3 });
+    expect([sng.gameType, sng.level]).toEqual(['sit-and-go', 3]);
+
+    expect(() => hand({ gameType: 'poker' })).toThrow(new RangeError('Invalid game type'));
+    expect(() => hand({ gameType: 'cash', level: 1 })).toThrow(new RangeError('Invalid level'));
+    for (const level of [undefined, null, 0, -1, 1.5, '1', 2 ** 53]) {
+      expect(() => hand({ gameType: 'sit-and-go', level }), String(level)).toThrow(
+        new RangeError('Invalid level'),
+      );
+    }
+    expect(() => hand({ gameType: 'poker', deck: DECK.slice(1) })).toThrow(
+      new RangeError('Deck must hold each of the 52 cards exactly once'),
+    );
+
+    const called = act(sng, 'call');
+    const raised = act(called, 'raise');
+    const folded = forceFold(raised, raised.toAct as number);
+    for (const state of [called, raised, folded]) {
+      expect([state.gameType, state.level]).toEqual(['sit-and-go', 3]);
+    }
+  });
+
+  it('playerView copies game type and level', () => {
+    const state = hand({ gameType: 'sit-and-go', level: 2 });
+    const acting = playerView(state, state.toAct as number);
+    const other = playerView(state, 1);
+    expect(acting.legalActions).not.toEqual([]);
+    expect(other.legalActions).toEqual([]);
+    for (const view of [acting, other]) {
+      expect([view.gameType, view.level]).toEqual(['sit-and-go', 2]);
+    }
+    const cash = playerView(createHand(BASE), 1);
+    expect([cash.gameType, cash.level]).toEqual(['cash', null]);
+
+    const before = structuredClone(state);
+    (acting.stakes as { bigBet: number }).bigBet = 1;
+    (acting.board as number[]).push(0);
+    (acting.players[0] as { stack: number }).stack = 0;
+    expect(state).toEqual(before);
+  });
+
+  it('sitAndGoStakes reads the level schedule and stays at the last level', () => {
+    expect(SIT_AND_GO_STARTING_CHIPS).toBe(1500);
+    expect(SIT_AND_GO_LEVELS).toHaveLength(1);
+    expect(Object.isFrozen(SIT_AND_GO_LEVELS)).toBe(true);
+    expect(Object.isFrozen(SIT_AND_GO_LEVELS[0])).toBe(true);
+    expect(sitAndGoStakes(1)).toEqual(LEVEL_1);
+    const last = SIT_AND_GO_LEVELS.at(-1);
+    expect(sitAndGoStakes(2)).toBe(last);
+    expect(sitAndGoStakes(1000)).toBe(last);
+    for (const level of [0, -1, 1.5, NaN, 2 ** 53]) {
+      expect(() => sitAndGoStakes(level), String(level)).toThrow(new RangeError('Invalid level'));
+    }
+
+    expect(tableLevel(seatSession({ gameType: 'sit-and-go' }).config)).toBe(1);
+    expect(tableLevel(DEFAULT_SESSION_CONFIG)).toBeNull();
+  });
+});
