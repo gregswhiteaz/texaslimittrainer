@@ -1,10 +1,11 @@
 ---
 id: TASK-9.8
 title: Get the review panel within one second of the hand ending
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-24T13:09:00Z'
+updated_date: '2026-11-30T17:03:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -58,6 +59,17 @@ Plan key: E09-S09 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure helpers (tests/support/review-speed.ts) reusing bot-speed p95; every-push unit test proves failure outputs
+2. Harness: real Table with auto-open review + logged production worker
+3. e2e/review-speed.spec.ts opt-in Chromium: 200 reviewed hands over 2/6/10 (p95 <= 1.0 s); 10-seat contention check (bot waits <= 400 ms)
+4. e2e:slow + README bullet
+
+Full spec: doit/TASK-9.8/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
