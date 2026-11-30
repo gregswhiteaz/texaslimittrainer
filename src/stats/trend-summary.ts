@@ -59,6 +59,21 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 const isCount = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number) >= 0;
 
+/** True only for counts handStyleCounts can return for one hand: all zeros, or handsDealt 1 with the 0/1 flags
+ *  nested (preflopRaised <= voluntary, showdownsWon <= showdowns <= sawFlop); the postflop action counts are any
+ *  count. Otherwise a stored row could bring back VPIP, PFR, WTSD or W$SD above 100% (TASK-11.8). */
+function isHandStyle(s: StyleCounts): boolean {
+  if (s.handsDealt === 0) return STYLE_KEYS.every((key) => s[key] === 0);
+  return (
+    s.handsDealt === 1 &&
+    s.voluntary <= 1 &&
+    s.preflopRaised <= s.voluntary &&
+    s.sawFlop <= 1 &&
+    s.showdowns <= s.sawFlop &&
+    s.showdownsWon <= s.showdowns
+  );
+}
+
 function parseRow(value: unknown, chunk: number, after: number): TrendSummaryRow {
   if (!isObject(value)) fail('row');
   const { handNumber, completedAt, unhintedMajors, dealtIn, lineUp, style, cash } = value;
@@ -86,7 +101,8 @@ function parseRow(value: unknown, chunk: number, after: number): TrendSummaryRow
     if (
       !isObject(style) ||
       Object.keys(style).length !== STYLE_KEYS.length ||
-      !STYLE_KEYS.every((key) => isCount(style[key]))
+      !STYLE_KEYS.every((key) => isCount(style[key])) ||
+      !isHandStyle(style as unknown as StyleCounts)
     ) {
       fail('style');
     }

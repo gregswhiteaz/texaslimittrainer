@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T21:11:00Z'
+updated_date: '2026-11-30T21:39:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -91,4 +91,6 @@ AC added from TASK-11.5 follow-up (doc-138): StatisticsScreen.tsx lines ~64 and 
 From TASK-11.8 review: trendHand now computes per-hand style counts on every load, and filteredStatisticsView sorts filtered hands a second time for the style window (trends.ts:548). Share one ordered array between statisticsView and styleSummary if the 2 s target needs it.
 
 From TASK-11.10: All (the default Statistics view) now builds one style block per table size (three filter passes plus per-size sorts) on open. Include in the 2 s / 100k measurement.
+
+Build: trend summary chunks in meta (Q-1/Q-2), loop scale helpers. Measured on Apple M4 Pro, Playwright Chromium 159.0.8154.6, 100k hands / 400 sessions: Statistics open p95 233.8 ms over 200 opens (limit 2000 ms; was 3,586 ms); first open building summaries 2,686 ms. STATS_OPEN_LIMIT_MS=1 run fails. gate PASS
 <!-- SECTION:NOTES:END -->

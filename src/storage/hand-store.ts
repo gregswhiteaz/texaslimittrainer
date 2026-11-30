@@ -246,12 +246,28 @@ function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<Sessi
   });
 }
 
-const parsedChunk = (value: unknown): TrendSummaryChunk | null => {
+/** The chunk stored under `key`, or null when it is missing, invalid or not the chunk that key names. */
+const parsedChunk = (value: unknown, key: unknown): TrendSummaryChunk | null => {
   try {
-    return value === undefined ? null : parseTrendSummary(value);
+    if (value === undefined) return null;
+    const chunk = parseTrendSummary(value);
+    const expected = summaryKey(chunk.sessionId, chunk.chunk);
+    const matches =
+      Array.isArray(key) &&
+      key.length === expected.length &&
+      expected.every((part, i) => key[i] === part);
+    return matches ? chunk : null;
   } catch {
     return null;
   }
+};
+
+/** A failed summary request must not abort its transaction, which may also hold the hand write (D-3). */
+const contained = (request: IDBRequest): void => {
+  request.onerror = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
 };
 
 /** In `transaction` (readwrite over META_STORE): merges `rows` into the stored chunk `n` of `sessionId`. */
@@ -264,9 +280,10 @@ function putRows(
   const meta = transaction.objectStore(META_STORE);
   const key = summaryKey(sessionId, n);
   const read = meta.get(key);
+  contained(read);
   read.onsuccess = () => {
     try {
-      meta.put(withRows(parsedChunk(read.result), sessionId, n, rows), key);
+      contained(meta.put(withRows(parsedChunk(read.result, key), sessionId, n, rows), key));
     } catch {
       // A throw here would abort the transaction, and with it the hand write (D-3); the next read rebuilds it.
     }
@@ -302,14 +319,16 @@ async function trendData(db: IDBDatabase): Promise<TrendData> {
   const handStore = transaction.objectStore(HANDS_STORE);
   // Every META_STORE value: the few non-summary records fail parseTrendSummary and are ignored. Key ranges are
   // not used, so the store works with any injected IDBFactory.
-  const [keys, sessionValues, metaValues] = await Promise.all([
+  const metaStore = transaction.objectStore(META_STORE);
+  const [keys, sessionValues, metaKeys, metaValues] = await Promise.all([
     requested(handStore.getAllKeys()),
     requested<unknown[]>(transaction.objectStore(SESSIONS_STORE).getAll()),
-    requested<unknown[]>(transaction.objectStore(META_STORE).getAll()),
+    requested(metaStore.getAllKeys()),
+    requested<unknown[]>(metaStore.getAll()),
   ]);
   const rows = new Map<unknown, Map<unknown, TrendSummaryRow>>();
-  for (const value of metaValues) {
-    const chunk = parsedChunk(value);
+  for (const [i, value] of metaValues.entries()) {
+    const chunk = parsedChunk(value, metaKeys[i]);
     if (chunk === null) continue;
     const bySession = rows.get(chunk.sessionId) ?? new Map<unknown, TrendSummaryRow>();
     rows.set(chunk.sessionId, bySession);

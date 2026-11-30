@@ -20,3 +20,10 @@
 - `doit/TASK-11.12/blocked.json` — deleted: the block is resolved (Q-2, Q-3).
 
 No new dependencies.
+
+## FIX round 1
+
+- `src/stats/trend-summary.ts` — modified: `parseRow` accepts a row's style counts only when `handStyleCounts` could return them (all zeros, or `handsDealt` 1 with `voluntary`/`sawFlop` 0 or 1, `preflopRaised <= voluntary`, `showdownsWon <= showdowns <= sawFlop`).
+- `src/storage/hand-store.ts` — modified: a chunk is used only when its stored key equals `summaryKey(chunk.sessionId, chunk.chunk)` (`trendData` reads the META_STORE keys too; `putRows` checks the key it read). The summary `get` and `put` requests get `onerror` handlers that call `preventDefault()` and `stopPropagation()`, so a failure in either cannot abort the hand write.
+- `tests/stats/trend-summary.test.ts` — modified: possible and impossible style counts (SPEC-08).
+- `tests/storage/trend-summary-integrity.test.ts` — new: a WTSD > 100% chunk is rejected and rebuilt (SPEC-07); a chunk stored under another key is not used and its own key is rebuilt; a failed summary put or get keeps the hand and commits.

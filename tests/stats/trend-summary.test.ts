@@ -54,6 +54,50 @@ it('trend summary rows, chunks and validation', () => {
 
   const missingKey: Record<string, number> = { ...summaryRow(cash).style };
   delete missingKey.showdownsWon;
+  // Only counts handStyleCounts can return for one hand pass: all zeros, or one hand dealt with nested flags.
+  const zero = {
+    handsDealt: 0,
+    voluntary: 0,
+    preflopRaised: 0,
+    postflopAggressive: 0,
+    postflopCalls: 0,
+    sawFlop: 0,
+    showdowns: 0,
+    showdownsWon: 0,
+  };
+  const dealt = { ...zero, handsDealt: 1 };
+  const full = {
+    ...dealt,
+    voluntary: 1,
+    preflopRaised: 1,
+    postflopAggressive: 4,
+    postflopCalls: 3,
+    sawFlop: 1,
+    showdowns: 1,
+    showdownsWon: 1,
+  };
+  for (const style of [zero, dealt, full]) {
+    const chunk = { ...valid, hands: [row(1, { style })] };
+    expect(parseTrendSummary(chunk)).toEqual(chunk);
+  }
+  const impossibleStyles = [
+    { ...dealt, sawFlop: 0, showdowns: 1 },
+    { ...full, showdowns: 0 },
+    { ...dealt, preflopRaised: 1 },
+    { ...full, voluntary: 2, preflopRaised: 2 },
+    { ...full, handsDealt: 2 },
+    { ...full, sawFlop: 2, showdowns: 2, showdownsWon: 2 },
+    { ...zero, postflopCalls: 1 },
+    { ...zero, voluntary: 1 },
+    {
+      ...dealt,
+      voluntary: 500,
+      preflopRaised: 900,
+      sawFlop: 1,
+      showdowns: 50,
+      showdownsWon: 70,
+    },
+  ];
   const bad: [string, unknown][] = [
     ['version', { ...valid, version: 2 }],
     ['hands', { ...valid, hands: 'rows' }],
@@ -66,6 +110,10 @@ it('trend summary rows, chunks and validation', () => {
     ['dealtIn', { ...valid, hands: [row(1, { dealtIn: 11 })] }],
     ['lineUp', { ...valid, hands: [row(1, { lineUp: 'Wild' })] }],
     ['style', { ...valid, hands: [row(1, { style: missingKey })] }],
+    ...impossibleStyles.map((style): [string, unknown] => [
+      'style',
+      { ...valid, hands: [row(1, { style })] },
+    ]),
     ['cash', { ...valid, hands: [row(1, { cash: { net: 0, bigBet: 0 } })] }],
     ['chunk', 'garbage'],
     ['chunk', { ...valid, chunk: -1 }],

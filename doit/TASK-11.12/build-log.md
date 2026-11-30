@@ -14,3 +14,12 @@
 - `npm run format` ok; `npm run lint` ok; `npm run typecheck` ok; `npm test` -> 452 files passed, 12 skipped; 1865 tests passed, 69 skipped; coverage thresholds held (all files 90.95% statements).
 - `npx playwright test e2e/statistics-speed.spec.ts` -> 4 skipped (opt-in). `npx playwright test e2e/statistics e2e/home-control.spec.ts` -> 42 passed, 4 skipped. Full `npx playwright test` -> 633 passed, 33 skipped.
 - Scope: 17 files (the spec's 15 plus the 2 re-pinned tests from Q-2), about +1,300 / -29 lines. That is over the 15-file / 1,000-line budget, and most of the extra lines are tests.
+
+## FIX round 1
+
+- Brief 1 / Orchestrator 3 `style-counts-not-consistent`: fixed. `isHandStyle` in `parseRow` rejects counts `handStyleCounts` can't return. Every count is not required to be 0 or 1: `postflopAggressive` and `postflopCalls` are per-action counts and `handStyleCounts` can return values above 1. They must be 0 when `handsDealt` is 0. Tests: the WTSD > 100% row in `tests/storage/trend-summary-integrity.test.ts`, plus unit cases in `tests/stats/trend-summary.test.ts`. Both fail with the check reverted.
+- Orchestrator 1 `summary-request-error-aborts-hand-write`: fixed. `contained()` puts preventDefault and stopPropagation `onerror` handlers on the summary get and put. The test makes the meta put, and then the meta get, fail asynchronously (an `add` over an existing key gives a ConstraintError). It fails with the handlers reverted, and also with only the get handler reverted.
+- Orchestrator 2 `chunk-not-checked-against-key`: fixed. `parsedChunk(value, key)` returns null unless the key equals `summaryKey(chunk.sessionId, chunk.chunk)`. The test fails with the check reverted.
+- Commands: `npm run typecheck` clean, `npm run lint` clean, and the targeted vitest runs pass (3/3 new integrity tests).
+- `npm test`: 453 files passed, 12 skipped; 1868 tests passed, 69 skipped. An earlier gate run collided with my own background run on the coverage directory lock. That was not a test failure.
+- Opt-in checks: Chromium Statistics open with 100,000 hands, p95 234.10 ms over 200 opens (median 227.30 ms, first open 2638 ms), limit 2000 ms, passed. The `trend-summary-100k` vitest equality check passed (39.0 s).

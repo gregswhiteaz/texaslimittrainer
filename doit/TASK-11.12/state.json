@@ -4,10 +4,10 @@
   "branch": "doit/TASK-11.12",
   "base_commit": "fb592d88b62c863b3ed663cdb02bb1231571967d",
   "started": "2026-11-30T13:59:41",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 1,
+  "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -3048,5 +3048,13 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-11.12",
-  "spec_sha256": "1b4fe55858497253258d0eaab013862f399724562ecceddb801b07e9b5c032ce"
+  "spec_sha256": "1b4fe55858497253258d0eaab013862f399724562ecceddb801b07e9b5c032ce",
+  "review_findings": {
+    "1": 1
+  },
+  "brief_history": {
+    "src/stats/trend-summary.ts:style-counts-not-consistent": [
+      "review r1"
+    ]
+  }
 }
