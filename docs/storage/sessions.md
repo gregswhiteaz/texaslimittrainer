@@ -150,7 +150,7 @@ Start game before TASK-2.7) are ignored here, and ended by the next confirmed St
 `console.error('Paused session could not be read', error)` and treated as no session. The menu `<nav>` has
 `data-paused="loading"` until the read settles, then `"none"` or `"shown"`. When shown, a second
 `Resume session` entry follows New game, with the subtitle from `resumeSummary(record)`, for example
-`Cash · 6 players · $4/$8 · 132 hands · paused` (`1 hand` for one; sit-and-go limits in plain chips).
+`Cash · 6 players · $4/$8 · 132 hands · paused` (`1 hand` for one). A sit-and-go shows the level of the next hand instead of the limits, e.g. `Sit-and-go · 6 players · Level 3 · 24 hands · paused` (`Level 10` from hand 91, no `(final)`).
 
 **Resume.** Choosing the entry runs `restoreSession(record)` (which parses again) before the Table mounts. If
 it throws, App logs `console.error('Session could not be resumed', error)`, stays on Home and hides the entry.

@@ -1,11 +1,11 @@
 ---
 id: TASK-5.6
 title: See the level on Home's Resume entry for a paused sit-and-go
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T16:04:00Z'
+updated_date: '2026-11-30T16:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-245
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -74,3 +75,9 @@ Full spec: doit/TASK-5.6/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: Resume subtitle for a paused sit-and-go shows Level n (next hand's level) instead of the limits; 2 locked subtitle tests re-pinned (Q-3); gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home's Resume entry for a paused sit-and-go now shows the level of the next hand instead of the limits (e.g. 'Sit-and-go · 6 players · Level 3 · 24 hands · paused'; 'Level 10' from hand 91, no '(final)'), via resumeSummary in src/table/table-view.ts. Cash unchanged. Verified: new unit acceptance tests plus Chromium/WebKit e2e; lint, typecheck, npm test green; judge PASS 7/7 with real 2-player sit-and-go play. Review the assumptions: Q-1 replace limits, Q-2 plain Level 10, Q-3 two locked tests re-pinned (TASK-2.6, TASK-5.4), A-1..A-4. Risk: one NIT, e2e step (c) relies on a real-time margin.
+<!-- SECTION:FINAL_SUMMARY:END -->
