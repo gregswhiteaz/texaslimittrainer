@@ -137,6 +137,20 @@ unexpected report, 2 usage error. The full run takes about 8 s on the reference 
 has no schedule. Start it with `gh workflow run million.yml --ref main` (GitHub only dispatches
 workflows whose file is on the default branch). A violation or failed shard fails the run.
 
+`npm run playtest:million -- --games` plays the same total split into cash and sit-and-go hands,
+half each (cash gets the odd hand), over line-ups `mixed`, `tough` and `soft` at table sizes 2 to 10:
+54 shards, one per game type, line-up and size (`--hands <54-1000000000>`). Cash shards use the
+`--lineups` seeds (1000000 + 100 × (1, 2 or 3) + size); sit-and-go shards run
+`npm run playtest -- … --game sng --lineup <preset>` at seeds 1000000 + 100 × (4, 5 or 6) + size.
+Every sit-and-go playtest prints a `Sit-and-gos:` line after `Invariant violations:` (sit-and-gos
+started, those that ended with one player holding all the chips, and structure problems): each
+sit-and-go must start every seat on 1,500 chips, deal each hand at the level for its hand number,
+never deal a busted seat in again and end with one seat holding every chip. A structure problem
+prints its hand and replay code and fails the shard (exit 1). The combined report adds hands by game
+type, hands per game type, line-up and size, and the summed `Sit-and-gos:` line.
+`.github/workflows/million-lineups.yml` runs `--games` for 1,000,000 hands on manual dispatch only:
+`gh workflow run million-lineups.yml --ref main`.
+
 ### TAG strength
 
 `npm run playtest -- --lineup` takes a line-up preset (`mixed`, `tough`, `soft`) or one style per

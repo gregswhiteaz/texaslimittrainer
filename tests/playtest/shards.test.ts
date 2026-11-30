@@ -6,6 +6,7 @@ import {
   millionMain,
   parseBotRows,
   parseMillionArgs,
+  planGameShards,
   planLineUpShards,
   planShards,
   planStrengthShards,
@@ -331,7 +332,7 @@ describe('Shards', () => {
         err: `${message}\n${MILLION_USAGE}`,
       });
     }
-    expect(MILLION_USAGE).toContain('[--lineups | --strength]');
+    expect(MILLION_USAGE).toContain('[--lineups | --strength | --games]');
 
     for (const bad of [26, 27.5, 1_000_000_001, Number.NaN]) {
       expect(() => planLineUpShards(bad)).toThrow(
@@ -412,7 +413,7 @@ describe('Shards', () => {
       error('Error: --help cannot be combined with other options.'),
     );
     expect(MILLION_USAGE.split('\n')[0]).toBe(
-      'Usage: npm run playtest:million -- [--hands <9-1000000000>] [--lineups | --strength]',
+      'Usage: npm run playtest:million -- [--hands <9-1000000000>] [--lineups | --strength | --games]',
     );
     expect(MILLION_USAGE).toContain(
       "\n--strength: TAG against five Calling stations, five Maniacs and five Rocks at table size 6 (300000 hands by default, 6 or more), at most 100000 hands per shard, seeds 42 up within each line-up; fails unless TAG's pooled lower 95% bound is above 0 BB/100 at every table\n",
@@ -465,6 +466,92 @@ describe('Shards', () => {
     expect(result.problem).toBeNull();
     expect(result.passed).toBe(true);
     expect(parseBotRows(result.run.stdout).map((row) => row.style)).toContain('Rock');
+  });
+
+  it('--games parsing and the game shard plan', async () => {
+    const run = (hands: number) => ({
+      kind: 'run',
+      hands,
+      lineUps: false,
+      strength: false,
+      games: true,
+    });
+    expect(parseMillionArgs(['--games'])).toEqual(run(1_000_000));
+    expect(parseMillionArgs(['--games', '--hands', '54'])).toEqual(run(54));
+    expect(parseMillionArgs(['--hands', '1000000000', '--games'])).toEqual(run(1_000_000_000));
+    expect(parseMillionArgs(['--lineups'])).toEqual({
+      kind: 'run',
+      hands: 1_000_000,
+      lineUps: true,
+      strength: false,
+    });
+    const error = (message: string) => ({ kind: 'error', message });
+    for (const value of ['53', '0', '1000000001', '1e3']) {
+      expect(parseMillionArgs(['--games', '--hands', value])).toEqual(
+        error('Error: --hands must be a whole number from 54 to 1000000000 with --games.'),
+      );
+    }
+    for (const [argv, message] of [
+      [['--games', '--games'], 'Error: --games given more than once.'],
+      [['--games', '--lineups'], 'Error: --games cannot be combined with --lineups.'],
+      [['--strength', '--games'], 'Error: --games cannot be combined with --strength.'],
+      [['--help', '--games'], 'Error: --help cannot be combined with other options.'],
+    ] as const) {
+      expect(parseMillionArgs([...argv])).toEqual(error(message));
+    }
+    const neverCalled: ShardRunner = () => {
+      throw new Error('runner called');
+    };
+    let err = '';
+    const code = await millionMain(
+      ['--games', '--hands', '53'],
+      { out: () => undefined, err: (t) => (err += t) },
+      neverCalled,
+      1,
+    );
+    expect(code).toBe(2);
+    expect(err).toBe(
+      `Error: --hands must be a whole number from 54 to 1000000000 with --games.\n${MILLION_USAGE}`,
+    );
+
+    const odd = planGameShards(55);
+    expect(odd.map((shard) => shard.hands)).toEqual([2, ...Array<number>(53).fill(1)]);
+    expect(planGameShards(1_000_000_000).reduce((sum, shard) => sum + shard.hands, 0)).toBe(
+      1_000_000_000,
+    );
+    for (const bad of [53, 54.5, 1_000_000_001, Number.NaN]) {
+      expect(() => planGameShards(bad)).toThrow(
+        new RangeError('Total hands must be a whole number from 54 to 1000000000'),
+      );
+    }
+    const million = planGameShards(1_000_000);
+    expect(shardArgs(million[27] as Shard)).toEqual([
+      ...['--hands', '18519', '--seed', '1000402', '--size', '2'],
+      ...['--game', 'sng', '--lineup', 'mixed'],
+    ]);
+    expect(shardArgs(million[0] as Shard)).toEqual(
+      shardArgs(planLineUpShards(1_000_000)[0] as Shard).map((arg) =>
+        arg === '37038' ? '18519' : arg,
+      ),
+    );
+    expect(MILLION_USAGE.split('\n')[0]).toBe(
+      'Usage: npm run playtest:million -- [--hands <9-1000000000>] [--lineups | --strength | --games]',
+    );
+    expect(MILLION_USAGE).toContain(
+      '\n--games: cash and sit-and-go hands, half each (cash gets the odd hand), over line-ups mixed, tough and soft at table sizes 2 to 10, one shard per game type, line-up and size (54 or more hands); each sit-and-go shard checks 1500 starting chips, the level for each hand number, no refilled seat and one player holding all the chips at the end\n',
+    );
+
+    // A real sit-and-go shard passes; a cash shard's report never reads as a sit-and-go shard's.
+    const sng = planGameShards(54)[30] as Shard;
+    const result = readShard(sng, cliRun(sng));
+    expect(result).toMatchObject({ passed: true, problem: null, handsPlayed: 1 });
+    expect(result.sitAndGos).toEqual({ started: 1, finished: 0, problems: 0 });
+    const cash = planGameShards(54)[3] as Shard;
+    const cashRun = cliRun(cash);
+    expect(readShard(cash, cashRun).sitAndGos).toBeUndefined();
+    expect(readShard({ ...cash, game: 'sng' }, cashRun).problem).toBe(
+      'report does not match the shard plan',
+    );
   });
 
   it('parseBotRows rebuilds tallies from Bot rows', () => {

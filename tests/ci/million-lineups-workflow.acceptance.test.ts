@@ -27,7 +27,7 @@ describe('Million-hand line-up workflow', () => {
     expect(Number(timeouts[0]?.[1])).toBeLessThanOrEqual(360);
 
     expect([...workflow.matchAll(/^\s+run: (.+)$/gm)].map((match) => match[1])).toEqual([
-      'npm run playtest:million -- --lineups',
+      'npm run playtest:million -- --games',
     ]);
     expect(workflow).not.toMatch(/continue-on-error|\|\| *true|^\s*if:/m);
 

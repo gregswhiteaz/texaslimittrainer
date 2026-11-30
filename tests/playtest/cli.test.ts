@@ -761,14 +761,38 @@ describe('replacement bots in the CLI', () => {
       expect(mixed.out.endsWith(`Invariant violations: 0\nBots replaced: ${count}\n`)).toBe(true);
     }
 
-    for (const argv of [
-      ['--hands', '30', '--seed', '42'],
-      ['--hands', '30', '--seed', '42', '--game', 'sng', '--lineup', 'mixed'],
-    ]) {
-      const out = capture(argv).out;
-      expect(out).not.toContain('Bots replaced:');
-      expect(out.endsWith('Invariant violations: 0\n')).toBe(true);
-    }
+    const cash = capture(['--hands', '30', '--seed', '42']);
+    expect(cash.out).not.toContain('Bots replaced:');
+    expect(cash.out).not.toContain('Sit-and-gos:');
+    expect(cash.out.endsWith('Invariant violations: 0\n')).toBe(true);
+    const sngRun = capture(['--hands', '30', '--seed', '42', '--game', 'sng', '--lineup', 'mixed']);
+    expect(sngRun.code).toBe(0);
+    expect(sngRun.out).not.toContain('Bots replaced:');
+    expect(sngRun.out).toMatch(
+      /Invariant violations: 0\nSit-and-gos: [0-9]+ started, [0-9]+ ended with one player holding all the chips, 0 structure problems\n$/,
+    );
+    const replayed = capture(['--replay-code', VALID_CODE, '--game', 'sng']);
+    expect(replayed.out).not.toContain('Sit-and-gos:');
+    // A structure problem (an engine that gives seat 1 ten extra chips at a fresh deal) fails the run.
+    const extra = capture(['--hands', '300', '--seed', '42', '--size', '2', '--game', 'sng'], {
+      engine: {
+        createHand: (config) =>
+          createHand(
+            config.seats.every((s) => s.stack === 1500)
+              ? {
+                  ...config,
+                  seats: config.seats.map((s) => (s.seat === 1 ? { ...s, stack: 1510 } : s)),
+                }
+              : config,
+          ),
+        applyAction,
+      },
+    });
+    expect(extra.code).toBe(1);
+    expect(extra.out).toContain('Invariant violations: 0\nSit-and-gos: ');
+    expect(extra.out).toMatch(
+      /^First sit-and-go problem: hand [0-9]+, replay code [0-9a-f]{32}: the sit-and-go ended with seat [12] holding 3010 of 3000 chips$/m,
+    );
     const played: PlayedHand[] = [];
     runPlaytest({ hands: 30, seed: 42, size: 6 }, (hand) => played.push(hand));
     expect(played.every((hand) => hand.lineUp === undefined && hand.replaced === undefined)).toBe(

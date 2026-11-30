@@ -22,6 +22,7 @@ import {
   type PlaytestSummary,
 } from './runner';
 import { seatStylesPolicyFactory } from './policy';
+import { formatSitAndGoLines, SitAndGoCheck } from './sng-check';
 import { formatStyleReport, STYLE_BANDS, StyleCheck, type StyleBandTable } from './style-check';
 import { BotResults, formatBotResults } from './winrate';
 
@@ -280,13 +281,15 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
 /** `header` (whole lines) followed by the summary lines, then the violation block when there are
  *  violations. Replay mode has already printed the hand, so its block has no Replay line or hand.
  *  `lineUp` is the CLI line-up name, appended to the Replay line. `replaced` (a --lineup cash run's
- *  replacement count) adds a `Bots replaced:` line after the violation count. */
+ *  replacement count) adds a `Bots replaced:` line after the violation count. `checks` (whole lines) follows
+ *  the summary lines, before the violation block. */
 export function formatReport(
   header: string,
   summary: PlaytestSummary,
   mode: 'run' | 'replay' = 'run',
   lineUp?: string,
   replaced?: number,
+  checks = '',
 ): string {
   return (
     header +
@@ -304,6 +307,7 @@ export function formatReport(
     ]
       .map((line) => `${line}\n`)
       .join('') +
+    checks +
     (summary.firstViolation !== null
       ? violationBlock(summary.firstViolation, summary.violationCounts, mode, lineUp)
       : '')
@@ -412,7 +416,8 @@ function lineUpLines(seats: readonly LineUpSeat[], name: string): string {
   return `Line-up: ${name}, seat 1 plays the user${bots.join('')}\n`;
 }
 
-/** Returns the exit code: 0 clean, 1 violations (advice mismatches included) or a failed --check-styles, 2 usage
+/** Returns the exit code: 0 clean, 1 violations (advice mismatches included), a failed --check-styles or a
+ *  sit-and-go structure problem, 2 usage
  *  error. Writes everything through io. seams, bands and advise are test seams; the entry never passes them. */
 export function main(
   argv: readonly string[],
@@ -452,6 +457,8 @@ export function main(
   let summary: PlaytestSummary;
   let replaced: number | undefined;
   let stylesPassed = true;
+  let sngLines = '';
+  let sngProblems = 0;
   if (parsed.kind === 'run') {
     const { hands, seed, size, game } = parsed.options;
     const checking = parsed.checkStyles === true;
@@ -463,6 +470,7 @@ export function main(
     const bots = new BotResults(game);
     const styles = new StyleCheck(checking);
     const advice = new AdviceCheck(advise);
+    const sngCheck = new SitAndGoCheck();
     advice.startHand(1, handReplayCode(seed, 1, game));
     const hooks = [
       ...(checking ? [styles.onAction] : []),
@@ -474,6 +482,7 @@ export function main(
       (hand) => {
         bots.add(hand);
         styles.add(hand);
+        sngCheck.add(hand);
         if (checkingAdvice) {
           advice.add(hand);
           advice.startHand(hand.number + 1, handReplayCode(seed, hand.number + 1, game));
@@ -485,6 +494,11 @@ export function main(
         : seams,
     );
     if (lineUpName !== undefined && game === 'cash') replaced = count;
+    if (game === 'sng') {
+      const tally = sngCheck.tally();
+      sngLines = formatSitAndGoLines(tally);
+      sngProblems = tally.problems;
+    }
     const styleReport = formatStyleReport(styles.counts(), styles.mixed(), checking, bands);
     stylesPassed = styleReport.passed;
     header += styleReport.text;
@@ -509,6 +523,6 @@ export function main(
     header += table(size, game, styles) + formatHand(hand);
     summary = summarize([hand]);
   }
-  io.out(formatReport(header, summary, parsed.kind, lineUpName, replaced));
-  return summary.violations > 0 || !stylesPassed ? 1 : 0;
+  io.out(formatReport(header, summary, parsed.kind, lineUpName, replaced, sngLines));
+  return summary.violations > 0 || !stylesPassed || sngProblems > 0 ? 1 : 0;
 }
