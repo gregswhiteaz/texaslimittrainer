@@ -3,42 +3,42 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/advice/approximate-label.acceptance.test.ts::AC#1 advice at 3, 4, 5 and 7 players is labelled approximate (based on 6-max)`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/advice/approximate-label.acceptance.test.ts::AC#2 advice at 8 players is labelled approximate (based on full ring)`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/advice/approximate-label.acceptance.test.ts::AC#3 advice at 2, 6, 9 and 10 players carries no approximate label`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/advice/approximate-label.acceptance.test.ts::AC#4 a graded decision at 5 players carries the same approximate label as the recommendation`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1, AC#2, AC#3, DoD#4",
     "verification": "unit `tests/advice/approximate-label.test.ts::approximateLabel maps 2-10 and rejects other sizes`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#7, DoD#8, DoD#9, DoD#10, DoD#11, DoD#12",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "DoD#6",
     "verification": "command `npm run -s playtest -- --hands 10000 --seed 42 --size 5 --check-advice | grep -x \"Invariant violations: 0\"`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
