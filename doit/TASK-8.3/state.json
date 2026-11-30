@@ -5,13 +5,23 @@
   "base_commit": "7ff0be606d60c6f5ffb43bcd588708edbd92ed1a",
   "started": "2026-11-30T04:34:10",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 1,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0
+  },
   "locked_tests": {
     "e2e/hint-speed.spec.ts": "b4d96354ee77ca17bfe741126dcf8f62bad8c265722e3b6260aafc2da25392a6",
     "tests/support/hint-speed.test.ts": "b27263da6841dc993ae022262ce9971d27c461bd2a5133cebf1b9d109fb5904d"
@@ -2898,5 +2908,8 @@
   "spec_sha256": "da7e2522d406c60ae754fd2d0dba829178bf26a9a87859e45c72b8f80cdaff6f",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
