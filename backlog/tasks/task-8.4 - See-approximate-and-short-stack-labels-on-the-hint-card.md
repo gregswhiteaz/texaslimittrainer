@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T16:25:00Z'
+updated_date: '2026-11-30T16:36:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -77,4 +77,6 @@ Full spec: doit/TASK-8.4/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Deviations (build): SPEC-07 layout check at 1280x720 only (REQ-060; the existing table layout collapses at 390 px); sitAndGoUserAt fixture gains gameType sit-and-go. See qa.md.
+
+Build: hint card shows the approximate label under Recommended and the short-stack note as its own paragraph (Q-1 a); deterministic e2e scenes; SPEC-07 at 1280x720 (D-build-1); gate PASS
 <!-- SECTION:NOTES:END -->

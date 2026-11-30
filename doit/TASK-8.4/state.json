@@ -4,7 +4,7 @@
   "branch": "doit/TASK-8.4",
   "base_commit": "70109b536925282786477c592c80fbb2b69b2b5f",
   "started": "2026-11-30T09:10:56",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 1,
@@ -2945,5 +2945,8 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-8.4",
-  "spec_sha256": "d6a99b4e24ef7e1b2d464253a1d1d332e6ec38500751dca59a9e4de529d7ac54"
+  "spec_sha256": "d6a99b4e24ef7e1b2d464253a1d1d332e6ec38500751dca59a9e4de529d7ac54",
+  "review_findings": {
+    "1": 0
+  }
 }
