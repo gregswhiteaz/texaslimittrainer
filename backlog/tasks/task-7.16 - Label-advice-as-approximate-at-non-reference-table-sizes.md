@@ -1,10 +1,11 @@
 ---
 id: TASK-7.16
 title: Label advice as approximate at non-reference table sizes
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T09:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,3 +61,13 @@ Plan key: E07-S16 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. recommend() adds approximateLabel from dealt-in seats (3/4/5/7 -> based on 6-max; 8 -> based on full ring; 2/6/9/10 -> null)
+2. Grade results carry it via result.recommendation
+3. Unit + acceptance tests; playtest --size 5 --check-advice clean
+
+Full spec: doit/TASK-7.16/spec.md
+<!-- SECTION:PLAN:END -->
