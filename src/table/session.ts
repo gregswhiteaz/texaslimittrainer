@@ -460,7 +460,8 @@ export interface TableState {
   readonly rebuys: number;
 }
 /** 'rebuy': no hand is dealt and the user is busted, so nothing is dealt until the user rebuys (D-4).
- *  'over': no hand is dealt and the sit-and-go is over (sitAndGoOver), so nothing more is dealt (TASK-5.2 D-2). */
+ *  'over': no hand is dealt and the sit-and-go is over (sitAndGoOver), so nothing more is dealt (TASK-5.2 D-2);
+ *  the session ends through sitAndGoEndDelay after the final hand (TASK-5.7 D-1). */
 export type NextStep = 'deal' | 'bot' | 'user' | 'done' | 'rebuy' | 'over';
 
 /** handsPlayed, nextBotId, nextBotName and rebuys are at most this, so hand numbers, bot ids, replacement-name
@@ -532,6 +533,17 @@ export function sitAndGoOver(table: TableState): boolean {
   const stacks = hand === null ? table.stacks : hand.players;
   const userStack = stacks.find((s) => s.seat === config.userSeat)?.stack;
   return userStack === 0 || stacks.filter((s) => s.stack > 0).length < 2;
+}
+
+/** TASK-5.7: the user's finishing position once the sit-and-go is over (sitAndGoOver), else null: 1 + the
+ *  other seats holding chips when the user is on 0 (a bot busting in the same hand is not counted), and 1 when
+ *  the user holds every chip. A whole number in 1..config.players. */
+export function sitAndGoFinishingPosition(table: TableState): number | null {
+  if (!sitAndGoOver(table)) return null;
+  const { config, hand } = table;
+  const stacks = hand === null ? table.stacks : hand.players;
+  if (stacks.find((s) => s.seat === config.userSeat)?.stack !== 0) return 1;
+  return 1 + stacks.filter((s) => s.seat !== config.userSeat && s.stack > 0).length;
 }
 
 /** REQ-007.2: the busted user's stack set to the buy-in and one more rebuy counted; nothing else changes.
@@ -644,6 +656,12 @@ export function nextHandDelay(table: TableState, hold = false): number | null {
   return nextStep(table) === 'done' && !hold && !userBusted(table) && !sitAndGoOver(table)
     ? NEXT_HAND_DELAY_MS
     : null;
+}
+
+/** TASK-5.7: ms until the session ends after a done hand that ended the sit-and-go: NEXT_HAND_DELAY_MS
+ *  unless held; else null. Never non-null together with nextHandDelay (D-3). */
+export function sitAndGoEndDelay(table: TableState, hold = false): number | null {
+  return nextStep(table) === 'done' && sitAndGoOver(table) && !hold ? NEXT_HAND_DELAY_MS : null;
 }
 
 /** REQ-011.3: `table` with config.speed set to `speed`; `table` itself when it already plays at `speed`. */

@@ -481,6 +481,29 @@ export function sitAndGoFinished(stacks: number[]): TableState {
   return withFinalStacks(stacks, sitAndGo);
 }
 
+/** TASK-5.7: `dealt` played out by folds (checks where no fold is legal) to its result, with the final stacks
+ *  replaced by `stacks` (seat → stack; a seat not listed keeps its own). */
+export function finishedWith(
+  dealt: TableState,
+  stacks: Readonly<Record<number, number>>,
+): TableState {
+  let hand = dealt.hand as HandState;
+  while (hand.result === null) {
+    const moves = legalActions(hand);
+    const action = moves.find((a) => a.type === 'fold') ?? moves.find((a) => a.type === 'check');
+    const applied = applyAction(hand, action as (typeof moves)[number]);
+    if (!applied.ok) throw new Error(applied.error.message);
+    hand = applied.state;
+  }
+  return {
+    ...dealt,
+    hand: {
+      ...hand,
+      players: hand.players.map((p) => ({ ...p, stack: stacks[p.seat] ?? p.stack })),
+    },
+  };
+}
+
 /** TASK-5.2: the sit-and-go hand dealt after Ava (bot seat 1) busted: seat 1 is empty, seats 2-6 are dealt in
  *  with the button on seat 2, and the user (seat 5) is first to act. */
 export const SIT_AND_GO_EMPTY_SEAT: TableState = dealHand(

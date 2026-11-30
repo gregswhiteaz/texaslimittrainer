@@ -16,6 +16,7 @@ import {
   nextStep,
   rebuy as rebuyTable,
   seatSession,
+  sitAndGoEndDelay,
   sitAndGoOver,
   userBusted,
   userObservedSnapshot,
@@ -64,7 +65,8 @@ export interface TableSessionOptions {
   readonly resume?: ResumedSession;
   /** While true no deal or bot step is scheduled, and a bot reply in flight is dropped (TASK-10.2 A-2). */
   readonly paused?: boolean;
-  /** Called once, after leave() was called, the hand is done and its write has settled (either way). */
+  /** Called once: after leave() once the hand is done and its write has settled, or 1.5 s after a hand that
+   *  ended the sit-and-go and once its write has settled (either way, TASK-5.7 A-5). */
   readonly onLeft?: () => void;
 }
 
@@ -154,6 +156,8 @@ export function requestDecisionGrade(
  * written from those entries once they have all resolved, and a failed grade fails the write (A-3).
  * leave() folds the user's hand at once (TASK-10.2), deals nothing more and calls onLeft once the hand is
  * done and its write has settled.
+ * A hand that ends the sit-and-go deals nothing more: onLeft is called once sitAndGoEndDelay has passed (unless
+ * held) and the hand's write has settled, whichever is later (TASK-5.7).
  * setSpeed() changes table.config.speed (TASK-3.15): a pending bot wait restarts at the new speed (A-1), and
  * the next hand write stores it (A-2).
  */
@@ -281,21 +285,30 @@ export function useTableSession({
         callback.current?.(done);
       }
     }
+    let cancelled = false;
+    const notify = (): void => {
+      if (cancelled || left.current) return;
+      left.current = true;
+      leftCallback.current?.();
+    };
     if (leaving && step === 'done') {
-      let cancelled = false;
-      const notify = (): void => {
-        if (cancelled || left.current) return;
-        left.current = true;
-        leftCallback.current?.();
-      };
       write.current.then(notify, notify);
       return () => {
         cancelled = true;
       };
     }
+    const end = sitAndGoEndDelay(table, holdNextHand || leaving);
+    if (end !== null) {
+      const timer = setTimeout(() => {
+        write.current.then(notify, notify);
+      }, end);
+      return () => {
+        cancelled = true;
+        clearTimeout(timer);
+      };
+    }
     const delay = nextHandDelay(table, holdNextHand || leaving);
     if (delay !== null) {
-      let cancelled = false;
       const timer = setTimeout(() => {
         write.current.then(
           () => {

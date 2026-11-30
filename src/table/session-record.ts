@@ -9,6 +9,7 @@ import {
   isSeatName,
   nextHand,
   nextStep,
+  sitAndGoFinishingPosition,
   stakesFor,
   tableStake,
   type BotStyle,
@@ -128,7 +129,8 @@ function observedEntries(table: TableState, counts: ObservedCounts): SessionReco
 }
 
 /** Plain-data record of `table`, which must be ready to deal (no hand). handsPlayed = handNumber - 1.
- *  `observed` is written only when `counts` is given (D-3).
+ *  `observed` is written only when `counts` is given (D-3); `finishingPosition` only when the sit-and-go is
+ *  over (sitAndGoFinishingPosition, TASK-5.7 A-2).
  *  RangeError('Invalid session record: <field>') on a dealt table, a bad session id or an invalid Date. */
 export function sessionRecord(
   table: TableState,
@@ -138,6 +140,7 @@ export function sessionRecord(
   if (table.hand !== null) throw invalid('hand');
   if (!SESSION_ID.test(meta.sessionId)) throw invalid('sessionId');
   const { config } = table;
+  const finishingPosition = sitAndGoFinishingPosition(table);
   return {
     sessionId: meta.sessionId,
     startedAt: isoDate(meta.startedAt, 'startedAt'),
@@ -160,6 +163,7 @@ export function sessionRecord(
     nextBotName: table.nextBotName,
     nextBotId: table.nextBotId,
     ...(counts === undefined ? {} : { observed: observedEntries(table, counts) }),
+    ...(finishingPosition === null ? {} : { finishingPosition }),
   };
 }
 
@@ -351,8 +355,9 @@ function isLater(a: SessionRecord, b: SessionRecord): boolean {
   return a.sessionId > b.sessionId;
 }
 
-/** Parses each stored value; invalid ones are collected in `rejected` and ended ones dropped. The paused
- *  session is the latest of the rest (A-1). Never throws. */
+/** Parses each stored value; invalid ones are collected in `rejected`, and ended ones and finished
+ *  sit-and-gos (with a finishingPosition, TASK-5.7 A-3) dropped. The paused session is the latest of the rest
+ *  (A-1). Never throws. */
 export function findPausedSession(values: readonly unknown[]): PausedSession {
   let session: SessionRecord | null = null;
   const rejected: Error[] = [];
@@ -364,7 +369,8 @@ export function findPausedSession(values: readonly unknown[]): PausedSession {
       rejected.push(error instanceof Error ? error : new Error(String(error)));
       continue;
     }
-    if (!isEnded(record) && (session === null || isLater(record, session))) session = record;
+    if (isEnded(record) || record.finishingPosition !== undefined) continue;
+    if (session === null || isLater(record, session)) session = record;
   }
   return { session, rejected };
 }

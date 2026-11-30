@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T04:16:00Z'
+updated_date: '2026-11-30T04:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -88,4 +88,6 @@ Full spec: doit/TASK-5.7/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#8 added from TASK-5.2 follow-up (SC-2)
+
+Deviation (build): SPEC-09 'no $' read as no money amount/prize anywhere on the report and no $ in the header/Result list (W$SD stat label exists). See qa.md.
 <!-- SECTION:NOTES:END -->
