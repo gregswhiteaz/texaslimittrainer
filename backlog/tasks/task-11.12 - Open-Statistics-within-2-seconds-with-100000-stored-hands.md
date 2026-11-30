@@ -1,7 +1,7 @@
 ---
 id: TASK-11.12
 title: Open Statistics within 2 seconds with 100,000 stored hands
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
@@ -20,6 +20,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-252
 parent_task_id: TASK-11
 priority: medium
 type: feature
@@ -96,3 +97,9 @@ Build: trend summary chunks in meta (Q-1/Q-2), loop scale helpers. Measured on A
 
 Build median 227.2 ms (min 223.4, max 246.9). Judge run: p95 235.2 ms, median 228.2 ms, first open 2,640 ms.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Statistics now opens from small per-hand trend summaries (chunks of 500 in the meta store, written in the same transaction as each hand, backfilled on first open) instead of reading 100,000 full records. At 100,000 hands over 400 sessions, p95 fell from 3,586 ms to 235 ms (limit 2,000 ms). The first open after upgrade takes about 2.65 s while it builds the summaries. Chart scales are loops, so 150,000 points no longer throw a RangeError. Judge passed 13/13, including upgrade equality, 13 tamper cases and concurrent saves. Review: 2 rounds, security MAJOR (style counts) fixed. Please review: Q-1 new persisted summary record type (rebuildable cache, no DB bump), Q-2 TASK-3.10 locked store-scope test re-pinned to include meta, Q-3 getAll/get instead of IDBKeyRange, A-1 to A-7. The timing test is opt-in (e2e:slow, test:slow) per the standing rule, not a CI job. Scope was 18 files and 1,548 lines against a budget of 15 and 1,000 (mostly tests).
+<!-- SECTION:FINAL_SUMMARY:END -->
