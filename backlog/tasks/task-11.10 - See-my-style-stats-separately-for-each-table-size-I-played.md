@@ -1,11 +1,11 @@
 ---
 id: TASK-11.10
 title: See my style stats separately for each table size I played
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T20:53:00Z'
+updated_date: '2026-11-30T20:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-251
 parent_task_id: TASK-11
 priority: medium
 type: feature
@@ -76,3 +77,9 @@ Full spec: doit/TASK-11.10/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: under All the style section shows one stacked block per table size with hands (Heads-up, 6-max, Full ring), each matching that size's single-size view; empty filters show 'No hands yet for these filters.'; TASK-11.8 e2e re-pinned (Q-3); gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Under Table size All the Statistics style section now shows one block per table size played (Heads-up, 6-max, Full ring), each with its own caption, five tiles and count line over that size's last 1,000 hands; it replaces TASK-11.8's 'Choose a table size' note. Single-size view unchanged. Verified: judge 10/10 (14 hands heads-up and 14 at 6 players in both browsers, blocks matched Session Reports, per-size window proven by holdout), npm test 1857 passed, lint/typecheck pass, 24 e2e pass. Review: no blocking findings. Assumptions to review: Q-1 stacked layout with divider, Q-2 empty note 'No hands yet for these filters.', Q-3 locked TASK-11.8 e2e All assertions re-pinned, A-1..A-6. Risk: default All view does three filter passes plus sorts; owned by TASK-11.12.
+<!-- SECTION:FINAL_SUMMARY:END -->
