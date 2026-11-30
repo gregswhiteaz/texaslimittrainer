@@ -1,10 +1,11 @@
 ---
 id: TASK-5.2
 title: Leave a busted bot's seat empty for the rest of the sit-and-go
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-24T04:56:00Z'
+updated_date: '2026-11-30T02:32:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -68,6 +69,19 @@ Plan key: E05-S04 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Sit-and-go deals only seats with chips; button via nextButton over live seats
+2. Interim 'stopped' replaced by 'over' (user bust or one player left)
+3. Session record accepts stack 0 for sit-and-go seats
+4. Table view: empty seat keeps its slot, dashed outline, sr-only 'Empty seat'
+5. completedHand lists dealt-in seats only (leaks/review skip empty seats)
+6. Tests for AC#1-7; 10k-hand playtest in slow group
+
+Full spec: doit/TASK-5.2/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

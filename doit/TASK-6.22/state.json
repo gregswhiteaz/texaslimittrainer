@@ -2049,6 +2049,12 @@
       "event": "unlock",
       "file": "tests/table/session.acceptance.test.ts",
       "reason": "TASK-7.18 Q-3 (auto-accepted): global testTimeout removed; add one vi.setConfig({ testTimeout: 30_000 }) line only, no assertion touched"
+    },
+    {
+      "t": "2026-11-29T19:32:09",
+      "event": "unlock",
+      "file": "tests/table/session.acceptance.test.ts",
+      "reason": "TASK-5.2 Q-4: local type 'stopped' -> 'over' (no assertion changed)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-6.22",
@@ -2060,5 +2066,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-150",
-  "relock_pending": []
+  "relock_pending": [
+    "tests/table/session.acceptance.test.ts"
+  ]
 }

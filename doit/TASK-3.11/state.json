@@ -1445,6 +1445,12 @@
       "event": "unlock",
       "file": "e2e/rebuy.spec.ts",
       "reason": "TASK-10.1 D-4: Leave table now ends the session and opens the Session Report (replace the interim pause expectation; nothing loosened)"
+    },
+    {
+      "t": "2026-11-29T19:32:09",
+      "event": "unlock",
+      "file": "tests/table/rebuy.acceptance.test.ts",
+      "reason": "TASK-5.2 Q-4 (AC#7): the interim sit-and-go stop is removed; a bot on 0 plays on, only the user on 0 or one player left stops dealing ('over'); expected values re-pinned, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.11",
@@ -1456,5 +1462,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-109",
-  "relock_pending": []
+  "relock_pending": [
+    "tests/table/rebuy.acceptance.test.ts"
+  ]
 }

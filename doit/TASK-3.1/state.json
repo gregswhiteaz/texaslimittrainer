@@ -470,6 +470,12 @@
       "event": "unlock",
       "file": "e2e/table.spec.ts",
       "reason": "TASK-4.3 D-3: count the action-log Collapse/Expand toggle (exact counts kept)"
+    },
+    {
+      "t": "2026-11-29T19:32:09",
+      "event": "unlock",
+      "file": "tests/table/session.acceptance.test.ts",
+      "reason": "TASK-5.2 Q-4: local type 'stopped' -> 'over' (no assertion changed)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.1",
@@ -481,5 +487,7 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": []
+  "relock_pending": [
+    "tests/table/session.acceptance.test.ts"
+  ]
 }

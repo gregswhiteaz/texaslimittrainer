@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-24T16:41:00Z'
+updated_date: '2026-11-30T02:32:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -95,6 +95,8 @@ Locked test tests/table/rebuy.acceptance.test.ts unlocked for TASK-3.21 Q-2 (top
 Locked tests/ui/bust-dialog.acceptance.test.tsx unlocked for TASK-9.2 AC#1 (Continue label; expectation replaced, not loosened).
 
 Locked e2e/rebuy.spec.ts unlocked for TASK-10.1 D-4 (Leave table ends the session; expectation replaced, not loosened).
+
+TASK-5.2 Q-4: locked test unlocked to replace the interim sit-and-go 'stopped' step with 'over' (expected values re-pinned, no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

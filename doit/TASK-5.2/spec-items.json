@@ -1,0 +1,92 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/table/sit-and-go-empty-seats.acceptance.test.ts::a busted sit-and-go bot leaves and the next hand is dealt to the 5 players left`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/table/sit-and-go-empty-seats.acceptance.test.ts::two bots busting in the same hand leave both seats empty and add no bot`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `tests/ui/sit-and-go-empty-seat.acceptance.test.tsx::an empty sit-and-go seat shows no name, style, stack or card back`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/table/sit-and-go-empty-seats.acceptance.test.ts::the button and blinds move past an empty seat to occupied seats`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#6",
+    "verification": "acceptance `tests/playtest/sit-and-go-empty-seats.acceptance.test.ts::no sit-and-go seats a bot after its first hand and each ends when one player holds every chip`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `tests/stats/sit-and-go-leak-position.acceptance.test.ts::empty seats are skipped and the user two after the big blind is in the middle group`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `tests/table/sit-and-go-empty-seats.acceptance.test.ts::a bot on 0 no longer stops the sit-and-go and only the user on 0 or one player left ends dealing` and `tests/ui/sit-and-go-empty-seat.acceptance.test.tsx::no Deal next hand button is shown once the sit-and-go is over`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#7",
+    "verification": "acceptance `tests/table/sit-and-go-empty-seats.acceptance.test.ts::a stored sit-and-go with an empty seat parses, resumes and deals the players left`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/table/sit-and-go-empty-seats.acceptance.test.ts::a busted cash bot is still replaced`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#7",
+    "verification": "unit `tests/table/sit-and-go-empty-seats.test.ts::nextHand keeps the button when one player is left and completedHand lists only dealt-in seats`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#3, AC#6",
+    "verification": "unit `tests/table/sit-and-go-empty-seats.test.ts::position names count only seats dealt in and slots stay put`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#3, AC#7, DoD#7, DoD#8",
+    "verification": "acceptance `e2e/sit-and-go-empty-seat.spec.ts::a resumed sit-and-go deals past an empty seat with no read error`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#2, DoD#4, DoD#5",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#3, DoD#6, DoD#1",
+    "verification": "command `npx vitest run tests/golden && npm run playtest -- --hands 10000 --seed 42 && npm run playtest -- --game sng --size 6 --hands 10000 --seed 42 && npm run test:slow && npx playwright test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#9, DoD#10, DoD#11, DoD#12",
+    "verification": "manual `gh run list --branch doit/TASK-5.2 --limit 1` shows success, `backlog doc list --plain` lists the TASK-5.2 doc, and the Judge confirms the diff touches no `src/advice/**`, `src/bots/**` or `tests/golden/*.json`",
+    "status": "pending"
+  }
+]
