@@ -2284,6 +2284,12 @@
       "event": "unlock",
       "file": "e2e/settings.spec.ts",
       "reason": "TASK-11.15 (user Q-2): replace the hard-coded WebKit Alt+Tab with the buttonTabKey helper and fix the comment; no assertion changed"
+    },
+    {
+      "t": "2026-11-30T15:29:08",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-12.5 Q-4: Default speed radios join the Settings control list and Tab walk; size/native/keyboard checks unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.10",
@@ -2302,5 +2308,7 @@
     ]
   },
   "doc_id": "doc-188",
-  "relock_pending": []
+  "relock_pending": [
+    "e2e/settings.spec.ts"
+  ]
 }

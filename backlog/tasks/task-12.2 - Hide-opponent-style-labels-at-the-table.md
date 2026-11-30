@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T18:06:00Z'
+updated_date: '2026-11-30T22:29:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -92,6 +92,8 @@ Judge r1 PASS 12/12, no findings: production preview Chromium/WebKit — toggle 
 Follow-ups: TASK-12.5 AC (component-level onChange test); TASK-12.9 note (surface failed settings saves).
 
 Locked test unlocked for TASK-13.2 Q-1 (DB v5 meta store); version/store names re-pinned.
+
+TASK-12.5 Q-4: locked Settings test(s) re-pinned for the Default speed radios (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

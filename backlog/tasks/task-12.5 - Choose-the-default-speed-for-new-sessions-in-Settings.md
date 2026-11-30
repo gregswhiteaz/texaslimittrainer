@@ -1,10 +1,11 @@
 ---
 id: TASK-12.5
 title: Choose the default speed for new sessions in Settings
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-25T16:54:00Z'
+updated_date: '2026-11-30T22:29:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -64,6 +65,17 @@ Plan key: E12-S04 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Settings Play section: 'Default speed' fieldset with Rapid/Realistic radios (44x44), saved via writeSettings
+2. Re-pin locked Settings e2e + opponent-styles test (Q-4)
+3. happy-dom dev dependency for the AC#7 real-event test only (Q-1)
+4. Acceptance + e2e: persists across relaunch, current session unaffected, next Game Config uses it, layout 1280x720 wide fonts
+
+Full spec: doit/TASK-12.5/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

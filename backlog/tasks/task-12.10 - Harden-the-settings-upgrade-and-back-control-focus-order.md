@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-25T15:55:00Z'
-updated_date: '2026-11-27T11:43:00Z'
+updated_date: '2026-11-30T22:29:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -53,6 +53,8 @@ Build: UpgradeBlockedError + retry; raw settings record test; back control after
 Judge r1 FAIL (J-1-01: second call hung behind the pending blocked open). Fixed: calls while a blocked open is pending wait at most 100 ms (BLOCKED_GRACE_MS, assumption) then reject with UpgradeBlockedError; late success closes its connection (tested).
 
 Step 6a: created follow-up (second tab during blocked upgrade + small cleanups).
+
+TASK-12.5 Q-4: locked Settings test(s) re-pinned for the Default speed radios (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
