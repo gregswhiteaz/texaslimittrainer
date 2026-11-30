@@ -405,11 +405,22 @@ export function userTableAfter(
     ...session,
     stacks: session.stacks.map(({ seat, stack }) => ({ seat, stack: stacks[seat] ?? stack })),
   };
-  let table: TableState = {
+  const table: TableState = {
     ...start,
     hand: createHand({ stakes: start.stakes, seats: start.stacks, button, deck: fixedDeck(fixed) }),
     replayCode: SCENARIO_CODE,
   };
+  return playUserMoves(table, moves, observed, hints);
+}
+
+/** `table` played through `moves`: the user's (seat 5) through applyUserAction, the rest through play. */
+function playUserMoves(
+  start: TableState,
+  moves: string,
+  observed?: readonly ObservedOpponent[],
+  hints: Readonly<Record<number, number>> = {},
+): TableState {
+  let table = start;
   for (const move of moves.split(' ')) {
     const hand = table.hand as HandState;
     const [seat, type] = move.split(':');
@@ -427,6 +438,35 @@ export function userTableAfter(
     table = applyUserAction(table, action, observed, hintedAt(hint, table.hand));
   }
   return table;
+}
+
+/** TASK-5.3: REVIEW_DECK at button 6 to Ben's (seat 2) flop bet, with the user (seat 5) to act. A sit-and-go
+ *  plays level-3 stakes 20/40 with 1,500 chips (Ben 1,540); cash plays $4/$8 with $160 (Ben $154). */
+export function flopBetTable(game: 'sit-and-go' | 'cash'): TableState {
+  const sitAndGo = game === 'sit-and-go';
+  const session = sitAndGo
+    ? seatSession({ gameType: 'sit-and-go', button: 6 })
+    : seatSession({ button: 6 });
+  const stakes: Stakes = sitAndGo
+    ? { smallBlind: 20, bigBlind: 40, smallBet: 40, bigBet: 80 }
+    : stakesFor({ smallBet: 4, bigBet: 8 });
+  const seats = session.stacks.map(({ seat }) => ({
+    seat,
+    stack: sitAndGo ? (seat === 2 ? 1540 : 1500) : seat === 2 ? 154 : 160,
+  }));
+  const table: TableState = {
+    ...session,
+    stakes,
+    stacks: seats,
+    hand: createHand({ stakes, seats, button: 6, deck: fixedDeck(REVIEW_DECK) }),
+    replayCode: SCENARIO_CODE,
+  };
+  return playUserMoves(table, '3:fold 4:fold 5:call 6:fold 1:call 2:check 1:check 2:bet');
+}
+
+/** flopBetTable(game) played to a showdown that Ben's kings win: the user calls the flop, then checks down. */
+export function flopBetFinished(game: 'sit-and-go' | 'cash'): TableState {
+  return playUserMoves(flopBetTable(game), '5:call 1:fold 2:check 5:check 2:check 5:check');
 }
 
 /** A default cash table (button 6) dealt at `stakes` from fixedDeck({}), with `stack` at every seat except

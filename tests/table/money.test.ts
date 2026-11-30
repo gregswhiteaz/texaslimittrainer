@@ -4,10 +4,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { countText } from '../../src/stats/trends';
 import { actionLabel } from '../../src/table/action-bar';
 import { amountText, amountUnit, chips, dollars, groupDigits } from '../../src/table/money';
-import { resultText } from '../../src/table/review';
-import { DEFAULT_SESSION_CONFIG, resolveSessionConfig } from '../../src/table/session';
+import { decisionRecord } from '../../src/table/hand-record';
+import { resultText, reviewSummary, storedReviewEntries } from '../../src/table/review';
+import {
+  DEFAULT_SESSION_CONFIG,
+  completedHand,
+  resolveSessionConfig,
+  type CompletedHand,
+} from '../../src/table/session';
 import { lastActionText } from '../../src/table/table-view';
 import { BustDialog } from '../../src/ui/table/BustDialog';
+import { flopBetFinished } from '../support/table-scenarios';
 
 const DOLLARS: readonly [number, string][] = [
   [0, '$0'],
@@ -90,5 +97,17 @@ describe('money', () => {
       renderToString(createElement(BustDialog, { amount: 1600, onLeave: () => undefined })),
     ).toContain('Rebuy for $1,600 to keep playing');
     expect(actionLabel({ seat: 5, type: 'bet', amount: 1000 })).toBe('Bet $1,000');
+  });
+
+  it('review text uses the given unit and defaults to dollars', () => {
+    expect(resultText(1240, 'chips')).toBe('You won 1,240');
+    expect(resultText(-80, 'chips')).toBe('You lost 80');
+    expect(resultText(0, 'chips')).toBe('You broke even');
+    expect(resultText(1240)).toBe('You won $1,240');
+    const hand = completedHand(flopBetFinished('sit-and-go')) as CompletedHand;
+    expect(reviewSummary(hand, 1, 'chips').resultText).toBe('You lost 80');
+    const decisions = hand.userDecisions.map(decisionRecord);
+    expect(storedReviewEntries(hand, decisions, 'chips')[0]?.userActionText).toBe('Call 40');
+    expect(storedReviewEntries(hand, decisions)[0]?.userActionText).toBe('Call $40');
   });
 });

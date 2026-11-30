@@ -10,7 +10,7 @@ import type { PlayerView } from '../engine/player-view';
 import { actionLabel } from './action-bar';
 import { handName } from './hand-result';
 import type { HandRecordDecision } from './hand-record';
-import { dollars } from './money';
+import { amountText, type AmountUnit } from './money';
 import { opponentLines, type HintCardView } from './hint';
 import type { CompletedHand } from './session';
 import { positionName } from './table-view';
@@ -145,6 +145,7 @@ function chartLine(view: PlayerView, recommended: Action): string {
 export function storedReviewEntries(
   hand: CompletedHand,
   decisions: readonly HandRecordDecision[],
+  unit: AmountUnit = 'dollars',
 ): readonly StoredReviewEntry[] {
   if (
     decisions.length !== hand.userDecisions.length ||
@@ -161,8 +162,8 @@ export function storedReviewEntries(
       street,
       streetLabel: STREET_LABELS[street],
       board: [...view.board],
-      userActionText: actionLabel(decision.action),
-      adviceText: actionLabel(decision.recommended),
+      userActionText: actionLabel(decision.action, { unit }),
+      adviceText: actionLabel(decision.recommended, { unit }),
       grade: decision.grade.grade,
       gradeLabel: GRADE_LABELS[decision.grade.grade],
       chartBasis: chart ? chartLine(view, decision.recommended) : null,
@@ -197,15 +198,19 @@ export function netResult(hand: Pick<CompletedHand, 'userSeat' | 'result' | 'act
   return net;
 }
 
-/** 'You won $<n>' (n > 0) | 'You lost $<-n>' (n < 0) | 'You broke even' (0). */
-export function resultText(net: number): string {
-  if (net > 0) return `You won ${dollars(net)}`;
-  if (net < 0) return `You lost ${dollars(-net)}`;
+/** 'You won <n>' (n > 0) | 'You lost <-n>' (n < 0) | 'You broke even' (0), n in the given unit. */
+export function resultText(net: number, unit: AmountUnit = 'dollars'): string {
+  if (net > 0) return `You won ${amountText(net, unit)}`;
+  if (net < 0) return `You lost ${amountText(-net, unit)}`;
   return 'You broke even';
 }
 
 /** The header summary; positionName's RangeError propagates (cannot happen for a completedHand). */
-export function reviewSummary(hand: CompletedHand, handNumber: number): ReviewSummary {
+export function reviewSummary(
+  hand: CompletedHand,
+  handNumber: number,
+  unit: AmountUnit = 'dollars',
+): ReviewSummary {
   const seats = hand.seats.map((s) => s.seat).sort((a, b) => a - b);
   const net = netResult(hand);
   return {
@@ -213,7 +218,7 @@ export function reviewSummary(hand: CompletedHand, handNumber: number): ReviewSu
     holeCards: [hand.userHoleCards[0], hand.userHoleCards[1]],
     position: positionName(hand.userSeat, seats, hand.button),
     net,
-    resultText: resultText(net),
+    resultText: resultText(net, unit),
     replayCode: hand.replayCode,
   };
 }

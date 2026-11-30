@@ -39,7 +39,7 @@ import {
   type Speed,
   type TableState,
 } from '../../table/session';
-import { amountText, type AmountUnit } from '../../table/money';
+import { amountText, amountUnit, type AmountUnit } from '../../table/money';
 import { chipStack } from '../../table/chips';
 import { motionFrame } from '../../table/motion';
 import { tableView, type SeatView } from '../../table/table-view';
@@ -348,7 +348,10 @@ function reviewHeader(table: TableState): {
   const hand = completedHand(table);
   return hand === null
     ? { summary: null, shown: [] }
-    : { summary: reviewSummary(hand, table.handNumber), shown: shownOpponents(hand) };
+    : {
+        summary: reviewSummary(hand, table.handNumber, amountUnit(table.config)),
+        shown: shownOpponents(hand),
+      };
 }
 
 const NO_OBSERVED: ObservedCounts = {};
@@ -618,6 +621,8 @@ export function Table({
   // Read through refs so onHandComplete stays stable and never restarts the next-hand timer.
   const externalRef = useRef(external);
   const autoOpenRef = useRef(autoOpenReview);
+  // Set from table.config once useTableSession returns it, below.
+  const unitRef = useRef<AmountUnit>('dollars');
   useEffect(() => {
     externalRef.current = external;
     autoOpenRef.current = autoOpenReview;
@@ -630,7 +635,7 @@ export function Table({
   }, []);
   const onHandGraded = useCallback(
     (hand: CompletedHand, decisions: readonly HandRecordDecision[]) => {
-      const entries = storedReviewEntries(hand, decisions);
+      const entries = storedReviewEntries(hand, decisions, unitRef.current);
       setReview((r) => reviewGraded(r, hand, entries));
       setBadge((b) => (b?.hand === hand ? { ...b, entries } : b));
     },
@@ -656,6 +661,10 @@ export function Table({
     paused: prompting,
     onLeft: () => onLeave(sessionId),
   });
+  const unit = amountUnit(table.config);
+  useEffect(() => {
+    unitRef.current = unit;
+  }, [unit]);
 
   const [hint, setHint] = useState(NO_HINT);
   const { createAdviceWorker = createProductionWorker } = options;
