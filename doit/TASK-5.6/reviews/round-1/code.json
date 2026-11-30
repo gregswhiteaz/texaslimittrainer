@@ -1,0 +1,28 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "e2e/sit-and-go-resume-level.spec.ts:live-clock-header-race-margin", "severity": "NIT",
+   "file": "e2e/sit-and-go-resume-level.spec.ts", "line": 55,
+   "issue": "Step (c) runs on the real clock (installPausedClock dropped), so hand 96 plays live while the header is asserted. The assertion relies on Hand #96 being on screen before the hand ends and NEXT_HAND_DELAY_MS (1500 ms, src/table/session.ts:659) deals hand 97.",
+   "evidence": "Header shows Hand #96 at mount and toHaveText polls at once. Also, hand 96 cannot end without a hero action unless every bot folds to the hero's big blind or the hero is all-in, and the next deal still waits 1.5 s. Reviewer ran --repeat-each=5: 10/10 passed in Chromium and WebKit, in 5 s total. Home steps (a)/(b) have no timers, so they need no clock.",
+   "fix": "None required. If it ever flakes, install the paused clock only after the axe check (e.g. page.clock.install before the resume click) rather than for the whole test."}
+ ],
+ "summary": "resumeSummary matches §5 exactly: for sit-and-go it shows Level sitAndGoLevel(handsPlayed+1) using the existing helper, and cash is unchanged. The unit tests would catch the likely mistakes: reading record.level (the level:7 override), an off-by-one (rows for handsPlayed 9/10 and 89/90), a leftover stake (exact toBe), and adding (final) (the 95 row plus not.toContain). The two locked-test edits change only the expected string, one line each, and every other line in those files is unchanged (Q-3 verified). The e2e test without installPausedClock is deterministic: Home has no timers, and the header assertion in step (c) has at least a 1.5 s margin. It passed 10/10 repeated runs. No files outside scope, no new helpers, budget 149/220 lines and 5/5 files. Gates pass. No BLOCKER or MAJOR findings."}

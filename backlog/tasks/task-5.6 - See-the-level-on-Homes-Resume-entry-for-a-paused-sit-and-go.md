@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T15:32:00Z'
+updated_date: '2026-11-30T15:44:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -68,3 +68,9 @@ Plan key: E05-S09 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-5.6/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: Resume subtitle for a paused sit-and-go shows Level n (next hand's level) instead of the limits; 2 locked subtitle tests re-pinned (Q-3); gate PASS
+<!-- SECTION:NOTES:END -->
