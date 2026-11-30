@@ -1,10 +1,11 @@
 ---
 id: TASK-7.17
 title: Add a short-stack note to sit-and-go advice
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-18T19:10:00Z'
+updated_date: '2026-11-30T10:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -68,6 +69,17 @@ Plan key: E07-S17 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. SHORT_STACK_NOTE constant; recommend() adds optional shortStackNote in a sit-and-go when stack < 10 x bigBet
+2. Postflop pot fix for short calls (callAmount < owed)
+3. AC#7 short all-in preflop tests; AC#8 short-call pot odds
+4. Acceptance + unit tests; sng 10k playtest --check-advice clean
+
+Full spec: doit/TASK-7.17/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
