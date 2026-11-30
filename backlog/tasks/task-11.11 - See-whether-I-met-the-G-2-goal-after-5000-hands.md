@@ -1,10 +1,11 @@
 ---
 id: TASK-11.11
 title: See whether I met the G-2 goal after 5,000 hands
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-25T11:42:00Z'
+updated_date: '2026-11-30T19:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -62,6 +63,17 @@ Plan key: E11-S11 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. g2Verdict on StatisticsView once 5,000+ hands: unhinted Major rate in hands 4,001-5,000 vs half the first-1,000 rate (integer compare)
+2. Verdict line last in the Major-error card, met green / not met amber (Q-1, Q-2)
+3. BB100_GOAL caption 'Dashed line: break-even (G-3)' (Q-3)
+4. Acceptance + unit tests; e2e 4,999 -> 5,000 hands, filter independence, axe, 1280x720 wide fonts
+
+Full spec: doit/TASK-11.11/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
