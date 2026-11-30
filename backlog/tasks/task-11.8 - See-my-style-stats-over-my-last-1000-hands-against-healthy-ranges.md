@@ -1,10 +1,11 @@
 ---
 id: TASK-11.8
 title: See my style stats over my last 1,000 hands against healthy ranges
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T14:29:00Z'
+updated_date: '2026-11-30T18:36:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -67,6 +68,17 @@ Plan key: E11-S09 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Per-hand style counts on trend hands (no stored-format change); styleRows/inRangeCount exported from healthy-ranges (report output unchanged)
+2. style-summary module: last min(1000,n) filtered hands per size; filteredStatisticsView gains optional style
+3. Statistics screen style section (last): All -> note; one size -> caption + 5 tiles with value, healthy range, label + count line
+4. Acceptance tests AC#1-7 incl. 15 game/line-up combos; e2e with axe + 1280x720 wide-font layout
+
+Full spec: doit/TASK-11.8/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
