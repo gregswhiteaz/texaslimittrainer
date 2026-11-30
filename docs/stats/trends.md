@@ -207,6 +207,30 @@ Major-error point under the current grouping and filters (`StatisticsView.sitAnd
   cash (A-6). So it is absent with no hands, with 1–499 hands per 500, with only cash hands, and under Game type
   Cash.
 
+## Style stats (TASK-11.8)
+
+The last section on the screen, `Style stats in healthy range (goal: 4 of 5)` (REQ-049.1, 049.2), after the BB/100
+and Sit-and-go cards (`StatisticsView.style`, `src/stats/style-summary.ts`).
+
+- Counts: `trendHand` adds `style: handStyleCounts(record, record.userSeat)` (TASK-7.12) to each hand when the
+  source carries `userSeat`, `seats`, `actions`, `board` and `result`, which every stored `HandRecord` does (D-1,
+  A-3). Filter changes stay a pure recompute over the hands in memory; there is no extra read and no format change.
+- Window: the most recent `STYLE_WINDOW = 1000` of the filtered hands in `orderHands` order (session start, then
+  sessionId, then hand number), or all of them when there are fewer (A-1). `styleSummary` sums their `style` with
+  `addStyleCounts`; a hand without `style` (synthetic input only) adds nothing but still takes its place.
+- Table size: the block's ranges are those of the chosen reference size. Sessions of 3–5 or 7 players count in
+  6-max and 8–9 in full ring, as the Table size filter maps them (A-2). Game type and Line-up narrow the hands;
+  Group by does not change the section (A-6).
+- Rows: `styleRows(reference, counts)` in `healthy-ranges.ts`, the same code the Session Report's `styleSection`
+  uses (D-2): values in tenths (`25.0%`, `—` for a zero denominator), the range (`healthy 20–28%`) and the label
+  (`in range`, `too high`, `too low`, `not enough data`) in the report's colours (`RANGE_LABEL_KEYS`). Five tiles
+  in one row, a caption above (`6-max · last 1,000 hands`, `· last 1 hand`, `· no hands`) and the count line
+  below: `<k> of 5 in range (goal: 4)`, where `—` never counts.
+- Table size All: the heading and the note `Choose a table size to see your style stats against its healthy
+ranges.` with no tiles (Q-1). TASK-11.10 replaces the note with one block per reference size.
+- Presence: `filteredStatisticsView` always sets `style`; `statisticsView` leaves it out. The section is not drawn
+  while loading or after a failed read (A-4, A-7).
+
 ## Tests
 
 - `tests/stats/trends.test.ts`, `tests/stats/trends.acceptance.test.ts`: ordering, grouping, counts, texts,
@@ -252,3 +276,8 @@ Major-error point under the current grouping and filters (`StatisticsView.sitAnd
   filter, edge rules, labels and rounding. `tests/storage/sit-and-go-results-3000.acceptance.test.ts` (normal
   suite): 3,000 stored hands with 12 ended sit-and-gos recomputed from the raw stored values.
   `e2e/statistics-sit-and-go.spec.ts`: the card in the browser with axe and same-origin requests.
+- `tests/stats/style-summary.acceptance.test.tsx` (TASK-11.8): the most recent 1,000 of 1,500 6-max hands, the
+  label boundaries, the count line, fewer than 1,000 hands, no flop seen, every game type × line-up at 6-max and
+  zero hands, all recomputed from the records. `tests/stats/trends.test.ts`: style counts on trend hands, the All
+  note and the presence rules. `e2e/statistics-style.spec.ts`: the App flow with axe and same-origin requests, and
+  the tiles in one row at 1280×720 with default and wide fonts.

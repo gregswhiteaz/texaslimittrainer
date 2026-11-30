@@ -1885,6 +1885,79 @@ h1[tabindex='-1']:focus {
   stroke-width: 1.5;
 }
 
+.stats-style-basis {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c9ced6;
+}
+
+.stats-style-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 759px) {
+  .stats-style-tiles {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+.stats-style-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #2a2f37;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.stats-style-name {
+  font-size: 13px;
+}
+
+.stats-style-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stats-style-range {
+  font-size: 13px;
+  color: #a7aeb8;
+}
+
+.stats-style-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stats-style-label[data-label='in-range'] {
+  color: #5fd38d;
+}
+
+.stats-style-label[data-label='too-high'],
+.stats-style-label[data-label='too-low'] {
+  color: #ffb44c;
+}
+
+.stats-style-label[data-label='no-data'] {
+  color: #a7aeb8;
+  font-weight: 400;
+}
+
+.stats-style-note,
+.stats-style-count {
+  margin: 0;
+  font-size: 14px;
+  color: #c9ced6;
+}
+
 .settings-screen {
   gap: 24px;
 }

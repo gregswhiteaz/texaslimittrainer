@@ -37,11 +37,14 @@ import {
   type TrendGrouping,
   type TrendHand,
 } from '../../src/stats/trends';
+import { styleRows, styleSection } from '../../src/stats/healthy-ranges';
+import { EMPTY_STYLE_COUNTS, handStyleCounts } from '../../src/stats/style-stats';
+import { STYLE_CHOOSE_SIZE, STYLE_TITLE, styleSummary } from '../../src/stats/style-summary';
 import { netResult } from '../../src/table/review';
 import { bbPer100 } from '../../src/table/session-report';
 import { CASH_STAKES } from '../../src/table/session';
 import { StatisticsScreen } from '../../src/ui/stats/StatisticsScreen';
-import { cashPool, sitAndGoPool } from '../support/stat-records';
+import { cashPool, forcedFoldRecord, sitAndGoPool } from '../support/stat-records';
 import { pinTimeZone } from '../support/time-zone';
 
 pinTimeZone('Pacific/Kiritimati');
@@ -774,7 +777,9 @@ describe('TASK-11.13 hardening', () => {
         const filter = { tableSize, gameType, lineUp: 'all' as const };
         for (const grouping of ['hands', 'session', 'day'] as const satisfies TrendGrouping[]) {
           const view = filteredStatisticsView(data, filter, grouping);
-          expect(view).toEqual(statisticsView(filterTrendData(data, filter), data, grouping));
+          const { style, ...rest } = view;
+          expect(style).toBeDefined();
+          expect(rest).toEqual(statisticsView(filterTrendData(data, filter), data, grouping));
           expect(view.g2Target).toBe(target);
         }
         if (tableSize !== 'all' || gameType !== 'all') {
@@ -792,5 +797,85 @@ describe('TASK-11.13 hardening', () => {
     }
     expect(filterOption(GAME_TYPE_OPTIONS, 'cash')).toBe('cash');
     expect(filterOption(TABLE_SIZE_OPTIONS, '')).toBe('all');
+  });
+
+  it('style counts ride on trend hands and the style summary follows the filter', () => {
+    const stake = CASH_STAKES[2] as (typeof CASH_STAKES)[number];
+    const [cashRecord] = cashPool(stake, 1);
+    const [sngRecord] = sitAndGoPool(1);
+    const records = [
+      cashRecord as NonNullable<typeof cashRecord>,
+      sngRecord as NonNullable<typeof sngRecord>,
+      forcedFoldRecord(A, 1, new Date('2026-11-01T00:00:00.000Z')),
+    ];
+    for (const record of records) {
+      expect(trendHand(record).style).toEqual(handStyleCounts(record, record.userSeat));
+    }
+    const minimal = trendHand({
+      sessionId: A,
+      handNumber: 1,
+      completedAt: '2026-11-01T00:00:00.000Z',
+      decisions: [],
+    });
+    expect('style' in minimal).toBe(false);
+
+    const counts = {
+      handsDealt: 100,
+      voluntary: 25,
+      preflopRaised: 18,
+      postflopAggressive: 6,
+      postflopCalls: 4,
+      sawFlop: 40,
+      showdowns: 14,
+      showdownsWon: 4,
+    };
+    for (const players of [2, 6, 10]) {
+      const section = styleSection(players, counts);
+      expect(styleRows(section.reference, counts)).toEqual(section.rows);
+    }
+
+    // Six 6-max hands with style counts, then one without: it takes a place in the window but adds nothing.
+    const one = { ...EMPTY_STYLE_COUNTS, handsDealt: 1, voluntary: 1 };
+    const hands: TrendHand[] = [
+      ...Array.from({ length: 6 }, (_, i): TrendHand => ({
+        ...hand(A, i + 1, '2026-11-01T00:00:00.000Z'),
+        dealtIn: 6,
+        style: one,
+      })),
+      { ...hand(A, 7, '2026-11-01T00:00:00.000Z'), dealtIn: 6 },
+    ];
+    const data: TrendData = { hands, sessionStarts: new Map() };
+    expect(styleSummary(orderHands(data), 'all')).toEqual({ kind: 'choose-size' });
+    const sixMax = {
+      tableSize: '6-max' as const,
+      gameType: 'all' as const,
+      lineUp: 'all' as const,
+    };
+    const summary = styleSummary(orderHands(data), '6-max');
+    expect(summary.kind === 'block' && summary.block.hands).toBe(7);
+    expect(summary.kind === 'block' && summary.block.rows[0]?.value).toBe('100.0%');
+    for (const grouping of ['hands', 'session', 'day'] as const satisfies TrendGrouping[]) {
+      expect(filteredStatisticsView(data, ALL_TRENDS, grouping).style).toEqual({
+        kind: 'choose-size',
+      });
+      expect(filteredStatisticsView(data, sixMax, grouping).style).toEqual(summary);
+    }
+    expect('style' in statisticsView(data)).toBe(false);
+
+    const render = (view: StatisticsView): string =>
+      renderToString(createElement(StatisticsScreen, { view, onHome: () => undefined })).replace(
+        /<!-- -->/g,
+        '',
+      );
+    expect(render(statisticsView(data))).not.toContain('stats-style-title');
+    const chooseHtml = render(filteredStatisticsView(data, ALL_TRENDS, 'hands'));
+    const section = chooseHtml.slice(chooseHtml.indexOf('aria-labelledby="stats-style-title"'));
+    expect(section).toContain(`<h2 id="stats-style-title">${STYLE_TITLE}</h2>`);
+    expect(section).toContain(`<p class="stats-style-note">${STYLE_CHOOSE_SIZE}</p>`);
+    expect(section).not.toContain('stats-style-tile');
+    expect(section).not.toContain('stats-style-count');
+    const blockHtml = render(filteredStatisticsView(data, sixMax, 'hands'));
+    expect(blockHtml).toContain('<h3 class="stats-style-basis">6-max · last 7 hands</h3>');
+    expect(blockHtml).not.toContain('stats-style-note');
   });
 });

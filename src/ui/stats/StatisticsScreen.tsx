@@ -1,3 +1,11 @@
+import { RANGE_LABEL_KEYS } from '../../stats/healthy-ranges';
+import {
+  STYLE_CHOOSE_SIZE,
+  STYLE_TITLE,
+  styleBasisText,
+  styleCountText,
+  type StyleSummary,
+} from '../../stats/style-summary';
 import {
   ALL_TRENDS,
   BB100_GOAL,
@@ -151,6 +159,35 @@ function Bb100Trend({
   );
 }
 
+/** The style stats tiles against the healthy ranges, or the choose-a-size note under table size All (TASK-11.8). */
+function StyleStats({ style }: { readonly style: StyleSummary }) {
+  return (
+    <section className="panel stats-chart stats-style" aria-labelledby="stats-style-title">
+      <h2 id="stats-style-title">{STYLE_TITLE}</h2>
+      {style.kind === 'choose-size' ? (
+        <p className="stats-style-note">{STYLE_CHOOSE_SIZE}</p>
+      ) : (
+        <>
+          <h3 className="stats-style-basis">{styleBasisText(style.block)}</h3>
+          <ul className="stats-style-tiles">
+            {style.block.rows.map(({ key, name, value, range, label }) => (
+              <li key={key} className="stats-style-tile" data-stat={key}>
+                <span className="stats-style-name">{name}</span>
+                <span className="stats-style-value">{value}</span>
+                <span className="stats-style-range">healthy {range}</span>
+                <strong className="stats-style-label" data-label={RANGE_LABEL_KEYS[label]}>
+                  {label}
+                </strong>
+              </li>
+            ))}
+          </ul>
+          <p className="stats-style-count">{styleCountText(style.block.inRange)}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 export function StatisticsScreen({
   view,
   onHome,
@@ -301,6 +338,7 @@ export function StatisticsScreen({
           <p className="stats-note">{SNG_NOTE}</p>
         </section>
       )}
+      {view?.style && <StyleStats style={view.style} />}
     </main>
   );
 }

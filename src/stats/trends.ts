@@ -1,16 +1,19 @@
 import type { Grade } from '../advice/grade';
 import { referenceSizeOf } from '../advice/preflop';
 import type { ReferenceSize } from '../advice/preflop-chart';
+import type { Card } from '../engine/cards';
 import type { ActionRecord, HandResult, SeatNumber } from '../engine/hand';
 import { groupDigits } from '../table/money';
 import { netResult } from '../table/review';
 import type { GameType, LineUpName } from '../table/session';
 import { bbPer100, signedTenths } from '../table/session-report';
+import { handStyleCounts, type StyleCounts } from './style-stats';
+import { styleSummary, type StyleSummary } from './style-summary';
 
 // TASK-11.1: the Statistics screen's Major-error trend over the stored hands (REQ-048). TASK-11.2: the cash-only
 // BB/100 trend. TASK-11.3: the G-2 target line on the Major-error trend. TASK-11.4: the table size and game type
 // filters. TASK-11.5: grouping per session or per local day. TASK-11.7: the line-up filter. TASK-11.9: the average
-// sit-and-go finishing position per group. See docs/stats/trends.md.
+// sit-and-go finishing position per group. TASK-11.8: the style counts per hand and the style summary. See docs/stats/trends.md.
 
 export const GROUP_SIZE = 500;
 /** Hands in the G-2 baseline (REQ-048.9). */
@@ -29,6 +32,8 @@ export interface TrendHand {
   readonly dealtIn?: number;
   /** The hand record's line-up name; absent only in synthetic input (A-2). */
   readonly lineUp?: LineUpName;
+  /** The user's REQ-045 counts in this hand (TASK-11.8 A-3). */
+  readonly style?: StyleCounts;
 }
 
 export interface CashSummary {
@@ -46,8 +51,12 @@ interface TrendSourceBase {
     readonly grade: { readonly grade: Grade };
     readonly hinted: boolean;
   }[];
-  readonly seats?: readonly unknown[];
+  readonly seats?: readonly { readonly seat: SeatNumber }[];
   readonly lineUp?: LineUpName;
+  readonly userSeat?: SeatNumber;
+  readonly actions?: readonly ActionRecord[];
+  readonly board?: readonly Card[];
+  readonly result?: HandResult;
 }
 
 /** A stored cash hand: it always carries its stake and the fields netResult reads. */
@@ -127,6 +136,8 @@ export interface StatisticsView {
   readonly g2Target: number | null;
   /** One row per Major point; present iff the Major chart has points and a hand is not cash (TASK-11.9 A-6). */
   readonly sitAndGo?: readonly SitAndGoRow[];
+  /** Present iff built by filteredStatisticsView (TASK-11.8 A-4). */
+  readonly style?: StyleSummary;
 }
 
 export const NO_HANDS_MESSAGE = 'Play your first hand to see trends.';
@@ -145,20 +156,26 @@ export const SNG_AVERAGE_HEADER = 'Average finish';
 export const SNG_COUNT_HEADER = 'Sit-and-gos';
 export const SNG_NOTE = 'Lower is better. 1.0 means you won every sit-and-go.';
 
-/** The hand's unhinted Major decisions; a forced fold has no decision entry, so it never counts (REQ-004.8). */
+/** The hand's unhinted Major decisions; a forced fold has no decision entry, so it never counts (REQ-004.8). The
+ *  user's style counts when the source carries the hand fields they need (TASK-11.8 A-3). */
 export function trendHand(record: TrendSource): TrendHand {
   let unhintedMajors = 0;
   for (const { grade, hinted } of record.decisions) {
     if (!hinted && grade.grade === 'major') unhintedMajors++;
   }
-  const { sessionId, handNumber, completedAt } = record;
+  const { sessionId, handNumber, completedAt, userSeat, seats, actions, board, result } = record;
   const base = {
     sessionId,
     handNumber,
     completedAt,
     unhintedMajors,
-    ...(record.seats && { dealtIn: record.seats.length }),
+    ...(seats && { dealtIn: seats.length }),
     ...(record.lineUp && { lineUp: record.lineUp }),
+    ...(userSeat !== undefined &&
+      seats &&
+      actions &&
+      board &&
+      result && { style: handStyleCounts({ seats, actions, board, result }, userSeat) }),
   };
   if (record.gameType !== 'cash') return base;
   const cash = { net: netResult(record), bigBet: record.stake.bigBet };
@@ -518,13 +535,18 @@ export function statisticsView(
 }
 
 /** The view of `data`'s hands matching `filter`, grouped by `grouping`, with the G-2 target from every hand in
- *  `data` (every stored hand), so a filter never moves it. */
+ *  `data` (every stored hand), so a filter never moves it, and the style summary of the filtered hands. */
 export function filteredStatisticsView(
   data: TrendData,
   filter: TrendFilter,
   grouping: TrendGrouping,
 ): StatisticsView {
-  return statisticsView(filterTrendData(data, filter), data, grouping);
+  const filtered = filterTrendData(data, filter);
+  const style: StyleSummary =
+    filter.tableSize === 'all'
+      ? { kind: 'choose-size' }
+      : styleSummary(orderHands(filtered), filter.tableSize);
+  return { ...statisticsView(filtered, data, grouping), style };
 }
 
 /** `value` when it is one of `options`' ids, else 'all': a select value that is not a known option counts as All. */
