@@ -10,6 +10,8 @@
 - `docs/stats/trends.md` — "Style stats (TASK-11.8)" section and Tests entries.
 - `tests/stats/style-summary.acceptance.test.tsx` — new acceptance test, SPEC-01..SPEC-07.
 - `tests/stats/trends.test.ts` — SPEC-08 unit case and the `:777` edit (compares the view without `style`, asserts `style` present).
+- `src/stats/style-stats.ts` — FIX r1: `handStyleCounts` counts a showdown (and a won showdown) only when the flop was seen, so showdowns <= sawFlop for an inconsistent stored record.
+- `tests/stats/style-stats.test.ts` — FIX r1 regression case: `endedBy: 'showdown'` with a 0-2 card board gives `showdowns=0`.
 - `e2e/statistics-style.spec.ts` — new Playwright spec, SPEC-09 and SPEC-10.
 
 No new dependencies.

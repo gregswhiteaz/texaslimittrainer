@@ -153,6 +153,22 @@ describe('style stats units', () => {
     });
   });
 
+  it('a showdown without a flop on the board counts no showdown (WTSD stays <= 100%)', () => {
+    const actions = [pre(1, 'small-blind'), pre(6, 'big-blind'), pre(5, 'call'), pre(1, 'fold')];
+    for (const board of [0, 1, 2]) {
+      const hand = statHand(actions, board, {
+        endedBy: 'showdown',
+        showdown: [],
+        awards: awardTo([5, 20]),
+      });
+      expect(handStyleCounts(hand, 5)).toMatchObject({
+        sawFlop: 0,
+        showdowns: 0,
+        showdownsWon: 0,
+      });
+    }
+  });
+
   it('undealt seats, sums, purity and formatting', () => {
     const a = statHand(
       [

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T18:36:00Z'
+updated_date: '2026-11-30T18:52:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -86,4 +86,6 @@ Full spec: doit/TASK-11.8/spec.md
 AC added from TASK-11.3 Q-1.
 
 AC#8 (line-up filter keeps the G-2 target from all hands) was added here by mistake from TASK-11.3 Q-1; moved to TASK-11.7, which owns the line-up filter.
+
+Build: Statistics style section (last 1,000 filtered hands per size; All shows a choose-a-size note; 5 tiles with value, healthy range, label; count line); report styleSection output unchanged; gate PASS
 <!-- SECTION:NOTES:END -->

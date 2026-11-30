@@ -56,7 +56,9 @@ export function handStyleCounts(hand: StatHand, seat: SeatNumber): StyleCounts {
   }
   const folded = mine.some((a) => a.type === 'fold');
   const foldedPreflop = preflop.some((a) => a.type === 'fold');
-  const showdown = hand.result.endedBy === 'showdown' && !folded;
+  const sawFlop = hand.board.length >= 3 && !foldedPreflop;
+  // A showdown is counted only with a flop seen, so showdowns <= sawFlop even for an inconsistent stored record.
+  const showdown = sawFlop && hand.result.endedBy === 'showdown' && !folded;
   const won =
     showdown &&
     hand.result.awards.some((award) => award.winners.some((w) => w.seat === seat && w.amount > 0));
@@ -66,7 +68,7 @@ export function handStyleCounts(hand: StatHand, seat: SeatNumber): StyleCounts {
     preflopRaised: preflop.some((a) => a.type === 'raise') ? 1 : 0,
     postflopAggressive,
     postflopCalls,
-    sawFlop: hand.board.length >= 3 && !foldedPreflop ? 1 : 0,
+    sawFlop: sawFlop ? 1 : 0,
     showdowns: showdown ? 1 : 0,
     showdownsWon: won ? 1 : 0,
   };
