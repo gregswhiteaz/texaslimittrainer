@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T08:37:00Z'
+updated_date: '2026-11-30T08:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -73,3 +73,9 @@ Plan key: E06-S14 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-6.13/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: opt-in Chromium bot-speed test (e2e:slow only). Measured p95 on Apple M4 Pro, Playwright Chromium 159.0.8154.6, 200 decisions/style: TAG 0.50 ms, Calling station 1.40 ms, Maniac 0.80 ms, Rock 0.50 ms (limit 100 ms). BOT_DECISION_LIMIT_MS=0.01 run fails and prints each style's p95 (AC#2). gate PASS
+<!-- SECTION:NOTES:END -->
