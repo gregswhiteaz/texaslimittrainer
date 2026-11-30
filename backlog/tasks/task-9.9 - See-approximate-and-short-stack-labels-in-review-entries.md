@@ -1,11 +1,11 @@
 ---
 id: TASK-9.9
 title: See approximate and short-stack labels in review entries
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T18:23:00Z'
+updated_date: '2026-11-30T18:24:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-248
 parent_task_id: TASK-9
 priority: medium
 type: feature
@@ -77,3 +78,9 @@ Full spec: doit/TASK-9.9/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: review entries derive approximateLabel/shortStackNote from each decision's view and show them like the hint card (Q-1 a); no stored-format change (A-1); gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Review entries now show the approximate (6-max / full ring) label under the You/Advice line and the short-stack note after the explanation, matching the hint card. Labels are worked out from each decision's view (stored hand record unchanged). Verified: lint, typecheck, npm test (1836 passed), 28 Playwright review specs, judge round 1 PASS 10/10 in the real app at 5/6/7/8 players and a shrunken sit-and-go. Review assumptions: Q-1(a) layout, A-1 to A-5. Risks: old stored hands would need labels rebuilt; one MINOR test-strength note (no test deals in fewer players than configured); line budget 453 vs 430.
+<!-- SECTION:FINAL_SUMMARY:END -->
