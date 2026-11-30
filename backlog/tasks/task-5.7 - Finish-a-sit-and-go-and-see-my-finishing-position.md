@@ -3,10 +3,11 @@ id: TASK-5.7
 title: >-
   Finish a sit-and-go by busting or winning all the chips and see my finishing
   position
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T04:02:00Z'
+updated_date: '2026-11-30T04:16:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -70,6 +71,18 @@ Plan key: E05-S05 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. sitAndGoFinishingPosition(table): 1 + seats with chips when user on 0; 1 when user holds all
+2. sessionRecord writes finishingPosition for an over sit-and-go (existing field)
+3. sitAndGoEndDelay: 1.5 s after the final hand when nothing holds; hook then ends the session via onLeft (endSession sets endedAt)
+4. findPausedSession skips an unended record with finishingPosition
+5. Acceptance + unit tests; e2e bust '3rd of 6' and win '1st of 9'
+
+Full spec: doit/TASK-5.7/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
