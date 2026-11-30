@@ -80,8 +80,9 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
 - Consumers get values from this state: `SettingsScreen` receives `settings` and `onSettingsChange`, the
   Table receives `showOpponentStyles` (REQ-050.3: bot seats show no style label when it is `false`), and Game
   Config reads `defaultSpeed` each time it opens (TASK-2.11): App passes `gameConfigDefaults(settings)`, so the
-  Speed choice starts there and Game Config mounts only after the launch read settles. TASK-12.5 adds the
-  Settings control for `defaultSpeed`.
+  Speed choice starts there and Game Config mounts only after the launch read settles. The Default speed
+  radios in the Settings Play section (Rapid, Realistic; TASK-12.5) write `defaultSpeed`. A running or paused
+  session keeps the speed in its own config.
 
 ## Tests
 
@@ -91,4 +92,11 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
 - `tests/storage/settings-write.test.ts`: `writeSettings` replaces, validates, strips extra fields and keeps the
   last of two back-to-back writes.
 - `e2e/opponent-styles.spec.ts`: the toggle's save, its reload, and the defaults shown for an invalid record.
+- `tests/storage/settings-default-speed.test.ts`: `defaultSpeed` is written, read at the next launch, and an
+  unknown speed is rejected.
+- `tests/ui/default-speed.acceptance.test.tsx`, `tests/ui/settings-events.acceptance.test.tsx` (happy-dom, real
+  click events): the Default speed radios, `withDefaultSpeed`, and both Settings controls calling the handler
+  with the merged record and never while the settings load.
+- `e2e/default-speed.spec.ts`: Default speed on a fresh install, after a relaunch, in the next Game Config, and
+  not applied to a paused session; keyboard and 1280x720 layout with wide fonts.
 - `e2e/support/hand-records.ts` opens the database at version 5 and mirrors the version 4 and 5 steps.

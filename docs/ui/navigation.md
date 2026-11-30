@@ -30,6 +30,12 @@ no history entry.
 On Settings and Statistics `← Home` follows the h1 in the DOM (CSS `order: -1` still shows it first), so one
 Tab (`Alt+Tab` in WebKit) from the focused heading reaches `← Home` (TASK-12.10).
 
+**Play: Default speed (TASK-12.5).** The Play section starts with a `Default speed` group of two native
+radios, `Rapid` and `Realistic`, Rapid on a fresh install. Like the Display checkbox, the radios are disabled
+until App has read the settings at launch, and each change is saved at once. The choice applies from the next
+Game Config shown (its Speed starts at the default, never at the last session's speed); a running or paused
+session keeps its own speed. A native radio group is one Tab stop; the arrow keys change the choice.
+
 **Display: Show opponent styles at the table (TASK-12.2).** The Display section has one native checkbox, `Show
 opponent styles at the table`, checked by default. It is disabled until App has read the settings at launch.
 Each change is saved at once (see [settings.md](../storage/settings.md)). Unchecked, every bot seat at the table
@@ -245,6 +251,9 @@ message with Retry for a failed write.
   the version line.
 - `tests/ui/opponent-styles.acceptance.test.tsx`, `e2e/opponent-styles.spec.ts` (every push): the opponent
   styles toggle, its save and reload, and the seats with styles on and off, including a change made while paused.
+- `tests/ui/default-speed.acceptance.test.tsx`, `tests/ui/settings-events.acceptance.test.tsx`,
+  `e2e/default-speed.spec.ts` (every push): the Default speed radios, their save and relaunch, the next Game
+  Config, a paused session that keeps its speed, keyboard use and the 1280x720 layout with wide fonts.
 - `tests/ui/error-screen.acceptance.test.tsx`, `tests/ui/unexpected-error.test.ts`,
   `tests/ui/advice-client-recovery.test.ts`: the error screen markup, which window events count, and the
   replacement of a failed advice client.
