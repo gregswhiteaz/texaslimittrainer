@@ -3,60 +3,60 @@
     "id": "SPEC-01",
     "verifies": "AC#1, AC#4, DoD#1",
     "verification": "acceptance `tests/ui/sit-and-go-see-results.acceptance.test.tsx::a held review after a sit-and-go bust shows See results and no Deal next hand or Continue, also after Close`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#6",
     "verification": "acceptance `tests/ui/sit-and-go-see-results.acceptance.test.tsx::a held review after winning every chip shows See results`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#5",
     "verification": "acceptance `tests/ui/sit-and-go-see-results.acceptance.test.tsx::a held review with the user on 1 chip or more shows Deal next hand`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#2, AC#6, DoD#1",
     "verification": "acceptance `tests/ui/sit-and-go-see-results.acceptance.test.tsx::the e2e seeds open the review and bust the user 3rd of 6 or win 1st of 6`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1, AC#2, AC#3, DoD#7, DoD#8",
     "verification": "acceptance `e2e/sit-and-go-see-results.spec.ts::a sit-and-go bust with the review open waits for See results, which opens the Session Report with 3rd of 6`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#4, AC#3, DoD#7",
     "verification": "acceptance `e2e/sit-and-go-see-results.spec.ts::after Close the See results control stays on the table and opens the Session Report`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#6, DoD#7",
     "verification": "acceptance `e2e/sit-and-go-see-results.spec.ts::winning the last bot's chips with the review open shows See results, which opens the Session Report with 1st of 6`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#2, DoD#4, DoD#5",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#3, DoD#1, DoD#7",
     "verification": "command `npx vitest run tests/golden && npx playwright test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#6, DoD#9, DoD#10, DoD#11, DoD#12",
     "verification": "manual `gh run list --branch doit/TASK-5.8 --limit 1` shows success, `backlog doc list --plain` lists the TASK-5.8 doc, and `git diff --name-only main... -- src` lists only `src/ui/table/Table.tsx`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
