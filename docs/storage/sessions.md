@@ -82,7 +82,8 @@ keeps its seat on 0 and is rejected on read, so it is not resumable until TASK-5
 2. **After each hand.** When a hand ends, `handWrite(table, …)` returns the hand record and the session
    record, and `store.add(record, session)` writes both in **one** readwrite transaction over
    `['hands', 'sessions']` with `{ durability: 'strict' }`, after the start write has settled. The next hand
-   is dealt only once it completes (as for hand records), and a failed write deals nothing more.
+   is dealt only once it completes (as for hand records). A failed write deals nothing more and shows the
+   **Last hand not saved** dialog with Retry and Leave table ([hand-records.md](hand-records.md#write-failure)).
 
 Because the hand and its session update are one transaction, either both are stored or neither is: after any
 crash the session's `handsPlayed` equals the highest stored hand number of that session. If the hand key

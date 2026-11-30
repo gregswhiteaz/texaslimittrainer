@@ -1686,10 +1686,11 @@ h1[tabindex='-1']:focus {
 }
 
 /* Bust dialog (TASK-3.11, A-4): Rebuy / Leave table when the user's cash stack is $0. The end-session
-   dialog (TASK-2.7) and the Leave-now dialog (TASK-10.2) share its rules. */
+   dialog (TASK-2.7), the Leave-now dialog (TASK-10.2) and the save-failed dialog (TASK-13.3) share its rules. */
 .bust-dialog,
 .end-session-dialog,
-.leave-dialog {
+.leave-dialog,
+.save-failed-dialog {
   box-sizing: border-box;
   max-width: min(420px, calc(100vw - 32px));
   padding: 24px;
@@ -1701,27 +1702,31 @@ h1[tabindex='-1']:focus {
 
 .bust-dialog::backdrop,
 .end-session-dialog::backdrop,
-.leave-dialog::backdrop {
+.leave-dialog::backdrop,
+.save-failed-dialog::backdrop {
   background: rgb(0 0 0 / 60%);
 }
 
 .bust-dialog h2,
 .end-session-dialog h2,
-.leave-dialog h2 {
+.leave-dialog h2,
+.save-failed-dialog h2 {
   margin: 0 0 8px;
   font-size: 20px;
   font-weight: 700;
 }
 
 .bust-dialog p,
-.end-session-dialog p {
+.end-session-dialog p,
+.save-failed-dialog p {
   margin: 0 0 20px;
   font-size: 15px;
 }
 
 .bust-actions,
 .end-session-actions,
-.leave-actions {
+.leave-actions,
+.save-failed-actions {
   display: flex;
   gap: 12px;
   justify-content: flex-end;
@@ -1729,7 +1734,8 @@ h1[tabindex='-1']:focus {
 
 .bust-rebuy,
 .end-session-confirm,
-.leave-confirm {
+.leave-confirm,
+.save-failed-retry {
   min-height: 52px;
   padding: 0 28px;
   background: #d7262e;
@@ -1744,7 +1750,8 @@ h1[tabindex='-1']:focus {
 
 .bust-leave,
 .end-session-cancel,
-.leave-cancel {
+.leave-cancel,
+.save-failed-leave {
   min-height: 44px;
   padding: 0 14px;
   background: none;
@@ -1764,7 +1771,8 @@ h1[tabindex='-1']:focus {
   font-weight: 600;
 }
 
-.end-session-actions button:disabled {
+.end-session-actions button:disabled,
+.save-failed-actions button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }

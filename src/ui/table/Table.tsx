@@ -56,6 +56,7 @@ import { ActionLog } from './ActionLog';
 import { BustDialog } from './BustDialog';
 import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
+import { SaveFailedDialog } from './SaveFailedDialog';
 import { ReviewPanel } from './ReviewPanel';
 import { DealerButton, SeatChips } from './TableArt';
 import { useTableMotion } from './useTableMotion';
@@ -108,6 +109,8 @@ export interface TableViewProps {
   readonly onOpenReview?: () => void;
   /** Non-null while the Leave-now dialog is open (TASK-10.2). */
   readonly leavePrompt?: { readonly onConfirm: () => void; readonly onCancel: () => void } | null;
+  /** Non-null while the last hand's write has failed (TASK-13.3): the save-failed dialog, before the bust one. */
+  readonly saveFailed?: { readonly retrying: boolean; readonly onRetry: () => void } | null;
   /** A-4: header Speed, Home and Leave table disabled; no bust dialog, review panel, badge or Deal next. */
   readonly leaving?: boolean;
   readonly leaveRef?: React.Ref<HTMLButtonElement>;
@@ -377,6 +380,7 @@ export function TableView({
   reviewBadge = null,
   onOpenReview,
   leavePrompt = null,
+  saveFailed = null,
   leaving = false,
   leaveRef,
   showOpponentStyles = true,
@@ -588,9 +592,20 @@ export function TableView({
         )}
       </div>
       {/* Not over a held review (A-3); Continue clears it and the dialog opens (TASK-9.2). */}
-      {!leaving && table.config.gameType === 'cash' && userBusted(table) && review === null && (
-        <BustDialog amount={buyIn(table.config.stake)} onRebuy={onRebuy} onLeave={onLeave} />
+      {!leaving && saveFailed !== null && (
+        <SaveFailedDialog
+          retrying={saveFailed.retrying}
+          onRetry={saveFailed.onRetry}
+          onLeave={onLeave}
+        />
       )}
+      {!leaving &&
+        saveFailed === null &&
+        table.config.gameType === 'cash' &&
+        userBusted(table) &&
+        review === null && (
+          <BustDialog amount={buyIn(table.config.stake)} onRebuy={onRebuy} onLeave={onLeave} />
+        )}
       {leavePrompt !== null && (
         <LeaveDialog onConfirm={leavePrompt.onConfirm} onCancel={leavePrompt.onCancel} />
       )}
@@ -665,6 +680,8 @@ export function Table({
     leaving,
     leave,
     setSpeed,
+    handSave,
+    retrySave,
   } = useTableSession({
     ...options,
     onHandComplete,
@@ -774,6 +791,9 @@ export function Table({
       reviewBadge={badge?.entries ? summaryBadge(badge.entries.map((e) => e.grade)) : null}
       onOpenReview={openReview}
       leavePrompt={leavePrompt}
+      saveFailed={
+        handSave === 'saved' ? null : { retrying: handSave === 'retrying', onRetry: retrySave }
+      }
       leaving={leaving}
       leaveRef={leaveButton}
       showOpponentStyles={showOpponentStyles}

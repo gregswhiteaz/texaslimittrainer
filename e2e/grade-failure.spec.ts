@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ERROR_HEADING } from '../src/ui/error/ErrorScreen';
+import { SAVE_FAILED_HEADING } from '../src/ui/table/SaveFailedDialog';
 import { armFault, gradeFaulted, installFaults } from './support/fault-injection';
 import { handOver, header, storedCount } from './support/hand-records';
 import { runUntil, runUntilMyTurn } from './support/paused-clock';
@@ -80,7 +81,11 @@ test('a grade that fails mid-hand logs the failed save at hand end with no unhan
     expect(await page.locator('aside.review-panel').count()).toBe(0);
   }
   await expect(header(page)).toHaveText(/Hand #1$/);
-  await expect(page.getByRole('button', { name: 'Leave table' })).toBeEnabled();
+  await expect(
+    page
+      .getByRole('dialog', { name: SAVE_FAILED_HEADING })
+      .getByRole('button', { name: 'Leave table' }),
+  ).toBeEnabled();
   await expect(page.locator('aside')).toHaveCount(0);
   await expect(errorHeading(page)).toHaveCount(0);
   expect(await unhandledCount(page)).toBe(0);

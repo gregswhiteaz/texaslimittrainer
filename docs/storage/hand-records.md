@@ -131,11 +131,23 @@ deletes records automatically (no age or count limit).
 
 ## Write failure
 
-If `add` rejects (for example `QuotaExceededError`, or IndexedDB cannot be opened), or a decision's grade
-request failed (the advice worker failed), the app logs
-`console.error('Hand record could not be saved', error)` and deals no further hand: neither the auto-deal nor
-"Deal next hand". The result stays on screen and Leave table still works. A visible message and Retry arrive
-with TASK-13.3.
+If `add` rejects (for example `QuotaExceededError`, an aborted transaction, or IndexedDB cannot be opened), or
+a decision's grade request failed (the advice worker failed), the app logs
+`console.error('Hand record could not be saved', error)` and deals no further hand: neither the auto-deal, nor
+"Deal next hand", nor a bust's Rebuy, nor a finished sit-and-go's timed end (TASK-13.3). Instead the table shows
+the modal **Last hand not saved** dialog (`SaveFailedDialog`): "The last hand could not be saved, so no new hand
+will be dealt. Retry the save, or leave the table." Escape is ignored, and focus starts on Retry.
+
+- **Retry** repeats the write with the same inputs: the same `completedAt`, observed counts and table, so the
+  stored record is exactly what the first attempt would have written. Only the decision grades that failed are
+  requested again (`retryFailedGrades`); resolved grades are reused. Retry is disabled while it runs. On success
+  the dialog closes and the next hand follows the usual rules from that moment (1.5 s auto-deal, the held review
+  panel, the bust dialog, or the sit-and-go results). On failure the error is logged again and the dialog stays.
+- **Leave table** runs the normal Leave table flow without a further save attempt: the session ends and its
+  report covers the stored hands only.
+
+The dialog takes precedence over the bust dialog. A write that fails while leaving mid-hand shows no dialog; the
+session ends as before.
 
 ## Validation on read
 

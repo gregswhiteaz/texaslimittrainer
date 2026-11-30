@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { parseHandRecord } from '../src/table/hand-record';
+import { SAVE_FAILED_HEADING } from '../src/ui/table/SaveFailedDialog';
 import {
   advanceToHand,
   handOver,
@@ -302,6 +303,10 @@ test('a failed write stops dealing', async ({ page }) => {
   expect(console.some((text) => text.includes('Hand record could not be saved'))).toBe(true);
   expect(errors).toEqual([]);
   expect((await harnessLog(page)).events.map((e) => e.event)).not.toContain('unhandled');
-  await expect(page.getByRole('button', { name: 'Leave table' })).toBeEnabled();
+  await expect(
+    page
+      .getByRole('dialog', { name: SAVE_FAILED_HEADING })
+      .getByRole('button', { name: 'Leave table' }),
+  ).toBeEnabled();
   expect(await storedCount(page)).toBe(0);
 });

@@ -34,6 +34,7 @@ import {
   gradedDecisions,
   NO_GRADES,
   requestNewGrades,
+  retryFailedGrades,
   type DecisionGrades,
 } from '../../table/decision-grades';
 import { decisionEntry, type HandRecordDecision, type HandStore } from '../../table/hand-record';
@@ -66,7 +67,7 @@ export interface TableSessionOptions {
   /** While true no deal or bot step is scheduled, and a bot reply in flight is dropped (TASK-10.2 A-2). */
   readonly paused?: boolean;
   /** Called once: after leave() once the hand is done and its write has settled, or 1.5 s after a hand that
-   *  ended the sit-and-go and once its write has settled (either way, TASK-5.7 A-5). */
+   *  ended the sit-and-go and once its write has succeeded (TASK-5.7 A-5, TASK-13.3 Q-3). */
   readonly onLeft?: () => void;
 }
 
@@ -78,6 +79,18 @@ export interface ResumedSession {
   /** Restored observed counts (restoreObserved); {} when absent. */
   readonly observed?: ObservedCounts;
 }
+
+/** The done hand's write inputs, kept so a retry writes exactly what the first attempt would have (A-4). */
+interface HandToWrite {
+  readonly table: TableState;
+  readonly done: CompletedHand;
+  readonly completedAt: Date;
+  readonly counts: ObservedCounts;
+  readonly store: HandStore;
+}
+
+/** 'saved' normally; 'failed' once the done hand's write rejected; 'retrying' while retrySave's write runs. */
+export type HandSave = 'saved' | 'failed' | 'retrying';
 
 /** A new session id: 32 lowercase hex characters from 16 CSPRNG bytes (A-8). */
 function newSessionId(): string {
@@ -148,7 +161,8 @@ export function requestDecisionGrade(
  * Bot decisions are computed by the app-wide advice worker; replies after unmount or for an old turn are dropped.
  * At mount the session's start record is put in the hand store, unless the session is resumed. After a hand
  * its record and the session's next-hand state are written together, and the next one is dealt NEXT_HAND_DELAY_MS later
- * (unless held) or once that write completes, whichever is later; a failed write deals nothing more (D-2).
+ * (unless held) or once that write completes, whichever is later; a failed write deals nothing more and sets
+ * handSave to 'failed' until retrySave() succeeds (TASK-13.3).
  * Each completed hand is also added to the session's observed counts (TASK-8.1), which are written with its
  * session record and start from the resumed session's counts, else empty (TASK-8.6); each user action stores
  * the snapshot built from them.
@@ -157,7 +171,7 @@ export function requestDecisionGrade(
  * leave() folds the user's hand at once (TASK-10.2), deals nothing more and calls onLeft once the hand is
  * done and its write has settled.
  * A hand that ends the sit-and-go deals nothing more: onLeft is called once sitAndGoEndDelay has passed (unless
- * held) and the hand's write has settled, whichever is later (TASK-5.7).
+ * held) and the hand's write has succeeded, whichever is later (TASK-5.7, TASK-13.3 Q-3).
  * setSpeed() changes table.config.speed (TASK-3.15): a pending bot wait restarts at the new speed (A-1), and
  * the next hand write stores it (A-2).
  */
@@ -189,6 +203,10 @@ export function useTableSession({
   leave: () => void;
   /** Plays the session at `speed` from the next bot action on; a no-op while leaving. */
   setSpeed: (speed: Speed) => void;
+  handSave: HandSave;
+  /** Repeats the failed write (A-4) after asking again for failed grades (A-3); a no-op unless 'failed' and
+   *  not leaving. */
+  retrySave: () => void;
 } {
   const [table, setTable] = useState(() => resume?.table ?? seatSession(config));
   const reported = useRef<number | null>(null);
@@ -226,6 +244,33 @@ export function useTableSession({
   const left = useRef(false);
   const write = useRef<Promise<void>>(Promise.resolve());
   const grades = useRef<DecisionGrades>(NO_GRADES);
+  const [handSave, setHandSave] = useState<HandSave>('saved');
+  const lastHand = useRef<HandToWrite | null>(null);
+  // One attempt at the done hand's write, first or retried: logs a failure and shows it unless leaving.
+  const writeHand = useCallback(
+    (hand: HandToWrite): Promise<void> => {
+      const attempt = gradedDecisions(grades.current, hand.table).then((decisions) => {
+        gradedCallback.current?.(hand.done, decisions);
+        const { record, session } = handWrite(
+          hand.table,
+          { sessionId, startedAt, completedAt: hand.completedAt },
+          decisions,
+          hand.counts,
+        );
+        return (started.current ?? Promise.resolve()).then(() => hand.store.add(record, session));
+      });
+      attempt.then(
+        () => setHandSave('saved'),
+        (error: unknown) => {
+          console.error('Hand record could not be saved', error);
+          if (!leavingRef.current) setHandSave('failed');
+        },
+      );
+      track(attempt);
+      return attempt;
+    },
+    [sessionId, startedAt],
+  );
   useEffect(() => {
     grades.current = requestNewGrades(grades.current, table, (d) =>
       requestDecisionGrade(createAdviceWorker, d),
@@ -262,26 +307,18 @@ export function useTableSession({
       reported.current = table.handNumber;
       const done = completedHand(table);
       if (done !== null) {
-        const completedAt = new Date();
-        const store = handStore ?? sharedHandStore();
         // Counted now so the stored record and the next hint use the same counts (TASK-8.6 A-6).
         const counts = countObserved(observed.current, done);
         observed.current = counts;
         queueMicrotask(() => setShownObserved(counts));
-        write.current = gradedDecisions(grades.current, table).then((decisions) => {
-          gradedCallback.current?.(done, decisions);
-          const { record, session } = handWrite(
-            table,
-            { sessionId, startedAt, completedAt },
-            decisions,
-            counts,
-          );
-          return (started.current ?? Promise.resolve()).then(() => store.add(record, session));
-        });
-        write.current.catch((error: unknown) => {
-          console.error('Hand record could not be saved', error);
-        });
-        track(write.current);
+        lastHand.current = {
+          table,
+          done,
+          completedAt: new Date(),
+          counts,
+          store: handStore ?? sharedHandStore(),
+        };
+        write.current = writeHand(lastHand.current);
         callback.current?.(done);
       }
     }
@@ -297,10 +334,12 @@ export function useTableSession({
         cancelled = true;
       };
     }
+    // No timed end or deal while the last hand is unsaved (TASK-13.3 D-1).
+    if (handSave !== 'saved') return undefined;
     const end = sitAndGoEndDelay(table, holdNextHand || leaving);
     if (end !== null) {
       const timer = setTimeout(() => {
-        write.current.then(notify, notify);
+        write.current.then(notify, () => undefined);
       }, end);
       return () => {
         cancelled = true;
@@ -335,6 +374,8 @@ export function useTableSession({
     startedAt,
     paused,
     leaving,
+    handSave,
+    writeHand,
   ]);
 
   const act = useCallback((action: Action, hinted?: boolean) => {
@@ -384,6 +425,16 @@ export function useTableSession({
     setTable((t) => withSpeed(t, speed));
   }, []);
 
+  const retrySave = useCallback(() => {
+    const hand = lastHand.current;
+    if (handSave !== 'failed' || leavingRef.current || hand === null) return;
+    setHandSave('retrying');
+    grades.current = retryFailedGrades(grades.current, hand.table, (d) =>
+      requestDecisionGrade(createAdviceWorker, d),
+    );
+    write.current = writeHand(hand);
+  }, [handSave, createAdviceWorker, writeHand]);
+
   return {
     table,
     sessionId,
@@ -395,5 +446,7 @@ export function useTableSession({
     leaving,
     leave,
     setSpeed,
+    handSave,
+    retrySave,
   };
 }
