@@ -1,7 +1,7 @@
 ---
 id: TASK-5.10
 title: Prove the sit-and-go structure over the 1,000,000-hand invariant run
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
@@ -20,6 +20,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-244
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -84,3 +85,9 @@ Full spec: doit/TASK-5.10/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: playtest:million --games (500k cash + 500k sng, 54 shards) with SitAndGoCheck; million-lineups.yml uses --games (Q-1). Local full run: 1,000,000 hands, 0 violations, 5,801 sit-and-gos started / 5,774 ended with one player holding all chips, 0 structure problems, exit 0 (296 s). Other modes byte-identical. gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added `npm run playtest:million -- --games`: 500k cash + 500k sit-and-go hands over Mixed/Tough/Soft x sizes 2-10 (54 shards), with a per-hand sit-and-go structure check (`Sit-and-gos:` line; a problem fails the run). million-lineups.yml now runs --games (500k cash line-up hands per dispatch instead of 1M, ~11.6 vs ~13.7 of 30 min; locked TASK-6.9 test re-pinned, Q-1 auto-accepted). Verified: full local run twice (builder, judge): 1,000,000 hands, 0 violations, 5,801 sit-and-gos started / 5,774 ended with one player holding all chips, 0 structure problems, exit 0, ~5 min; mutant stuck at level 1 failed with replay codes; other outputs byte-identical; judge PASS 10/10, 1 review round, nothing blocking. Review assumptions A-1..A-7 and Q-1. Notes: no nightly schedule (on-demand only), no workflow dispatched yet (first live --games dispatch pending), changed lines 895 vs 700 budget (tests).
+<!-- SECTION:FINAL_SUMMARY:END -->
