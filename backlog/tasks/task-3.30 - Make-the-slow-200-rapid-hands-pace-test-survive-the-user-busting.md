@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T23:31:00Z'
-updated_date: '2026-11-30T00:21:00Z'
+updated_date: '2026-11-30T00:46:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -44,4 +44,6 @@ Full spec: doit/TASK-3.30/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Deviation (build): spec rule 3 raced (Rebuy clicked for hand n+1's bust while waiting for #n+1; 3/3 fail). Fix: rebuy only when the next header is not yet visible. See fix-brief.md.
+
+Build: rebuy on Out of chips dialog in toNextHand (race-guarded); 3x slow proof 3/3 pass, rebuys 0/1/1; gate PASS
 <!-- SECTION:NOTES:END -->
