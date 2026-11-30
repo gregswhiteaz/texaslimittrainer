@@ -92,6 +92,8 @@ export interface TableViewProps {
   /** Non-null while a reviewed hand is held (A-3). Optional: earlier callers render as before. */
   readonly review?: ReviewState | null;
   readonly onDealNext?: () => void;
+  /** See results on a finished sit-and-go with a held review (TASK-5.8): ends the session. */
+  readonly onSeeResults?: () => void;
   readonly onCloseReview?: () => void;
   readonly dealNextRef?: React.Ref<HTMLButtonElement>;
   /** Rebuy in the bust dialog (REQ-007.2). */
@@ -366,6 +368,7 @@ export function TableView({
   onSpeedChange,
   review = null,
   onDealNext,
+  onSeeResults,
   onCloseReview,
   dealNextRef,
   onRebuy,
@@ -543,9 +546,18 @@ export function TableView({
               </div>
             )}
           </section>
-          {!leaving && review !== null && result !== null && !sitAndGoOver(table) && (
-            <button type="button" className="deal-next" ref={dealNextRef} onClick={onDealNext}>
-              {userBusted(table) ? 'Continue' : 'Deal next hand'}
+          {!leaving && review !== null && result !== null && (
+            <button
+              type="button"
+              className="deal-next"
+              ref={dealNextRef}
+              onClick={sitAndGoOver(table) ? onSeeResults : onDealNext}
+            >
+              {sitAndGoOver(table)
+                ? 'See results'
+                : userBusted(table)
+                  ? 'Continue'
+                  : 'Deal next hand'}
             </button>
           )}
           {!leaving && reviewBadge !== null && review === null && result !== null && (
@@ -704,6 +716,8 @@ export function Table({
     setReview((r) => r && { ...r, open: false });
     dealNextButton.current?.focus();
   }, []);
+  // The review stays held, so the timed end never starts; App ends the session (TASK-5.8 A-1).
+  const seeResults = (): void => onLeave(sessionId);
   const onDealNext = useCallback(() => {
     setReview(null);
     setBadge(null);
@@ -751,6 +765,7 @@ export function Table({
       onSpeedChange={setSpeed}
       review={review}
       onDealNext={onDealNext}
+      onSeeResults={seeResults}
       onCloseReview={closeReview}
       dealNextRef={dealNextButton}
       onRebuy={rebuy}

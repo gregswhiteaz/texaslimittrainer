@@ -189,7 +189,8 @@ async function actionCount(page: Page): Promise<number> {
   );
 }
 
-/** Clicks Fold, or Check/Call when the user cannot fold (`play: 'call'` always checks or calls). */
+/** Clicks Fold, or Check/Call when the user cannot fold (`play: 'call'` always checks or calls). A sit-and-go
+ *  Call has no $ (TASK-5.3). */
 async function act(page: Page, play: 'fold' | 'call'): Promise<void> {
   const texts = await yourActions(page).getByRole('button').allTextContents();
   const name =
@@ -197,7 +198,7 @@ async function act(page: Page, play: 'fold' | 'call'): Promise<void> {
       ? 'Fold'
       : texts.includes('Check')
         ? 'Check'
-        : /^Call \$\d+$/;
+        : /^Call \$?\d+$/;
   const before = await actionCount(page);
   await yourActions(page)
     .getByRole('button', { name, exact: typeof name === 'string' })
