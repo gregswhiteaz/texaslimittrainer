@@ -1,3 +1,13 @@
+import {
+  chunkOf,
+  parseTrendSummary,
+  rowHand,
+  summaryKey,
+  summaryRow,
+  withRows,
+  type TrendSummaryChunk,
+  type TrendSummaryRow,
+} from '../stats/trend-summary';
 import { trendHand, type TrendData, type TrendHand, type TrendReader } from '../stats/trends';
 import { findLatestReport, type LatestReportReader } from '../table/home-snapshot';
 import { parseHandRecord, type HandRecord, type HandStore } from '../table/hand-record';
@@ -236,21 +246,100 @@ function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<Sessi
   });
 }
 
-/** Every valid stored hand as a TrendHand and every valid session's startedAt and finishingPosition (TASK-11.9),
- *  from one read-only transaction; invalid values are skipped (TASK-11.1 A-3). */
-async function trendData(db: IDBDatabase): Promise<TrendData> {
-  const transaction = db.transaction([HANDS_STORE, SESSIONS_STORE], 'readonly');
-  const [handValues, sessionValues] = await Promise.all([
-    requested<unknown[]>(transaction.objectStore(HANDS_STORE).getAll()),
-    requested<unknown[]>(transaction.objectStore(SESSIONS_STORE).getAll()),
-  ]);
-  const hands: TrendHand[] = [];
-  for (const value of handValues) {
+const parsedChunk = (value: unknown): TrendSummaryChunk | null => {
+  try {
+    return value === undefined ? null : parseTrendSummary(value);
+  } catch {
+    return null;
+  }
+};
+
+/** In `transaction` (readwrite over META_STORE): merges `rows` into the stored chunk `n` of `sessionId`. */
+function putRows(
+  transaction: IDBTransaction,
+  sessionId: string,
+  n: number,
+  rows: readonly TrendSummaryRow[],
+): void {
+  const meta = transaction.objectStore(META_STORE);
+  const key = summaryKey(sessionId, n);
+  const read = meta.get(key);
+  read.onsuccess = () => {
     try {
-      hands.push(trendHand(parseHandRecord(value)));
+      meta.put(withRows(parsedChunk(read.result), sessionId, n, rows), key);
     } catch {
-      // Skipped (A-3).
+      // A throw here would abort the transaction, and with it the hand write (D-3); the next read rebuilds it.
     }
+  };
+}
+
+/** Saves the backfilled rows in their own transaction; a failure is ignored and retried on the next read (A-6). */
+function saveSummaries(db: IDBDatabase, built: readonly TrendHand[]): void {
+  const chunks = new Map<string, Map<number, TrendSummaryRow[]>>();
+  for (const hand of built) {
+    const byChunk = chunks.get(hand.sessionId) ?? new Map<number, TrendSummaryRow[]>();
+    chunks.set(hand.sessionId, byChunk);
+    const n = chunkOf(hand.handNumber);
+    byChunk.set(n, [...(byChunk.get(n) ?? []), summaryRow(hand)]);
+  }
+  try {
+    const transaction = db.transaction(META_STORE, 'readwrite', { durability: 'strict' });
+    transaction.onerror = (event) => event.preventDefault();
+    for (const [sessionId, byChunk] of chunks) {
+      for (const [n, rows] of byChunk) putRows(transaction, sessionId, n, rows);
+    }
+  } catch {
+    // Retried on the next read (A-6).
+  }
+}
+
+/** Every valid stored hand as a TrendHand and every valid session's startedAt and finishingPosition (TASK-11.9),
+ *  from one read-only transaction; invalid values are skipped (TASK-11.1 A-3). A hand comes from its stored
+ *  trend summary (TASK-11.12 D-1); only hands without a valid one are read in full, and their summaries are then
+ *  saved. */
+async function trendData(db: IDBDatabase): Promise<TrendData> {
+  const transaction = db.transaction([HANDS_STORE, SESSIONS_STORE, META_STORE], 'readonly');
+  const handStore = transaction.objectStore(HANDS_STORE);
+  // Every META_STORE value: the few non-summary records fail parseTrendSummary and are ignored. Key ranges are
+  // not used, so the store works with any injected IDBFactory.
+  const [keys, sessionValues, metaValues] = await Promise.all([
+    requested(handStore.getAllKeys()),
+    requested<unknown[]>(transaction.objectStore(SESSIONS_STORE).getAll()),
+    requested<unknown[]>(transaction.objectStore(META_STORE).getAll()),
+  ]);
+  const rows = new Map<unknown, Map<unknown, TrendSummaryRow>>();
+  for (const value of metaValues) {
+    const chunk = parsedChunk(value);
+    if (chunk === null) continue;
+    const bySession = rows.get(chunk.sessionId) ?? new Map<unknown, TrendSummaryRow>();
+    rows.set(chunk.sessionId, bySession);
+    for (const row of chunk.hands) bySession.set(row.handNumber, row);
+  }
+  const handKeys = keys as unknown as [unknown, unknown][];
+  const rowOf = ([sessionId, handNumber]: [unknown, unknown]) =>
+    rows.get(sessionId)?.get(handNumber);
+  // Only hands with no valid summary are read in full (A-5: an invalid one is skipped and read again next time).
+  const built: TrendHand[] = [];
+  const builtByKey = new Map<[unknown, unknown], TrendHand>();
+  await Promise.all(
+    handKeys
+      .filter((key) => rowOf(key) === undefined)
+      .map(async (key) => {
+        const value: unknown = await requested(handStore.get(key as unknown as IDBValidKey));
+        try {
+          const hand = trendHand(parseHandRecord(value));
+          builtByKey.set(key, hand);
+          built.push(hand);
+        } catch {
+          // Skipped (A-3).
+        }
+      }),
+  );
+  const hands: TrendHand[] = [];
+  for (const key of handKeys) {
+    const row = rowOf(key);
+    const hand = row ? rowHand(key[0] as string, row) : builtByKey.get(key);
+    if (hand) hands.push(hand);
   }
   const sessionStarts = new Map<string, string>();
   const finishes = new Map<string, number>();
@@ -263,6 +352,7 @@ async function trendData(db: IDBDatabase): Promise<TrendData> {
       // Skipped (A-3).
     }
   }
+  if (built.length > 0) saveSummaries(db, built);
   return { hands, sessionStarts, finishes };
 }
 
@@ -327,13 +417,24 @@ export function openHandStore(
     (await database()).transaction(store, 'readonly').objectStore(store);
   return {
     async add(record, session) {
-      const transaction =
+      const transaction = (await database()).transaction(
         session === undefined
-          ? (await database()).transaction(HANDS_STORE, 'readwrite', { durability: 'strict' })
-          : (await database()).transaction([HANDS_STORE, SESSIONS_STORE], 'readwrite', {
-              durability: 'strict',
-            });
+          ? [HANDS_STORE, META_STORE]
+          : [HANDS_STORE, META_STORE, SESSIONS_STORE],
+        'readwrite',
+        { durability: 'strict' },
+      );
       const request = transaction.objectStore(HANDS_STORE).add(record);
+      // The summary is written only after the hand, in the same transaction; a failure to build it never stops
+      // the hand write (TASK-11.12 D-3).
+      request.onsuccess = () => {
+        try {
+          const { sessionId, handNumber } = record;
+          putRows(transaction, sessionId, chunkOf(handNumber), [summaryRow(trendHand(record))]);
+        } catch {
+          // The hand is saved without a summary; the next Statistics read builds it.
+        }
+      };
       if (session !== undefined) transaction.objectStore(SESSIONS_STORE).put(session);
       return completed(transaction, request);
     },

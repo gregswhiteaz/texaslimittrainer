@@ -33,12 +33,14 @@ import {
   bb100ChartLabel,
   bb100Note,
   bb100PointLabel,
+  bb100Scale,
   chartLabel,
   chartNote,
   countText,
   filterOption,
   g2VerdictText,
   groupLabel,
+  majorScaleMax,
   moreCashHandsMessage,
   moreHandsMessage,
   pointLabel,
@@ -79,7 +81,7 @@ function MajorErrorTrend({
   readonly target: number | null;
   readonly grouping: TrendGrouping;
 }) {
-  const yMax = Math.max(1, ...points.map((p) => p.majorPer100), target ?? 0);
+  const yMax = majorScaleMax(points, target);
   const xy = points.map((p, i) => ({
     point: p,
     x: xOf(i, points.length),
@@ -120,8 +122,7 @@ function Bb100Trend({
   readonly points: readonly Bb100Point[];
   readonly grouping: TrendGrouping;
 }) {
-  const hi = Math.max(1, ...points.map((p) => p.bb100));
-  const lo = Math.min(-1, ...points.map((p) => p.bb100));
+  const { hi, lo } = bb100Scale(points);
   const yOf = (v: number): number => round(150 - ((v - lo) / (hi - lo)) * 140);
   const xy = points.map((p, i) => ({ point: p, x: xOf(i, points.length), y: yOf(p.bb100) }));
   const zero = yOf(0);

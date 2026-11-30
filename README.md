@@ -347,6 +347,13 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
   table size and are opt-in: run `npm run e2e:slow`. Set `REVIEW_PANEL_LIMIT_MS` to try another
   limit (for example `1` to see it fail).
 
+- Statistics open: with 100,000 stored hands over 400 sessions, the Statistics screen shows
+  every chart, the style section, totals and the G-2 verdict within 2.0 s at the 95th
+  percentile over 200 opens, timed from the Statistics click. The Playwright check (Chromium
+  only) prints the first open, which builds the stored trend summaries, and the p95, and is
+  opt-in: run `npm run e2e:slow`. Set `STATS_OPEN_LIMIT_MS` to try another limit (for example
+  `1` to see it fail).
+
 - Realistic pace: at Realistic each bot waits a fresh random 800–2900 ms before its action
   shows (one CSPRNG word per bot action, apart from the replay code and bot seeds, never
   stored), so every gap stays within 0.8–3.0 s; the user's bar enables at once, and after

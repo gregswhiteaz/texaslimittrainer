@@ -680,3 +680,25 @@ export function bb100ChartLabel(
   const values = points.map((p) => signedTenths(p.bb100)).join(', ');
   return `${BB100_TITLE}, one point per ${perPoint(grouping, 'cash hands')}: ${values}`;
 }
+
+/** The Major chart's top: max(1, every majorPer100, target ?? 0), by a loop so any number of points works
+ *  (TASK-11.12 AC#4: spreading ~150,000 values into Math.max overflows the call stack). */
+export function majorScaleMax(points: readonly TrendPoint[], target: number | null): number {
+  let max = Math.max(1, target ?? 0);
+  for (const { majorPer100 } of points) if (majorPer100 > max) max = majorPer100;
+  return max;
+}
+
+/** The BB/100 chart's range: hi = max(1, every bb100), lo = min(−1, every bb100), by a loop (TASK-11.12 AC#4). */
+export function bb100Scale(points: readonly Bb100Point[]): {
+  readonly hi: number;
+  readonly lo: number;
+} {
+  let hi = 1;
+  let lo = -1;
+  for (const { bb100 } of points) {
+    if (bb100 > hi) hi = bb100;
+    if (bb100 < lo) lo = bb100;
+  }
+  return { hi, lo };
+}

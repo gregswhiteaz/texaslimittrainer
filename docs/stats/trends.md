@@ -7,9 +7,10 @@ and the advice engine is not called.
 - `src/stats/trends.ts` (headless): `TrendHand`, `trendHand`, `orderHands`, `majorErrorPoints`,
   `statisticsView`, `countText`, `totalsLine`, `moreHandsMessage`, `pointLabel`, `chartLabel` and the screen's
   fixed texts.
-- `src/storage/hand-store.ts`: `trendData()` reads every hand and session in one read-only transaction (two
-  `getAll`s). Each hand is validated by `parseHandRecord` and reduced to a `TrendHand`; each session by
-  `parseSessionRecord` to its `startedAt`. An invalid stored value is skipped, with no error shown.
+- `src/storage/hand-store.ts`: `trendData()` reads every hand and session in one read-only transaction. Each hand
+  comes from its stored trend summary (TASK-11.12, below); a hand without one is validated by `parseHandRecord`
+  and reduced to a `TrendHand`. Each session is validated by `parseSessionRecord` and reduced to its `startedAt`.
+  An invalid stored value is skipped, with no error shown.
 - `src/ui/stats/StatisticsScreen.tsx`: renders a `StatisticsView`. The chart is a hand-written SVG (no chart
   library).
 
@@ -264,6 +265,52 @@ and Sit-and-go cards (`StatisticsView.style`, `src/stats/style-summary.ts`).
 - Presence: `filteredStatisticsView` always sets `style`; `statisticsView` leaves it out. The section is not drawn
   while loading or after a failed read (A-4, A-7).
 
+## Stored trend summaries (TASK-11.12)
+
+Statistics reads small per-hand summaries instead of the full hand records (about 6 KB each), so it opens quickly
+with 100,000 stored hands (REQ-055.5).
+
+- Format (`src/stats/trend-summary.ts`): chunk records in the existing `meta` store (no new store, DB version
+  still 5), under the key `['trendSummary', sessionId, chunk]` with `chunk = floor((handNumber - 1) / 500)`
+  (`SUMMARY_CHUNK`). A chunk is `{ version: 1, sessionId, chunk, hands }`. `hands` holds up to 500 rows in strictly
+  ascending `handNumber`. Each row is the hand's `TrendHand` without `sessionId`: `handNumber`, `completedAt`,
+  `unhintedMajors` and, when present, `dealtIn`, `lineUp`, `style` and `cash`.
+- Validation: `parseTrendSummary` checks every field (version, hand numbers inside the chunk's range, ISO dates,
+  counts, `dealtIn` 2–10, a known line-up, all 8 style counts, `cash.bigBet` ≥ 1) and drops unknown keys. A chunk
+  that fails, or has another version, is treated as missing.
+- Write with the hand: `add` writes the hand, its summary row and the session update in one strict readwrite
+  transaction over `hands`, `meta` and `sessions`. The row is put only after the hand's `add` succeeds, by a `get`
+  then `put` of its chunk (`withRows`). If building the row throws, the hand is saved without a summary. A duplicate
+  hand aborts the whole transaction, so no summary changes.
+- Read and backfill: `trendData()` reads the hand keys, the sessions and the `meta` values (non-summary keys fail
+  validation and are ignored). A hand with a valid summary row is never read in full. Only a hand without one is
+  read with `get` and summarised through `trendHand(parseHandRecord(…))`; an invalid full record is skipped and
+  read again on the next open. Rows whose hand does not exist are ignored, and hands come back in key order, so the
+  result equals the old full-record read. The new rows are then saved in a separate strict transaction over
+  `meta`, merged with `get` then `put`, without delaying the result. A failed save is ignored and retried on the
+  next open. Existing hands (from older builds) are summarised the first time Statistics opens.
+- Versioning: any change to `trendHand` must bump `TREND_SUMMARY_VERSION`, so that old chunks are rebuilt from the
+  full records.
+- Chart scales: `majorScaleMax` and `bb100Scale` (`src/stats/trends.ts`) find the charts' ranges by a loop. Spreading
+  about 150,000 Session or Day points into `Math.max`/`Math.min` threw `RangeError: Maximum call stack size exceeded`.
+
+## Speed (TASK-11.12)
+
+Measured on 2026-11-30 on an Apple M4 Pro with Playwright Chromium 159.0.8154.6. The seed was 100,000 hands over 400
+sessions (2, 6 and 10 players, cash and sit-and-go, all three line-ups), and each open was timed from the
+Statistics click until the totals, both charts, 3 style blocks, the sit-and-go table and the G-2 verdict were all
+present.
+
+| Measure                                                    | Before              | After                |
+| ---------------------------------------------------------- | ------------------- | -------------------- |
+| First open of raw-seeded hands (summaries built and saved) | –                   | 2,686 ms             |
+| Open, p95                                                  | 3,586 ms (12 opens) | 233.8 ms (200 opens) |
+| Open, median                                               | 3,303 ms            | 227.2 ms             |
+| Open, min / max                                            | 3,114 ms / –        | 223.4 ms / 246.9 ms  |
+
+The check is opt-in (`npm run e2e:slow`, Chromium only). It fails when the p95 is over 2,000 ms; set
+`STATS_OPEN_LIMIT_MS` to try another limit (for example `1` to see it fail).
+
 ## Tests
 
 - `tests/stats/trends.test.ts`, `tests/stats/trends.acceptance.test.ts`: ordering, grouping, counts, texts,
@@ -288,7 +335,7 @@ and Sit-and-go cards (`StatisticsView.style`, `src/stats/style-summary.ts`).
   filter. `e2e/statistics-filters.spec.ts`: changing both selects in the browser, axe, same-origin requests.
 - Opt-in (`TLH_SLOW_TESTS=1`): `tests/storage/trend-data-3000.acceptance.test.ts` (`npm run test:slow`) reads
   3,000 stored hands through the store; `e2e/statistics-speed.spec.ts` (`npm run e2e:slow`) checks the 6th point
-  of 3,000 stored hands shows within 1,000 ms of clicking Statistics. The 100,000-hand target is TASK-11.12.
+  of 3,000 stored hands shows within 1,000 ms of clicking Statistics. The 100,000-hand check is below.
 - `tests/stats/trend-grouping.acceptance.test.tsx`: the Group by options and default, 9 per-session points and 4
   per-day points (one session past midnight) recomputed from the records, grouping under a filter, a 12-hand
   session, the zero-hand message, the storyboard, and per-session BB/100 equal to each cash session's report.
@@ -325,3 +372,11 @@ and Sit-and-go cards (`StatisticsView.style`, `src/stats/style-summary.ts`).
   the caption convention. `tests/stats/trends.test.ts`: windows, edges, the exact comparison, view plumbing and
   rendering. `e2e/statistics-g2-verdict.spec.ts`: the App flow from 4,999 to 5,000 stored hands, filters, axe,
   same-origin requests, and the layout at 1280×720 with default and wide fonts.
+- TASK-11.12: `tests/stats/trend-summary.test.ts` (chunk rules and validation),
+  `tests/storage/trend-summary.acceptance.test.ts` (summary written with each hand, a summarised read that skips the
+  full records, damaged chunks rebuilt, and 1,500 mixed hands equal to the full-record recompute for all 60 filters
+  × 3 groupings), `tests/stats/chart-scale.test.ts` and `tests/ui/statistics-scale.acceptance.test.tsx` (150,000
+  points). Opt-in: `tests/storage/trend-summary-100k.acceptance.test.ts` (`npm run test:slow`, the same equality at
+  100,000 hands) and the 100,000-hand, 200-open timing test in `e2e/statistics-speed.spec.ts` (`npm run e2e:slow`).
+  Its pure helpers are in `tests/support/statistics-speed.ts`, and their failure output is tested on every push
+  in `tests/support/statistics-speed.test.ts`.

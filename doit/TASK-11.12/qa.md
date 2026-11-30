@@ -15,3 +15,15 @@ Autopilot check: this is reversible, deletes no user data and needs no credentia
 
 ## Recorded conflict: DoD#1 ("runs in CI as a non-flaky benchmark job")
 The user's standing rule (2026-11-21) keeps speed checks opt-in only, never on every CI push. As in TASK-8.3 and TASK-9.8, the timing test lives in `e2e:slow` / `test:slow`, and no CI workflow is added. The standing rule wins over DoD#1.
+
+## Q-2 (raised in build) Transaction scope of `add`
+Recommended (blocked.json option 1): keep D-3. The hand, its summary row and the session update are written in one strict transaction. To allow that:
+- Unlock TASK-3.10's locked tests/storage/session-records.acceptance.test.ts:128 and re-pin the expected store scope to include `meta`.
+- Update the unlocked tests/storage/hand-store.test.ts:138 the same way.
+
+The tests' intent is unchanged: everything is written in one strict transaction, and a ConstraintError changes nothing. No assertion is dropped.
+**Answer: auto-accepted (recommended).** Listed for the user's review.
+
+## Q-3 (raised in build) Range reads without IDBKeyRange
+fake-indexeddb, which the tests use, has no global IDBKeyRange. The builder instead reads `meta` with getAll(), keeps only valid summary chunks, and get()s each hand that has no summary. The results match the spec's design.
+**Answer: accepted as a recorded deviation.**

@@ -4,6 +4,7 @@ import {
   DB_NAME,
   DB_VERSION,
   HANDS_STORE,
+  META_STORE,
   REPORTS_STORE,
   SESSIONS_STORE,
   openHandStore,
@@ -135,7 +136,9 @@ describe('hand store', () => {
     try {
       const store = openHandStore(new IDBFactory());
       await store.add(record(NEW_SESSION, 1, new Date()));
-      expect(transaction).toHaveBeenCalledWith(HANDS_STORE, 'readwrite', { durability: 'strict' });
+      expect(transaction).toHaveBeenCalledWith([HANDS_STORE, META_STORE], 'readwrite', {
+        durability: 'strict',
+      });
       await store.putSession(session(NEW_SESSION));
       expect(transaction).toHaveBeenCalledWith(SESSIONS_STORE, 'readwrite', {
         durability: 'strict',
