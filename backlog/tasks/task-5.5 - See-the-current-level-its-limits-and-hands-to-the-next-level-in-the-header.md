@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T13:37:00Z'
+updated_date: '2026-11-30T13:55:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -84,4 +84,6 @@ Full spec: doit/TASK-5.5/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#6 added from TASK-5.4 follow-up (J-1-02)
+
+Build: header shows Level n[ (final)] · limits · n hands to next level · Hand #N for a sit-and-go; 4 locked header tests re-pinned (Q-1); fit check with wide fonts passes, no CSS change; gate PASS
 <!-- SECTION:NOTES:END -->
