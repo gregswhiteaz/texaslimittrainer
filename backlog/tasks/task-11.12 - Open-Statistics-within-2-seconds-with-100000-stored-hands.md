@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T21:39:00Z'
+updated_date: '2026-11-30T22:16:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -47,27 +47,27 @@ Plan key: E11-S12 · Dream: limit-holdem-trainer
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given 100,000 seeded stored hands over 400 sessions, When the Statistics screen is opened 200 times, Then the p95 time from choosing Statistics to all charts, the style section and totals being rendered is 2.0 s or less [REQ-055.5, REQ-053.1]
-- [ ] #2 Given 100,000 seeded stored hands, When the plotted values are compared with values recomputed from the full hand records, Then they are equal for every grouping and filter [REQ-055.5]
-- [ ] #3 Given 100,000 stored hands, When Statistics opens, Then the trend read does not load and validate every full hand record in one pass (cursor or stored per-hand summaries) and meets the 2 s target
-- [ ] #4 Given ~100,000 sessions or days under Session/Day grouping, When Statistics draws the charts, Then the scale is computed without spreading all points into Math.max/min (no RangeError, screen not blank)
+- [x] #1 Given 100,000 seeded stored hands over 400 sessions, When the Statistics screen is opened 200 times, Then the p95 time from choosing Statistics to all charts, the style section and totals being rendered is 2.0 s or less [REQ-055.5, REQ-053.1]
+- [x] #2 Given 100,000 seeded stored hands, When the plotted values are compared with values recomputed from the full hand records, Then they are equal for every grouping and filter [REQ-055.5]
+- [x] #3 Given 100,000 stored hands, When Statistics opens, Then the trend read does not load and validate every full hand record in one pass (cursor or stored per-hand summaries) and meets the 2 s target
+- [x] #4 Given ~100,000 sessions or days under Session/Day grouping, When Statistics draws the charts, Then the scale is computed without spreading all points into Math.max/min (no RangeError, screen not blank)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Automated timing test reports the p95 over 200 samples with 100,000 hands and runs in CI as a non-flaky benchmark job [REQ-055.5]
-- [ ] #2 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
-- [ ] #3 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]
-- [ ] #4 The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]
-- [ ] #5 Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]
-- [ ] #6 Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]
-- [ ] #7 Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]
-- [ ] #8 Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]
-- [ ] #9 No new network requests beyond the app's own files [REQ-058.1]
-- [ ] #10 Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]
-- [ ] #11 CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]
-- [ ] #12 Story documentation is written and published to Backlog.md
-- [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
+- [x] #1 Automated timing test reports the p95 over 200 samples with 100,000 hands and runs in CI as a non-flaky benchmark job [REQ-055.5]
+- [x] #2 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
+- [x] #3 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]
+- [x] #4 The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]
+- [x] #5 Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]
+- [x] #6 Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]
+- [x] #7 Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]
+- [x] #8 Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]
+- [x] #9 No new network requests beyond the app's own files [REQ-058.1]
+- [x] #10 Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]
+- [x] #11 CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]
+- [x] #12 Story documentation is written and published to Backlog.md
+- [x] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -93,4 +93,6 @@ From TASK-11.8 review: trendHand now computes per-hand style counts on every loa
 From TASK-11.10: All (the default Statistics view) now builds one style block per table size (three filter passes plus per-size sorts) on open. Include in the 2 s / 100k measurement.
 
 Build: trend summary chunks in meta (Q-1/Q-2), loop scale helpers. Measured on Apple M4 Pro, Playwright Chromium 159.0.8154.6, 100k hands / 400 sessions: Statistics open p95 233.8 ms over 200 opens (limit 2000 ms; was 3,586 ms); first open building summaries 2,686 ms. STATS_OPEN_LIMIT_MS=1 run fails. gate PASS
+
+Build median 227.2 ms (min 223.4, max 246.9). Judge run: p95 235.2 ms, median 228.2 ms, first open 2,640 ms.
 <!-- SECTION:NOTES:END -->
