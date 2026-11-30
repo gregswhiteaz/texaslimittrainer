@@ -1,10 +1,11 @@
 ---
 id: TASK-5.9
 title: See my last sit-and-go's finishing position in the Home snapshot
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T07:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -59,3 +60,12 @@ Plan key: E05-S08 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. homeSnapshot adds a 'Result' tile for a sit-and-go (value from reportView's finish tile), in BB/100's place
+2. Unit + render acceptance tests; e2e Home snapshot after a sit-and-go (Chromium + WebKit, axe, overflow)
+
+Full spec: doit/TASK-5.9/spec.md
+<!-- SECTION:PLAN:END -->
