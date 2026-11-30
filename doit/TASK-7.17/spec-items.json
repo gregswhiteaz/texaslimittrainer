@@ -3,72 +3,72 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/advice/short-stack-note.acceptance.test.ts::AC#1 a sit-and-go stack of 9 big bets adds exactly one short-stack sentence`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/advice/short-stack-note.acceptance.test.ts::AC#2 a sit-and-go stack of exactly 10 big bets adds no note`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/advice/short-stack-note.acceptance.test.ts::AC#3 a cash stack of 5 big bets adds no note`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/advice/short-stack-note.acceptance.test.ts::AC#4 sit-and-go and cash advice match apart from the note`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5, DoD#1",
     "verification": "acceptance `tests/advice/short-stack-note.acceptance.test.ts::AC#5 a sit-and-go preflop chart recommendation at 9 big bets carries the note`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6, DoD#1",
     "verification": "acceptance `tests/advice/short-stack-note.acceptance.test.ts::AC#6 the grade for a review entry carries the same short-stack sentence`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7, DoD#1",
     "verification": "acceptance `tests/advice/short-all-in.acceptance.test.ts::AC#7 preflop advice when the hero cannot afford a full call or raise is a legal all-in move`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8, DoD#1",
     "verification": "acceptance `tests/advice/short-all-in.acceptance.test.ts::AC#8 postflop pot odds count only what the hero can win and must pay`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1, AC#2, AC#3, DoD#4",
     "verification": "unit `tests/advice/short-stack-note.test.ts::shortStackNote applies below 10 big bets of the current level in sit-and-go only`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#8, DoD#4",
     "verification": "unit `tests/advice/short-stack-note.test.ts::postflop pot is unchanged for a full call and capped only on a short call`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#7, DoD#8, DoD#9, DoD#10, DoD#11, DoD#12",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#6",
     "verification": "command `npm run -s playtest -- --game sng --size 9 --hands 10000 --seed 7 --check-advice | grep -x \"Invariant violations: 0\"`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
