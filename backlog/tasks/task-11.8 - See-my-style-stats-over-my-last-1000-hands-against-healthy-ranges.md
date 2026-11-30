@@ -1,11 +1,11 @@
 ---
 id: TASK-11.8
 title: See my style stats over my last 1,000 hands against healthy ranges
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T19:24:00Z'
+updated_date: '2026-11-30T19:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-249
 parent_task_id: TASK-11
 priority: medium
 type: feature
@@ -89,3 +90,9 @@ AC#8 (line-up filter keeps the G-2 target from all hands) was added here by mist
 
 Build: Statistics style section (last 1,000 filtered hands per size; All shows a choose-a-size note; 5 tiles with value, healthy range, label; count line); report styleSection output unchanged; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Statistics section showing VPIP, PFR, Aggression, WTSD and W$SD over the last 1,000 hands of the current filter, against the table-size healthy ranges, with report-identical values/labels, 'N of 5 in range (goal: 4)', dashes for no data, and a choose-a-size note under All. Shared row code (styleRows) with the Session Report. Verified: npm test/lint/typecheck pass, Playwright spec, judge round 1 passed 13/13 (24 real hands, 1,480-hand holdout). Review r1 security MAJOR (tampered record could give WTSD >100%) fixed in handStyleCounts with regression test. Review assumptions Q-1..Q-4, A-1..A-7. Follow-up: per-hand counts and extra sort at load are owned by TASK-11.12 (100k hands 2 s).
+<!-- SECTION:FINAL_SUMMARY:END -->
