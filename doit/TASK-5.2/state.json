@@ -5,13 +5,29 @@
   "base_commit": "eb902329330b9fbbb412696244e2d1d7b94f39f0",
   "started": "2026-11-29T19:23:41",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0,
+    "SPEC-15": 0
+  },
   "locked_tests": {
     "e2e/sit-and-go-empty-seat.spec.ts": "75172b20741255dba864984f3ea36abfd02ce5fc6dfefb9f2c38f2fbfe9e5311",
     "tests/playtest/sit-and-go-empty-seats.acceptance.test.ts": "6973bad80f2daaf4c8a0f1d11b5a9804477b314bf65c10b3bccf91c29c6602b6",
@@ -2772,5 +2788,8 @@
     "src/table/session.ts:nexthand-carry-empty-seat-untested": [
       "review r1"
     ]
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
