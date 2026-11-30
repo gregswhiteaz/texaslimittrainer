@@ -36,6 +36,7 @@ import {
   chartNote,
   countText,
   filterOption,
+  g2VerdictText,
   groupLabel,
   moreCashHandsMessage,
   moreHandsMessage,
@@ -300,6 +301,11 @@ export function StatisticsScreen({
             target={view?.g2Target ?? null}
             grouping={grouping}
           />
+        )}
+        {view?.g2Verdict && (
+          <p className="stats-g2-verdict" data-met={view.g2Verdict.met}>
+            {g2VerdictText(view.g2Verdict)}
+          </p>
         )}
       </section>
       <section

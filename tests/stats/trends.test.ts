@@ -7,6 +7,7 @@ import {
   BB100_NOTE,
   CHART_NOTE,
   G2_CAPTION,
+  G2_VERDICT_HANDS,
   GAME_TYPE_OPTIONS,
   LINE_UP_OPTIONS,
   TABLE_SIZE_OPTIONS,
@@ -24,6 +25,8 @@ import {
   filterTrendData,
   filteredStatisticsView,
   g2Target,
+  g2Verdict,
+  g2VerdictText,
   moreHandsMessage,
   orderHands,
   pointLabel,
@@ -243,7 +246,7 @@ describe('trends', () => {
         { firstHand: 501, lastHand: 1000, bb100: -1.3 },
       ]),
     ).toBe('Big bets won per 100 hands, one point per 500 cash hands: +2.7, -1.3');
-    expect(BB100_GOAL).toBe('Dashed line: break-even');
+    expect(BB100_GOAL).toBe('Dashed line: break-even (G-3)');
     expect(BB100_NOTE).toBe(
       'Each point is 500 cash hands. Above the dashed line means you are winning.',
     );
@@ -877,5 +880,127 @@ describe('TASK-11.13 hardening', () => {
     const blockHtml = render(filteredStatisticsView(data, sixMax, 'hands'));
     expect(blockHtml).toContain('<h3 class="stats-style-basis">6-max · last 7 hands</h3>');
     expect(blockHtml).not.toContain('stats-style-note');
+  });
+});
+
+describe('g2 verdict after 5,000 stored hands', () => {
+  /** `n` hands in session A with one unhinted Major on each hand listed per window: hands `base` of 1–1,000 and
+   *  `later` of 4,001–5,000, plus `extra` 1-based hand numbers. */
+  const verdictHands = (
+    n: number,
+    base: number,
+    later: number,
+    extra: number[] = [],
+  ): TrendHand[] =>
+    handsOf(n, [
+      ...Array.from({ length: base }, (_, i) => i + 1),
+      ...Array.from({ length: later }, (_, i) => 4001 + i),
+      ...extra,
+    ]);
+  const dataOf = (hands: TrendHand[]): TrendData => ({ hands, sessionStarts: new Map() });
+
+  const MET =
+    'G-2 goal met: 3.1 Major errors per 100 hands in hands 4,001–5,000, at most half your first-1,000 rate of 6.2.';
+  const NOT_MET =
+    'G-2 goal not met: 3.2 Major errors per 100 hands in hands 4,001–5,000, more than half your first-1,000 rate of 6.2.';
+
+  it('computes the verdict over the fixed windows with the exact comparison', () => {
+    expect(G2_VERDICT_HANDS).toBe(5000);
+    expect(g2Verdict(verdictHands(4999, 62, 0))).toBeNull();
+    expect(g2Verdict(verdictHands(5000, 62, 31))).not.toBeNull();
+    expect(g2Verdict(verdictHands(5000, 0, 0))).toEqual({ baseline: 0, later: 0, met: true });
+    expect(g2Verdict(verdictHands(5000, 0, 1))).toEqual({ baseline: 0, later: 0.1, met: false });
+    expect(g2Verdict(verdictHands(5000, 62, 31))).toEqual({ baseline: 6.2, later: 3.1, met: true });
+    expect(g2Verdict(verdictHands(5000, 62, 32))).toEqual({
+      baseline: 6.2,
+      later: 3.2,
+      met: false,
+    });
+    expect(g2Verdict(verdictHands(5000, 63, 31))).toEqual({ baseline: 6.3, later: 3.1, met: true });
+    expect(g2Verdict(verdictHands(5000, 61, 31))).toEqual({
+      baseline: 6.1,
+      later: 3.1,
+      met: false,
+    });
+    // Hands 5,001–5,200 never move the verdict (A-1).
+    const extra = Array.from({ length: 200 }, (_, i) => 5001 + i);
+    expect(g2Verdict(verdictHands(5200, 62, 31, extra))).toEqual(
+      g2Verdict(verdictHands(5000, 62, 31)),
+    );
+    // Window edges: hands 1,001 and 4,000 are outside; 1,000 and 4,001 are inside.
+    expect(g2Verdict(handsOf(5000, [1001, 4000]))).toEqual({ baseline: 0, later: 0, met: true });
+    expect(g2Verdict(handsOf(5000, [1000, 4001]))).toEqual({
+      baseline: 0.1,
+      later: 0.1,
+      met: false,
+    });
+    expect(g2VerdictText({ baseline: 6.2, later: 3.1, met: true })).toBe(MET);
+    expect(g2VerdictText({ baseline: 6.2, later: 3.2, met: false })).toBe(NOT_MET);
+    expect(g2VerdictText({ baseline: 0, later: 0, met: true })).toContain('0.0 Major errors');
+  });
+
+  it('carries the verdict of every stored hand on the view', () => {
+    const data = dataOf(verdictHands(5000, 62, 31));
+    const verdict = { baseline: 6.2, later: 3.1, met: true };
+    expect(statisticsView(data).g2Verdict).toEqual(verdict);
+    expect('g2Verdict' in statisticsView(dataOf(verdictHands(4999, 62, 31)))).toBe(false);
+    const few = dataOf(handsOf(500));
+    expect(statisticsView(few, data).g2Verdict).toEqual(verdict);
+    expect('g2Verdict' in statisticsView(data, few)).toBe(false);
+    // Without sitAndGo (all cash) and with it (non-cash hands with Major points).
+    const [cashRecord] = cashPool(CASH_STAKES[2] as (typeof CASH_STAKES)[number], 1);
+    const cash = trendHand(cashRecord as NonNullable<typeof cashRecord>).cash;
+    const cashData = dataOf(verdictHands(5000, 62, 31).map((h) => ({ ...h, cash })));
+    const cashView = statisticsView(cashData);
+    expect(cashView.sitAndGo).toBeUndefined();
+    expect(cashView.g2Verdict).toEqual(verdict);
+    const sngView = statisticsView(data);
+    expect(sngView.sitAndGo).toBeDefined();
+    expect(sngView.g2Verdict).toEqual(verdict);
+    expect(
+      filteredStatisticsView(data, { ...ALL_TRENDS, tableSize: 'heads-up' }, 'day').g2Verdict,
+    ).toEqual(verdict);
+  });
+
+  it('renders the verdict once inside the Major card, and never while loading or after a failed read', () => {
+    const render = (view: StatisticsView | undefined | null): string =>
+      renderToString(createElement(StatisticsScreen, { view, onHome: () => undefined })).replace(
+        /<!-- -->/g,
+        '',
+      );
+    const majorCard = (html: string): string =>
+      html.slice(
+        html.indexOf('aria-labelledby="stats-major-title"'),
+        html.indexOf('aria-labelledby="stats-bb100-title"'),
+      );
+    const base: StatisticsView = {
+      hands: 0,
+      sessions: 0,
+      totals: '',
+      chart: { kind: 'no-hands' },
+      bb100: { kind: 'no-cash' },
+      g2Target: null,
+    };
+    const charts: StatisticsView['chart'][] = [
+      { kind: 'no-hands' },
+      { kind: 'more-hands', needed: 10 },
+      { kind: 'points', points: [{ firstHand: 1, lastHand: 500, majorPer100: 6 }] },
+    ];
+    for (const chart of charts) {
+      const met = render({ ...base, chart, g2Verdict: { baseline: 6.2, later: 3.1, met: true } });
+      expect(met.split('stats-g2-verdict').length - 1).toBe(1);
+      expect(majorCard(met)).toContain(`<p class="stats-g2-verdict" data-met="true">${MET}</p>`);
+      const notMet = render({
+        ...base,
+        chart,
+        g2Verdict: { baseline: 6.2, later: 3.2, met: false },
+      });
+      expect(majorCard(notMet)).toContain(
+        `<p class="stats-g2-verdict" data-met="false">${NOT_MET}</p>`,
+      );
+      expect(render({ ...base, chart })).not.toContain('stats-g2-verdict');
+    }
+    expect(render(undefined)).not.toContain('stats-g2-verdict');
+    expect(render(null)).not.toContain('stats-g2-verdict');
   });
 });

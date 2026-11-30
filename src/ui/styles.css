@@ -1837,6 +1837,21 @@ h1[tabindex='-1']:focus {
   color: #f0a030;
 }
 
+.stats-g2-verdict {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.stats-g2-verdict[data-met='true'] {
+  color: #5fd38d;
+}
+
+.stats-g2-verdict[data-met='false'] {
+  color: #ffb44c;
+}
+
 .stats-table {
   border-collapse: collapse;
   font-size: 14px;

@@ -67,12 +67,12 @@ A second chart card, `Big bets won per 100 hands`, plots cash-game hands only. S
 - Plot: the same 400×160 plot, with `hi = max(1, values)` and `lo = min(−1, values)` so 0 is always inside it. A
   dashed line (`stroke-dasharray="6 5"`) marks 0, break-even.
 
-| Cash hands            | Shown in the BB/100 card                                                                                                |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 0                     | `No cash-game hands yet.`                                                                                               |
-| 1–499                 | `Play <500 − n> more cash hands to see your first trend point.` (`1 more cash hand`)                                    |
-| 500 or more           | `Dashed line: break-even`, the chart, then `Each point is 500 cash hands. Above the dashed line means you are winning.` |
-| loading / read failed | only the heading (the failure message is in the first card)                                                             |
+| Cash hands            | Shown in the BB/100 card                                                                                                      |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 0                     | `No cash-game hands yet.`                                                                                                     |
+| 1–499                 | `Play <500 − n> more cash hands to see your first trend point.` (`1 more cash hand`)                                          |
+| 500 or more           | `Dashed line: break-even (G-3)`, the chart, then `Each point is 500 cash hands. Above the dashed line means you are winning.` |
+| loading / read failed | only the heading (the failure message is in the first card)                                                                   |
 
 - The SVG is labelled `Big bets won per 100 hands, one point per 500 cash hands: +2.7, -1.3`; each point's hover
   title reads `Cash hands 501–1,000: +2.7` (values as on the report tile: `+2.7`, `-1.3`, `0.0`).
@@ -97,6 +97,32 @@ Once 1,000 hands are stored, the Major-error chart gets a dashed amber target li
   (`p.stats-goal`) sits above the SVG; the line is `line.stats-target` (`stroke-dasharray="6 5"`, x 0–400).
   The y scale is `max(1, values, target)` so the line stays inside the plot. The SVG label gains
   `. Dashed target line at 3.1`. Without a target the chart markup is unchanged.
+
+## G-2 verdict (TASK-11.11)
+
+Once 5,000 hands are stored, the Major-error card ends with a line saying whether goal G-2 was met (REQ-049.4,
+REQ-048.9, REQ-040.3).
+
+- Threshold: `G2_VERDICT_HANDS = 5000` stored hands of any kind, counted like the G-2 target (any game type, table
+  size or line-up, hinted or not, forced folds included; invalid records are skipped). With 4,999 or fewer there is
+  no verdict and nothing is shown, not even a progress note (A-2).
+- Windows: hands 1–1,000 (the G-2 baseline) and 4,001–5,000 of every stored hand in `orderHands` order (session
+  start, then sessionId, then hand number). Hands after the 5,000th never move the verdict (A-1).
+- Counts: `unhintedMajors` per hand, so hinted Majors never count. `baseline = bbPer100(m1, 1, 1000)` and `later =
+bbPer100(m2, 1, 1000)` are exact tenths (m ÷ 10). Met iff `2 × m2 ≤ m1`, the exact comparison, not the rounded
+  target line (D-2). A 0 baseline is met only with a 0 later rate (A-3).
+- Filters and grouping: `statisticsView(data, all)` sets the optional `view.g2Verdict` from `all`, sharing the
+  ordered array of the G-2 target, so neither a filter nor Group by changes it (A-4, A-5).
+- Texts (Q-1), rates with one decimal:
+  - Met: `G-2 goal met: 3.1 Major errors per 100 hands in hands 4,001–5,000, at most half your first-1,000 rate of
+6.2.`
+  - Not met: `G-2 goal not met: 3.2 Major errors per 100 hands in hands 4,001–5,000, more than half your first-1,000
+rate of 6.2.`
+- Placement (Q-2): the last line in the Major-error card, `p.stats-g2-verdict[data-met]`, green (`#5fd38d`) when met
+  and amber (`#ffb44c`) when not, also when the card shows a message instead of the chart. Not shown while loading
+  or after a failed read (A-6).
+- Caption convention (AC#6, Q-3, the user's choice "both keep"): both dashed-line captions carry their goal tag,
+  `Dashed line: half your first-1,000 rate (G-2)` and `Dashed line: break-even (G-3)`, as in the storyboard.
 
 ## Filters: table size and game type (TASK-11.4)
 
@@ -281,3 +307,8 @@ ranges.` with no tiles (Q-1). TASK-11.10 replaces the note with one block per re
   zero hands, all recomputed from the records. `tests/stats/trends.test.ts`: style counts on trend hands, the All
   note and the presence rules. `e2e/statistics-style.spec.ts`: the App flow with axe and same-origin requests, and
   the tiles in one row at 1280×720 with default and wide fonts.
+- `tests/stats/g2-verdict.acceptance.test.tsx` (TASK-11.11): no verdict at 4,999 hands, met at 6.2/3.1, not met at
+  6.2/3.2, hinted Majors excluded, the same verdict under every filter and grouping recomputed from the records, and
+  the caption convention. `tests/stats/trends.test.ts`: windows, edges, the exact comparison, view plumbing and
+  rendering. `e2e/statistics-g2-verdict.spec.ts`: the App flow from 4,999 to 5,000 stored hands, filters, axe,
+  same-origin requests, and the layout at 1280×720 with default and wide fonts.

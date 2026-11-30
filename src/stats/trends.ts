@@ -13,11 +13,14 @@ import { styleSummary, type StyleSummary } from './style-summary';
 // TASK-11.1: the Statistics screen's Major-error trend over the stored hands (REQ-048). TASK-11.2: the cash-only
 // BB/100 trend. TASK-11.3: the G-2 target line on the Major-error trend. TASK-11.4: the table size and game type
 // filters. TASK-11.5: grouping per session or per local day. TASK-11.7: the line-up filter. TASK-11.9: the average
-// sit-and-go finishing position per group. TASK-11.8: the style counts per hand and the style summary. See docs/stats/trends.md.
+// sit-and-go finishing position per group. TASK-11.8: the style counts per hand and the style summary. TASK-11.11: the
+// G-2 verdict after 5,000 stored hands. See docs/stats/trends.md.
 
 export const GROUP_SIZE = 500;
 /** Hands in the G-2 baseline (REQ-048.9). */
 export const G2_BASELINE_HANDS = 1000;
+/** Stored hands needed before the G-2 verdict is shown (REQ-049.4). */
+export const G2_VERDICT_HANDS = 5000;
 
 /** One stored hand as the trends need it. */
 export interface TrendHand {
@@ -138,6 +141,17 @@ export interface StatisticsView {
   readonly sitAndGo?: readonly SitAndGoRow[];
   /** Present iff built by filteredStatisticsView (TASK-11.8 A-4). */
   readonly style?: StyleSummary;
+  /** Present iff `all` has ≥ G2_VERDICT_HANDS hands (TASK-11.11 A-4). */
+  readonly g2Verdict?: G2Verdict;
+}
+
+export interface G2Verdict {
+  /** Unhinted Major errors per 100 hands over ordered hands 1–1,000: bbPer100(m, 1, 1000), exact tenths. */
+  readonly baseline: number;
+  /** The same over ordered hands 4,001–5,000. */
+  readonly later: number;
+  /** 2 × later Majors ≤ baseline Majors (D-2). */
+  readonly met: boolean;
 }
 
 export const NO_HANDS_MESSAGE = 'Play your first hand to see trends.';
@@ -146,7 +160,7 @@ export const CHART_NOTE = 'Each point is 500 hands. Lower is better.';
 export const LOAD_FAILED_MESSAGE = 'Your statistics could not be loaded.';
 export const NO_CASH_MESSAGE = 'No cash-game hands yet.';
 export const BB100_TITLE = 'Big bets won per 100 hands';
-export const BB100_GOAL = 'Dashed line: break-even';
+export const BB100_GOAL = 'Dashed line: break-even (G-3)';
 export const BB100_NOTE =
   'Each point is 500 cash hands. Above the dashed line means you are winning.';
 export const G2_CAPTION = 'Dashed line: half your first-1,000 rate (G-2)';
@@ -445,9 +459,37 @@ function groupedBb100Points(groups: readonly HandGroup[]): readonly Bb100Point[]
  *  orderHands order), rounded to tenths; null when there are fewer than G2_BASELINE_HANDS hands. */
 export function g2Target(ordered: readonly TrendHand[]): number | null {
   if (ordered.length < G2_BASELINE_HANDS) return null;
+  return bbPer100(unhintedMajorsIn(ordered, 0, G2_BASELINE_HANDS), 2, G2_BASELINE_HANDS);
+}
+
+const unhintedMajorsIn = (ordered: readonly TrendHand[], from: number, to: number): number => {
   let majors = 0;
-  for (let i = 0; i < G2_BASELINE_HANDS; i++) majors += (ordered[i] as TrendHand).unhintedMajors;
-  return bbPer100(majors, 2, G2_BASELINE_HANDS);
+  for (let i = from; i < to; i++) majors += (ordered[i] as TrendHand).unhintedMajors;
+  return majors;
+};
+
+/** `ordered` = every stored hand in orderHands order. The unhinted Major rates over hands 1–1,000 and 4,001–5,000,
+ *  met iff the later count is at most half the baseline count (exact, D-2); null below G2_VERDICT_HANDS hands. */
+export function g2Verdict(ordered: readonly TrendHand[]): G2Verdict | null {
+  if (ordered.length < G2_VERDICT_HANDS) return null;
+  const baselineMajors = unhintedMajorsIn(ordered, 0, G2_BASELINE_HANDS);
+  const laterMajors = unhintedMajorsIn(
+    ordered,
+    G2_VERDICT_HANDS - G2_BASELINE_HANDS,
+    G2_VERDICT_HANDS,
+  );
+  return {
+    baseline: bbPer100(baselineMajors, 1, G2_BASELINE_HANDS),
+    later: bbPer100(laterMajors, 1, G2_BASELINE_HANDS),
+    met: 2 * laterMajors <= baselineMajors,
+  };
+}
+
+/** The verdict line (Q-1). */
+export function g2VerdictText({ baseline, later, met }: G2Verdict): string {
+  return met
+    ? `G-2 goal met: ${later.toFixed(1)} Major errors per 100 hands in hands 4,001–5,000, at most half your first-1,000 rate of ${baseline.toFixed(1)}.`
+    : `G-2 goal not met: ${later.toFixed(1)} Major errors per 100 hands in hands 4,001–5,000, more than half your first-1,000 rate of ${baseline.toFixed(1)}.`;
 }
 
 /** One row per Major point, `pointHands[i]` being point i's hands: the ended sit-and-gos (a finish in `finishes`)
@@ -476,8 +518,8 @@ function sitAndGoRows(
   });
 }
 
-/** `data` drives the totals and charts; `all` (every stored hand, default `data`) drives the G-2 target, so a
- *  filter never moves it. Session and Day groupings plot every group from the first hand on (REQ-048.10). */
+/** `data` drives the totals and charts; `all` (every stored hand, default `data`) drives the G-2 target and verdict,
+ *  so a filter never moves them. Session and Day groupings plot every group from the first hand on (REQ-048.10). */
 export function statisticsView(
   data: TrendData,
   all: TrendData = data,
@@ -513,10 +555,10 @@ export function statisticsView(
         ? { kind: 'no-cash' }
         : { kind: 'points', points: groupedBb100Points(groups) };
   }
-  const target =
-    all.hands.length < G2_BASELINE_HANDS
-      ? null
-      : g2Target(all === data ? order() : orderHands(all));
+  const orderedAll =
+    all.hands.length < G2_BASELINE_HANDS ? null : all === data ? order() : orderHands(all);
+  const target = orderedAll && g2Target(orderedAll);
+  const verdict = orderedAll && g2Verdict(orderedAll);
   const view = {
     hands,
     sessions,
@@ -524,6 +566,7 @@ export function statisticsView(
     chart,
     bb100,
     g2Target: target,
+    ...(verdict && { g2Verdict: verdict }),
   };
   if (chart.kind !== 'points' || !data.hands.some((h) => h.cash === undefined)) return view;
   const pointHands = (i: number): readonly TrendHand[] =>
