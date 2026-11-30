@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T23:20:00Z'
+updated_date: '2026-11-30T23:49:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -84,4 +84,6 @@ Full spec: doit/TASK-13.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-9.10 follow-up (doc-157)
+
+Build: failed hand write shows modal 'Last hand not saved' (Retry / Leave table), no deal until saved; retry re-requests only failed grades; bust and sit-and-go end wait for the save; 4 locked re-pins (Q-5) + unlocked play-money.test.ts dialog list; full e2e 659 passed; gate PASS
 <!-- SECTION:NOTES:END -->
