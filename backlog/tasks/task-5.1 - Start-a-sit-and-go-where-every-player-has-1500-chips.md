@@ -1,10 +1,11 @@
 ---
 id: TASK-5.1
 title: Start a sit-and-go where every player has 1,500 chips
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-21T19:58:00Z'
+updated_date: '2026-11-30T01:28:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -66,6 +67,18 @@ Plan key: E05-S01 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. New src/engine/sit-and-go.ts (starting chips 1,500 + level schedule, level 1 only)
+2. Replace duplicate SNG constants in playtest runner
+3. Add gameType/level to HandConfig, HandState, PlayerView (validated)
+4. Acceptance tests for AC#1-AC#6; 10k-hand runs in slow group, 1k in every push
+5. Playtest sng output byte-identical to base
+
+Full spec: doit/TASK-5.1/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
