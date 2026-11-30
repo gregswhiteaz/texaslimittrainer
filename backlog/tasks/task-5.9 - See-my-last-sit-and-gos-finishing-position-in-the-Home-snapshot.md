@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T07:05:00Z'
+updated_date: '2026-11-30T07:19:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -69,3 +69,9 @@ Plan key: E05-S08 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-5.9/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: Home snapshot adds a 'Result' tile (finishing position from reportView) for a sit-and-go; gate PASS
+<!-- SECTION:NOTES:END -->
