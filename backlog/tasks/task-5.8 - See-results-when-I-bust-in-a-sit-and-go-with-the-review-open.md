@@ -1,10 +1,11 @@
 ---
 id: TASK-5.8
 title: See results when I bust in a sit-and-go with the review open
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T06:13:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -65,3 +66,13 @@ Plan key: E05-S06 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Table.tsx: on an over sit-and-go the deal-next button reads 'See results' and calls onSeeResults -> onLeave(sessionId)
+2. End stays held while the review is open or closed, until See results
+3. Static acceptance tests (SPEC-01..04) + e2e bust/win with review open, including a 5 s hold check (SPEC-05..07)
+
+Full spec: doit/TASK-5.8/spec.md
+<!-- SECTION:PLAN:END -->
