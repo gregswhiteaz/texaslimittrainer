@@ -1,11 +1,11 @@
 ---
 id: TASK-9.8
 title: Get the review panel within one second of the hand ending
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T17:38:00Z'
+updated_date: '2026-11-30T17:39:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-247
 parent_task_id: TASK-9
 priority: medium
 type: feature
@@ -80,3 +81,9 @@ Build: opt-in Chromium review-speed test (e2e:slow only). Measured on Apple M4 P
 
 Measurement: Playwright Chromium 159.0.8154.6 (Apple M4 Pro). Decision spread (build run): 1x68 2x35 3x26 4x51 5x16 6x3 7x1 8x0.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added opt-in Chromium timing tests (npm run e2e:slow) plus every-push unit tests; no src/ change. Review panel p95 29.97 ms over 200 hands (limit 1000 ms) on Apple M4 Pro, Playwright Chromium 159.0.8154.6; judge run 29.50 ms. At 10 seats the longest bot wait behind grades was 6.8 ms (judge 10.6 ms; limit 400 ms), so doc-117's second worker is not needed. Judge round 1 passed 9/9; forced failure with REVIEW_PANEL_LIMIT_MS=1 and a 300 ms grade-delay holdout confirmed the timing is real. Assumptions A-1 to A-12 to review (all reversible). Risks: one machine, Chromium only.
+<!-- SECTION:FINAL_SUMMARY:END -->
