@@ -1,10 +1,11 @@
 ---
 id: TASK-11.10
 title: See my style stats separately for each table size I played
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T20:21:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -58,3 +59,14 @@ Plan key: E11-S10 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. StyleSummary gains {kind:'blocks'} for All: one block per reference size with hands (Heads-up, 6-max, Full ring), each via filterTrendData + orderHands + windowBlock
+2. Blocks stacked with divider (Q-1); 'No hands yet for these filters.' when none (Q-2)
+3. Re-pin TASK-11.8 e2e All assertions (Q-3); trends.test.ts edits
+4. Acceptance AC#1-3 + e2e under All (axe, 1280x720 wide fonts)
+
+Full spec: doit/TASK-11.10/spec.md
+<!-- SECTION:PLAN:END -->

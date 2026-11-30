@@ -4,7 +4,7 @@ title: Open Statistics within 2 seconds with 100,000 stored hands
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T19:24:00Z'
+updated_date: '2026-11-30T20:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -77,4 +77,6 @@ AC added from TASK-11.1 follow-up (doc-134): trendData() currently reads and val
 AC added from TASK-11.5 follow-up (doc-138): StatisticsScreen.tsx lines ~64 and ~105-106 spread points into Math.max/min.
 
 From TASK-11.8 review: trendHand now computes per-hand style counts on every load, and filteredStatisticsView sorts filtered hands a second time for the style window (trends.ts:548). Share one ordered array between statisticsView and styleSummary if the 2 s target needs it.
+
+From TASK-11.10: All (the default Statistics view) now builds one style block per table size (three filter passes plus per-size sorts) on open. Include in the 2 s / 100k measurement.
 <!-- SECTION:NOTES:END -->

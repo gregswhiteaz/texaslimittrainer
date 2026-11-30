@@ -2997,7 +2997,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-30T13:20:54",
+      "event": "unlock",
+      "file": "e2e/statistics-style.spec.ts",
+      "reason": "TASK-11.10 Q-3 (AC#1): under Table size All the style section shows per-size blocks instead of the choose-a-size note; :125-129 re-pinned, no other change"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-11.8",
   "spec_sha256": "5d78c4e11133c824024bb379ea0b4a7c60841844658aa6dbe08e410f0c4c81af",
   "review_findings": {
@@ -3012,5 +3019,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-249"
+  "doc_id": "doc-249",
+  "relock_pending": [
+    "e2e/statistics-style.spec.ts"
+  ]
 }

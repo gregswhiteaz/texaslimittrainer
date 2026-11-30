@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T19:25:00Z'
+updated_date: '2026-11-30T20:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -89,6 +89,8 @@ AC added from TASK-11.3 Q-1.
 AC#8 (line-up filter keeps the G-2 target from all hands) was added here by mistake from TASK-11.3 Q-1; moved to TASK-11.7, which owns the line-up filter.
 
 Build: Statistics style section (last 1,000 filtered hands per size; All shows a choose-a-size note; 5 tiles with value, healthy range, label; count line); report styleSection output unchanged; gate PASS
+
+TASK-11.10 Q-3: e2e/statistics-style.spec.ts unlocked; All assertions re-pinned from the choose-a-size note to the 6-max block.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
