@@ -479,6 +479,10 @@ export type TableScene =
   | 'seven-seat-hint'
   | 'eight-seat-hint'
   | 'short-stack-hint'
+  | 'five-seat-review'
+  | 'six-seat-review'
+  | 'eight-seat-review'
+  | 'short-stack-review'
   | 'motion';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */

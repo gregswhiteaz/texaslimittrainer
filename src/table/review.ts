@@ -2,7 +2,13 @@ import { chartBasisText, formatPct } from '../advice/explain';
 import { GRADE_LABELS, gradeView, type Grade, type GradeResult } from '../advice/grade';
 import { handClassOf } from '../advice/hand-class';
 import { chartSpotOf, referenceSizeOf, type PreflopAdvice } from '../advice/preflop';
-import { ACTION_RANGE_ADVICE, type RecommendOptions } from '../advice/recommend';
+import {
+  ACTION_RANGE_ADVICE,
+  approximateLabel,
+  shortStackNote,
+  type ApproximateLabel,
+  type RecommendOptions,
+} from '../advice/recommend';
 import type { Card } from '../engine/cards';
 import type { ReplayCode } from '../engine/deck';
 import type { Action, SeatNumber } from '../engine/hand';
@@ -127,6 +133,10 @@ export interface StoredReviewEntry {
   readonly opponents: HintCardView['opponents'];
   /** The stored entry it was built from. */
   readonly decision: HandRecordDecision;
+  /** approximateLabel(view.players.length); present only when it is not null (REQ-041.1, A-2). */
+  readonly approximateLabel?: ApproximateLabel;
+  /** shortStackNote(view); present only when it is not null (REQ-041.2, A-2). */
+  readonly shortStackNote?: string;
 }
 
 /** The chart line of a preflop decision, from the inputs recommendPreflop uses (A-4). */
@@ -158,6 +168,8 @@ export function storedReviewEntries(
     const { view } = hand.userDecisions[i] as { view: PlayerView };
     const { street } = decision;
     const chart = decision.basis === 'chart';
+    const label = approximateLabel(view.players.length);
+    const note = shortStackNote(view);
     return {
       street,
       streetLabel: STREET_LABELS[street],
@@ -173,6 +185,8 @@ export function storedReviewEntries(
       explanation: decision.explanation,
       opponents: opponentLines(view, chart ? null : decision.opponentBasis, names),
       decision,
+      ...(label === null ? {} : { approximateLabel: label }),
+      ...(note === null ? {} : { shortStackNote: note }),
     };
   });
 }

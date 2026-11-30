@@ -11,6 +11,7 @@ import {
   type SeatNumber,
   type Stakes,
 } from '../../src/engine/hand';
+import type { PlayerView } from '../../src/engine/player-view';
 import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
 import { handResultView, type HandResultView } from '../../src/table/hand-result';
 import { hintedAt, NO_HINT, toggleHint } from '../../src/table/hint';
@@ -555,6 +556,40 @@ export function sitAndGoUserAt(bigBets: number): TableState {
     hand: play(hand, '3:fold 4:fold'),
     replayCode: SCENARIO_CODE,
   };
+}
+
+/** TASK-9.9 (A-4): `start` (the user to act preflop) finished with exactly two user decisions: the user raises,
+ *  the first bot to act after the user re-raises, every other bot folds (checks where it cannot fold), and the
+ *  user folds. Throws unless the hand has a result and two user decisions. */
+export function raiseThenFold(start: TableState): TableState {
+  const userMove = (table: TableState, type: Action['type']): TableState => {
+    const action = legalActions(table.hand as HandState).find((a) => a.type === type);
+    if (nextStep(table) !== 'user' || action === undefined) {
+      throw new Error(`raiseThenFold: the user cannot ${type}`);
+    }
+    return applyUserAction(table, action);
+  };
+  let reraised = false;
+  const botPolicy = (view: PlayerView): Action => {
+    if (!reraised) {
+      reraised = true;
+      const raise = view.legalActions.find((a) => a.type === 'raise');
+      if (raise === undefined) throw new Error('raiseThenFold: the first bot cannot re-raise');
+      return raise;
+    }
+    return (view.legalActions.find((a) => a.type === 'fold') ??
+      view.legalActions.find((a) => a.type === 'check')) as Action;
+  };
+  const botsToUser = (from: TableState): TableState => {
+    let table = from;
+    while (nextStep(table) === 'bot') table = stepBot(table, botPolicy);
+    return table;
+  };
+  const table = botsToUser(userMove(botsToUser(userMove(start, 'raise')), 'fold'));
+  if (nextStep(table) !== 'done' || table.userDecisions.length !== 2) {
+    throw new Error('raiseThenFold: the hand did not end after two user decisions');
+  }
+  return table;
 }
 
 /** KINGS_SHOWDOWN's finished hand (button 6) as a default sit-and-go at level 1, with final `stacks`. */

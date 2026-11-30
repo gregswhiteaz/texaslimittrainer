@@ -50,6 +50,7 @@ import {
   TEN_SEAT_NINE_ROWS,
   TEN_SEAT_SHOWDOWN,
   TEN_SEAT_SIDE_POT,
+  raiseThenFold,
   sitAndGoUserAt,
   userTurnAt,
   withFinalStacks,
@@ -153,15 +154,24 @@ function openReview(table: TableState): ReviewState {
   const hand = completedHand(table) as CompletedHand;
   return { entries: storedReviewEntries(hand, hand.userDecisions.map(decisionRecord)), open: true };
 }
+/** TASK-9.9 (A-5): fixed hands finished with two preflop decisions, reviewed in the page, built only when shown. */
+const REVIEW_LABEL_SCENES: Partial<Record<string, () => TableState>> = {
+  'five-seat-review': () => raiseThenFold(userTurnAt(5)),
+  'six-seat-review': () => raiseThenFold(userTurnAt(6)),
+  'eight-seat-review': () => raiseThenFold(userTurnAt(8)),
+  'short-stack-review': () => raiseThenFold(sitAndGoUserAt(10)),
+};
 const root = document.getElementById('root');
 const stats = STATS_SCENES[root?.dataset.scene ?? '']?.();
 const labelTable = LABEL_SCENES[root?.dataset.scene ?? '']?.();
+const reviewLabelTable = REVIEW_LABEL_SCENES[root?.dataset.scene ?? '']?.();
 /** TASK-4.6: the motion scene steps through MOTION_HISTORY (window.__tlhStep) with the Speed radios shown. */
 const motion = root?.dataset.scene === 'motion';
 const table =
   SCENES[root?.dataset.scene ?? ''] ??
   stats?.table ??
   labelTable ??
+  reviewLabelTable ??
   (motion ? MOTION_HISTORY[0] : undefined);
 const hint =
   HINTS[root?.dataset.scene ?? ''] ??
@@ -177,11 +187,12 @@ const HELD_SCENES = [
   'ten-seat-side-pot',
   'nine-seat-eight-rows',
 ];
-const review = REVIEW_SCENES.includes(root.dataset.scene ?? '')
-  ? openReview(table)
-  : HELD_SCENES.includes(root.dataset.scene ?? '')
-    ? { entries: [], open: false }
-    : null;
+const review =
+  REVIEW_SCENES.includes(root.dataset.scene ?? '') || reviewLabelTable !== undefined
+    ? openReview(table)
+    : HELD_SCENES.includes(root.dataset.scene ?? '')
+      ? { entries: [], open: false }
+      : null;
 
 const style = document.createElement('style');
 style.textContent = css;

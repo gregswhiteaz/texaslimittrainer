@@ -1670,6 +1670,21 @@ h1[tabindex='-1']:focus {
   padding-left: 18px;
 }
 
+/* TASK-9.9 (D-2): the hint card's approximate label and short-stack note, in each review entry. */
+.review-entry [data-part='approximate'] {
+  margin: 0;
+  color: #c9ced6;
+  font-size: 13px;
+}
+
+.review-entry [data-part='short-stack'] {
+  margin: 0;
+  color: #f2f3f5;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 /* Bust dialog (TASK-3.11, A-4): Rebuy / Leave table when the user's cash stack is $0. The end-session
    dialog (TASK-2.7) and the Leave-now dialog (TASK-10.2) share its rules. */
 .bust-dialog,
