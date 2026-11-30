@@ -1,11 +1,11 @@
 ---
 id: TASK-7.17
 title: Add a short-stack note to sit-and-go advice
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T11:27:00Z'
+updated_date: '2026-11-30T11:28:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-240
 parent_task_id: TASK-7
 priority: medium
 type: feature
@@ -90,3 +91,9 @@ AC added from TASK-7.3 follow-up (doc-17).
 
 Build: shortStackNote on sit-and-go advice under 10 big bets behind; postflop pot counts only winnable chips on a short call; AC#7 tests over all 1,326 combos; sng 10k playtest 0 mismatches/0 violations; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a one-sentence short-stack note (optional shortStackNote on recommendations and, through them, grade results) for sit-and-go stacks under 10 big bets, using chips behind at the decision. Also fixed postflop pot odds on short all-in calls, which counts only what the hero can win (pot 120/17.2% became 105/19.2%); bots share this advice, so their short-stack calls change. No pinned test changed. Verified: judge 12/12, npm test green, 10,000-hand SNG playtest 76,669 advice points with 0 mismatches and 0 violations. Review assumptions: Q-1 wording, Q-2 threshold on stack, A-1..A-5. Follow-ups owned elsewhere: on-screen display (TASK-8.x/9.9), storing the note in hand records (TASK-9.9). Two NITs not fixed (test name, line budget 557 vs 460).
+<!-- SECTION:FINAL_SUMMARY:END -->
