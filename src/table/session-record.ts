@@ -79,7 +79,8 @@ export interface SessionRecord {
   /** Observed counts of the seated bots with at least 1 hand, ascending seat; absent means none (TASK-8.6). */
   readonly observed?: readonly SessionRecordObserved[];
   /** Sit-and-go only: the user's finishing position, whole 1..config.players; absent until the sit-and-go ends
-   *  for the user (E05). */
+   *  for the user (E05): written with the hand that ends it (TASK-5.7), or when the session is ended while the
+   *  user still holds chips (withLeftFinishingPosition, TASK-5.11). */
   readonly finishingPosition?: number;
 }
 
@@ -165,6 +166,15 @@ export function sessionRecord(
     ...(counts === undefined ? {} : { observed: observedEntries(table, counts) }),
     ...(finishingPosition === null ? {} : { finishingPosition }),
   };
+}
+
+/** `session` with the finishing position of a user leaving a sit-and-go that has none yet: 1 + the bot seats
+ *  holding chips in the record (TASK-5.11 A-2). Any other record is returned as is (the same object). */
+export function withLeftFinishingPosition(session: SessionRecord): SessionRecord {
+  if (session.config.gameType !== 'sit-and-go' || session.finishingPosition !== undefined)
+    return session;
+  const others = session.seats.filter((s) => s.kind === 'bot' && s.stack > 0).length;
+  return { ...session, finishingPosition: 1 + others };
 }
 
 /** The finished hand's record and the session ready for the next hand (nextHand), written together (D-2).

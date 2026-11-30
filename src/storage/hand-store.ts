@@ -11,6 +11,7 @@ import {
   findPausedSession,
   isEnded,
   parseSessionRecord,
+  withLeftFinishingPosition,
   type SessionRecord,
 } from '../table/session-record';
 import {
@@ -151,7 +152,8 @@ function completed(transaction: IDBTransaction, request: IDBRequest): Promise<vo
 /** Ends `sessionId` in `db` (SessionEnder.endSession): every step runs in request callbacks of one strict
  *  transaction, so a failure anywhere changes nothing. An already-ended session rejects with a
  *  'ConstraintError' DOMException and writes nothing (TASK-2.21 D-1). The report's style counts come from
- *  the session's stored hand records; a missing or invalid record is skipped (TASK-10.3 A-7). */
+ *  the session's stored hand records; a missing or invalid record is skipped (TASK-10.3 A-7). A sit-and-go
+ *  with no finishing position gets one from its stored stacks, in the record and the report (TASK-5.11 D-1). */
 function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<SessionReport | null> {
   return new Promise((resolve, reject) => {
     const transaction = db.transaction([SESSIONS_STORE, REPORTS_STORE, HANDS_STORE], 'readwrite', {
@@ -202,9 +204,10 @@ function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<Sessi
       }
     };
     const write = (value: object, session: SessionRecord, records: (HandRecord | null)[]) => {
+      const final = withLeftFinishingPosition(session);
       try {
         report = sessionReport(
-          session,
+          final,
           endedAt,
           records.filter((r) => r !== null),
         );
@@ -213,7 +216,11 @@ function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<Sessi
         transaction.abort();
         return;
       }
-      sessions.put({ ...value, endedAt: report.endedAt });
+      sessions.put({
+        ...value,
+        endedAt: report.endedAt,
+        ...(final === session ? {} : { finishingPosition: final.finishingPosition }),
+      });
       const add = transaction.objectStore(REPORTS_STORE).add(report);
       add.onerror = () => {
         failed = add;
