@@ -1,10 +1,11 @@
 ---
 id: TASK-5.5
 title: See the current level, its limits and hands to the next level in the header
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T13:24:00Z'
+updated_date: '2026-11-30T13:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -67,6 +68,17 @@ Plan key: E05-S03 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. handsToNextLevel(h) in engine/sit-and-go.ts
+2. headerText sit-and-go branch: game · players · Level n[ (final)] · limits · countdown · Hand #N
+3. Re-pin 4 locked header tests (Q-1) + game-type.test.ts
+4. Acceptance tests AC#1-6; e2e resume/levels + capped fit check with wide fonts
+
+Full spec: doit/TASK-5.5/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
