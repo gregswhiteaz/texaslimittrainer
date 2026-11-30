@@ -1,0 +1,67 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 1822,
+  "failed": 0,
+  "notes": "Test Files 440 passed | 11 skipped; Tests 1822 passed | 68 skipped (opt-in slow). Coverage: all files 90.74% stmts; engine 99.5, bots 99.72, advice 99.93, stats 100. npm run lint exit 0, npm run typecheck exit 0."
+ },
+ "end_to_end": {
+  "command": "npm run build && npm run preview -- --port 4173; real sit-and-go played in Chromium and WebKit (2 players, check/fold through hands to Hand #12), then Home, reload, New game -> Start game confirm dialog, Cancel, Resume",
+  "result": "PASS",
+  "expected": "Resume entry 'Sit-and-go · 2 players · Level 2 · 11 hands · paused' with no limits; confirm dialog shows the same summary; resumed header 'Level 2 · 30/60 · 9 hands to next level · Hand #12'",
+  "actual": "Both browsers: header before Home 'Sit-and-go · 2 players · Level 2 · 30/60 · 9 hands to next level · Hand #12'; Resume subtitle 'Sit-and-go · 2 players · Level 2 · 11 hands · paused' (unchanged after reload); confirm dialog 'Starting a new game ends this paused session: Sit-and-go · 2 players · Level 2 · 11 hands · paused / Its Session Report will be saved.'; after Cancel and Resume the header reads 'Sit-and-go · 2 players · Level 2 · 30/60 · 9 hands to next level · Hand #12'. All requests to http://localhost:4173."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity TASK-5.6 exit 0, no output. Diff vs 6e63e107: one product change (resumeSummary sit-and-go branch uses sitAndGoLevel(handsPlayed+1)); no input recognition, hard-coded outputs, mocks or early returns. The two locked-test edits are exactly one expected-string line each, as approved by Q-3."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "vitest resume-level 'paused after hand 24' passes; test asserts exact toBe strings for 6 and 9 players plus not-contain $, /, 40/80, 20/40. Holdout: for 2/3/6/9/10 players at handsPlayed 24 the subtitle is exactly 'Sit-and-go · N players · Level 3 · 24 hands · paused', also after JSON round-trip through parseSessionRecord."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "vitest 'paused after hand 95' passes (exact string, no '(final)', 90 and 150 contain Level 10). Holdout: handsPlayed 90, 95, 99, 100, 101, 500, 9999 all read 'Level 10' with no '(final)' and no stake, across 2-10 players."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "vitest boundary test passes; it pins all 8 table rows exactly, loops 0..100, and overrides level to 7. Holdout (1005 checks): independent level arithmetic min(floor(h/10)+1,10) matches at 0,1,2,9,10,11,19,20,29,30,31,89,90,...; '1 hand' singular; stored level values 1,2,7,10,11,999 accepted by parseSessionRecord never change the text; restoreSession of each record gives a header naming the same level."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "vitest cash test passes (exact 'Cash · 6 players · $4/$8 · 132 hands · paused', no 'Level'). Holdout: cash 2/6/9 players at 0, 1, 132, 25, 500 hands keep '$4/$8' and contain no 'Level'."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "npx playwright test e2e/sit-and-go-resume-level.spec.ts (with resume, new-game-confirm, sit-and-go-level-header, home-snapshot, sit-and-go-finish, sit-and-go-leave): 40 passed in Chromium and WebKit. Spec uses exact toHaveText for (a) Level 3 and (b) Level 10, not-contain 40/80, axe, header regex for (c) Hand #96 Level 10 (final) 600/1,200, origin check. Holdout real play-through in both browsers confirms the Home entry and resumed header agree."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Locked edits: resume.acceptance.test.ts:105 -> 'Level 1 · 3 hands · paused', sit-and-go-levels.acceptance.test.ts:285 -> 'Level 4 · 30 hands · paused', one line each, nothing else changed. npm run lint exit 0, typecheck exit 0, npm test exit 0 (1822 passed). Coverage engine/bots/advice/stats >= 99%, overall 90.74%. npm run playtest -- --game sng --size 9 --hands 10000 --seed 7 exit 0: Invariant violations 0, 83 sit-and-gos started, 0 structure problems. No src/engine, bots, advice or package.json changes in the diff. Orchestrator reports CI green on bf389aa0."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Build-phase part met: §2 forbids docs edits during the build, and the diff touches no docs. The docs-phase deliverable comes after the judge, so it can't be seen yet: backlog doc list shows no TASK-5.6 doc, and docs/storage/sessions.md:153 still says 'sit-and-go limits in plain chips'. Tracked as J-1-01 (LOW) for the docs phase."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-1-01",
+   "severity": "LOW",
+   "spec": "SPEC-07",
+   "expected_vs_actual": "Expected after the docs phase: a TASK-5.6 story doc in Backlog.md, and docs/storage/sessions.md near line 153 showing the sit-and-go example 'Sit-and-go · 6 players · Level 3 · 24 hands · paused'. Actual at judge time: neither exists yet, and sessions.md still describes sit-and-go Resume limits 'in plain chips', which is now wrong.",
+   "fix": "In the docs phase, publish the story doc (format, next-hand level rule, Level 10 without '(final)') and update sessions.md:152-153."
+  }
+ ],
+ "summary": "All 7 SPEC items PASS. resumeSummary now shows 'Level n' for the level of the next hand for sit-and-go, and cash is unchanged. Unit, e2e and holdout checks (1005 pure checks plus a real 12-hand play-through in Chromium and WebKit) agree. The Resume entry, the New-game confirm dialog and the resumed header all name Level 2 after 11 hands. Lint, typecheck, npm test (1822 passed), the 10k sng playtest (0 violations) and test-integrity are all clean. One LOW: the docs-phase SPEC-07 deliverables are still outstanding, as the plan expects."
+}
