@@ -1143,6 +1143,12 @@
       "event": "unlock",
       "file": "tests/advice/table-sizes.acceptance.test.ts",
       "reason": "TASK-7.42 Q-6 approved re-pin"
+    },
+    {
+      "t": "2026-11-30T03:07:09",
+      "event": "unlock",
+      "file": "tests/advice/table-sizes.acceptance.test.ts",
+      "reason": "TASK-7.16 Q-2: recommend() result gains approximateLabel; expected value re-pinned to bare recommendation + approximateLabel, comparison stays strict, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.6",
@@ -1155,6 +1161,7 @@
     "1": "PASS"
   },
   "relock_pending": [
+    "tests/advice/table-sizes.acceptance.test.ts",
     "tests/advice/table-sizes.acceptance.test.ts",
     "tests/advice/table-sizes.acceptance.test.ts"
   ]

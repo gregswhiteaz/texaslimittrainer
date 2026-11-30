@@ -1,10 +1,39 @@
 import type { PlayerView } from '../engine/player-view';
 import { recommendPostflop, type PostflopOptions, type PostflopRecommendation } from './postflop';
-import { recommendPreflop, type PreflopOptions, type PreflopRecommendation } from './preflop';
+import {
+  recommendPreflop,
+  referenceSizeOf,
+  type PreflopOptions,
+  type PreflopRecommendation,
+} from './preflop';
 import type { ObservedOpponent } from './ranges';
 
+export type ApproximateLabel = 'approximate (based on 6-max)' | 'approximate (based on full ring)';
+
+/** Label per approximate table size (REQ-041.1, REQ-005.4). */
+export const APPROXIMATE_LABELS: Readonly<Partial<Record<number, ApproximateLabel>>> = {
+  3: 'approximate (based on 6-max)',
+  4: 'approximate (based on 6-max)',
+  5: 'approximate (based on 6-max)',
+  7: 'approximate (based on 6-max)',
+  8: 'approximate (based on full ring)',
+};
+
+/** The label for advice at `dealtIn` seats; null at 2, 6, 9, 10. RangeError outside 2–10 (from referenceSizeOf). */
+export function approximateLabel(dealtIn: number): ApproximateLabel | null {
+  // referenceSizeOf accepts fractions inside 2–10, so non-integers are rejected here.
+  if (!Number.isInteger(dealtIn)) {
+    throw new RangeError(`No reference size for ${dealtIn} dealt-in seats`);
+  }
+  referenceSizeOf(dealtIn);
+  return APPROXIMATE_LABELS[dealtIn] ?? null;
+}
+
 /** Discriminated by `basis`: 'chart' preflop, 'equity' postflop. */
-export type Recommendation = PreflopRecommendation | PostflopRecommendation;
+export type Recommendation = (PreflopRecommendation | PostflopRecommendation) & {
+  /** approximateLabel(view.players.length) (REQ-041.1). */
+  readonly approximateLabel: ApproximateLabel | null;
+};
 export type RecommendOptions = PreflopOptions & PostflopOptions;
 
 /**
@@ -38,13 +67,15 @@ export function adviceOptions(options: RecommendOptions): RecommendOptions {
   return picked;
 }
 
-/** Preflop views → recommendPreflop; flop/turn/river → recommendPostflop. Errors propagate. */
+/** Preflop views → recommendPreflop; flop/turn/river → recommendPostflop; plus the approximate label. Errors propagate. */
 export function recommend<O extends object = RecommendOptions>(
   view: PlayerView,
   options?: ExactOptions<O, RecommendOptions>,
 ): Recommendation {
   const advice: RecommendOptions = options ?? {};
-  return view.street === 'preflop'
-    ? recommendPreflop(view, advice)
-    : recommendPostflop<PostflopOptions>(view, advice);
+  const leaf =
+    view.street === 'preflop'
+      ? recommendPreflop(view, advice)
+      : recommendPostflop<PostflopOptions>(view, advice);
+  return { ...leaf, approximateLabel: approximateLabel(view.players.length) };
 }

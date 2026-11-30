@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import type { PostflopRecommendation } from '../../src/advice/postflop';
 import { recommend, type Recommendation } from '../../src/advice/recommend';
 import type { Action, HandState } from '../../src/engine/hand';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
@@ -43,7 +42,7 @@ const CARD: HintCardView = {
 };
 
 /** A postflop recommendation moving `move`, without running the engine. */
-function postflop(move: Action, equityPct: number): PostflopRecommendation {
+function postflop(move: Action, equityPct: number): Recommendation {
   return {
     basis: 'equity',
     street: 'flop',
@@ -66,6 +65,7 @@ function postflop(move: Action, equityPct: number): PostflopRecommendation {
       { seat: 2, observedHands: 45, text: 'based on 45 hands of this opponent' },
       { seat: 6, observedHands: null, text: 'typical player' },
     ],
+    approximateLabel: null,
     explanation: 'Your equity, 12.0%, beats   the price. Call.',
   };
 }

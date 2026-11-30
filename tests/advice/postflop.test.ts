@@ -3,7 +3,7 @@ import { computeEquity, type EquityInput, type EquityResult } from '../../src/ad
 import { recommendPostflop, toPct, VALUE_THRESHOLD_PCT } from '../../src/advice/postflop';
 import { recommendPreflop } from '../../src/advice/preflop';
 import { callingRange, estimateOpponentRanges, unseenCombos } from '../../src/advice/ranges';
-import { ACTION_RANGE_ADVICE, recommend } from '../../src/advice/recommend';
+import { ACTION_RANGE_ADVICE, approximateLabel, recommend } from '../../src/advice/recommend';
 import { parseCards, type Card } from '../../src/engine/cards';
 import { applyAction, createHand, type Action, type SeatNumber } from '../../src/engine/hand';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
@@ -564,9 +564,15 @@ describe('postflop advice API', () => {
     const preflopHero = viewAfter([], 4);
     const chart = recommend(preflopHero);
     expect(chart.basis).toBe('chart');
-    expect(chart).toStrictEqual(recommendPreflop(preflopHero));
+    expect(chart).toStrictEqual({
+      ...recommendPreflop(preflopHero),
+      approximateLabel: approximateLabel(preflopHero.players.length),
+    });
     const flop = recommend(facing);
     expect(flop.basis).toBe('equity');
-    expect(flop).toStrictEqual(recommendPostflop(facing));
+    expect(flop).toStrictEqual({
+      ...recommendPostflop(facing),
+      approximateLabel: approximateLabel(facing.players.length),
+    });
   });
 });

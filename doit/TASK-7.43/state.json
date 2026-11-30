@@ -2241,6 +2241,12 @@
       "event": "unlock",
       "file": "tests/ui/review-numbers.acceptance.test.tsx",
       "reason": "TASK-7.48 AC#5/Q-1 approved re-pin"
+    },
+    {
+      "t": "2026-11-30T02:56:08",
+      "event": "unlock",
+      "file": "tests/ui/review-numbers.acceptance.test.tsx",
+      "reason": "TASK-7.16 Q-1: type-only cast change; no assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.43",
@@ -2252,5 +2258,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-179",
-  "relock_pending": []
+  "relock_pending": [
+    "tests/ui/review-numbers.acceptance.test.tsx"
+  ]
 }

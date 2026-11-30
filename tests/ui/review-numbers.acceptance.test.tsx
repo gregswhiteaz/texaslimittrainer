@@ -212,7 +212,7 @@ describe('TASK-9.3 review numbers', () => {
     expect(text(withoutExplanation)).not.toContain('%');
 
     const view = (done(SHOWDOWN).userDecisions[0] as UserDecision).view;
-    const hint = recommend(view, userAdviceOptions()) as PreflopRecommendation;
+    const hint = recommend(view, userAdviceOptions()) as Recommendation & PreflopRecommendation;
     expect(preflop?.chart).toBe(chartBasisText(hint));
     expect(hintCard(hint, view, SHOWDOWN).chartBasis).toBe(preflop?.chart);
   });

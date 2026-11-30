@@ -20,7 +20,7 @@ import {
   PREFLOP_CHARTS,
   recommendPreflop,
 } from '../../src/advice/preflop';
-import { recommend } from '../../src/advice/recommend';
+import { approximateLabel, recommend } from '../../src/advice/recommend';
 import { RANK_CHARS, type Card } from '../../src/engine/cards';
 import { applyAction, createHand, type Action, type SeatNumber } from '../../src/engine/hand';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
@@ -216,7 +216,10 @@ describe('preflop charts for every table size', () => {
           const view = viewAt(n, seat, hc, steps);
           const rec = expectChartCell(view);
           expect(rec.referenceSize, `${n} seats, seat ${seat}`).toBe(expected[n]);
-          expect(recommend(view)).toEqual(rec);
+          expect(recommend(view)).toEqual({
+            ...rec,
+            approximateLabel: approximateLabel(view.players.length),
+          });
         }
         steps.push(f(seat));
       }

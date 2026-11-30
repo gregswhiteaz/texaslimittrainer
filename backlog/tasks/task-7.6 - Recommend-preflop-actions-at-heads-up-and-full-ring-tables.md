@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-22T23:01:00Z'
+updated_date: '2026-11-30T10:07:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -100,6 +100,8 @@ Build: heads-up (6 spots) + full-ring (41 spots, 9 positions) authored charts; s
 Review R1: 0 blocking; locked edits Q-4/Q-6/Q-7 verified exact; MINOR A-3 fallback too broad → fixing in-story; SPEC-09 5.8 s vs 5 s target accepted (sweep group, no coverage).
 
 Judge R1 PASS 16/16 (28,150 seat-mapping cases 0 mismatches; 2,712 styled actions match decideStyle; 36 size×line-up playtests clean; million --lineups 52 s; 11/11 mutants). J-1-01 MEDIUM: all-sizes AC#11 test 40 s under local coverage vs 60 s timeout → raised to the repo 120 s acceptance timeout (gate PASS). Follow-ups: TASK-7.26 (HU/full-ring default ranges), TASK-7.27 (chart:print sizes).
+
+TASK-7.16 Q-2: tests/advice/table-sizes.acceptance.test.ts unlocked; recommend() expected value re-pinned with approximateLabel (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
