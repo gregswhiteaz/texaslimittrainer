@@ -1,11 +1,11 @@
 ---
 id: TASK-5.11
 title: Leave a sit-and-go early and get my finishing position
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-30T08:26:00Z'
+updated_date: '2026-11-30T08:27:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-236
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -77,3 +78,9 @@ Full spec: doit/TASK-5.11/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: withLeftFinishingPosition applied in hand-store ended(); leaving (or ending from Home) a sit-and-go stores 1 + bots holding chips; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Leaving a sit-and-go early now records a finishing position: at session end, a sit-and-go record with no position gets 1 + the bots still holding chips (new withLeftFinishingPosition, applied in hand-store ended(), same transaction as endedAt and the report). Session Report shows e.g. 4th of 6; mid-hand leave counts after the hand finishes, so a bot busting in it is not counted. Verified: 1767 unit/acceptance tests, 607 Playwright (Chromium+WebKit), golden 300, judge round 1 PASS 10/10 with real play on both routes. Assumptions to review: Q-1 'End session and start' from Home also records a position (auto-accepted), A-1, A-2, A-4, A-5. Risk: low; existing positions and cash sessions untouched. Related: TASK-5.12.
+<!-- SECTION:FINAL_SUMMARY:END -->
