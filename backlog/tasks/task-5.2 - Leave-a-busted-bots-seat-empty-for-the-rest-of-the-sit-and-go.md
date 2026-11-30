@@ -1,11 +1,11 @@
 ---
 id: TASK-5.2
 title: Leave a busted bot's seat empty for the rest of the sit-and-go
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T04:02:00Z'
+updated_date: '2026-11-30T04:03:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-231
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -91,4 +92,12 @@ AC added from TASK-3.21 follow-up (interim sit-and-go stop, doc-110).
 Build block resolved (Q-5): TASK-9.2 locked bust-continue test re-pinned; also rebuy.acceptance line 205 re-pinned (stored sng record with user on 0 now parses, SPEC-08).
 
 Build: sit-and-go deals live seats only, button skips empty seats, 'over' replaces 'stopped', session record accepts stack 0 (sng), empty seat drawn as dashed outline with sr-only label; gate PASS
+
+Follow-up: TASK-5.7 AC#8 (ended sit-and-go must not be offered for Resume).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+A busted sit-and-go bot's seat now stays empty: hands are dealt only to seats with chips, the button and blinds skip empty seats (nextButton), the Table draws a blank dashed outline (screen-reader "Empty seat"), hand records list only dealt-in seats, and a stored sit-and-go with an empty seat can be resumed. The interim 'stopped' step is replaced by a narrower 'over' step (user on 0 or one player holds all chips). Verified: judge round 1 PASS 15/15; npm test 1739 passed; Playwright 587 passed; 10,000-hand sng playtest 0 invariant violations; browser run in Chromium and WebKit. Review took 2 rounds (MAJOR: untested nextHand carry, fixed with a test shown to fail on old code). Assumptions to review: Q-1 to Q-5 (auto-accepted, including edits to locked tests of TASK-3.21, TASK-3.11 and TASK-9.2) and A-1 to A-8. Follow-ups: TASK-5.7 AC#8 (ended sng still offered for Resume), TASK-5.5 (header still says 6 players), TASK-5.4 (AC#5 6-max all-chips check becomes real with rising levels). Risk: 21 files changed against a budget of 17; a hand-edited record with the button on an empty seat throws on deal (not reachable by the app).
+<!-- SECTION:FINAL_SUMMARY:END -->

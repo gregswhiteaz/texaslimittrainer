@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T04:02:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -52,6 +52,7 @@ Plan key: E05-S05 · Dream: limit-holdem-trainer
 - [ ] #5 Given the user busts in a sit-and-go, When the result is shown, Then no Rebuy or add-chips control is offered and no hand record exists for any later hand of that session [REQ-008.5]
 - [ ] #6 Given an ended sit-and-go, When its session record and Session Report are read, Then the session holds the finishing position and starting player count and no screen shows a prize or money amount for the result [REQ-008.6]
 - [ ] #7 Given a sit-and-go hand ends with the user's stack at 0 and the Hand Review panel closed, When the final result is shown, Then the Session Report opens 1.5 s after the result is shown and not before [REQ-008.13]
+- [ ] #8 Given a sit-and-go that ended (user busted or won all the chips), When the user returns to Home, Then it is not offered for Resume, because its session record has endedAt set (until TASK-5.2's interim 'over' step it reopened as 'over')
 <!-- AC:END -->
 
 ## Definition of Done
@@ -69,3 +70,9 @@ Plan key: E05-S05 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#8 added from TASK-5.2 follow-up (SC-2)
+<!-- SECTION:NOTES:END -->
