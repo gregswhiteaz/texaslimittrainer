@@ -1,7 +1,7 @@
 ---
 id: TASK-5.3
 title: Read every sit-and-go chip amount without a $ sign
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
@@ -22,6 +22,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-233
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -90,3 +91,9 @@ From TASK-3.19 (doc-221): the Table now shows grouped chips with no $ via src/ta
 
 Build: review panel shows plain chips in a sit-and-go (resultText/reviewSummary/storedReviewEntries take a unit; Table passes amountUnit); 50-hand no-$ sweep; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Sit-and-go Hand Review now shows plain grouped chips (no $): the review functions in src/table/review.ts take a unit, and Table.tsx passes it (live header plus a ref for graded hands). Cash keeps $. Verified: npm test 1754 passed, golden 300, Playwright 593 passed, judge round 1 PASS 11/11, CI green. Assumptions to review A-1..A-5 (A-1: the AC#1 scene is built at level-3 stakes since the engine has only level 1 until TASK-5.4). No blocking review findings, no tracked follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
