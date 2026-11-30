@@ -1,10 +1,11 @@
 ---
 id: TASK-5.6
 title: See the level on Home's Resume entry for a paused sit-and-go
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T15:32:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -57,3 +58,13 @@ Plan key: E05-S09 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. resumeSummary sit-and-go branch shows Level {sitAndGoLevel(handsPlayed+1)} instead of the limits
+2. Re-pin two locked subtitle tests (Q-3)
+3. Acceptance + e2e (Home Resume entry, Chromium + WebKit, axe)
+
+Full spec: doit/TASK-5.6/spec.md
+<!-- SECTION:PLAN:END -->

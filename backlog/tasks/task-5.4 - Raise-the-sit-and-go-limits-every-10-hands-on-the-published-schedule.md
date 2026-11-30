@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T13:37:00Z'
+updated_date: '2026-11-30T15:32:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -96,6 +96,8 @@ Build: sit-and-go level = min(ceil(hand/10),10) drives stakes in deal/next/resto
 Follow-up: TASK-5.5 AC#6 (between-hands header shows the next level; nextHand stakes untested).
 
 TASK-5.5 Q-1: locked header test unlocked; sit-and-go header expectation re-pinned (no assertion dropped).
+
+TASK-5.6 Q-3: sit-and-go-levels.acceptance Resume subtitle re-pinned to Level n (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
