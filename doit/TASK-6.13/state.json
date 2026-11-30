@@ -5,13 +5,22 @@
   "base_commit": "94d0630f154b28ea2b6d660338e363d1714e86bf",
   "started": "2026-11-30T01:31:57",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 1,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0
+  },
   "locked_tests": {
     "e2e/bot-speed.spec.ts": "9525d1a61bb3eac9d70bdeb58035a41bc2afd2c325fccf179b1e444eafa272a2",
     "tests/support/bot-speed.test.ts": "06e56a302fbcc2b693d108a7b337856215b7b14eaf5cd3e3bbebbc3af37bf5c6"
@@ -2848,5 +2857,8 @@
   "spec_sha256": "c4b947dc9d76ac73b52ec2f133248878dc34e8ca8afdd1fd28e9cb78db54740f",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
