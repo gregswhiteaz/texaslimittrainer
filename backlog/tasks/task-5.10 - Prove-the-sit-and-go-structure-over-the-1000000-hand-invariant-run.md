@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-30T14:39:00Z'
+updated_date: '2026-11-30T15:04:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -78,3 +78,9 @@ Plan key: E05-S11 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-5.10/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: playtest:million --games (500k cash + 500k sng, 54 shards) with SitAndGoCheck; million-lineups.yml uses --games (Q-1). Local full run: 1,000,000 hands, 0 violations, 5,801 sit-and-gos started / 5,774 ended with one player holding all chips, 0 structure problems, exit 0 (296 s). Other modes byte-identical. gate PASS
+<!-- SECTION:NOTES:END -->
