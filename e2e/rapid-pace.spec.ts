@@ -126,6 +126,10 @@ const enabledActions = (page: Page) =>
 const handOver = (page: Page) => page.getByRole('status').filter({ hasText: 'Hand over' });
 const header = (page: Page) => page.locator('.table-header-line');
 const dealNextButton = (page: Page) => page.getByRole('button', { name: 'Deal next hand' });
+const rebuyButton = (page: Page) =>
+  page
+    .getByRole('dialog', { name: 'Out of chips' })
+    .getByRole('button', { name: 'Rebuy', exact: true });
 const workerPosts = (page: Page) => page.evaluate(() => window.__workerPosts);
 
 async function actionCount(page: Page): Promise<number> {
@@ -182,17 +186,24 @@ async function foldElseCheck(page: Page): Promise<void> {
 }
 
 /**
- * From hand `n`'s result to hand n + 1's deal: lets the auto-deal run, or, if the review holds the hand,
- * waits `holdMs` and clicks Deal next hand.
+ * From hand `n`'s result to hand n + 1's deal: lets the auto-deal run, or, if the review holds the hand
+ * or the user is out of chips, waits `holdMs` and clicks Deal next hand or Rebuy. Returns true if it
+ * rebought.
  */
-async function toNextHand(page: Page, n: number, holdMs: number): Promise<void> {
+async function toNextHand(page: Page, n: number, holdMs: number): Promise<boolean> {
   const next = header(page).filter({ hasText: new RegExp(`Hand #${n + 1}$`) });
-  await dealNextButton(page).or(next).first().waitFor({ timeout: 10_000 });
+  await dealNextButton(page).or(rebuyButton(page)).or(next).first().waitFor({ timeout: 10_000 });
+  let rebought = false;
   if (await dealNextButton(page).isVisible()) {
     if (holdMs > 0) await page.waitForTimeout(holdMs);
     await dealNextButton(page).click();
+  } else if (!(await next.isVisible()) && (await rebuyButton(page).isVisible())) {
+    if (holdMs > 0) await page.waitForTimeout(holdMs);
+    await rebuyButton(page).click();
+    rebought = true;
   }
   await next.waitFor({ timeout: 10_000 });
+  return rebought;
 }
 
 /**
@@ -320,9 +331,10 @@ test('200 rapid hands with a folding user finish in under 60 minutes', async ({
   await startGame(page);
   await expect(header(page)).toHaveText(/Hand #1$/);
 
+  let rebuys = 0;
   for (let n = 1; n <= 200; n++) {
     while ((await nextTurn(page)) === 'user') await foldElseCheck(page);
-    await toNextHand(page, n, NEXT_HAND_DELAY_MS);
+    if (await toNextHand(page, n, NEXT_HAND_DELAY_MS)) rebuys += 1;
   }
 
   const headers = await page.evaluate(() => window.__pace.headers);
@@ -334,7 +346,12 @@ test('200 rapid hands with a folding user finish in under 60 minutes', async ({
   const handsPerHour = (200 * HOUR_MS) / elapsedMs;
   test.info().annotations.push({
     type: 'hands-per-hour',
-    description: JSON.stringify({ hands: 200, elapsedMs: Math.round(elapsedMs), handsPerHour }),
+    description: JSON.stringify({
+      hands: 200,
+      elapsedMs: Math.round(elapsedMs),
+      handsPerHour,
+      rebuys,
+    }),
   });
   expect(elapsedMs).toBeGreaterThanOrEqual(200 * NEXT_HAND_DELAY_MS);
   expect(elapsedMs).toBeLessThan(HOUR_MS);

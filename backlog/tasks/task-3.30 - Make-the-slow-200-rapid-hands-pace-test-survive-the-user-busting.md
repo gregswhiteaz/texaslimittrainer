@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T23:31:00Z'
-updated_date: '2026-11-29T23:40:00Z'
+updated_date: '2026-11-30T00:21:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -39,3 +39,9 @@ The locked slow test '200 rapid hands with a folding user finish in under 60 min
 
 Full spec: doit/TASK-3.30/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Deviation (build): spec rule 3 raced (Rebuy clicked for hand n+1's bust while waiting for #n+1; 3/3 fail). Fix: rebuy only when the next header is not yet visible. See fix-brief.md.
+<!-- SECTION:NOTES:END -->
