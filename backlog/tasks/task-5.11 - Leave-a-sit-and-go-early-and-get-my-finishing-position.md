@@ -1,10 +1,11 @@
 ---
 id: TASK-5.11
 title: Leave a sit-and-go early and get my finishing position
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T07:53:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,3 +61,13 @@ Plan key: E05-S10 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. withLeftFinishingPosition(session): sit-and-go record with no position gets 1 + bots holding chips
+2. hand-store ended() applies it before building the report and stores it with endedAt in the same transaction
+3. Unit + storage acceptance tests; e2e leave between hands ('4th of 6') and mid-hand with a bot bust ('2nd of 6')
+
+Full spec: doit/TASK-5.11/spec.md
+<!-- SECTION:PLAN:END -->
