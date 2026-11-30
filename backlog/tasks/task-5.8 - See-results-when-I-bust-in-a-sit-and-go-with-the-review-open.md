@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T06:13:00Z'
+updated_date: '2026-11-30T06:29:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -76,3 +76,9 @@ Plan key: E05-S06 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-5.8/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: deal-next reads 'See results' on an over sit-and-go with the review held and ends the session via onLeave; e2e hold test proven to fail without the hold; e2e Call helper accepts chip amounts; gate PASS
+<!-- SECTION:NOTES:END -->
