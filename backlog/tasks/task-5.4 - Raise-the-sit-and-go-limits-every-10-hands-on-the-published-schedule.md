@@ -1,11 +1,11 @@
 ---
 id: TASK-5.4
 title: Raise the sit-and-go limits every 10 hands on the published schedule
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T13:24:00Z'
+updated_date: '2026-11-30T13:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-242
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -91,4 +92,12 @@ AC#8 added from TASK-5.1 follow-up
 From TASK-5.7/5.8: e2e seeds in e2e/sit-and-go-finish.spec.ts and e2e/sit-and-go-see-results.spec.ts seed hand 30 at level-1 stakes; rising levels will change them (re-pin the replay words, keep the asserted results).
 
 Build: sit-and-go level = min(ceil(hand/10),10) drives stakes in deal/next/restore; records store the live level (AC#8); playtest per-sng levels + CLI --level (Q-1); TASK-1.16 games test re-pinned (Q-3); TASK-5.8/5.11 e2e seeds re-pinned for levels 3/4 (Q-4); gate PASS
+
+Follow-up: TASK-5.5 AC#6 (between-hands header shows the next level; nextHand stakes untested).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Sit-and-go limits now rise every 10 hands on the published 10-level schedule (20/40 up to 600/1,200 from hand 91). Level is derived from the hand number. Deal, hand and session records, the header, the Resume subtitle and the playtest all follow it, and a new playtest `--level` replay option exists. Verified: npm test 1805 passed, typecheck and lint clean, slow 10,000-hand runs passed, and the judge passed 15 of 15 plus a live 2-player game (20/40 for hands 1-10, then 30/60, including after a reload and Resume). To review: Q-1 to Q-4 (CLI --level, Table: line unchanged, TASK-1.16 test and TASK-5.8/5.11 seeds re-pinned) and A-1 to A-7, especially A-3 (header shows the current level's limits) and A-4 (Session Report header still shows 20/40). Risks: scope was 17 files and 847 lines against a budget of 14 and 750. The nextHand stakes test gap is TASK-5.5 AC#6.
+<!-- SECTION:FINAL_SUMMARY:END -->

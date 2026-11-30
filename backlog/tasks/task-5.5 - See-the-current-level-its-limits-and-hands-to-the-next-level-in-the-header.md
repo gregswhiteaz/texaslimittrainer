@@ -4,7 +4,7 @@ title: See the current level, its limits and hands to the next level in the head
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T13:24:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -49,6 +49,7 @@ Plan key: E05-S03 · Dream: limit-holdem-trainer
 - [ ] #3 Given hand 91 or any later hand is in progress, When the header is shown, Then it reads 'Level 10 (final)' and '600/1,200' and shows no hands-to-next-level count [REQ-008.12, REQ-008.8]
 - [ ] #4 Given a 6-player sit-and-go paused after hand 24 completed, When it is resumed, Then the next hand is #25 at Level 3 with limits 40/80, the header reads '6 hands to next level' and every stack equals its value at the end of hand 24 [REQ-008.3, REQ-004.3]
 - [ ] #5 Given hand 30 was in progress after 29 completed hands when the app was closed, When the session is resumed, Then the next hand is #30 at Level 3 and hand 31 is the first hand at Level 4 [REQ-008.3]
+- [ ] #6 Given hand 10 of a sit-and-go has just completed and hand 11 is not yet dealt, When the header is shown between hands, Then it already reads 'Level 2' and '30/60' (nextHand sets the next hand's stakes; currently untested per TASK-5.4 judge J-1-02)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -66,3 +67,9 @@ Plan key: E05-S03 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#6 added from TASK-5.4 follow-up (J-1-02)
+<!-- SECTION:NOTES:END -->
