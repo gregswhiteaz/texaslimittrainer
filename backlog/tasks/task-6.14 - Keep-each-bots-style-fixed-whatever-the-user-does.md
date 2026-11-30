@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T09:11:00Z'
+updated_date: '2026-11-30T09:30:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -72,3 +72,9 @@ Plan key: E06-S13 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-6.14/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: parseStyle deep-freezes style data (mutators throw); acceptance tests for AC#1/AC#2 (500 hands every push, 5,000 opt-in); 10k mixed playtest output byte-identical; gate PASS
+<!-- SECTION:NOTES:END -->
