@@ -1,10 +1,11 @@
 ---
 id: TASK-5.3
 title: Read every sit-and-go chip amount without a $ sign
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T14:16:00Z'
+updated_date: '2026-11-30T05:07:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -70,6 +71,17 @@ Plan key: E05-S07 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. review.ts: resultText, reviewSummary, storedReviewEntries take an optional unit (default dollars)
+2. Table.tsx passes the session's amountUnit to the review header and graded entries (via ref)
+3. Acceptance tests: sit-and-go chips in the review panel; 50-hand sweep with no $ on any sit-and-go screen
+4. e2e sit-and-go chips flow (Chromium + WebKit, axe)
+
+Full spec: doit/TASK-5.3/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
