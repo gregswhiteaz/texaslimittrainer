@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T10:48:00Z'
+updated_date: '2026-11-30T11:06:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -87,4 +87,6 @@ Full spec: doit/TASK-7.17/spec.md
 AC added from TASK-7.2 follow-up (doc-14); depends on short all-ins from TASK-1.9.
 
 AC added from TASK-7.3 follow-up (doc-17).
+
+Build: shortStackNote on sit-and-go advice under 10 big bets behind; postflop pot counts only winnable chips on a short call; AC#7 tests over all 1,326 combos; sng 10k playtest 0 mismatches/0 violations; gate PASS
 <!-- SECTION:NOTES:END -->

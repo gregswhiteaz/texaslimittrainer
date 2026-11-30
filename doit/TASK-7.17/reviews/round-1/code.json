@@ -1,0 +1,31 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/advice/short-stack-note.test.ts:full-call-uncapped-not-distinguished", "severity": "NIT",
+   "file": "tests/advice/short-stack-note.test.ts", "line": 79,
+   "issue": "The test name says the pot is 'capped only on a short call', but no full-call case gives a different result under the capped formula. Applying the capped formula to every call would still pass: the full-call view gives 20 + 40 + 35 = 95, and AC#8's side-pot case gives 40 + 60 + 30 = 130, both the same as the old formula.",
+   "evidence": "With a full call the hero matches the top live level, so min(total, heroLevel) caps nothing. The two formulas differ only when a folded seat has chips above the hero's level (the rare forced-fold case in D-5).",
+   "fix": "Optional: either rename the test to 'postflop pot is unchanged for a full call and capped on a short call', or add a full-call view where a seat has chips above the hero's level, if the engine can produce one. SPEC-10's stated assertions are met as written."},
+  {"fingerprint": "doit/TASK-7.17:line-budget-over", "severity": "NIT",
+   "file": "tests/advice/short-stack-note.test.ts", "line": 1,
+   "issue": "557 changed lines against a budget of 460 (the gate warns, and fails only above 920). The source and docs are close to the estimate (about 64 lines against 58). The overrun is in the tests: the unit file is 126 lines against about 60, and the note acceptance file is 212 against about 190, mostly because each file has its own copy of the viewAt/createHand helper.",
+   "evidence": "git diff 789c1255 --stat: short-stack-note.test.ts +126, short-stack-note.acceptance.test.ts +212, short-all-in.acceptance.test.ts +159.",
+   "fix": "None needed. The spec says to copy the helpers because locked files export nothing."}
+ ],
+ "summary": "The code matches the spec. recommend() adds shortStackNote only when the note applies: the key is left out otherwise, not set to null, and AC#2 and AC#3 check this with 'in' and JSON.stringify. The trigger is sit-and-go with the chips behind < 10 × bigBet. The postflop pot uses the capped formula only when callAmount < owed, and the full-call branch is byte-for-byte the old formula, so full calls and side pots are unchanged (the AC#8 side-pot case gives 130 and the unit full-call case gives 95). Mutation check in a scratch copy with the old pot formula restored: AC#8 fails (pot 120 and ruleId pot-odds-call against the expected 105 and pot-odds-fold), and the SPEC-10 unit test fails (expected 100 to be 85). The boundary (400), Q-2 (stack vs startingStack) and cash rows in SPEC-09 would catch the obvious mutations of shortStackNote. Lint, typecheck and the full suite pass (gate build-1). The SPEC-12 playtest (10,000 sit-and-go hands, 9 seats, seed 7, --check-advice) reports Invariant violations: 0 and exits 0. The line count is over budget, a warning only, because of the test helpers. There are no BLOCKER or MAJOR findings."}
