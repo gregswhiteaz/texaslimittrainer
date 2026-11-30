@@ -14,7 +14,7 @@
 - `tests/ui/sit-and-go-empty-seat.acceptance.test.tsx` (new) — SPEC-03, SPEC-07 (UI).
 - `tests/stats/sit-and-go-leak-position.acceptance.test.ts` (new) — SPEC-06.
 - `tests/playtest/sit-and-go-empty-seats.acceptance.test.ts` (new) — SPEC-05 (10,000-hand cases in the slow group).
-- `tests/table/sit-and-go-empty-seats.test.ts` (new) — SPEC-10, SPEC-11.
+- `tests/table/sit-and-go-empty-seats.test.ts` (new) — SPEC-10, SPEC-11; includes nextHand after a hand with empty seats (all seats carried, empty seats stay 0, the next hand's write parses).
 - `e2e/sit-and-go-empty-seat.spec.ts` (new) — SPEC-12.
 - `tests/support/table-scenarios.ts` — `sitAndGoFinished` helper and the `SIT_AND_GO_EMPTY_SEAT` scenario.
 - `e2e/support/table-scenes.tsx` — the `'sit-and-go-empty-seat'` scene.

@@ -53,6 +53,20 @@ describe('sit-and-go empty seats', () => {
     expect(sitAndGoEmptySeat(table, 9)).toBe(false);
   });
 
+  it('nextHand after a hand with empty seats carries every seat and keeps the empty seats on 0', () => {
+    const table = playHand(nineSeatsThreeEmpty(), CODE);
+    const next = nextHand(table);
+    expect(next.stacks.map((s) => s.seat)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    for (const seat of [6, 7, 8]) {
+      expect(next.stacks.find((s) => s.seat === seat)?.stack, `seat ${seat}`).toBe(0);
+      expect(sitAndGoEmptySeat(next, seat)).toBe(true);
+    }
+    for (const finished of [table, playHand(next, CODE)]) {
+      const { session } = handWrite(finished, META);
+      expect(parseSessionRecord(session)).toEqual(session);
+    }
+  });
+
   it('position names count only seats dealt in and slots stay put', () => {
     const before = tableView(seatSession({ gameType: 'sit-and-go', players: 9, button: 1 }));
     const between = tableView(nineSeatsThreeEmpty());
