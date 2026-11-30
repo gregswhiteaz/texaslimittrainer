@@ -5,13 +5,17 @@
   "base_commit": "de07c1934c59558c8e173dc8b3ae2396e52b9273",
   "started": "2026-11-29T16:36:23",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0
+  },
   "locked_tests": {
     "e2e/rapid-pace.spec.ts": "c4fcb985ef7b04cd47b6c1285dc1056723793d8abd5701df64b7b28f5738e6dd"
   },
@@ -2720,5 +2724,8 @@
   "relock_pending": [],
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

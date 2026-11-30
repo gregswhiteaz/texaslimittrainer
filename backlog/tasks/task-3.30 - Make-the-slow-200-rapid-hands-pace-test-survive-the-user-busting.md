@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T23:31:00Z'
-updated_date: '2026-11-30T00:46:00Z'
+updated_date: '2026-11-30T01:13:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -25,8 +25,8 @@ The locked slow test '200 rapid hands with a folding user finish in under 60 min
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the slow pace suite runs (TLH_SLOW_TESTS=1) When the always-folding user runs out of chips before hand 200 Then the test handles the Rebuy dialog (rebuys) and continues to 200 hands without stalling
-- [ ] #2 Given the test is fixed When it is run three times in a row locally Then it passes every time, with its 60-minute bound and hand count unchanged (no assertion loosened)
+- [x] #1 Given the slow pace suite runs (TLH_SLOW_TESTS=1) When the always-folding user runs out of chips before hand 200 Then the test handles the Rebuy dialog (rebuys) and continues to 200 hands without stalling
+- [x] #2 Given the test is fixed When it is run three times in a row locally Then it passes every time, with its 60-minute bound and hand count unchanged (no assertion loosened)
 <!-- AC:END -->
 
 ## Implementation Plan
