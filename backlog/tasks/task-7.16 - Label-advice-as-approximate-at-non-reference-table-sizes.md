@@ -1,11 +1,11 @@
 ---
 id: TASK-7.16
 title: Label advice as approximate at non-reference table sizes
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T10:35:00Z'
+updated_date: '2026-11-30T10:36:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-239
 parent_task_id: TASK-7
 priority: medium
 type: feature
@@ -77,3 +78,9 @@ Full spec: doit/TASK-7.16/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: recommend() adds approximateLabel; locked/related tests re-pinned under Q-1/Q-2 (type-only cast; expected values gain approximateLabel, strictness unchanged); approximateLabel also rejects non-integers; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added approximateLabel to recommend() results: 'approximate (based on 6-max)' at 3/4/5/7 players, 'approximate (based on full ring)' at 8, null at 2/6/9/10. Grades carry it in recommendation.approximateLabel. Verified: judge 7/7 PASS, 1780 tests pass, lint/typecheck clean, 10,000-hand playtest 0 invariant violations and 0 advice mismatches. Review: 1 round, nothing blocking. Assumptions to review: A-1 table size = dealt-in seats; A-2 label via recommendation not top-level GradeResult; A-3 field name/type; Q-1/Q-2 auto-accepted locked-test edits (type-only cast in review-numbers; re-pinned expectations in table-sizes and postflop tests). Follow-ups: on-screen display is owned by TASK-8.4 and TASK-9.9.
+<!-- SECTION:FINAL_SUMMARY:END -->
