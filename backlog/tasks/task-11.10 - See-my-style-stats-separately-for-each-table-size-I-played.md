@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T20:21:00Z'
+updated_date: '2026-11-30T20:34:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -70,3 +70,9 @@ Plan key: E11-S10 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-11.10/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: under All the style section shows one stacked block per table size with hands (Heads-up, 6-max, Full ring), each matching that size's single-size view; empty filters show 'No hands yet for these filters.'; TASK-11.8 e2e re-pinned (Q-3); gate PASS
+<!-- SECTION:NOTES:END -->
