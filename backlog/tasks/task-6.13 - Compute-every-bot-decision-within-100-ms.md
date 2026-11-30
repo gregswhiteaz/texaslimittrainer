@@ -1,10 +1,11 @@
 ---
 id: TASK-6.13
 title: Compute every bot decision within 100 ms
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T08:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -61,3 +62,14 @@ Plan key: E06-S14 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure p95/verdict helpers (tests/support/bot-speed.ts) with every-push unit test (proves AC#2 failure output)
+2. Browser harness: sample 200 decision points per style over sizes 2/6/10 x 4 streets via the playtest runner; time handleAdviceRequest in Chromium
+3. e2e/bot-speed.spec.ts opt-in slow only (TLH_SLOW_TESTS=1, e2e:slow)
+4. README performance bullet
+
+Full spec: doit/TASK-6.13/spec.md
+<!-- SECTION:PLAN:END -->
