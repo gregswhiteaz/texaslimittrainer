@@ -1,10 +1,11 @@
 ---
 id: TASK-6.14
 title: Keep each bot's style fixed whatever the user does
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T09:11:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,3 +61,14 @@ Plan key: E06-S13 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. parseStyle deep-freezes style data (Maps/Sets get throwing mutators)
+2. Acceptance: AC#1 two 300-hand Mixed playtests (always-call vs check/fold) give identical params equal to the style files
+3. Acceptance: AC#2 decision points identical after 500 always-raise hands (5,000 in the opt-in slow group)
+4. Unit test for the freeze; playtest output byte-identical
+
+Full spec: doit/TASK-6.14/spec.md
+<!-- SECTION:PLAN:END -->
