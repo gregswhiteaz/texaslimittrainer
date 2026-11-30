@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T05:07:00Z'
+updated_date: '2026-11-30T05:28:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -87,4 +87,6 @@ Full spec: doit/TASK-5.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-3.19 (doc-221): the Table now shows grouped chips with no $ via src/table/money.ts (amountUnit/amountText), so AC#1-3 are mostly met already; the remaining gap is the Hand Review panel (judge J-1-02): review.ts calls actionLabel with no unit and resultText always uses dollars(); fix by passing amountUnit(config) through review.ts (covers AC#4/#5).
+
+Build: review panel shows plain chips in a sit-and-go (resultText/reviewSummary/storedReviewEntries take a unit; Table passes amountUnit); 50-hand no-$ sweep; gate PASS
 <!-- SECTION:NOTES:END -->
