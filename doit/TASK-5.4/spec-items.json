@@ -1,0 +1,92 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/table/sit-and-go-levels.acceptance.test.ts::a sit-and-go that lasts 100 hands plays each block of 10 hands at the next level's limits`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/table/sit-and-go-levels.acceptance.test.ts::hand 11 posts blinds 15 and 30 and bets 60 on the turn`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/table/sit-and-go-levels.acceptance.test.ts::hands 101 and 150 stay at 600/1,200 with blinds 300 and 600`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/table/sit-and-go-levels.acceptance.test.ts::a level-3 hand record holds level 3 with limits 40/80`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `tests/table/sit-and-go-levels.acceptance.test.ts::790 chips gets the short-stack note at level 3 but not at level 2`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6, DoD#6",
+    "verification": "acceptance `tests/playtest/sit-and-go-levels.acceptance.test.ts::the 9-player seed 7 sit-and-go playtest deals every hand at its level with zero violations`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#8",
+    "verification": "acceptance `tests/table/sit-and-go-levels.acceptance.test.ts::the stored session record holds the live level and resumes at it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#7",
+    "verification": "acceptance `tests/playtest/sit-and-go-levels.acceptance.test.ts::more than one sit-and-go completes and each restarts at level 1 with 1,500 chips`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/table/sit-and-go-levels.acceptance.test.ts::the header and Resume limits show the current level's limits`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#1, AC#3, DoD#1",
+    "verification": "unit `tests/engine/sit-and-go.test.ts::the level schedule has the 10 published levels and sitAndGoLevel maps hands to levels`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#6, DoD#4",
+    "verification": "unit `tests/playtest/runner.test.ts::sit-and-go hands are dealt at their level and replay at it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#6",
+    "verification": "unit `tests/playtest/cli.test.ts::--level replays a sit-and-go hand at that level`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#8, DoD#10",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#7, DoD#12",
+    "verification": "command `npx playwright test e2e/sit-and-go-finish.spec.ts e2e/sit-and-go-see-results.spec.ts e2e/sit-and-go-leave.spec.ts e2e/sit-and-go-start.spec.ts e2e/sit-and-go-empty-seat.spec.ts e2e/sit-and-go-chips.spec.ts e2e/home-snapshot-finish.spec.ts e2e/report-finish.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#9, DoD#11",
+    "verification": "manual `backlog doc list --plain` shows the TASK-5.4 story doc",
+    "status": "pending"
+  }
+]

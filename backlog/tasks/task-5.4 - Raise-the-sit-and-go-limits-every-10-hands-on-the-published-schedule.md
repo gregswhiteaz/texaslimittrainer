@@ -1,10 +1,11 @@
 ---
 id: TASK-5.4
 title: Raise the sit-and-go limits every 10 hands on the published schedule
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T06:53:00Z'
+updated_date: '2026-11-30T12:33:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -68,6 +69,17 @@ Plan key: E05-S02 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Level = min(ceil(handNumber/10), 10); dealHand/nextHand/restoreSession use it for a sit-and-go
+2. Hand and session records store the live level (AC#8)
+3. Playtest counts hands per sit-and-go; CLI --level replay option (Q-1)
+4. Re-pin TASK-1.16 games test (Q-3); acceptance tests for AC#1-8; 10k in slow group, 1k every push
+
+Full spec: doit/TASK-5.4/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
