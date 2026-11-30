@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "The change adds a pure function, approximateLabel(dealtIn), and attaches its result to recommend(). The input is view.players.length, which comes from the engine's PlayerView. It is not read from the worker message, and that message is already shape-checked in src/table/advice-service.ts. The output is one of two constant string literals or null, so no untrusted data reaches a sink (no HTML, shell, path, regex or deserialization). Inputs that are not integers or fall outside 2-10 throw a RangeError, so the function fails closed. There are no new dependencies, secrets, randomness, file I/O or unbounded loops. Only test files changed otherwise. No findings."}
