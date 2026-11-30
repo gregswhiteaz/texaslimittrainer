@@ -1,11 +1,11 @@
 ---
 id: TASK-12.5
 title: Choose the default speed for new sessions in Settings
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T23:05:00Z'
+updated_date: '2026-11-30T23:06:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-253
 parent_task_id: TASK-12
 priority: medium
 type: feature
@@ -86,3 +87,9 @@ AC added from TASK-12.2 follow-up (doc-142).
 
 Build: Settings Play 'Default speed' radios (Rapid/Realistic) saved via writeSettings; locked Settings tests re-pinned (Q-4); happy-dom 21.0.4 dev dependency for the real-event test (Q-1); gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Default speed fieldset (Rapid/Realistic radios) to the Settings Play section; it saves at once through writeSettings and Game Config already opens at it. Verified: judge 13/13 in Chromium and WebKit, full e2e 643 passed, review had no findings. Review: new dev dependency happy-dom 21.0.4 (exact-pinned, dev-only, used by one test), the layout, and locked re-pins in e2e/settings.spec.ts and opponent-styles.acceptance. AC#4 is checked through Home/Settings/Resume; the overlay path is an AC on TASK-12.3.
+<!-- SECTION:FINAL_SUMMARY:END -->
