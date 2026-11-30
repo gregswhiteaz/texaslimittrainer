@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T22:29:00Z'
+updated_date: '2026-11-30T22:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -83,4 +83,6 @@ Full spec: doit/TASK-12.5/spec.md
 AC added from TASK-12.1 follow-up (doc-141): store exists with defaults but nothing writes or reads it yet.
 
 AC added from TASK-12.2 follow-up (doc-142).
+
+Build: Settings Play 'Default speed' radios (Rapid/Realistic) saved via writeSettings; locked Settings tests re-pinned (Q-4); happy-dom 21.0.4 dev dependency for the real-event test (Q-1); gate PASS
 <!-- SECTION:NOTES:END -->
