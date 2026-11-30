@@ -411,6 +411,10 @@ export type TableScene =
   | 'six-seat-bets'
   | 'ten-seat-bets'
   | 'kings-showdown'
+  | 'six-seat-hint'
+  | 'seven-seat-hint'
+  | 'eight-seat-hint'
+  | 'short-stack-hint'
   | 'motion';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T16:17:00Z'
+updated_date: '2026-11-30T16:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -72,3 +72,9 @@ Plan key: E08-S03 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-8.4/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Deviations (build): SPEC-07 layout check at 1280x720 only (REQ-060; the existing table layout collapses at 390 px); sitAndGoUserAt fixture gains gameType sit-and-go. See qa.md.
+<!-- SECTION:NOTES:END -->

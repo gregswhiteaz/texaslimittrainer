@@ -1181,6 +1181,18 @@ h1[tabindex='-1']:focus {
   padding-left: 18px;
 }
 
+/* TASK-8.4 D-2: the approximate label under the action, the short-stack note after the explanation. */
+.hint-card [data-part='hint-approximate'] {
+  color: #c9ced6;
+  font-size: 13px;
+}
+
+.hint-card [data-part='hint-short-stack'] {
+  color: #f2f3f5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* TASK-3.16 D-4: the result sits on the felt under the board and pot, clear of the side seats. */
 .hand-result {
   box-sizing: border-box;

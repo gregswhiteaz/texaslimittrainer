@@ -26,6 +26,9 @@ export function HintCard({ status, card }: HintCardProps): React.JSX.Element {
       {status === 'ready' && card !== null && (
         <>
           <p data-part="hint-action">{`Recommended: ${card.action}`}</p>
+          {card.approximateLabel !== undefined && (
+            <p data-part="hint-approximate">{card.approximateLabel}</p>
+          )}
           {card.chartBasis !== null && <p data-part="hint-chart">{card.chartBasis}</p>}
           {card.equity !== null && card.requiredEquity !== null && (
             <p className="hint-numbers">
@@ -34,6 +37,9 @@ export function HintCard({ status, card }: HintCardProps): React.JSX.Element {
             </p>
           )}
           <p data-part="hint-explanation">{card.explanation}</p>
+          {card.shortStackNote !== undefined && (
+            <p data-part="hint-short-stack">{card.shortStackNote}</p>
+          )}
           <ul aria-label="Opponent ranges">
             {card.opponents.map((o) => (
               <li key={o.seat} data-seat={o.seat}>{`${o.name}: ${o.basis}`}</li>

@@ -1,10 +1,13 @@
 import { StrictMode, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
+import { recommend, userAdviceOptions } from '../../src/advice/recommend';
 import { replayCodeFromWords } from '../../src/engine/deck';
+import type { HandState } from '../../src/engine/hand';
+import { playerView } from '../../src/engine/player-view';
 import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
 import { decisionRecord } from '../../src/table/hand-record';
-import type { HintCardView } from '../../src/table/hint';
+import { hintCard, type HintCardView } from '../../src/table/hint';
 import { storedReviewEntries } from '../../src/table/review';
 import {
   completedHand,
@@ -47,6 +50,8 @@ import {
   TEN_SEAT_NINE_ROWS,
   TEN_SEAT_SHOWDOWN,
   TEN_SEAT_SIDE_POT,
+  sitAndGoUserAt,
+  userTurnAt,
   withFinalStacks,
 } from '../../tests/support/table-scenarios';
 import { playSession } from '../../tests/support/session-play';
@@ -127,6 +132,22 @@ const TEN_SEAT_CARD: HintCardView = {
 const HINTS: Partial<Record<string, { status: 'ready'; card: HintCardView }>> = {
   'ten-seat-hint': { status: 'ready', card: TEN_SEAT_CARD },
 };
+/** TASK-8.4 (A-5): fixed user turns whose card is worked out in the page (preflop chart advice), built only
+ *  when shown. */
+const LABEL_SCENES: Partial<Record<string, () => TableState>> = {
+  'six-seat-hint': () => userTurnAt(6),
+  'seven-seat-hint': () => userTurnAt(7),
+  'eight-seat-hint': () => userTurnAt(8),
+  'short-stack-hint': () => sitAndGoUserAt(9),
+};
+/** The real card at `t`; short-stack-hint also gets the 6-max label so both lines show (layout only). */
+function labelCard(t: TableState): HintCardView {
+  const view = playerView(t.hand as HandState, t.config.userSeat);
+  const card = hintCard(recommend(view, userAdviceOptions()), view, t);
+  return t.config.gameType === 'sit-and-go'
+    ? { ...card, approximateLabel: 'approximate (based on 6-max)' }
+    : card;
+}
 /** The open review of `table`'s finished hand, graded here in the page (about 1.2 s for ten seats). */
 function openReview(table: TableState): ReviewState {
   const hand = completedHand(table) as CompletedHand;
@@ -134,11 +155,17 @@ function openReview(table: TableState): ReviewState {
 }
 const root = document.getElementById('root');
 const stats = STATS_SCENES[root?.dataset.scene ?? '']?.();
+const labelTable = LABEL_SCENES[root?.dataset.scene ?? '']?.();
 /** TASK-4.6: the motion scene steps through MOTION_HISTORY (window.__tlhStep) with the Speed radios shown. */
 const motion = root?.dataset.scene === 'motion';
 const table =
-  SCENES[root?.dataset.scene ?? ''] ?? stats?.table ?? (motion ? MOTION_HISTORY[0] : undefined);
-const hint = HINTS[root?.dataset.scene ?? ''] ?? null;
+  SCENES[root?.dataset.scene ?? ''] ??
+  stats?.table ??
+  labelTable ??
+  (motion ? MOTION_HISTORY[0] : undefined);
+const hint =
+  HINTS[root?.dataset.scene ?? ''] ??
+  (labelTable === undefined ? null : { status: 'ready' as const, card: labelCard(labelTable) });
 if (!root || table === undefined)
   throw new Error('Table scenes need #root with a known data-scene');
 const REVIEW_SCENES = ['ten-seat-review', 'review-header', 'review-shown', 'review-fold-out'];

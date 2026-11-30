@@ -28,6 +28,7 @@ import {
   PREFLOP,
   PREFLOP_DECISION,
   RIVER,
+  userTurnAt,
 } from '../support/table-scenarios';
 
 const userView = (t: TableState): PlayerView => playerView(t.hand as HandState, t.config.userSeat);
@@ -221,5 +222,32 @@ describe('hint', () => {
         { seat: 6, name: 'Eli', basis: 'typical player' },
       ],
     });
+  });
+
+  it('hint card carries the approximate label and short-stack note only when present', () => {
+    const view = userView(FLOP_BET);
+    const call = view.legalActions.find((a) => a.type === 'call') as Action;
+    const labelled = hintCard(
+      {
+        ...postflop(call, 12),
+        approximateLabel: 'approximate (based on 6-max)',
+        shortStackNote: 'Note.',
+      },
+      view,
+      FLOP_BET,
+    );
+    expect(labelled.approximateLabel).toBe('approximate (based on 6-max)');
+    expect(labelled.shortStackNote).toBe('Note.');
+
+    const plain = hintCard(postflop(call, 12), view, FLOP_BET);
+    expect('approximateLabel' in plain).toBe(false);
+    expect('shortStackNote' in plain).toBe(false);
+
+    const seven = userTurnAt(7);
+    const sevenView = userView(seven);
+    const chartCard = hintCard(recommend(sevenView), sevenView, seven);
+    expect(chartCard.chartBasis).not.toBeNull();
+    expect(chartCard.approximateLabel).toBe('approximate (based on 6-max)');
+    expect('shortStackNote' in chartCard).toBe(false);
   });
 });

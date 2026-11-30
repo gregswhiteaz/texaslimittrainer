@@ -6,6 +6,7 @@ import {
   applyAction,
   createHand,
   legalActions,
+  type Action,
   type HandState,
   type SeatNumber,
   type Stakes,
@@ -22,9 +23,11 @@ import {
   dealHand,
   initialBotIds,
   nextHand,
+  nextStep,
   resolveSessionConfig,
   seatSession,
   stakesFor,
+  stepBot,
   type BotStyle,
   type CashSessionConfig,
   type SessionConfig,
@@ -510,6 +513,49 @@ export const SIT_AND_GO_DEALT: TableState = dealHand(
   seatSession({ gameType: 'sit-and-go' }),
   SCENARIO_CODE,
 );
+
+/** TASK-8.4: a default cash table at `players` seats, pinned deal, with every bot checking or calling until the
+ *  user's first preflop decision, so all `players` seats are dealt in and live. */
+export function userTurnAt(players: number): TableState {
+  let table = dealHand(
+    seatSession(configForPlayers(DEFAULT_SESSION_CONFIG, players)),
+    SCENARIO_CODE,
+  );
+  while (nextStep(table) === 'bot') {
+    table = stepBot(
+      table,
+      (view) =>
+        (view.legalActions.find((a) => a.type === 'check') ??
+          view.legalActions.find((a) => a.type === 'call')) as Action,
+    );
+  }
+  if (nextStep(table) !== 'user') throw new Error(`userTurnAt(${players}): not the user's turn`);
+  return table;
+}
+
+/** TASK-8.4: a level-1 sit-and-go (blinds 10/20, big bet 40, button 6) where the user (seat 5) has `bigBets` big
+ *  bets behind and every other seat 1,500; seats 3 and 4 fold, so the user is to act preflop. */
+export function sitAndGoUserAt(bigBets: number): TableState {
+  const session = seatSession({ gameType: 'sit-and-go', button: 6 });
+  const seats = session.stacks.map(({ seat }) => ({
+    seat,
+    stack: seat === USER_SEAT ? bigBets * session.stakes.bigBet : 1500,
+  }));
+  const hand = createHand({
+    stakes: session.stakes,
+    seats,
+    button: 6,
+    deck: fixedDeck({}),
+    gameType: 'sit-and-go',
+    level: 1,
+  });
+  return {
+    ...session,
+    stacks: seats,
+    hand: play(hand, '3:fold 4:fold'),
+    replayCode: SCENARIO_CODE,
+  };
+}
 
 /** KINGS_SHOWDOWN's finished hand (button 6) as a default sit-and-go at level 1, with final `stacks`. */
 export function sitAndGoFinished(stacks: number[]): TableState {
