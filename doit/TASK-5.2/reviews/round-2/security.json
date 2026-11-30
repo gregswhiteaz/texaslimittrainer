@@ -1,0 +1,11 @@
+{"reviewer": "security", "round": 2,
+ "findings": [
+  {"fingerprint": "src/table/session-record.ts:sng-button-on-empty-seat-accepted",
+   "severity": "MINOR",
+   "file": "src/table/session-record.ts",
+   "line": 273,
+   "issue": "Carried from round 1, still not fixed (the fix brief was rightly limited to MAJOR items). parseSessionRecord accepts a sit-and-go record whose button is on an empty (0-stack) seat while play can continue. Restoring it then makes createHand throw 'Button must be a dealt-in seat' on the next deal. The app never writes such a record.",
+   "evidence": "Hand-edited or corrupted IndexedDB session record -> parseSessionRecord (button only checked against config.seats) -> restoreSession -> nextStep 'deal' -> dealHand -> createHand RangeError. Only the user's own resumed session crashes. Writing the store already needs same-origin code. No src/ change in round 2, so this is unchanged.",
+   "fix": "For a sit-and-go that can continue, require record.button to be a seat with chips, otherwise reject with invalid('button')."}
+ ],
+ "summary": "Round 2 changes only add one vitest case in tests/table/sit-and-go-empty-seats.test.ts (nextHand carries empty seats; the handWrite/parseSessionRecord round-trip). The test uses fixed fixtures and does no I/O, network or secret handling, and it adds no dependency. src/ has not changed since round 1, so the round-1 analysis still holds. There were no BLOCKER or MAJOR findings in round 1 and there are none now. The one MINOR (button on an empty seat accepted at parse time) carries forward unchanged."}
