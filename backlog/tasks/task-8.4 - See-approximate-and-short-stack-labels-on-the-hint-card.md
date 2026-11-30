@@ -1,11 +1,11 @@
 ---
 id: TASK-8.4
 title: See approximate and short-stack labels on the hint card
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T16:51:00Z'
+updated_date: '2026-11-30T16:52:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-246
 parent_task_id: TASK-8
 priority: medium
 type: feature
@@ -80,3 +81,9 @@ Deviations (build): SPEC-07 layout check at 1280x720 only (REQ-060; the existing
 
 Build: hint card shows the approximate label under Recommended and the short-stack note as its own paragraph (Q-1 a); deterministic e2e scenes; SPEC-07 at 1280x720 (D-build-1); gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Hint card now shows the engine's approximate label (3/4/5/7 players: 6-max; 8: full ring; none at 2/6/9/10) directly under Recommended, and the short-stack sentence (sit-and-go under 10 big bets) as its own paragraph after the explanation. The card copies both from the recommendation (optional fields). Verified: npm test 1827 passed; 24 real-app runs in Chromium and WebKit pass; judge PASS 9/9; one review round, nothing blocking. Review: Q-1(a) layout, A-1 (label follows dealt-in seat count) to A-5. Deviations: SPEC-07 runs at 1280x720 only (table layout already collapses at 390 px; REQ-060 starts at 1280x720); sit-and-go fixture gets gameType. Risks: no test pins line order (MINOR); phone-width layout collapse is a known limitation; TASK-9.9 owns labels in review entries.
+<!-- SECTION:FINAL_SUMMARY:END -->
