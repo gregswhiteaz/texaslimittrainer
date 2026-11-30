@@ -1,9 +1,10 @@
 import { RANGE_LABEL_KEYS } from '../../stats/healthy-ranges';
 import {
-  STYLE_CHOOSE_SIZE,
+  STYLE_NO_HANDS,
   STYLE_TITLE,
   styleBasisText,
   styleCountText,
+  type StyleBlock,
   type StyleSummary,
 } from '../../stats/style-summary';
 import {
@@ -160,30 +161,39 @@ function Bb100Trend({
   );
 }
 
-/** The style stats tiles against the healthy ranges, or the choose-a-size note under table size All (TASK-11.8). */
+/** One size's caption, five tiles and count line (TASK-11.8 markup, wrapped per size by TASK-11.10). */
+function StyleBlockView({ block }: { readonly block: StyleBlock }) {
+  return (
+    <div className="stats-style-block" data-reference={block.reference}>
+      <h3 className="stats-style-basis">{styleBasisText(block)}</h3>
+      <ul className="stats-style-tiles">
+        {block.rows.map(({ key, name, value, range, label }) => (
+          <li key={key} className="stats-style-tile" data-stat={key}>
+            <span className="stats-style-name">{name}</span>
+            <span className="stats-style-value">{value}</span>
+            <span className="stats-style-range">healthy {range}</span>
+            <strong className="stats-style-label" data-label={RANGE_LABEL_KEYS[label]}>
+              {label}
+            </strong>
+          </li>
+        ))}
+      </ul>
+      <p className="stats-style-count">{styleCountText(block.inRange)}</p>
+    </div>
+  );
+}
+
+/** The style stats against the healthy ranges: one block for a single table size (TASK-11.8), or one per size
+ *  played under All, or the no-hands note when none has a hand (TASK-11.10). */
 function StyleStats({ style }: { readonly style: StyleSummary }) {
+  const blocks = style.kind === 'block' ? [style.block] : style.blocks;
   return (
     <section className="panel stats-chart stats-style" aria-labelledby="stats-style-title">
       <h2 id="stats-style-title">{STYLE_TITLE}</h2>
-      {style.kind === 'choose-size' ? (
-        <p className="stats-style-note">{STYLE_CHOOSE_SIZE}</p>
+      {blocks.length === 0 ? (
+        <p className="stats-style-note">{STYLE_NO_HANDS}</p>
       ) : (
-        <>
-          <h3 className="stats-style-basis">{styleBasisText(style.block)}</h3>
-          <ul className="stats-style-tiles">
-            {style.block.rows.map(({ key, name, value, range, label }) => (
-              <li key={key} className="stats-style-tile" data-stat={key}>
-                <span className="stats-style-name">{name}</span>
-                <span className="stats-style-value">{value}</span>
-                <span className="stats-style-range">healthy {range}</span>
-                <strong className="stats-style-label" data-label={RANGE_LABEL_KEYS[label]}>
-                  {label}
-                </strong>
-              </li>
-            ))}
-          </ul>
-          <p className="stats-style-count">{styleCountText(style.block.inRange)}</p>
-        </>
+        blocks.map((block) => <StyleBlockView key={block.reference} block={block} />)
       )}
     </section>
   );

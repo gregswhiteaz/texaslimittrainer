@@ -1900,6 +1900,19 @@ h1[tabindex='-1']:focus {
   stroke-width: 1.5;
 }
 
+.stats-style-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stats-style-block + .stats-style-block {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid #2a2f37;
+}
+
 .stats-style-basis {
   margin: 0;
   font-size: 14px;

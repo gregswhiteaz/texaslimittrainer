@@ -122,11 +122,12 @@ test('Statistics shows style stats over the last 1,000 hands against healthy ran
   const count = style.locator('.stats-style-count');
   await expect(style).toBeVisible();
   await expect(style.getByRole('heading', { level: 2, name: TITLE })).toBeVisible();
-  await expect(style.locator('.stats-style-note')).toHaveText(
-    'Choose a table size to see your style stats against its healthy ranges.',
-  );
-  await expect(tiles).toHaveCount(0);
-  await expect(count).toHaveCount(0);
+  // TASK-11.10: under All, the only size played (6-max) shows its own block.
+  await expect(style.locator('.stats-style-block')).toHaveCount(1);
+  await expect(style.locator('.stats-style-basis')).toHaveText('6-max · last 1,000 hands');
+  await expect(tiles).toHaveCount(5);
+  await expect(count).toHaveText(styleCountText(expected(recent).inRange));
+  await expect(style.locator('.stats-style-note')).toHaveCount(0);
 
   await tableSize(page).selectOption({ label: '6-max' });
   const { rows, inRange } = expected(recent);

@@ -252,8 +252,15 @@ and Sit-and-go cards (`StatisticsView.style`, `src/stats/style-summary.ts`).
   (`in range`, `too high`, `too low`, `not enough data`) in the report's colours (`RANGE_LABEL_KEYS`). Five tiles
   in one row, a caption above (`6-max · last 1,000 hands`, `· last 1 hand`, `· no hands`) and the count line
   below: `<k> of 5 in range (goal: 4)`, where `—` never counts.
-- Table size All: the heading and the note `Choose a table size to see your style stats against its healthy
-ranges.` with no tiles (Q-1). TASK-11.10 replaces the note with one block per reference size.
+- Table size All (TASK-11.10): one block per reference size with at least one hand in the filter, in the order
+  Heads-up, 6-max, Full ring (`STYLE_SIZE_ORDER`); sizes with no hands get no block. A hand's block is its
+  session's reference size, found by `filterTrendData(data, { ...filter, tableSize: size })`, so Game type and
+  Line-up narrow every block and the All block for a size equals that size's single-size view (A-1). Each block has
+  its own window, the most recent 1,000 of that size's hands (`windowBlock`, A-2), its own ranges and its own count
+  line. A session of unknown size is in no block (A-3). When no size has a hand, the section shows the heading and
+  `No hands yet for these filters.` (`STYLE_NO_HANDS`) with no block (Q-2). Every block, in both modes, is a
+  `<div class="stats-style-block" data-reference="…">`; blocks stack vertically with a 1px `#2a2f37` divider and 16px
+  of space between them (Q-1).
 - Presence: `filteredStatisticsView` always sets `style`; `statisticsView` leaves it out. The section is not drawn
   while loading or after a failed read (A-4, A-7).
 
@@ -304,9 +311,15 @@ ranges.` with no tiles (Q-1). TASK-11.10 replaces the note with one block per re
   `e2e/statistics-sit-and-go.spec.ts`: the card in the browser with axe and same-origin requests.
 - `tests/stats/style-summary.acceptance.test.tsx` (TASK-11.8): the most recent 1,000 of 1,500 6-max hands, the
   label boundaries, the count line, fewer than 1,000 hands, no flop seen, every game type × line-up at 6-max and
-  zero hands, all recomputed from the records. `tests/stats/trends.test.ts`: style counts on trend hands, the All
-  note and the presence rules. `e2e/statistics-style.spec.ts`: the App flow with axe and same-origin requests, and
-  the tiles in one row at 1280×720 with default and wide fonts.
+  zero hands, all recomputed from the records. `tests/stats/trends.test.ts`: style counts on trend hands and the
+  presence rules. `e2e/statistics-style.spec.ts`: the App flow with axe and same-origin requests (under All, one
+  6-max block since TASK-11.10), and the tiles in one row at 1280×720 with default and wide fonts.
+- `tests/stats/style-by-size.acceptance.test.tsx` (TASK-11.10): under All, a 6-max and a Full ring block (and a
+  Heads-up block once played) in order with their own ranges and count lines, a 1,000-hand window per size, and 4-
+  and 6-player sessions in one 6-max block, all recomputed from the records with `tests/support/style-expect.ts`.
+  `tests/stats/trends.test.ts`: `styleBlocks` order and omission, Game type and Line-up narrowing under All, and the
+  empty note. `e2e/statistics-style-sizes.spec.ts`: the App flow under All with axe and same-origin requests, and
+  the blocks at 1280×720 with default and wide fonts.
 - `tests/stats/g2-verdict.acceptance.test.tsx` (TASK-11.11): no verdict at 4,999 hands, met at 6.2/3.1, not met at
   6.2/3.2, hinted Majors excluded, the same verdict under every filter and grouping recomputed from the records, and
   the caption convention. `tests/stats/trends.test.ts`: windows, edges, the exact comparison, view plumbing and

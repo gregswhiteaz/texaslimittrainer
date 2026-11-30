@@ -8,7 +8,7 @@ import { netResult } from '../table/review';
 import type { GameType, LineUpName } from '../table/session';
 import { bbPer100, signedTenths } from '../table/session-report';
 import { handStyleCounts, type StyleCounts } from './style-stats';
-import { styleSummary, type StyleSummary } from './style-summary';
+import { STYLE_SIZE_ORDER, styleBlocks, styleSummary, type StyleSummary } from './style-summary';
 
 // TASK-11.1: the Statistics screen's Major-error trend over the stored hands (REQ-048). TASK-11.2: the cash-only
 // BB/100 trend. TASK-11.3: the G-2 target line on the Major-error trend. TASK-11.4: the table size and game type
@@ -587,7 +587,12 @@ export function filteredStatisticsView(
   const filtered = filterTrendData(data, filter);
   const style: StyleSummary =
     filter.tableSize === 'all'
-      ? { kind: 'choose-size' }
+      ? styleBlocks(
+          STYLE_SIZE_ORDER.map(
+            (size) =>
+              [size, orderHands(filterTrendData(data, { ...filter, tableSize: size }))] as const,
+          ),
+        )
       : styleSummary(orderHands(filtered), filter.tableSize);
   return { ...statisticsView(filtered, data, grouping), style };
 }

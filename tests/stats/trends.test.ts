@@ -42,7 +42,13 @@ import {
 } from '../../src/stats/trends';
 import { styleRows, styleSection } from '../../src/stats/healthy-ranges';
 import { EMPTY_STYLE_COUNTS, handStyleCounts } from '../../src/stats/style-stats';
-import { STYLE_CHOOSE_SIZE, STYLE_TITLE, styleSummary } from '../../src/stats/style-summary';
+import {
+  STYLE_NO_HANDS,
+  STYLE_TITLE,
+  styleBlocks,
+  styleSummary,
+  windowBlock,
+} from '../../src/stats/style-summary';
 import { netResult } from '../../src/table/review';
 import { bbPer100 } from '../../src/table/session-report';
 import { CASH_STAKES } from '../../src/table/session';
@@ -848,18 +854,20 @@ describe('TASK-11.13 hardening', () => {
       { ...hand(A, 7, '2026-11-01T00:00:00.000Z'), dealtIn: 6 },
     ];
     const data: TrendData = { hands, sessionStarts: new Map() };
-    expect(styleSummary(orderHands(data), 'all')).toEqual({ kind: 'choose-size' });
     const sixMax = {
       tableSize: '6-max' as const,
       gameType: 'all' as const,
       lineUp: 'all' as const,
     };
     const summary = styleSummary(orderHands(data), '6-max');
+    const sixBlock = windowBlock(orderHands(data), '6-max');
+    expect(summary).toEqual({ kind: 'block', block: sixBlock });
     expect(summary.kind === 'block' && summary.block.hands).toBe(7);
     expect(summary.kind === 'block' && summary.block.rows[0]?.value).toBe('100.0%');
     for (const grouping of ['hands', 'session', 'day'] as const satisfies TrendGrouping[]) {
       expect(filteredStatisticsView(data, ALL_TRENDS, grouping).style).toEqual({
-        kind: 'choose-size',
+        kind: 'blocks',
+        blocks: [sixBlock],
       });
       expect(filteredStatisticsView(data, sixMax, grouping).style).toEqual(summary);
     }
@@ -871,12 +879,71 @@ describe('TASK-11.13 hardening', () => {
         '',
       );
     expect(render(statisticsView(data))).not.toContain('stats-style-title');
-    const chooseHtml = render(filteredStatisticsView(data, ALL_TRENDS, 'hands'));
-    const section = chooseHtml.slice(chooseHtml.indexOf('aria-labelledby="stats-style-title"'));
-    expect(section).toContain(`<h2 id="stats-style-title">${STYLE_TITLE}</h2>`);
-    expect(section).toContain(`<p class="stats-style-note">${STYLE_CHOOSE_SIZE}</p>`);
-    expect(section).not.toContain('stats-style-tile');
-    expect(section).not.toContain('stats-style-count');
+    const sectionOf = (html: string): string =>
+      html.slice(html.indexOf('aria-labelledby="stats-style-title"'));
+    const allSection = sectionOf(render(filteredStatisticsView(data, ALL_TRENDS, 'hands')));
+    expect(allSection).toContain(`<h2 id="stats-style-title">${STYLE_TITLE}</h2>`);
+    expect(allSection.match(/class="stats-style-block"/g)).toHaveLength(1);
+    expect(allSection).toContain('<div class="stats-style-block" data-reference="6-max">');
+    expect(allSection).not.toContain('stats-style-note');
+
+    // styleBlocks: STYLE_SIZE_ORDER whatever the input order, sizes with no hands left out.
+    const ordered = orderHands(data);
+    expect(styleBlocks([])).toEqual({ kind: 'blocks', blocks: [] });
+    expect(
+      styleBlocks([
+        ['full-ring', ordered.slice(0, 2)],
+        ['6-max', []],
+        ['heads-up', ordered],
+      ]),
+    ).toEqual({
+      kind: 'blocks',
+      blocks: [windowBlock(ordered, 'heads-up'), windowBlock(ordered.slice(0, 2), 'full-ring')],
+    });
+
+    // Under All, Game type and Line-up narrow the blocks; a hand with no dealtIn is in no block (A-3).
+    const cash = { net: 0, bigBet: 2 };
+    const mixed: TrendData = {
+      hands: [
+        {
+          ...hand(A, 1, '2026-11-01T00:00:00.000Z'),
+          dealtIn: 6,
+          lineUp: 'Tough',
+          cash,
+          style: one,
+        },
+        {
+          ...hand(B, 1, '2026-11-01T01:00:00.000Z'),
+          dealtIn: 10,
+          lineUp: 'Mixed',
+          cash,
+          style: one,
+        },
+        { ...hand(C, 1, '2026-11-01T02:00:00.000Z'), style: one },
+      ],
+      sessionStarts: new Map(),
+    };
+    const sizesOf = (filter: typeof ALL_TRENDS): readonly string[] => {
+      const style = filteredStatisticsView(mixed, filter, 'hands').style;
+      return style?.kind === 'blocks' ? style.blocks.map((b) => `${b.reference}:${b.hands}`) : [];
+    };
+    expect(sizesOf(ALL_TRENDS)).toEqual(['6-max:1', 'full-ring:1']);
+    expect(sizesOf({ tableSize: 'all', gameType: 'cash', lineUp: 'Tough' })).toEqual(['6-max:1']);
+    expect(sizesOf({ tableSize: 'all', gameType: 'sit-and-go', lineUp: 'all' })).toEqual([]);
+
+    // No size has a hand: the heading and the note, with no block, tile or count line (Q-2, D-4).
+    const empty = filteredStatisticsView(
+      { hands: [], sessionStarts: new Map() },
+      ALL_TRENDS,
+      'hands',
+    );
+    expect(empty.style).toEqual({ kind: 'blocks', blocks: [] });
+    const emptySection = sectionOf(render(empty));
+    expect(emptySection).toContain(`<h2 id="stats-style-title">${STYLE_TITLE}</h2>`);
+    expect(emptySection).toContain(`<p class="stats-style-note">${STYLE_NO_HANDS}</p>`);
+    expect(emptySection).not.toContain('stats-style-block');
+    expect(emptySection).not.toContain('stats-style-tile');
+    expect(emptySection).not.toContain('stats-style-count');
     const blockHtml = render(filteredStatisticsView(data, sixMax, 'hands'));
     expect(blockHtml).toContain('<h3 class="stats-style-basis">6-max · last 7 hands</h3>');
     expect(blockHtml).not.toContain('stats-style-note');
