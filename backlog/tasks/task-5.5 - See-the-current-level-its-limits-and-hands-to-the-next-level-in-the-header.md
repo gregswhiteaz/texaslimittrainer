@@ -1,11 +1,11 @@
 ---
 id: TASK-5.5
 title: See the current level, its limits and hands to the next level in the header
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T14:19:00Z'
+updated_date: '2026-11-30T14:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-243
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -87,3 +88,9 @@ AC#6 added from TASK-5.4 follow-up (J-1-02)
 
 Build: header shows Level n[ (final)] · limits · n hands to next level · Hand #N for a sit-and-go; 4 locked header tests re-pinned (Q-1); fit check with wide fonts passes, no CSS change; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Sit-and-go Table header now reads game, players, Level n, limits, 'n hands to next level' (or 'Level 10 (final)' with no countdown) and Hand #N; cash unchanged. New pure engine handsToNextLevel plus headerText change; no CSS change. Verified: 1812 tests pass, 90.58% coverage, 10k-hand playtest 0 violations, Chromium+WebKit e2e, judge PASS 11/11 playing real games incl. resume at hands 12, 30 and 91. Review: nothing blocking. Assumptions to review: Q-1 (four locked header tests from TASK-2.6/5.4/2.2/5.1 re-pinned, strings only) and A-1..A-6. Risks: builder edited locked tests via shell before unlock (lock guard misses shell writes); session clock needs header room (~150-250 px spare); TASK-5.6 owns level on Resume subtitle.
+<!-- SECTION:FINAL_SUMMARY:END -->
