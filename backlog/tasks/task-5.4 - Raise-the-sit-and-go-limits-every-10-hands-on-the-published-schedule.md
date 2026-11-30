@@ -4,7 +4,7 @@ title: Raise the sit-and-go limits every 10 hands on the published schedule
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T02:17:00Z'
+updated_date: '2026-11-30T06:53:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -75,4 +75,6 @@ Plan key: E05-S02 · Dream: limit-holdem-trainer
 AC added from TASK-1.16 follow-up (multi-restart sng coverage)
 
 AC#8 added from TASK-5.1 follow-up
+
+From TASK-5.7/5.8: e2e seeds in e2e/sit-and-go-finish.spec.ts and e2e/sit-and-go-see-results.spec.ts seed hand 30 at level-1 stakes; rising levels will change them (re-pin the replay words, keep the asserted results).
 <!-- SECTION:NOTES:END -->

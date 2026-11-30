@@ -1,11 +1,11 @@
 ---
 id: TASK-5.8
 title: See results when I bust in a sit-and-go with the review open
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T06:53:00Z'
+updated_date: '2026-11-30T06:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-234
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -82,3 +83,9 @@ Full spec: doit/TASK-5.8/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: deal-next reads 'See results' on an over sit-and-go with the review held and ends the session via onLeave; e2e hold test proven to fail without the hold; e2e Call helper accepts chip amounts; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Sit-and-go bust or win with the Hand Review held now shows a See results control under the table (instead of nothing). It ends the session via the Leave table path and opens the Session Report with the finishing position. Nothing is dealt, and the report waits for the click, also after Close. Only Table.tsx changed in src, and the shared e2e Call helper now accepts chip amounts. Verified: judge 10/10 with real Chromium and WebKit games, npm test 1758 passed, and the hold test failed 6/6 when the hold was removed. This closes TASK-5.7's untested-hold finding. Review A-1 to A-4 and D-1 to D-3. Follow-up: TASK-5.4's rising levels will change the hand-30 seeds used here and in TASK-5.7, and TASK-5.4 owns that.
+<!-- SECTION:FINAL_SUMMARY:END -->
