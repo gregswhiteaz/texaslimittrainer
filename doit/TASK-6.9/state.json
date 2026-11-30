@@ -1091,6 +1091,12 @@
       "event": "unlock",
       "file": "tests/playtest/style-bots.acceptance.test.ts",
       "reason": "TASK-6.19 Q-1 (auto-accepted): expected earlier-showdowns list forgets seats in each hand's replaced list (AC#1); no other assertion changed"
+    },
+    {
+      "t": "2026-11-30T07:38:48",
+      "event": "unlock",
+      "file": "tests/ci/million-lineups-workflow.acceptance.test.ts",
+      "reason": "TASK-5.10 Q-1: million-lineups workflow now runs playtest:million -- --games (500k cash + 500k sit-and-go); expected run line re-pinned, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-6.9",
@@ -1104,6 +1110,7 @@
   },
   "relock_pending": [
     "tests/playtest/style-bots.acceptance.test.ts",
-    "tests/playtest/style-bots.acceptance.test.ts"
+    "tests/playtest/style-bots.acceptance.test.ts",
+    "tests/ci/million-lineups-workflow.acceptance.test.ts"
   ]
 }

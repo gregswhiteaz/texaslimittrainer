@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T21:06:00Z'
+updated_date: '2026-11-30T14:38:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -101,6 +101,8 @@ Judge R1 PASS 13/13 (own full --lineups run 25.9 s, 3 shard re-runs byte-identic
 Locked test(s) unlocked for TASK-7.32 Q-1 (user-approved advice/bot fix; expected values re-pinned one-for-one).
 
 Locked tests/playtest/style-bots.acceptance.test.ts unlocked for TASK-6.19 Q-1 (expected earlier showdowns forget replaced seats).
+
+TASK-5.10 Q-1: million-lineups workflow switched to --games (500k cash + 500k sng); its locked workflow test's run line re-pinned.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

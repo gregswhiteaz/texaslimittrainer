@@ -1,10 +1,11 @@
 ---
 id: TASK-5.10
 title: Prove the sit-and-go structure over the 1,000,000-hand invariant run
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-11-30T14:39:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -66,3 +67,14 @@ Plan key: E05-S11 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. SitAndGoCheck (src/playtest/sng-check.ts): 1,500 start, level per hand, no re-deal of busted seats, ends with one player holding all chips
+2. playtest:million --games: 500k cash + 500k sng over Mixed/Tough/Soft x sizes 2-10 (54 shards), per game/line-up/size counts
+3. million-lineups.yml uses --games (Q-1; TASK-6.9 workflow test re-pinned)
+4. Fast acceptance test (540-hand --games run); default/--lineups/--strength outputs unchanged
+
+Full spec: doit/TASK-5.10/spec.md
+<!-- SECTION:PLAN:END -->
