@@ -10,6 +10,7 @@ const ADVICE_ENTRY = fileURLToPath(new URL('./advice-harness.tsx', import.meta.u
 const PACE_ENTRY = fileURLToPath(new URL('./pace-harness.tsx', import.meta.url));
 const RECORDS_ENTRY = fileURLToPath(new URL('./records-harness.tsx', import.meta.url));
 const REALISTIC_ENTRY = fileURLToPath(new URL('./realistic-harness.tsx', import.meta.url));
+const BOT_SPEED_ENTRY = fileURLToPath(new URL('./bot-speed-harness.ts', import.meta.url));
 const HARNESS_HTML =
   '<!doctype html><html lang="en"><head><title>Table harness</title></head><body><div id="root"></div></body></html>';
 const APP_CSS = readFileSync(new URL('../../src/ui/styles.css', import.meta.url), 'utf8');
@@ -137,6 +138,11 @@ export function buildAdviceHarness(): Promise<string> {
 /** Builds the test-only 10-max pace harness (pace-harness.tsx) as one IIFE script. */
 export function buildPaceHarness(): Promise<string> {
   return buildIife(PACE_ENTRY, 'TlhPaceHarness');
+}
+
+/** Builds the test-only bot decision timing harness (bot-speed-harness.ts) as one IIFE script. */
+export function buildBotSpeedHarness(): Promise<string> {
+  return buildIife(BOT_SPEED_ENTRY, 'TlhBotSpeedHarness');
 }
 
 /** Builds the test-only Realistic-speed harness (realistic-harness.tsx) as one IIFE script. */

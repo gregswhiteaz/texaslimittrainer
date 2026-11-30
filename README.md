@@ -312,6 +312,12 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
   each bot action must appear within 100 ms of fake time (a 400 ms wait is caught), and a
   200-hand model counts the scheduled waits and charges the full 300 ms per bot action.
 
+- Bot decisions: each bot style (TAG, Calling station, Maniac, Rock) computes a decision in at
+  most 100 ms at the 95th percentile, over 200 decision points spanning preflop to river at 2,
+  6 and 10 players. The Playwright check (Chromium only) prints each style's p95 and is opt-in:
+  run `npm run e2e:slow`. Set `BOT_DECISION_LIMIT_MS` to try another limit (for example `0.01`
+  to see it fail).
+
 - Realistic pace: at Realistic each bot waits a fresh random 800–2900 ms before its action
   shows (one CSPRNG word per bot action, apart from the replay code and bot seeds, never
   stored), so every gap stays within 0.8–3.0 s; the user's bar enables at once, and after
