@@ -6,11 +6,13 @@ import {
   MAX_SESSION_COUNT,
   assertSessionConfig,
   completedHand,
+  handStakes,
   isSeatName,
   nextHand,
   nextStep,
   sitAndGoFinishingPosition,
   stakesFor,
+  tableLevel,
   tableStake,
   type BotStyle,
   type ObservedCounts,
@@ -69,7 +71,7 @@ export interface SessionRecord {
   readonly button: SeatNumber;
   /** The user's rebuys; 0..MAX_SESSION_COUNT, stored with the next completed hand (A-1). */
   readonly rebuys: number;
-  /** null for cash; the sit-and-go level (1 until TASK-5.4). */
+  /** null for cash; the sit-and-go level of the next hand to be dealt (handsPlayed + 1). */
   readonly level: number | null;
   /** Position of the next replacement name; 0..MAX_SESSION_COUNT (AC#7). */
   readonly nextBotName: number;
@@ -160,7 +162,7 @@ export function sessionRecord(
       })),
     button: table.button,
     rebuys: table.rebuys,
-    level: config.gameType === 'sit-and-go' ? 1 : null,
+    level: tableLevel(config, table.handNumber),
     nextBotName: table.nextBotName,
     nextBotId: table.nextBotId,
     ...(counts === undefined ? {} : { observed: observedEntries(table, counts) }),
@@ -338,7 +340,7 @@ export function restoreSession(value: unknown): TableState {
   }
   return {
     config: record.config,
-    stakes: stakesFor(tableStake(record.config)),
+    stakes: handStakes(record.config, record.handsPlayed + 1),
     seats: record.seats.map(({ seat, name, kind, style }) => ({ seat, name, kind, style })),
     stacks: record.seats.map(({ seat, stack }) => ({ seat, stack })),
     hand: null,

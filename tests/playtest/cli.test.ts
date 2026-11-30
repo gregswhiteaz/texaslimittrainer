@@ -10,6 +10,7 @@ import {
 } from '../../src/engine/hand';
 import { seatLineUp, seatStyleList } from '../../src/bots/lineup';
 import { describeAction } from '../../src/engine/invariants';
+import { sitAndGoStakes } from '../../src/engine/sit-and-go';
 import { formatHand, formatReport, main, parseArgs, USAGE } from '../../src/playtest/cli';
 import {
   PLAYTEST_STAKES,
@@ -109,7 +110,7 @@ describe('playtest CLI', () => {
     expect(capture(['--help'])).toEqual({ code: 0, out: USAGE, err: '' });
     expect(USAGE).toBe(
       'Usage: npm run playtest -- [--hands <1-1000000000>] [--seed <0-9007199254740991>] [--size <2-10>] [--game <cash|sng>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--check-styles] [--check-advice]\n' +
-        '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
+        '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--level <1-10>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
         'Defaults: --hands 10000 --seed 42 --size 6 --button 1 --game cash; --stacks gives every seat $160 (cash) or 1500 (sng)\n' +
         "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles, or the listed style of each seat (seat 1 must be tag); without it every seat plays TAG\n" +
         "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band and every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged); the bands are judged over 100,000 hands (REQ-027), so shorter runs can fail from sample noise\n" +
@@ -925,3 +926,91 @@ function scripted(
     dealViolations: [],
   };
 }
+
+describe('playtest CLI sit-and-go levels', () => {
+  it('--level replays a sit-and-go hand at that level', () => {
+    const argv = ['--replay-code', VALID_CODE, '--size', '3', '--button', '1', '--game', 'sng'];
+    expect(parseArgs([...argv, '--level', '4'])).toEqual({
+      kind: 'replay',
+      replayCode: VALID_CODE,
+      size: 3,
+      button: 1,
+      game: 'sng',
+      level: 4,
+      stacks: [1500, 1500, 1500],
+    });
+    const level4 = capture([...argv, '--level', '4']);
+    expect(level4.code).toBe(0);
+    const options = level4.out.split('\n').find((line) => line.startsWith('Options: '));
+    expect(options).toBe(
+      `Options: --replay-code ${VALID_CODE} --size 3 --button 1 --game sng --level 4`,
+    );
+    expect(level4.out).toContain('posts small blind $30, ');
+    expect(level4.out).toContain('posts big blind $60, ');
+
+    const level1 = capture(argv);
+    expect(level1.code).toBe(0);
+    expect(level1.out).toContain(
+      `Options: --replay-code ${VALID_CODE} --size 3 --button 1 --game sng\n`,
+    );
+    expect(level1.out).toContain('posts small blind $10, ');
+    expect(level1.out).toContain('posts big blind $20, ');
+    expect(capture([...argv, '--level', '1']).out).toBe(
+      level1.out.replace('--game sng\n', '--game sng --level 1\n'),
+    );
+
+    const replayOnly = 'Error: --level is only valid with --replay-code.';
+    const sngOnly = 'Error: --level is only valid with --game sng.';
+    const range = 'Error: --level must be a whole number from 1 to 10.';
+    const cases: [string[], string][] = [
+      [['--level', '2'], replayOnly],
+      [['--game', 'sng', '--level', '2'], replayOnly],
+      [['--replay-code', VALID_CODE, '--level', '2'], sngOnly],
+      [['--replay-code', VALID_CODE, '--game', 'cash', '--level', '2'], sngOnly],
+      ...['0', '11', '1.5', '4x', ' 4', '01x'].map((level): [string[], string] => [
+        [...argv, '--level', level],
+        range,
+      ]),
+      [[...argv, '--level', '2', '--level', '3'], 'Error: --level given more than once.'],
+      [[...argv, '--level'], 'Error: --level needs a value.'],
+    ];
+    for (const [bad, message] of cases) {
+      expect(parseArgs(bad), bad.join(' ')).toEqual({ kind: 'error', message });
+      expect(capture(bad)).toEqual({ code: 2, out: '', err: `${message}\n${USAGE}` });
+    }
+    expect(USAGE.split('\n')[1]).toContain('[--game <cash|sng>] [--level <1-10>]');
+
+    // A policy that breaks the rules only at level 2: the first violation is hand 11, the first level-2 hand.
+    const atLevel2: PlaytestSeams = {
+      makePolicy: () => (view) =>
+        view.level === 2
+          ? { seat: view.seat, type: 'raise', amount: 999 }
+          : { seat: view.seat, type: 'fold' },
+    };
+    const run = capture(['--hands', '12', '--size', '3', '--game', 'sng'], atLevel2);
+    expect(run.code).toBe(1);
+    expect(run.out).toContain('First violation: hand 11, ');
+    const replayLine = run.out.split('\n').find((line) => line.startsWith('Replay: '));
+    expect(replayLine).toMatch(
+      /^Replay: npm run playtest -- --replay-code [0-9a-f]{32} --size 3 --button \d+ --game sng( --stacks [0-9,]+)? --level 2$/,
+    );
+    const replayArgv = (replayLine as string)
+      .replace('Replay: npm run playtest -- ', '')
+      .split(' ');
+    expect(parseArgs(replayArgv)).toMatchObject({ kind: 'replay', game: 'sng', level: 2 });
+    const replayed = capture(replayArgv, atLevel2);
+    expect(replayed.code).toBe(1);
+    const { smallBlind, bigBlind } = sitAndGoStakes(2);
+    expect(replayed.out).toMatch(
+      new RegExp(`posts small blind \\$${smallBlind}, .*posts big blind \\$${bigBlind}\\b`),
+    );
+
+    expect(capture(['--hands', '2', '--size', '3'], atLevel2).code).toBe(0);
+    const cashFault = capture(['--hands', '1', '--size', '3'], {
+      makePolicy: () => (view) => ({ seat: view.seat, type: 'raise', amount: 999 }),
+    });
+    expect(cashFault.out).toMatch(
+      /^Replay: npm run playtest -- --replay-code [0-9a-f]{32} --size 3 --button 1$/m,
+    );
+  });
+});

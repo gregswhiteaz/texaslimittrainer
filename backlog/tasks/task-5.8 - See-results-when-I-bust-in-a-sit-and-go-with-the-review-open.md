@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T06:54:00Z'
+updated_date: '2026-11-30T12:49:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -82,6 +82,8 @@ Full spec: doit/TASK-5.8/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: deal-next reads 'See results' on an over sit-and-go with the review held and ends the session via onLeave; e2e hold test proven to fail without the hold; e2e Call helper accepts chip amounts; gate PASS
+
+TASK-5.4 Q-4: sit-and-go seed re-pinned for rising levels (results unchanged, no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

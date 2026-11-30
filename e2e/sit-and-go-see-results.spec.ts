@@ -17,8 +17,9 @@ import { stubReplayWords } from './support/table-harness-bundle';
 // the Session Report with the finishing position (REQ-008.9, REQ-008.11). Seeds (A-3): hand 30 of a stored
 // 6-player sit-and-go, button 6. The pinned words were found by playing the seed with check/call
 // (tests/ui/sit-and-go-see-results.acceptance):
-// - seats 1-3 on 0, seat 4 4,000, user (seat 5) 60, seat 6 4,940; words [1, 1, 2, 3]: the user calls preflop and
-//   on the flop and busts: final 4,060 / 0 / 4,940 → 3rd of 6.
+// - seats 1-3 on 0, seat 4 4,000, user (seat 5) 120, seat 6 4,880; words [1, 1, 2, 3] (level 3, blinds 20/40): the
+//   user posts the big blind, calls seat 4's raise preflop and its bet on the flop with full calls (no short
+//   all-in) and busts: final 4,120 / 0 / 4,880 → 3rd of 6.
 // - user 8,940, seat 6 60, the rest on 0; words [1, 4, 2, 3]: the user calls preflop, checks and calls the flop
 //   and wins every chip → 1st of 6.
 
@@ -26,7 +27,7 @@ const ORIGIN = 'http://localhost:4173';
 const SESSION_ID = 'e'.repeat(32);
 const STARTED = new Date('2026-11-29T10:00:00Z');
 const HAND = 30;
-const BUST = { stacks: { 4: 4000, 5: 60, 6: 4940 }, words: [1, 1, 2, 3] };
+const BUST = { stacks: { 4: 4000, 5: 120, 6: 4880 }, words: [1, 1, 2, 3] };
 const WIN = { stacks: { 5: 8940, 6: 60 }, words: [1, 4, 2, 3] };
 
 const fakeSlice = (page: Page) => () => page.clock.runFor(50);

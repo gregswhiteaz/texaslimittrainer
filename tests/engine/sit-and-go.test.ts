@@ -10,11 +10,19 @@ import {
 } from '../../src/engine/hand';
 import { playerView } from '../../src/engine/player-view';
 import {
+  HANDS_PER_LEVEL,
   SIT_AND_GO_LEVELS,
   SIT_AND_GO_STARTING_CHIPS,
+  sitAndGoLevel,
   sitAndGoStakes,
 } from '../../src/engine/sit-and-go';
-import { DEFAULT_SESSION_CONFIG, seatSession, tableLevel } from '../../src/table/session';
+import {
+  DEFAULT_SESSION_CONFIG,
+  handStakes,
+  seatSession,
+  stakesFor,
+  tableLevel,
+} from '../../src/table/session';
 
 const LEVEL_1 = { smallBlind: 10, bigBlind: 20, smallBet: 20, bigBet: 40 };
 const DECK = Array.from({ length: 52 }, (_, i) => i);
@@ -85,12 +93,14 @@ describe('sit-and-go engine', () => {
 
   it('sitAndGoStakes reads the level schedule and stays at the last level', () => {
     expect(SIT_AND_GO_STARTING_CHIPS).toBe(1500);
-    expect(SIT_AND_GO_LEVELS).toHaveLength(1);
+    expect(SIT_AND_GO_LEVELS).toHaveLength(10);
     expect(Object.isFrozen(SIT_AND_GO_LEVELS)).toBe(true);
     expect(Object.isFrozen(SIT_AND_GO_LEVELS[0])).toBe(true);
     expect(sitAndGoStakes(1)).toEqual(LEVEL_1);
     const last = SIT_AND_GO_LEVELS.at(-1);
-    expect(sitAndGoStakes(2)).toBe(last);
+    expect(sitAndGoStakes(2)).toBe(SIT_AND_GO_LEVELS[1]);
+    expect(sitAndGoStakes(10)).toBe(last);
+    expect(sitAndGoStakes(11)).toBe(last);
     expect(sitAndGoStakes(1000)).toBe(last);
     for (const level of [0, -1, 1.5, NaN, 2 ** 53]) {
       expect(() => sitAndGoStakes(level), String(level)).toThrow(new RangeError('Invalid level'));
@@ -98,5 +108,53 @@ describe('sit-and-go engine', () => {
 
     expect(tableLevel(seatSession({ gameType: 'sit-and-go' }).config)).toBe(1);
     expect(tableLevel(DEFAULT_SESSION_CONFIG)).toBeNull();
+  });
+
+  it('the level schedule has the 10 published levels and sitAndGoLevel maps hands to levels', () => {
+    const bets = [20, 30, 40, 60, 100, 150, 200, 300, 400, 600];
+    expect(SIT_AND_GO_LEVELS).toEqual(
+      bets.map((smallBet) => ({
+        smallBlind: smallBet / 2,
+        bigBlind: smallBet,
+        smallBet,
+        bigBet: 2 * smallBet,
+      })),
+    );
+    for (const stakes of SIT_AND_GO_LEVELS) {
+      expect(Object.isFrozen(stakes)).toBe(true);
+      expect(stakes.smallBlind * 2).toBe(stakes.bigBlind);
+      expect(stakes.bigBlind).toBe(stakes.smallBet);
+      expect(stakes.bigBet).toBe(2 * stakes.smallBet);
+    }
+    expect(HANDS_PER_LEVEL).toBe(10);
+    for (const [hand, level] of [
+      [1, 1],
+      [10, 1],
+      [11, 2],
+      [20, 2],
+      [21, 3],
+      [24, 3],
+      [90, 9],
+      [91, 10],
+      [100, 10],
+      [101, 10],
+      [150, 10],
+      [1e9, 10],
+    ] as const) {
+      expect(sitAndGoLevel(hand), String(hand)).toBe(level);
+    }
+    for (const hand of [0, -1, 1.5, NaN, 2 ** 53]) {
+      expect(() => sitAndGoLevel(hand), String(hand)).toThrow(
+        new RangeError('Invalid hand number'),
+      );
+    }
+    expect(sitAndGoStakes(11)).toEqual(sitAndGoStakes(10));
+
+    const sng = seatSession({ gameType: 'sit-and-go' }).config;
+    expect(tableLevel(sng, 11)).toBe(2);
+    expect(tableLevel(sng, 150)).toBe(10);
+    expect(handStakes(sng, 24)).toBe(SIT_AND_GO_LEVELS[2]);
+    expect(tableLevel(DEFAULT_SESSION_CONFIG, 50)).toBeNull();
+    expect(handStakes(DEFAULT_SESSION_CONFIG, 50)).toEqual(stakesFor(DEFAULT_SESSION_CONFIG.stake));
   });
 });

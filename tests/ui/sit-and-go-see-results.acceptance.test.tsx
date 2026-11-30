@@ -25,7 +25,7 @@ const SEE_RESULTS = '<button type="button" class="deal-next">See results</button
 const DEAL_NEXT = '<button type="button" class="deal-next">Deal next hand</button>';
 
 /** The e2e seeds (A-3), button 6, hand 30, with their pinned replay words. */
-const BUST_SEED = { stacks: { 4: 4000, 5: 60, 6: 4940 }, words: [1, 1, 2, 3], position: 3 };
+const BUST_SEED = { stacks: { 4: 4000, 5: 120, 6: 4880 }, words: [1, 1, 2, 3], position: 3 };
 const WIN_SEED = { stacks: { 5: 8940, 6: 60 }, words: [1, 4, 2, 3], position: 1 };
 
 const render = (table: TableState, review: ReviewState | null, leaving = false): string =>

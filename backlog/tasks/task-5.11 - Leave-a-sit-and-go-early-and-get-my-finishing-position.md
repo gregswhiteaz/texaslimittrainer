@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-30T08:27:00Z'
+updated_date: '2026-11-30T12:49:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -77,6 +77,8 @@ Full spec: doit/TASK-5.11/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: withLeftFinishingPosition applied in hand-store ended(); leaving (or ending from Home) a sit-and-go stores 1 + bots holding chips; gate PASS
+
+TASK-5.4 Q-4: sit-and-go seed re-pinned for rising levels (results unchanged, no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

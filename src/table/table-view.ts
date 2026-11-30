@@ -2,8 +2,8 @@ import type { Card } from '../engine/cards';
 import type { ActionRecord, SeatNumber, Street } from '../engine/hand';
 import { playerView, type PlayerView } from '../engine/player-view';
 import {
+  handStakes,
   sitAndGoEmptySeat,
-  tableStake,
   type BotStyle,
   type GameType,
   type SessionConfig,
@@ -73,22 +73,22 @@ export interface TableViewModel {
 
 export const GAME_LABEL: Record<GameType, string> = { cash: 'Cash', 'sit-and-go': 'Sit-and-go' };
 
-/** "$4/$8" for cash; plain chips such as "20/40" for a sit-and-go (REQ-008.7, D-2). */
-export function limitsText(config: SessionConfig): string {
-  const { smallBet, bigBet } = tableStake(config);
+/** "$4/$8" for cash; plain chips such as "20/40" for a sit-and-go at hand `handNumber`'s level (REQ-008.7, D-2). */
+export function limitsText(config: SessionConfig, handNumber = 1): string {
+  const { smallBet, bigBet } = handStakes(config, handNumber);
   const unit = amountUnit(config);
   return `${amountText(smallBet, unit)}/${amountText(bigBet, unit)}`;
 }
 
 export function headerText(config: SessionConfig, handNumber: number): string {
-  return `${GAME_LABEL[config.gameType]} · ${config.players} players · ${limitsText(config)} · Hand #${handNumber}`;
+  return `${GAME_LABEL[config.gameType]} · ${config.players} players · ${limitsText(config, handNumber)} · Hand #${handNumber}`;
 }
 
 /** Home's Resume subtitle: "Cash · 6 players · $4/$8 · 132 hands · paused"; "1 hand" for one (D-2). */
 export function resumeSummary(record: SessionRecord): string {
   const { config, handsPlayed } = record;
   const hands = handsPlayed === 1 ? '1 hand' : `${handsPlayed} hands`;
-  return `${GAME_LABEL[config.gameType]} · ${config.players} players · ${limitsText(config)} · ${hands} · paused`;
+  return `${GAME_LABEL[config.gameType]} · ${config.players} players · ${limitsText(config, handsPlayed + 1)} · ${hands} · paused`;
 }
 
 /** Past-tense text of one action record (D-3/Q-2). */

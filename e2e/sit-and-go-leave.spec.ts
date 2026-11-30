@@ -15,11 +15,13 @@ import { stubReplayWords } from './support/table-harness-bundle';
 // TASK-5.11: Leave table in a sit-and-go while the user holds chips ends the session with finishing position
 // 1 + the bots still holding chips (REQ-008.10). Seeds: hand 40 of a stored 6-player sit-and-go.
 // - Between hands: seats 1-3 on 2,500, seat 4 on 0, user (seat 5) 1,500, seat 6 on 0, button 3. The user is the
-//   small blind and folds preflop; no bot can bust at level 1, so leaving after the result gives 4th of 6.
-// - Mid-hand: seats 1-3 on 0, seat 4 on 20, user (seat 5) 1,500 on the button, seat 6 7,480; words [1, 1, 2, 3]
-//   (found by playing the seed with dealHand, the user's fold and the bots' seeded decisions): seat 6 posts the
-//   10 small blind, seat 4 the 20 big blind all-in, the user folds to leave, seat 6 raises and wins at
-//   showdown: final 0 / 1,500 / 7,500 → 2nd of 6.
+//   small blind and folds preflop; no bot can bust at level 4 (a capped hand costs at most 1,440), so leaving
+//   after the result gives 4th of 6.
+// - Mid-hand: seats 1-3 on 0, seat 4 on 40, user (seat 5) 1,500 on the button, seat 6 7,460; words [1, 1, 2, 3]
+//   (found by playing the seed with dealHand, the user's fold and the bots' seeded decisions; level 4, blinds
+//   30/60): seat 6 posts the 30 small blind, seat 4 a short 40 big blind all-in, the user folds to leave, seat 6
+//   still has to act (so "Folded" shows before the hand ends), raises and wins at showdown:
+//   final 0 / 1,500 / 7,500 → 2nd of 6.
 
 const ORIGIN = 'http://localhost:4173';
 const WORDS = [1, 1, 2, 3];
@@ -109,7 +111,7 @@ test('leaving a sit-and-go between hands opens the Session Report with 4th of 6 
 test('leaving mid-hand finishes the hand and a bot busting in it is not counted', async ({
   page,
 }) => {
-  await resume(page, seededSession({ 4: 20, 5: 1500, 6: 7480 }, 5));
+  await resume(page, seededSession({ 4: 40, 5: 1500, 6: 7460 }, 5));
   await runUntilMyTurn(page);
 
   await leaveTable(page).click();
@@ -126,7 +128,7 @@ test('leaving mid-hand finishes the hand and a bot busting in it is not counted'
   await expectOnlyHand40(page);
   const [record] = (await storedRecords(page)) as [Json];
   const seats = record.seats as { seat: number; startingStack: number }[];
-  expect(seats.find((s) => s.seat === 4)?.startingStack).toBe(20);
+  expect(seats.find((s) => s.seat === 4)?.startingStack).toBe(40);
   const { awards } = record.result as { awards: { winners: { seat: number }[] }[] };
   expect(awards.flatMap((a) => a.winners.map((w) => w.seat))).toEqual([6]);
 

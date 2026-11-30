@@ -18,8 +18,9 @@ import type { PausedSession, SessionRecord } from './session-record';
 import {
   BOT_STYLES,
   LINE_UPS,
+  handStakes,
   isSeatName,
-  tableStake,
+  tableLevel,
   type BotStyle,
   type CompletedHand,
   type GameType,
@@ -80,7 +81,7 @@ export interface HandRecord {
   readonly completedAt: string;
   readonly replayCode: ReplayCode;
   readonly gameType: GameType;
-  /** The cash stake, or the sit-and-go level limits. */
+  /** The cash stake, or the limits of the sit-and-go level this hand was dealt at. */
   readonly stake: Stake;
   /** null for cash; the sit-and-go level. */
   readonly level: number | null;
@@ -226,7 +227,7 @@ export function handRecord(
   if (decisions !== undefined && decisions.length !== hand.userDecisions.length) {
     throw invalid('decisions');
   }
-  const stake = tableStake(config);
+  const stake = handStakes(config, handNumber);
   const made = userMade(hand.actions, hand.userSeat);
   const forcedFold = made.length === hand.userDecisions.length + 1 && made.at(-1)?.type === 'fold';
   return {
@@ -236,7 +237,7 @@ export function handRecord(
     replayCode: hand.replayCode,
     gameType: config.gameType,
     stake: { smallBet: stake.smallBet, bigBet: stake.bigBet },
-    level: config.gameType === 'sit-and-go' ? 1 : null,
+    level: tableLevel(config, handNumber),
     stakes: { ...hand.stakes },
     lineUp: config.lineUp,
     button: hand.button,

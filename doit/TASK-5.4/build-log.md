@@ -1,0 +1,34 @@
+## BUILD (2026-11-30)
+- First step: unlocked TASK-1.16's `tests/playtest/games.acceptance.test.ts` (doit.py unlock) and re-pinned line 112 to `sitAndGoStakes(sitAndGoLevel(k))`, where k is the hand's position in its sit-and-go. Fixed the stale comment: seed 7's first sit-and-go now ends at hand 81, and 116 complete in 10,000 hands. No assertion was dropped or loosened.
+- Implemented the spec in sit-and-go.ts, session.ts, session-record.ts, hand-record.ts, table-view.ts, runner.ts and cli.ts.
+- Tests: SPEC-10 (engine), SPEC-11 (runner), SPEC-12 (cli), the new table acceptance test (SPEC-01..05, 07, 09) and the new playtest acceptance test (SPEC-06, 08; slow group only for 10,000 hands, plus a 1,000-hand run on every push).
+- Judgment calls:
+  - SPEC-11's `runPlaytest` example uses 80 hands, not 40. Seed 5 heads-up first finishes at hand 62, so 40 hands has no restart to check.
+  - SPEC-01's pinned replay prefix is [12, 1, 2, h], found by search: the user folding, all 100 hands dealt, and some blinds posted all-in short.
+  - The `--level` errors are "only valid with --replay-code.", "only valid with --game sng." and "must be a whole number from 1 to 10.".
+- Results:
+  - Pre-test run (no new tests): only the 2 predicted failures, both fixed.
+  - `npm test`: exit 0, 436 files passed / 11 skipped, 1805 tests passed / 68 skipped.
+  - `npm run typecheck`: 0 errors. `npm run lint`: 0 errors.
+  - `TLH_SLOW_TESTS=1` on sit-and-go-levels, games, sit-and-go-playtest and sit-and-go-empty-seats: 20/20 passed.
+- e2e: `npx playwright test e2e/sit-and-go-finish.spec.ts e2e/sit-and-go-see-results.spec.ts e2e/sit-and-go-leave.spec.ts` gave 9 passed, 5 failed.
+  - sit-and-go-see-results (locked, TASK-5.8): both bust tests fail in Chromium and WebKit, timing out on the 'Call N' button at hand 30 (level 3).
+  - sit-and-go-leave (locked, TASK-5.11): the mid-hand test fails in WebKit (2 of 2 runs). The report shows '2nd of 6' before the 'Folded' label is seen.
+  - BLOCKED: see blocked.json. Per the caller's instruction I stopped here: no locked e2e edits, and the other 5 SPEC-14 specs were not run.
+
+## FIX (2026-11-30, fix-brief: Q-4 seed re-pin)
+- Item 1 (re-pin seeds), fixed. A scratch vitest probe (since deleted) played the seeds at the real levels.
+  - See-results bust: the old seed's user (60 chips, big blind 40 at level 3) faced a short "Call all-in 20" that the e2e Call matcher never clicks. The user now has 120 and seat 6 has 4,880. The user makes full calls (40 preflop, 40 on the flop), busts, and finishes 3rd of 6. The words [1, 1, 2, 3] are unchanged. `BUST_SEED` in the TASK-5.8 acceptance test was changed the same way. WIN was unchanged.
+  - Leave mid-hand: at level 4 (30/60), seat 4's 20 big blind was below seat 6's 30 small blind. So after the user folded, the hand ran out with no bot decision, and WebKit showed the report before "Folded". Seat 4 now has 40 and seat 6 has 7,460. Seat 6 must act after the fold, raises, and wins: final 0/1,500/7,500, 2nd of 6, winner [6]. The seat-4 startingStack pin follows the seed (40). Every assertion is kept. Comments are updated, including the stale "no bot can bust at level 1" note.
+- Item 2 (delete blocked.json), done. It was already absent, and its line in changes.md now records the deletion.
+- Item 3 (SPEC-14 e2e list, one spec at a time, Chromium + WebKit): every spec passed.
+  - sit-and-go-see-results: 6 passed.
+  - sit-and-go-leave: 4 passed, plus WebKit repeat-each=3: 6 passed.
+  - sit-and-go-finish: 4 passed.
+  - sit-and-go-start: 2 passed.
+  - sit-and-go-empty-seat: 2 passed.
+  - sit-and-go-chips: 2 passed.
+  - home-snapshot-finish: 4 passed.
+  - report-finish: 2 passed.
+- `npm test`: exit 0. 436 files passed / 11 skipped; 1805 tests passed / 68 skipped. Prettier and eslint are clean on the 3 edited files.
+- Item 4: not triggered (no other spec failed).

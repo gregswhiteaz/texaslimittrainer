@@ -4,6 +4,7 @@ import { formatCard } from '../engine/cards';
 import { isReplayCode, type ReplayCode } from '../engine/deck';
 import type { ActionRecord, SeatNumber } from '../engine/hand';
 import { checkStep, describeAction, INVARIANTS } from '../engine/invariants';
+import { SIT_AND_GO_LEVELS } from '../engine/sit-and-go';
 import { AdviceCheck, userAdvice, type AdviseFn } from './advice-check';
 import {
   composeChecks,
@@ -43,6 +44,8 @@ export type ParsedArgs =
       readonly size: number;
       readonly button: SeatNumber;
       readonly game: GameType;
+      /** --level: the sit-and-go level to deal at (sng only). Absent = level 1. */
+      readonly level?: number;
       /** One per seat 1..size; 0 = empty seat. */
       readonly stacks: readonly number[];
       readonly lineUp?: LineUpPreset;
@@ -56,7 +59,7 @@ export type ParsedArgs =
 
 export const USAGE =
   'Usage: npm run playtest -- [--hands <1-1000000000>] [--seed <0-9007199254740991>] [--size <2-10>] [--game <cash|sng>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--check-styles] [--check-advice]\n' +
-  '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
+  '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--level <1-10>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
   'Defaults: --hands 10000 --seed 42 --size 6 --button 1 --game cash; --stacks gives every seat $160 (cash) or 1500 (sng)\n' +
   "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles, or the listed style of each seat (seat 1 must be tag); without it every seat plays TAG\n" +
   "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band and every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged); the bands are judged over 100,000 hands (REQ-027), so shorter runs can fail from sample noise\n" +
@@ -69,6 +72,7 @@ const VALUE_OPTIONS = [
   '--replay-code',
   '--button',
   '--game',
+  '--level',
   '--stacks',
   '--lineup',
   '--styles',
@@ -99,6 +103,7 @@ const listError = (size: number): string =>
 const STYLES_ONLY_ERROR = 'Error: --styles is only valid with --replay-code and --lineup.';
 const STYLES_ERROR =
   'Error: --styles must list tag, calling-station, maniac or rock for each seat from 2 to the table size.';
+const LEVEL_ERROR = `Error: --level must be a whole number from 1 to ${SIT_AND_GO_LEVELS.length}.`;
 const STACKS_ERROR =
   'Error: --stacks must be one whole number per seat (0 for an empty seat), at least two above 0, totalling at most 9007199254740991.';
 
@@ -221,9 +226,25 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
         : parseStacks(stacksText, size);
     if (stacks === undefined) return error(STACKS_ERROR);
     if (stacks[button - 1] === 0) return error('Error: --button must be a seat with chips.');
+    let withLevel = {};
+    if (values.has('--level')) {
+      if (game !== 'sng') return error('Error: --level is only valid with --game sng.');
+      const level = whole('--level', 1, 1, SIT_AND_GO_LEVELS.length);
+      if (level === undefined) return error(LEVEL_ERROR);
+      withLevel = { level };
+    }
     const stylesText = values.get('--styles');
     if (stylesText === undefined) {
-      return { kind: 'replay', replayCode, size, button, game, stacks, ...withLineUp };
+      return {
+        kind: 'replay',
+        replayCode,
+        size,
+        button,
+        game,
+        ...withLevel,
+        stacks,
+        ...withLineUp,
+      };
     }
     if (lineUp === undefined) return error(STYLES_ONLY_ERROR);
     const slugs = stylesText.split(',');
@@ -231,8 +252,9 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
       return error(STYLES_ERROR);
     }
     const styles = slugs.map((slug) => STYLE_SLUGS[slug] as StyleName);
-    return { kind: 'replay', replayCode, size, button, game, stacks, lineUp, styles };
+    return { kind: 'replay', replayCode, size, button, game, ...withLevel, stacks, lineUp, styles };
   }
+  if (values.has('--level')) return error('Error: --level is only valid with --replay-code.');
   if (values.has('--styles')) return error(STYLES_ONLY_ERROR);
   if (values.has('--button')) return error('Error: --button is only valid with --replay-code.');
   if (values.has('--stacks')) return error('Error: --stacks is only valid with --replay-code.');
@@ -294,6 +316,9 @@ function gameSuffix(game: GameType, stacks: readonly number[]): string {
   return (game === 'sng' ? ' --game sng' : '') + (changed ? ` --stacks ${stacks.join(',')}` : '');
 }
 
+const levelOption = (level: number | undefined): string =>
+  level === undefined ? '' : ` --level ${level}`;
+
 const lineUpOption = (lineUp: string | undefined): string =>
   lineUp === undefined ? '' : ` --lineup ${lineUp}`;
 
@@ -329,7 +354,8 @@ function violationBlock(
   lines.push(
     `Replay: npm run playtest -- --replay-code ${record.replayCode} --size ${record.size} --button ${record.button}` +
       gameSuffix(record.game, recordStacks(record)) +
-      lineUpOption(lineUp),
+      lineUpOption(lineUp) +
+      levelOption(record.level),
   );
   return lines.map((line) => `${line}\n`).join('') + formatHand(hand);
 }
@@ -471,15 +497,15 @@ export function main(
       }
     }
   } else {
-    const { replayCode, size, button, game, stacks, styles } = parsed;
+    const { replayCode, size, button, game, level, stacks, styles } = parsed;
     const seats = lineUpName === undefined ? undefined : seatsAt(size, styles);
     const handSeams =
       seats === undefined || seams.makePolicy !== undefined
         ? seams
         : { ...seams, makePolicy: seatStylesPolicyFactory(seats) };
-    const hand = playHand(replayCode, size, button, 1, handSeams, { game, stacks });
+    const hand = playHand(replayCode, size, button, 1, handSeams, { game, level, stacks });
     const stylesEcho = seats === undefined || styles === undefined ? '' : stylesOption(seats);
-    header += `Options: --replay-code ${replayCode} --size ${size} --button ${button}${gameSuffix(game, stacks)}${option}${stylesEcho}\n`;
+    header += `Options: --replay-code ${replayCode} --size ${size} --button ${button}${gameSuffix(game, stacks)}${option}${stylesEcho}${levelOption(level)}\n`;
     header += table(size, game, styles) + formatHand(hand);
     summary = summarize([hand]);
   }

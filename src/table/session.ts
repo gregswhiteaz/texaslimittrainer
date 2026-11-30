@@ -24,7 +24,7 @@ import {
   type SeatPolicy,
 } from '../engine/player-view';
 import { botDecisionSeed, botRandom } from '../engine/bot-random';
-import { SIT_AND_GO_STARTING_CHIPS, sitAndGoStakes } from '../engine/sit-and-go';
+import { SIT_AND_GO_STARTING_CHIPS, sitAndGoLevel, sitAndGoStakes } from '../engine/sit-and-go';
 import type { ObservedOpponent } from '../advice/ranges';
 import {
   addStyleCounts,
@@ -131,18 +131,25 @@ export const DEFAULT_SESSION_CONFIG: CashSessionConfig = {
 
 /** REQ-008.1: every sit-and-go seat starts with 1,500 chips. */
 export { SIT_AND_GO_STARTING_CHIPS };
-/** REQ-008.2 level 1 (blinds 10/20), read from the engine's level schedule. */
+/** REQ-008.2 level-1 (starting) limits (blinds 10/20), read from the engine's level schedule. */
 export const SIT_AND_GO_LEVEL_1: Stake = Object.freeze({
   smallBet: sitAndGoStakes(1).smallBet,
   bigBet: sitAndGoStakes(1).bigBet,
 });
 
-/** The level the next hand is dealt at: null in cash; 1 in a sit-and-go until TASK-5.4. */
-export function tableLevel(config: SessionConfig): number | null {
-  return config.gameType === 'cash' ? null : 1;
+/** The level hand `handNumber` is dealt at: null in cash; the sit-and-go level of that hand (REQ-008.3). */
+export function tableLevel(config: SessionConfig, handNumber = 1): number | null {
+  return config.gameType === 'cash' ? null : sitAndGoLevel(handNumber);
 }
 
-/** The limits the table plays: the cash stake, or the sit-and-go level-1 limits. */
+/** The stakes hand `handNumber` is dealt at: the cash stake, or that hand's sit-and-go level. */
+export function handStakes(config: SessionConfig, handNumber: number): Stakes {
+  return config.gameType === 'cash'
+    ? stakesFor(config.stake)
+    : sitAndGoStakes(sitAndGoLevel(handNumber));
+}
+
+/** The cash stake, or the sit-and-go level-1 (starting) limits. */
 export function tableStake(config: SessionConfig): Stake {
   return config.gameType === 'cash' ? config.stake : SIT_AND_GO_LEVEL_1;
 }
@@ -598,8 +605,9 @@ export function dealHand(table: TableState, code: ReplayCode): TableState {
   if (step === 'over') throw new RangeError('The sit-and-go is over');
   if (step === 'rebuy') throw new RangeError('The user has no chips: rebuy first');
   if (step !== 'deal') throw new RangeError('Not a deal step');
+  const stakes = handStakes(table.config, table.handNumber);
   const hand = createHand({
-    stakes: table.stakes,
+    stakes,
     // TASK-5.2: a sit-and-go deals only the seats with chips; an empty seat sits out.
     seats:
       table.config.gameType === 'sit-and-go'
@@ -608,9 +616,9 @@ export function dealHand(table: TableState, code: ReplayCode): TableState {
     button: table.button,
     deck: shuffledDeck(code),
     gameType: table.config.gameType,
-    level: tableLevel(table.config),
+    level: tableLevel(table.config, table.handNumber),
   });
-  return { ...table, hand, replayCode: code };
+  return { ...table, stakes, hand, replayCode: code };
 }
 
 /** REQ-011.1: at Rapid a bot acts on the next scheduler tick; no artificial wait. */
@@ -712,6 +720,8 @@ export function nextHand(table: TableState): TableState {
   }
   return {
     ...table,
+    stakes:
+      config.gameType === 'sit-and-go' ? handStakes(config, table.handNumber + 1) : table.stakes,
     seats,
     stacks,
     button,
