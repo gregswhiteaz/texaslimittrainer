@@ -3,54 +3,54 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/ui/hint-labels.acceptance.test.tsx::3, 4, 5 and 7 seats show approximate (based on 6-max)`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/ui/hint-labels.acceptance.test.tsx::8 seats show approximate (based on full ring)`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/ui/hint-labels.acceptance.test.tsx::2, 6, 9 and 10 seats show no approximate label`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/ui/hint-labels.acceptance.test.tsx::a sit-and-go at 9 big bets shows one short-stack sentence and at 10 none`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1, AC#2, AC#3, AC#4",
     "verification": "unit `tests/table/hint.test.ts::hint card carries the approximate label and short-stack note only when present`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#1, AC#2, AC#3, AC#4, DoD#1, DoD#7, DoD#8, DoD#12",
     "verification": "acceptance `e2e/hint-labels.spec.ts::the hint card shows the approximate label and short-stack note`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "DoD#7",
     "verification": "acceptance `e2e/hint-labels.spec.ts::the label and note fit inside the hint card with default and wide fonts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#8, DoD#10",
     "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test e2e/hint-labels.spec.ts e2e/hint.spec.ts e2e/table.visual.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#9, DoD#11",
     "verification": "manual `backlog doc list --plain` shows the TASK-8.4 story doc",
-    "status": "pending"
+    "status": "pass"
   }
 ]
