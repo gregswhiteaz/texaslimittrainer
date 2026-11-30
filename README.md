@@ -339,6 +339,14 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
   and per table size and are opt-in: run `npm run e2e:slow`. Set `HINT_CARD_LIMIT_MS` to try
   another limit (for example `1` to see it fail).
 
+- Review panel: the Hand Review panel shows at most 1.0 s after the hand ends at the 95th
+  percentile, over 200 reviewed hands of 1 to 8 decisions at 2, 6 and 10 players, timed from
+  the hand's end to the first frame after the panel appears. At 10 seats every panel shows
+  within 1.0 s and no bot move waits more than 400 ms behind queued grade requests in the
+  shared advice worker. These Playwright checks (Chromium only) print the p95 overall and per
+  table size and are opt-in: run `npm run e2e:slow`. Set `REVIEW_PANEL_LIMIT_MS` to try another
+  limit (for example `1` to see it fail).
+
 - Realistic pace: at Realistic each bot waits a fresh random 800–2900 ms before its action
   shows (one CSPRNG word per bot action, apart from the replay code and bot seeds, never
   stored), so every gap stays within 0.8–3.0 s; the user's bar enables at once, and after

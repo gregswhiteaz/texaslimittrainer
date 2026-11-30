@@ -12,6 +12,7 @@ const RECORDS_ENTRY = fileURLToPath(new URL('./records-harness.tsx', import.meta
 const REALISTIC_ENTRY = fileURLToPath(new URL('./realistic-harness.tsx', import.meta.url));
 const BOT_SPEED_ENTRY = fileURLToPath(new URL('./bot-speed-harness.ts', import.meta.url));
 const HINT_SPEED_ENTRY = fileURLToPath(new URL('./hint-speed-harness.tsx', import.meta.url));
+const REVIEW_SPEED_ENTRY = fileURLToPath(new URL('./review-speed-harness.tsx', import.meta.url));
 const HARNESS_HTML =
   '<!doctype html><html lang="en"><head><title>Table harness</title></head><body><div id="root"></div></body></html>';
 const APP_CSS = readFileSync(new URL('../../src/ui/styles.css', import.meta.url), 'utf8');
@@ -59,10 +60,31 @@ export interface HintSpeedRecord {
   longTasks: { start: number; duration: number }[];
 }
 
+/** One hand that opened a review (TASK-9.8 A-3), in the page's performance.now() timebase. */
+export interface ReviewSpeedHand {
+  players: number;
+  /** performance.now() in onHandComplete. */
+  endAt: number;
+  /** rAF timestamp after aside.review-panel appears; null until then (or never). */
+  paintedAt: number | null;
+}
+/** One advice worker request: main-thread post and reply-receipt times (TASK-9.8 A-10). */
+export interface AdviceRequestStamp {
+  id: number;
+  kind: string;
+  postAt: number;
+  replyAt: number | null;
+}
+export interface ReviewSpeedRecord {
+  hands: ReviewSpeedHand[];
+  requests: AdviceRequestStamp[];
+}
+
 declare global {
   interface Window {
     __tlhAdvice: AdviceRecord;
     __tlhHintSpeed: HintSpeedRecord;
+    __tlhReviewSpeed: ReviewSpeedRecord;
     __replayDraws: number;
   }
 }
@@ -165,6 +187,11 @@ export function buildBotSpeedHarness(): Promise<string> {
 /** Builds the test-only hint timing harness (hint-speed-harness.tsx) as one IIFE script. */
 export function buildHintSpeedHarness(): Promise<string> {
   return buildIife(HINT_SPEED_ENTRY, 'TlhHintSpeedHarness');
+}
+
+/** Builds the test-only review timing harness (review-speed-harness.tsx) as one IIFE script. */
+export function buildReviewSpeedHarness(): Promise<string> {
+  return buildIife(REVIEW_SPEED_ENTRY, 'TlhReviewSpeedHarness');
 }
 
 /** Builds the test-only Realistic-speed harness (realistic-harness.tsx) as one IIFE script. */
@@ -351,6 +378,43 @@ export async function openHintSpeedHarness(
     page,
     'hint-speed',
     `<!doctype html><html lang="en"><head><title>Hint speed</title></head><body><div id="root" data-players="${players}"></div></body></html>`,
+  );
+  await page.addStyleTag({ content: APP_CSS });
+  await page.addScriptTag({ content: bundle });
+  await page.getByRole('region', { name: 'Table' }).waitFor();
+}
+
+/**
+ * Init script for the review timing harness (TASK-9.8 A-3): creates window.__tlhReviewSpeed and stamps the
+ * first frame after aside.review-panel appears on the last hand still waiting for it.
+ */
+export function instrumentReviewSpeed(): void {
+  const record: ReviewSpeedRecord = { hands: [], requests: [] };
+  window.__tlhReviewSpeed = record;
+  let shown = false;
+  new MutationObserver(() => {
+    const present = document.querySelector('aside.review-panel') !== null;
+    if (present && !shown) {
+      requestAnimationFrame((at) => {
+        const pending = record.hands.findLast((h) => h.paintedAt === null);
+        if (pending !== undefined) pending.paintedAt = at;
+      });
+    }
+    shown = present;
+  }).observe(document, { subtree: true, childList: true });
+}
+
+/** Renders the review timing harness at the app's origin with `players` seats (TASK-9.8 A-2). */
+export async function openReviewSpeedHarness(
+  page: Page,
+  bundle: string,
+  players: number,
+): Promise<void> {
+  await page.addInitScript(instrumentReviewSpeed);
+  await openHarnessPage(
+    page,
+    'review-speed',
+    `<!doctype html><html lang="en"><head><title>Review speed</title></head><body><div id="root" data-players="${players}"></div></body></html>`,
   );
   await page.addStyleTag({ content: APP_CSS });
   await page.addScriptTag({ content: bundle });
