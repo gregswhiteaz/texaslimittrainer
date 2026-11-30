@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1, AC#7",
     "verification": "acceptance `tests/ui/default-speed.acceptance.test.tsx::Default speed offers Rapid and Realistic with Rapid selected by default and is disabled while loading`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, DoD#7, DoD#8",
     "verification": "acceptance `e2e/default-speed.spec.ts::a fresh install shows Default speed with Rapid selected`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2, AC#5",
     "verification": "acceptance `e2e/default-speed.spec.ts::Game Config pre-selects the Settings default, not the last session's speed`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3, AC#6",
     "verification": "acceptance `e2e/default-speed.spec.ts::Realistic is kept across a relaunch in Settings and Game Config`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4",
     "verification": "acceptance `e2e/default-speed.spec.ts::a default changed mid-session leaves the session at its speed and applies to the next Game Config`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "unit `tests/storage/settings-default-speed.test.ts::writeSettings stores the default speed for the next launch and rejects an unknown speed`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "unit `tests/ui/default-speed.acceptance.test.tsx::withDefaultSpeed merges into the current record and gives nothing while loading`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#7",
     "verification": "acceptance `tests/ui/settings-events.acceptance.test.tsx::Settings controls call the handler with the merged record and not while settings load`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1, DoD#7",
     "verification": "acceptance `e2e/default-speed.spec.ts::Default speed works from the keyboard and fits at 1280x720 with wide fonts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#1, DoD#7",
     "verification": "acceptance `e2e/settings.spec.ts::every Settings control is reachable by Tab, native, keyboard-operable and at least 44x44`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1, DoD#2, DoD#4, DoD#5, DoD#10",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#11",
     "verification": "manual the two doc files and the `backlog doc list --plain` entry for TASK-12.5",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#3, DoD#6, DoD#9, DoD#12",
     "verification": "command `git diff --stat main -- src/engine src/bots src/advice src/stats` prints nothing",
-    "status": "pending"
+    "status": "pass"
   }
 ]
