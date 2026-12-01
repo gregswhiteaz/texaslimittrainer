@@ -1,11 +1,11 @@
 ---
 id: TASK-2.25
 title: Label Game Config bot rows by position from the user, not fixed seat numbers
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-29T08:51:00Z'
-updated_date: '2026-12-01T06:57:00Z'
+updated_date: '2026-12-01T06:58:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -14,6 +14,8 @@ dependencies:
   - TASK-2.13
 references:
   - doc-216
+documentation:
+  - doc-259
 parent_task_id: TASK-2
 priority: low
 type: feature
@@ -48,3 +50,9 @@ Full spec: doit/TASK-2.25/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: bot rows labelled Seat k by clockwise position; nine locked tests re-pinned (Q-2); gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Game Config bot rows are now labelled Seat 1..k clockwise from the user (one-expression change in GameConfigScreen.tsx), matching the table after the random seat draw. Verified: new exhaustive render test + two pinned-seating Playwright runs; full gate PASS (run 2; run 1 failed on a coverage-dir lock from a parallel Vitest); judge r1 PASS 5/5. Nine locked tests from earlier stories got label-only amendments (Q-2). Review Q-1 (wording) and Q-2, then A-1..A-3. Risks: none; no follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
