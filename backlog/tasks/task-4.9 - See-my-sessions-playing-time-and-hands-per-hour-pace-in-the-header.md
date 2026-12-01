@@ -1,10 +1,11 @@
 ---
 id: TASK-4.9
 title: See my session's playing time and hands-per-hour pace in the header
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-01T10:00:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -65,3 +66,14 @@ Plan key: E04-S09 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. session-clock.ts pure module (elapsed, pace, format)
+2. useSessionClock hook (performance.now, stops while hidden) + SessionClock line under the header
+3. Optional playingMs on SessionRecord, saved with start record and each hand (no DB bump)
+4. table-copy entry; tests incl. e2e with paused page clock and 1280x720 wide-font layout
+
+Full spec: doit/TASK-4.9/spec.md
+<!-- SECTION:PLAN:END -->
