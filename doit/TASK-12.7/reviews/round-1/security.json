@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "No new trust boundary. The Deck colours radios carry fixed literal values from a const tuple (DECK_COLOURS); withDeckColours maps them to a boolean (deck === 'four-colour'), so no free-form input reaches storage. Persisted fourColourDeck is read back through the existing parseSettings validation (src/table/settings.ts), and deckColoursOf maps it to one of two fixed DeckColours strings for the context provider in App.tsx. No HTML injection (rendered as React text/attributes), no secrets, logging, crypto, randomness, file or dependency changes. Test-file edits (Q-1/Q-2 locked deviations) have no security impact. No findings."}
