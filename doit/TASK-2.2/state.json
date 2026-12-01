@@ -1202,6 +1202,18 @@
       "event": "unlock",
       "file": "tests/table/table-size.acceptance.test.ts",
       "reason": "TASK-5.5 Q-1: sit-and-go Table header now shows Level, limits and hands to next level; expected header string re-pinned, no assertion dropped"
+    },
+    {
+      "t": "2026-11-30T23:37:53",
+      "event": "unlock",
+      "file": "tests/ui/game-config-players.acceptance.test.tsx",
+      "reason": "TASK-2.25 AC#3 (Q-2): bot-row labels by clockwise position"
+    },
+    {
+      "t": "2026-11-30T23:37:53",
+      "event": "unlock",
+      "file": "e2e/players-choice.spec.ts",
+      "reason": "TASK-2.25 AC#3 (Q-2): bot-row labels by clockwise position"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.2",
@@ -1222,6 +1234,8 @@
     "e2e/players-choice.spec.ts",
     "tests/ui/game-config-players.acceptance.test.tsx",
     "e2e/players-choice.spec.ts",
-    "tests/table/table-size.acceptance.test.ts"
+    "tests/table/table-size.acceptance.test.ts",
+    "tests/ui/game-config-players.acceptance.test.tsx",
+    "e2e/players-choice.spec.ts"
   ]
 }

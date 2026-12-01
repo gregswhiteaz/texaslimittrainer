@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/ui/game-config-row-position.acceptance.test.tsx::bot rows are labelled by clockwise position from the user`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/ui/game-config-row-position.acceptance.test.tsx::row k is the k-th bot clockwise from the user after any seating draw`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `e2e/config-row-order.spec.ts::row k's bot sits k seats clockwise from the user at 6 and 9 players`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3",
+    "verification": "command `npm test && npm run e2e && for f in tests/ui/home.acceptance.test.tsx tests/ui/game-config-lineup.acceptance.test.tsx tests/ui/game-config-players.acceptance.test.tsx tests/ui/game-config-random-seat.acceptance.test.tsx e2e/lineup-choice.spec.ts e2e/seat-style.spec.ts e2e/last-config.spec.ts e2e/players-choice.spec.ts e2e/randomise-lineup.spec.ts; do [ \"$(git show main:$f | grep -o 'expect(' | wc -l)\" = \"$(grep -o 'expect(' $f | wc -l)\" ] || echo \"COUNT CHANGED $f\"; done; git diff --exit-code main -- e2e/config-phone-width.spec.ts tests/ui/game-config-prefill.acceptance.test.tsx tests/ui/game-config-seat-style.acceptance.test.tsx e2e/random-seat.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#3",
+    "verification": "command `git diff --stat main -- src && npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  }
+]

@@ -1202,6 +1202,12 @@
       "event": "unlock",
       "file": "e2e/randomise-lineup.spec.ts",
       "reason": "TASK-2.13 AC#1-2 (Q-3): pin seating words 0,0"
+    },
+    {
+      "t": "2026-11-30T23:37:53",
+      "event": "unlock",
+      "file": "e2e/randomise-lineup.spec.ts",
+      "reason": "TASK-2.25 AC#3 (Q-2): bot-row labels by clockwise position"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.9",
@@ -1214,6 +1220,7 @@
     "1": "PASS"
   },
   "relock_pending": [
+    "e2e/randomise-lineup.spec.ts",
     "e2e/randomise-lineup.spec.ts"
   ]
 }

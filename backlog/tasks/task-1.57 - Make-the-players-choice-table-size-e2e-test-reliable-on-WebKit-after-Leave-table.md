@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T10:20:00Z'
-updated_date: '2026-11-29T08:22:00Z'
+updated_date: '2026-12-01T06:37:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -49,6 +49,8 @@ Build: wait for the session start record before the n=2/n=10 table axe scans (lo
 Step 6a: none.
 
 Locked test e2e/players-choice.spec.ts amended by TASK-2.13 Q-3 (You-row text -> Seat chosen at random each session; no checks dropped); unlocked under TASK-1.57 with reason logged.
+
+Locked test(s) amended by TASK-2.25 Q-2 (bot-row labels by clockwise position); no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

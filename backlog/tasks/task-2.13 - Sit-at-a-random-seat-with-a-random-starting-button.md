@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T08:52:00Z'
+updated_date: '2026-12-01T06:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -83,6 +83,8 @@ Q-3: unlocked 8 cross-story locked files (9 locks incl. TASK-1.57 co-owner) per 
 Build: random user seat + button (exact rejection sampling, 2 crypto words per new session), line-up rotation, You-row text; 1656 unit + 475 e2e pass; 8 Q-3 locked amendments; tabulation SEED=1; gate PASS
 
 Follow-ups: TASK-2.25 (Game Config bot-row seat labels no longer match random seats; user-visible text, created by orchestrator overriding doc's below-bar call). doc-216.
+
+Locked test(s) amended by TASK-2.25 Q-2 (bot-row labels by clockwise position); no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

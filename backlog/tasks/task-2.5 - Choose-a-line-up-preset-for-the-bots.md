@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T08:22:00Z'
+updated_date: '2026-12-01T06:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -97,6 +97,8 @@ Locked test e2e/lineup-choice.spec.ts edited for TASK-2.8 Q-2 (auto-accepted; ro
 Locked test tests/ui/game-config-lineup.acceptance.test.tsx amended by TASK-2.13 Q-3 (You-row text -> Seat chosen at random each session; no checks dropped); unlocked under TASK-2.5 with reason logged.
 
 Locked test e2e/lineup-choice.spec.ts amended by TASK-2.13 Q-3 (one stubSeatingWords [0,0] init line pins today seating; no checks dropped); unlocked under TASK-2.5 with reason logged.
+
+Locked test(s) amended by TASK-2.25 Q-2 (bot-row labels by clockwise position); no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

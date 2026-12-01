@@ -2536,7 +2536,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-30T23:37:53",
+      "event": "unlock",
+      "file": "tests/ui/game-config-random-seat.acceptance.test.tsx",
+      "reason": "TASK-2.25 AC#3 (Q-2): bot-row labels by clockwise position"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.13",
   "spec_sha256": "b22c2d645449bd764338e80bb2ed2e9c6390a94793dc3c6fb7be6ce748484323",
   "review_findings": {
@@ -2545,5 +2552,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-216"
+  "doc_id": "doc-216",
+  "relock_pending": [
+    "tests/ui/game-config-random-seat.acceptance.test.tsx"
+  ]
 }

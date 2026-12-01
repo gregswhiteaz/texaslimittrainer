@@ -494,6 +494,12 @@
       "event": "unlock",
       "file": "e2e/home.spec.ts",
       "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
+    },
+    {
+      "t": "2026-11-30T23:37:53",
+      "event": "unlock",
+      "file": "tests/ui/home.acceptance.test.tsx",
+      "reason": "TASK-2.25 AC#3 (Q-2): bot-row labels by clockwise position"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.1",
@@ -505,5 +511,7 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": []
+  "relock_pending": [
+    "tests/ui/home.acceptance.test.tsx"
+  ]
 }

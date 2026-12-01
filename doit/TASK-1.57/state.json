@@ -2262,6 +2262,12 @@
       "event": "unlock",
       "file": "e2e/players-choice.spec.ts",
       "reason": "TASK-2.13 AC#4 (Q-3): You row text"
+    },
+    {
+      "t": "2026-11-30T23:37:53",
+      "event": "unlock",
+      "file": "e2e/players-choice.spec.ts",
+      "reason": "TASK-2.25 AC#3 (Q-2): bot-row labels by clockwise position"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.57",
@@ -2273,5 +2279,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-187",
-  "relock_pending": []
+  "relock_pending": [
+    "e2e/players-choice.spec.ts"
+  ]
 }

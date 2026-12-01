@@ -1,9 +1,11 @@
 ---
 id: TASK-2.25
 title: Label Game Config bot rows by position from the user, not fixed seat numbers
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-29T08:51:00Z'
+updated_date: '2026-12-01T06:37:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -30,3 +32,13 @@ Since TASK-2.13 the user sits at a random seat each session. Game Config still l
 - [ ] #2 Given a started session, When the bots are seated, Then the bot in Game Config row k is the k-th bot clockwise from the user at the table
 - [ ] #3 Given the label change, When the affected locked tests are updated, Then only expected label text changes and no assertion is dropped
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. GameConfigScreen bot rows labelled Seat k by clockwise position from the user
+2. Re-pin nine locked tests (Q-2)
+3. Acceptance: all sizes/presets/seat draws; e2e with pinned seats
+
+Full spec: doit/TASK-2.25/spec.md
+<!-- SECTION:PLAN:END -->

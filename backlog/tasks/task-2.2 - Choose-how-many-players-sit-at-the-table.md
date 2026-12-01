@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T13:37:00Z'
+updated_date: '2026-12-01T06:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -120,6 +120,8 @@ Locked test tests/ui/game-config-players.acceptance.test.tsx amended by TASK-2.1
 Locked test e2e/players-choice.spec.ts amended by TASK-2.13 Q-3 (You-row text -> Seat chosen at random each session; no checks dropped); unlocked under TASK-2.2 with reason logged.
 
 TASK-5.5 Q-1: locked header test unlocked; sit-and-go header expectation re-pinned (no assertion dropped).
+
+Locked test(s) amended by TASK-2.25 Q-2 (bot-row labels by clockwise position); no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

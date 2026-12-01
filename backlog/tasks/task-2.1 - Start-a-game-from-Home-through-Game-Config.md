@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T11:05:00Z'
+updated_date: '2026-12-01T06:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -117,6 +117,8 @@ Locked test tests/ui/home.acceptance.test.tsx amended by TASK-2.11 Q-2 (Game Con
 Locked test tests/ui/home.acceptance.test.tsx amended by TASK-2.13 Q-3 (You-row text -> Seat chosen at random each session; no checks dropped); unlocked under TASK-2.1 with reason logged.
 
 Locked test e2e/home.spec.ts amended by TASK-3.16 Q-5: duplicated helpers moved to e2e/support (no assertion, expected value or test name changed); unlocked under TASK-2.1 with reason logged.
+
+Locked test(s) amended by TASK-2.25 Q-2 (bot-row labels by clockwise position); no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
