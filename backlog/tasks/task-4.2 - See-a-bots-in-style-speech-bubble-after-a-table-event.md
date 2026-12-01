@@ -1,11 +1,11 @@
 ---
 id: TASK-4.2
 title: See a bot's in-style speech bubble after a table event
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T08:01:00Z'
+updated_date: '2026-12-01T08:02:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-260
 parent_task_id: TASK-4
 priority: low
 type: feature
@@ -87,3 +88,9 @@ Full spec: doit/TASK-4.2/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: in-style banter bubbles (4 events, own seeded RNG, 48 lines); seed word 0xba7f per A-11; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Bot speech bubbles added: four events (won 10+ big bets, lost at showdown, raised, sat down), 48 authored lines (12 per style), seeded 1-in-4 chance, 3 s Realistic / 1.5 s Rapid, separate bubble layer clear of action bar and user cards at 2-10 seats. Verified: npm test 1913 pass, Playwright 685 pass (Chromium+WebKit), lint/typecheck pass, judge PASS 14/14, 0 blocking review findings. Review: all 48 lines (Q-1 auto-accepted) and assumptions A-1..A-13. Risks: 9-10 seat bubbles may briefly overlap a neighbour seat; frequency cap is TASK-4.8, off switch TASK-12.8; 1,498 changed lines vs 1,300 budget.
+<!-- SECTION:FINAL_SUMMARY:END -->
