@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/ui/auto-open-review.acceptance.test.tsx::the Play section offers the auto-open toggle, on by default, on the screen and in the overlay`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `tests/ui/auto-open-review.acceptance.test.tsx::toggling auto-open sends the whole record with only autoOpenReview changed and nothing while loading`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, DoD#7, DoD#8",
+    "verification": "acceptance `e2e/auto-open-review.spec.ts::a fresh install shows auto-open on in the Play section`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, DoD#1, DoD#7",
+    "verification": "acceptance `e2e/auto-open-review.spec.ts::with auto-open off in settings a decided hand shows the badge and no panel`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#3",
+    "verification": "acceptance `e2e/auto-open-review.spec.ts::auto-open off is kept after a relaunch`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#4",
+    "verification": "acceptance `e2e/auto-open-review.spec.ts::turning auto-open off in the overlay during a hand shows the badge when that hand ends`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `tests/ui/review-hand-scope.acceptance.test.ts::a badge click racing the next deal leaves no earlier review held and the next hand is not held`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `e2e/auto-open-review.spec.ts::with auto-open on a decided hand opens the review panel`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#5, DoD#1, DoD#2",
+    "verification": "command `npx playwright test e2e/review-badge.spec.ts e2e/settings.spec.ts e2e/settings-overlay.spec.ts e2e/default-speed.spec.ts e2e/opponent-styles.spec.ts && npx vitest run tests/ui/settings-events.acceptance.test.tsx tests/ui/opponent-styles.acceptance.test.tsx tests/ui/default-speed.acceptance.test.tsx tests/ui/settings-overlay.acceptance.test.tsx tests/ui/settings.acceptance.test.tsx tests/ui/review-badge.acceptance.test.tsx tests/table/decision-grades.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#10",
+    "verification": "command `npm run lint && npm run typecheck && npm test && git diff --quiet main -- src/engine src/bots src/advice src/stats src/playtest src/storage e2e/review-badge.spec.ts tests/ui/review-badge.acceptance.test.tsx tests/table/review-badge.acceptance.test.ts tests/ui/default-speed.acceptance.test.tsx e2e/settings-overlay.spec.ts tests/ui/settings-overlay.acceptance.test.tsx`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#8, DoD#9, DoD#12",
+    "verification": "acceptance `e2e/auto-open-review.spec.ts::a fresh install shows auto-open on in the Play section`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#11",
+    "verification": "manual `backlog doc list --plain` shows the TASK-12.6 doc. `grep -n \"after every hand\" docs/ui/navigation.md docs/ui/review.md` finds both.",
+    "status": "pending"
+  }
+]

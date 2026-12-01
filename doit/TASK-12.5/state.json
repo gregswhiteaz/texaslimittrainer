@@ -3084,7 +3084,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-01T05:08:04",
+      "event": "unlock",
+      "file": "tests/ui/settings-events.acceptance.test.tsx",
+      "reason": "TASK-12.6 Q-1 (D-5): new Play-section review toggle"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.5",
   "spec_sha256": "5d240f555198add36232a4a5e23e3cdbd66f081554601c20f89209ff774b700e",
   "review_findings": {
@@ -3093,5 +3100,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-253"
+  "doc_id": "doc-253",
+  "relock_pending": [
+    "tests/ui/settings-events.acceptance.test.tsx"
+  ]
 }

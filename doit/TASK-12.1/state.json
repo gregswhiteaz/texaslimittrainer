@@ -2016,6 +2016,12 @@
       "event": "unlock",
       "file": "e2e/play-money.spec.ts",
       "reason": "TASK-13.3 Q-5: the play-money walk visits the save-failed dialog"
+    },
+    {
+      "t": "2026-12-01T05:08:04",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-12.6 Q-1 (D-5): new Play-section review toggle"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.1",
@@ -2030,6 +2036,7 @@
   "relock_pending": [
     "e2e/settings.spec.ts",
     "tests/ui/screen-list.acceptance.test.ts",
-    "e2e/play-money.spec.ts"
+    "e2e/play-money.spec.ts",
+    "e2e/settings.spec.ts"
   ]
 }

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T01:36:00Z'
+updated_date: '2026-12-01T12:08:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -96,6 +96,8 @@ Locked test unlocked for TASK-13.2 Q-1 (DB v5 meta store); version/store names r
 TASK-12.5 Q-4: locked Settings test(s) re-pinned for the Default speed radios (no assertion dropped).
 
 Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
+
+Locked test amended by TASK-12.6 Q-1 (D-5) for the new review-panel toggle; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

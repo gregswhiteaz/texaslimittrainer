@@ -1,10 +1,11 @@
 ---
 id: TASK-12.6
 title: Turn off automatic opening of the Hand Review panel
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-24T16:27:00Z'
+updated_date: '2026-12-01T12:08:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -61,6 +62,17 @@ Plan key: E12-S05 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Play-section checkbox 'Open the hand review panel after every hand' (autoOpenReview already stored)
+2. Wire App -> TableScreen -> Table; read at hand end
+3. AC#5: scopeToHand/reviewFromBadge keyed on shown hand number
+4. Three locked tests amended (D-5); new acceptance + e2e (1280x720 wide font)
+
+Full spec: doit/TASK-12.6/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

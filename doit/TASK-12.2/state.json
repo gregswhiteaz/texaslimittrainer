@@ -2023,6 +2023,12 @@
       "event": "unlock",
       "file": "e2e/opponent-styles.spec.ts",
       "reason": "TASK-13.6 Q-4: DB_VERSION 5 -> 6"
+    },
+    {
+      "t": "2026-12-01T05:08:04",
+      "event": "unlock",
+      "file": "tests/ui/opponent-styles.acceptance.test.tsx",
+      "reason": "TASK-12.6 Q-1 (D-5): new Play-section review toggle"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.2",
@@ -2034,7 +2040,8 @@
   "relock_pending": [
     "e2e/settings.spec.ts",
     "tests/ui/opponent-styles.acceptance.test.tsx",
-    "e2e/opponent-styles.spec.ts"
+    "e2e/opponent-styles.spec.ts",
+    "tests/ui/opponent-styles.acceptance.test.tsx"
   ],
   "brief_history": {
     "tests/ui/opponent-styles.acceptance.test.tsx:disabled-until-loaded-guard-untested": [
