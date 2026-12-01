@@ -1,0 +1,30 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/table/session-report-time.test.ts:key-order-check-trivially-last", "severity": "NIT",
+   "file": "tests/table/session-report-time.test.ts", "line": 64,
+   "issue": "The D-3 key-order check `Object.keys(report(300, 5_400_000)).at(-1) === 'playingMs'` uses a report built with no hands, so no style/errors/leakCounts/hints exist. It would also pass if playingMs were appended after those optional sections, so it does not pin D-3's 'before style' placement.",
+   "evidence": "sessionReport returns early when hands.length === 0 (session-report.ts), so playingMs is always last for this fixture.",
+   "fix": "Either drop the line (D-3 is a design note, not a SPEC item, and existing Object.keys tests cover the no-playingMs order), or build the report with a stored hand and assert indexOf('playingMs') < indexOf('style')."},
+  {"fingerprint": "e2e/report-time.spec.ts:fit-cases-share-endedAt", "severity": "NIT",
+   "file": "e2e/report-time.spec.ts", "line": 157,
+   "issue": "Both SPEC-10 cases are seeded into the same DB with the same endedAt (21:00); the second case relies on latestReport's tie-break (key order) to open the 10 h report rather than the first.",
+   "evidence": "`ended` is shared by both report(...) calls; the first seeded report is not cleared before the second loop iteration. Passes today (4/4 in Chromium and WebKit).",
+   "fix": "Give the second case a later endedAt (e.g. `new Date(ended.getTime() + 60_000)`) so the latest report is unambiguous."}
+ ],
+ "summary": "Implementation matches the spec. playingMs is copied in sessionReport via a conditional spread placed before style (D-3), so endSession, endPausedSessions and endFinishedSessions all carry it through ended() with no hand-store change; the storage acceptance test exercises all three paths plus the absent case and a relaunch. parseSessionReport validates with the existing whole() (default max MAX_SAFE_INTEGER). timeTiles reuses handsPerHour from session-clock.ts (the header's helper), with no second pace formula; playingTimeText follows the spec algorithm exactly. ReportScreen renders the row after rates and before style using the existing tile markup; CSS only extends the three selector lists. Tests assert the specified literal values and would fail on a broken implementation. Gates pass (test, lint, typecheck, scope 11 files / 669 lines); I also ran e2e/report-time.spec.ts: 4/4 passed in Chromium and WebKit. Only two NITs."}
