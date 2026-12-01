@@ -1,10 +1,11 @@
 ---
 id: TASK-13.7
 title: Keep my old data intact when a migration fails
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T02:10:00Z'
+updated_date: '2026-12-01T05:32:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,6 +61,18 @@ Plan key: E13-S05 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. MigrationError + failMigration (record first error, abort once) in migrations.ts
+2. hand-store opened() wraps upgrade failures as MigrationError
+3. launchReady logs once and rejects with MigrationError
+4. MigrationErrorScreen (no controls) rendered first by AppRoot
+5. Tests: storage acceptance, happy-dom UI, e2e (axe, wide font, fixed build retry)
+
+Full spec: doit/TASK-13.7/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
