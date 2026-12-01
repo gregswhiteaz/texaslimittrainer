@@ -5,13 +5,23 @@
   "base_commit": "4324eb8226f4625f3aff332aa308f015feb6a8fc",
   "started": "2026-12-01T12:06:44",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0
+  },
   "locked_tests": {
     "e2e/storage-warning.spec.ts": "b27bdc8e0bf0cbf1284a06c46c7d2b2fe3452a373dfab67bb3f4465df90929e7",
     "tests/ui/storage-warning.acceptance.test.tsx": "d3d17be5063256a722a781c4a2f944a80c7bd146a360d8a14ffb94340b68510d"
@@ -3307,5 +3317,8 @@
     "e2e/storage-warning.spec.ts:null-step-passes-on-stale-state": [
       "review r1"
     ]
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

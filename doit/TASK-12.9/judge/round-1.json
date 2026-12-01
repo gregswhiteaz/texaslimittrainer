@@ -1,0 +1,69 @@
+{
+  "round": 1,
+  "test_suite": {
+    "command": "npm test",
+    "result": "PASS",
+    "passed": 1943,
+    "failed": 0,
+    "notes": "Test Files 486 passed / 12 skipped (498); Tests 1943 passed / 69 skipped (2012); exit 0, coverage thresholds held. npm run lint exit 0, npm run typecheck exit 0. Related Playwright run (storage-warning + every §3 locked Settings spec + realistic-pace, speed-choice, table-speed), Chromium and WebKit: 105 passed, 3 skipped (pre-existing conditional skips: realistic-pace SLOW opt-in and chromium-only, persistent-storage chromium-only), 0 failed. CI run 46728180952 (head 2e10eff9) success; Visual run 46728181048 success."
+  },
+  "end_to_end": {
+    "command": "npm run build && npm run preview (driven by Playwright on http://localhost:4173, Chromium and WebKit, 1280x720)",
+    "result": "PASS",
+    "expected": "With { granted: false } stored, Settings from Home shows one amber line 'This browser can clear your history if it runs low on storage.' at the end of Your data; setting { granted: true } and reopening removes it; back to false, start a game, header Settings control shows the same line in the overlay's Your data; deleting the record and reopening shows it again. Nothing on Home or the Table.",
+    "actual": "Exactly as expected in both browsers. Screenshots (Chromium) show the amber line (computed colour rgb(255,180,76)) as a single line under the Your data paragraph on the screen and in the overlay. Warning absent on Home and on the Table, present after reload when still not granted, and the overlay re-reads on each open (granted -> none, false -> shown, deleted -> shown)."
+  },
+  "integrity": {
+    "result": "PASS",
+    "notes": "doit.py test-integrity TASK-12.9 exit 0 with no findings. Diff vs base 4324eb82 (= main) reviewed: src changes are limited to the specified files (App.tsx read-on-open, optional storageWarning props, one-line Table.tsx pass-through, one CSS rule). No test-input recognition, hard-coded expectations, early returns, mocks of the unit under test, or white-space:nowrap/overflow tricks. No existing test file modified (only the three new test files changed under tests/ and e2e/); git diff --quiet main on the SPEC-08 path list exits 0."
+  },
+  "items": [
+    {
+      "spec": "SPEC-01",
+      "result": "PASS",
+      "evidence": "e2e storage-warning 'Settings warns in Your data when persistent storage is not granted' passes in Chromium and WebKit; test asserts count 1 in the Your data region and page, axe, the null step from a settled no-warning state, and same-origin requests. Holdout: invalid record ({granted:'yes'}) warns, warning is the last child of Your data with no role and tabIndex -1, persists after reload, amber colour; a forced read failure logs 'Persistent storage could not be checked' and shows the warning without leaving Settings -> all pass in both browsers."
+    },
+    {
+      "spec": "SPEC-02",
+      "result": "PASS",
+      "evidence": "e2e 'Settings shows no storage warning when persistent storage is granted' passes in both browsers (count 0 after flip to true, data paragraph visible, still 0 after 500 ms, fresh context granted -> 0). Holdout: granted -> 0 on screen and in overlay, and false after granted brings it back."
+    },
+    {
+      "spec": "SPEC-03",
+      "result": "PASS",
+      "evidence": "e2e 'the Settings overlay over the table shows the same one-line warning' passes in both browsers (region-scoped count 1, axeWithPausedClock, 1 line / no overflow / inside section for default and wide fonts). Holdout: overlay re-reads on each open (true -> none, false -> shown, deleted -> shown), no warning on the Table itself, one line with the Verdana/DejaVu stand-in, computed white-space not nowrap, no dialog horizontal overflow -> pass in both browsers."
+    },
+    {
+      "spec": "SPEC-04",
+      "result": "PASS",
+      "evidence": "e2e 'the storage warning is one line at 1280x720 with default and wide fonts' passes in both browsers; it measures distinct line tops via a Range, paragraph and region overflow, and containment. Screenshot of the screen at 1280x720 confirms a single amber line."
+    },
+    {
+      "spec": "SPEC-05",
+      "result": "PASS",
+      "evidence": "vitest tests/ui/storage-warning.acceptance.test.tsx passes; asserts exact W once, ordering after heading/data paragraph, ends the section, before version, no role=alert, overlay h3 placement, and absence for false/absent on both components. Holdout (happy-dom mount): warning is the last child of the Your data section only, toggles live on re-render for SettingsContent and SettingsDialog, absent for undefined; with saveFailed the page has exactly one role=alert -> pass."
+    },
+    {
+      "spec": "SPEC-06",
+      "result": "PASS",
+      "evidence": "vitest tests/ui/storage-warning.test.ts passes; it asserts all four mappings, so swapping the null or undefined branch fails it. Holdout re-checks the four values and the boolean return type -> pass."
+    },
+    {
+      "spec": "SPEC-07",
+      "result": "PASS",
+      "evidence": "Playwright settings, settings-overlay, default-speed, deck-colours, auto-open-review, opponent-styles, settings-save-failed, settings-save-held, persistent-storage (plus realistic-pace, speed-choice, table-speed) all pass in Chromium and WebKit; the listed vitest acceptance files pass (12 files / 24 tests including the new ones). None of these files differ from main."
+    },
+    {
+      "spec": "SPEC-08",
+      "result": "PASS",
+      "evidence": "npm run lint exit 0; npm run typecheck exit 0; npm test exit 0 (1943 passed, thresholds held); git diff --quiet main on the listed paths exit 0; CI run 46728180952 on head 2e10eff9 concluded success."
+    },
+    {
+      "spec": "SPEC-09",
+      "result": "PASS",
+      "evidence": "grep finds the warning in docs/ui/navigation.md (screen paragraph lines 29-32 and overlay bullet line 116-118) and docs/storage/persistent-storage.md 'Reading the result' (reads on each open; false, null and failed read warn). The Backlog story doc is not yet in `backlog doc list` - that is published in the later docs stage, so it is not judged here."
+    }
+  ],
+  "findings": [],
+  "summary": "All 9 SPEC items pass. Unit suite 1943 passed / 0 failed; lint and typecheck clean; related Playwright specs (new storage-warning, all locked Settings specs, realistic-pace, speed-choice, table-speed) pass in Chromium and WebKit; CI and Visual green on head 2e10eff9. Holdout checks covering invalid records, a failed read, overlay re-reads, reload, Home/Table absence, focusability and wide-font layout all pass. End-to-end on the built preview matches the spec. Integrity clean. No findings."
+}
