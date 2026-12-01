@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T14:16:00Z'
-updated_date: '2026-12-01T22:17:00Z'
+updated_date: '2026-12-01T22:26:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -30,9 +30,9 @@ TASK-3.19 added src/table/money.ts (groupDigits/dollars/chips, locale-independen
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a Session Report whose result is +$1,240 and a stake list including amounts of $1,000 or more, When the report and Game Config are shown, Then every amount of 1,000 or more reads with thousands separators (e.g. "$1,240") and none is ungrouped
-- [ ] #2 Given the Statistics screen with totals of 1,000 or more, When it is shown, Then every amount and count uses the same grouping as the Table (money.ts / groupDigits)
-- [ ] #3 Given a sit-and-go report, When it is shown, Then chip amounts are grouped and carry no $ sign
+- [x] #1 Given a Session Report whose result is +$1,240 and a stake list including amounts of $1,000 or more, When the report and Game Config are shown, Then every amount of 1,000 or more reads with thousands separators (e.g. "$1,240") and none is ungrouped
+- [x] #2 Given the Statistics screen with totals of 1,000 or more, When it is shown, Then every amount and count uses the same grouping as the Table (money.ts / groupDigits)
+- [x] #3 Given a sit-and-go report, When it is shown, Then chip amounts are grouped and carry no $ sign
 <!-- AC:END -->
 
 ## Implementation Plan
