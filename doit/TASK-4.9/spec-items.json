@@ -57,6 +57,6 @@
     "id": "SPEC-10",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#8, DoD#9, DoD#10, DoD#11, DoD#12",
     "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test e2e/session-clock.spec.ts e2e/sit-and-go-level-header.spec.ts e2e/home-control.spec.ts e2e/history.spec.ts e2e/table.visual.spec.ts e2e/branded-table.spec.ts && git diff --quiet main -- src/engine src/bots src/advice src/stats src/playtest src/storage e2e/table.visual.spec.ts-snapshots tests/ui/english-copy.acceptance.test.tsx tests/ui/table-home.acceptance.test.tsx e2e/sit-and-go-level-header.spec.ts`",
-    "status": "fail"
+    "status": "pass"
   }
 ]

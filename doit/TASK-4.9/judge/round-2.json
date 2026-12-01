@@ -1,0 +1,74 @@
+{
+ "round": 2,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 1930,
+  "failed": 0,
+  "notes": "478 files passed / 12 skipped; 69 tests skipped (opt-in slow). lint and typecheck exit 0. Branch CI 46629125640 success, Visual 46629125757 success."
+ },
+ "end_to_end": {
+  "command": "npm run build && npm run preview; Playwright against the built app (real clock and paused clock, Rapid and Realistic)",
+  "result": "PASS",
+  "expected": "Header shows 'Played 0:00' under the unchanged header line, ticks in real time; Home writes nothing and paused time is not counted on Resume; hidden-tab time not counted; at Realistic the display updates at least with each bot action and each second at the user's turn; stored playingMs matches table time.",
+  "actual": "All observed: real clock 'Played 0:03' after ~3 s; Resume after 2 h at Home shows the stored hand-end time; hidden 10 min not counted; Realistic: max display lag 3 s during bot turns, 0 at user's turn, never ahead; stored playingMs within 2 ms of mount-to-hand-end time."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity exit 0. Fix diff (46039b52) only changes SessionClock (render-time read, tick only when not waiting on a scheduled bot action), Table wiring, and an explicit 30 s timeout on the SPEC-07 unit test; no test-input recognition, hard-coded values, or edits to locked tests (realistic-pace, speed-choice, table-speed unchanged vs main)."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "e2e session-clock 'new session ... 5:00' passed in Chromium and WebKit (local); branch CI 46629125640 E2E chromium+webkit shards success. Holdout on built app: 'Played 0:00' at mount, ticks to 'Played 0:03' in real time, 13px rgb(167,174,184), header line unchanged."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "e2e resumed-after-2-hours test passed in both browsers ('Played 20:00 · 90 hands/hr'). Holdout: 3 min at table, Home, 2 h fake time, Resume shows exactly clockText(stored hand-end playingMs); Home wrote nothing (stored record equal)."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "e2e hand-30 stored playingMs test passed in both browsers (exact equality to 1_140_000 + (updatedAt - t0)). Holdout at Realistic speed under paused clock: stored playingMs after a played hand equals mount-to-completion time within 2 ms, so pausing the display refresh during bot turns does not affect stored time."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "e2e pace test passed in both browsers (9 hands 'Played 5:00' no pace; after hand 10 pace pattern; seeded 10 hands 'Played 5:00 · 120 hands/hr'). Unit boundaries (9 vs 10, ms<=0) pass."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "headless acceptance passed (1,800,000 ms, 'Played 30:00 · 100 hands/hr'); e2e 1-hour-pause test passed in both browsers."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "happy-dom acceptance passed with the reworked SessionClock (reads elapsedMs each render, 1 s tick). Holdout: hidden-tab 10 min not counted in a real browser, resumes counting when visible; holdout unit checks 6/6 pass (unhandled happy-dom animation-cancel noise from the holdout harness only, not product). Deviation judged on substance: at Realistic speed under the paused clock, sampling every 250 ms over 100 s of play, the shown time never ran ahead and lagged at most 3 s during bot turns; at the user's turn it ticked every second (max lag 0 over 35 samples). Acceptable vs A-6 intent."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Unit test passes locally (3.65 s) and branch CI 'Unit tests with coverage' succeeded on 46039b52 (explicit 30 s timeout with comment; assertions unchanged). Round-1 holdout rejects/accepts still hold."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Unit test 'clock arithmetic, hands completed, pace and text' passes; session-clock.ts untouched by the fix."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "e2e layout test passed in Chromium and WebKit (sit-and-go 10:00:00 and cash, default and wide fonts); sit-and-go-level-header, branded-table, table.visual passed locally in both browsers; Visual workflow 46629125757 success."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "lint 0, typecheck 0, npm test 478 files / 1930 tests passed (69 skipped), src/table coverage 99.07%. SPEC-10 playwright set 44/44 passed. git diff --quiet main on protected paths (plus the three locked realistic-speed specs) exit 0. The three previously failing locked tests (realistic-pace:221, speed-choice:350, table-speed:239) pass in Chromium and WebKit, 30/30 with --repeat-each=5. Branch CI 46629125640: all jobs success (unit, lint/build/playtest, 4 E2E shards, 3 sweep shards). Visual 46629125757 success."
+  }
+ ],
+ "findings": [],
+ "summary": "Round 2: J-1-01 and J-1-02 resolved. The three locked realistic-speed specs pass in Chromium and WebKit (local, repeated 5x, and branch CI); unit job green on CI. Recorded display deviation (refresh paused during scheduled bot actions) verified acceptable: lag <= 3 s, stored time unaffected. All 10 SPEC items PASS; no findings."
+}
