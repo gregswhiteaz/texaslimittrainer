@@ -37,6 +37,7 @@ does each Home load for a sit-and-go that finished but was left before its repor
 | `handsPlayed`       | integer ≥ 1                | Completed hands                                                                                                                                                           |
 | `cash`              | object \| null             | The cash result below; null for a sit-and-go                                                                                                                              |
 | `finishingPosition` | integer, optional          | Sit-and-go only: the user's finishing position, whole 1..`players`, copied from the session record (TASK-10.12); absent if the record had none. Rejected on a cash report |
+| `playingMs`         | integer, optional          | Whole ms of playing time, copied from the session record's `playingMs` (TASK-10.11); absent if the record had none                                                        |
 | `style`             | object, optional           | The user's style counts over the session's stored hands (TASK-10.3)                                                                                                       |
 | `errors`            | object, optional           | `{ major, minor }`: the user's unhinted Major / Minor decisions (TASK-10.4)                                                                                               |
 | `leakCounts`        | array, optional            | Unhinted counts per leak category (postflop TASK-10.5, preflop TASK-10.6)                                                                                                 |
@@ -107,6 +108,22 @@ with `<hinted> of <decisions> decisions (<pct>%)` (`decision` when `decisions` i
 1 of 3 → `33.3%`, 2 of 3 → `66.7%`, `1 of 1 decision (100.0%)`, `0 of 0 decisions (0.0%)`. Hinted decisions
 still count here but stay out of the error rates and leak counts. Reports stored before TASK-10.7 have no
 `hints`; they are not back-filled and the screen shows no hint tile for them (the other tiles are unchanged).
+
+### playingMs
+
+`playingMs` is the session's playing time in whole milliseconds (REQ-072.3). It is copied unchanged from the
+session record's `playingMs` when the session ends, by every end path (`endSession`, `endPausedSessions`,
+`endFinishedSessions`); the report never measures time itself and never uses `endedAt − startedAt`, which
+would include pauses. The record's value was written with the last completed hand, so time and `handsPlayed`
+always match (TASK-10.11 A-3). Reports stored before TASK-10.11, and reports built from a record without
+`playingMs`, have none; they are not back-filled or estimated. A present value must be a whole number ≥ 0
+(field `playingMs`).
+
+The screen shows it as a "Time and pace" row after "Volume and errors": **Playing time**, floored to whole
+minutes (`1 h 30 min`, `1 h 0 min`, `45 min`, `0 min`), and **Hands per hour**, a plain integer. The pace is not
+stored: it is `handsPerHour(handsPlayed, playingMs)` (`src/table/session-clock.ts`, the same formula as the
+Table header), worked out when the report is shown, so a reopened report shows the same value. Under 10 hands
+or at 0 ms there is no pace tile. Without `playingMs` the row is not shown.
 
 The cash values come from the stored session record only: it is written in the same transaction as each hand
 record, so its `handsPlayed`, stacks and `rebuys` always match the stored hands. A rebuy bought during an
@@ -190,6 +207,9 @@ players`: 1st, 2nd, 3rd, 4th…, 11th–13th; no $ result, BB/100 or rebuys, REQ
   records, concurrent ends, the end at `updatedAt`, Home after the Home control or a closed tab, and another
   tab ending it first.
 - `tests/ui/report-screen.acceptance.test.tsx`: the Session Report markup.
+- `tests/table/session-report-time.acceptance.test.ts`, `tests/table/session-report-time.test.ts`,
+  `tests/storage/session-end-time.acceptance.test.ts`, `tests/ui/report-time.acceptance.test.tsx` and
+  `e2e/report-time.spec.ts`: the stored `playingMs` on every end path and the Time and pace row.
 - `tests/table/session-report-finish.acceptance.test.ts`, `tests/table/session-report-finish.test.ts`,
   `tests/ui/report-finish.acceptance.test.tsx` and `e2e/report-finish.spec.ts`: the sit-and-go
   `finishingPosition` and its Result tile.

@@ -59,6 +59,14 @@ export function clockText(ms: number): string {
   return hours > 0 ? `${hours}:${twoDigits(minutes)}:${seconds}` : `${minutes}:${seconds}`;
 }
 
+/** "1 h 30 min" from 1 h, else "45 min"; floored to whole minutes; ms < 0 reads as 0 (A-2). */
+export function playingTimeText(ms: number): string {
+  const totalMinutes = Math.floor(Math.max(0, ms) / 60_000);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`;
+}
+
 /** "Played 5:00", or "Played 5:00 · 120 hands/hr" once handsPerHour is non-null (D-6). */
 export function sessionClockText(ms: number, hands: number): string {
   const pace = handsPerHour(hands, ms);

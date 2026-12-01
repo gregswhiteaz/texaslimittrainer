@@ -1,7 +1,13 @@
 import { RANGE_LABEL_KEYS, styleSection } from '../../stats/healthy-ranges';
 import { sessionLeaks, type CategoryCount } from '../../stats/leaks';
 import type { StyleCounts } from '../../stats/style-stats';
-import { hintTile, rateTiles, reportView, type SessionReport } from '../../table/session-report';
+import {
+  hintTile,
+  rateTiles,
+  reportView,
+  timeTiles,
+  type SessionReport,
+} from '../../table/session-report';
 import { useHeadingFocus } from '../useHeadingFocus';
 
 /** The user's five style stats against the healthy ranges for the session's reference size (TASK-10.3). */
@@ -62,7 +68,8 @@ function LeaksSection({
 }
 
 /** The Session Report of an ended session (A-7): header line, cash KPI tiles, the hands played and error-rate
- *  tiles and the hint-usage tile when the report has them, the style section when it has style counts, the leaks section when it
+ *  tiles and the hint-usage tile when the report has them, the playing time and hands-per-hour tiles when it has
+ *  playing time (TASK-10.11), the style section when it has style counts, the leaks section when it
  *  has leak counts, and the actions row: View statistics when `onStatistics` is given (TASK-11.6 D-3), then Back
  *  to Home (D-3). */
 export function ReportScreen({
@@ -78,6 +85,7 @@ export function ReportScreen({
   const { header, tiles } = reportView(report);
   const rates = rateTiles(report);
   const hint = hintTile(report);
+  const times = timeTiles(report);
   return (
     <main className="screen report-screen">
       <header className="report-header">
@@ -108,6 +116,16 @@ export function ReportScreen({
               <dd>{hint.value}</dd>
             </div>
           )}
+        </dl>
+      )}
+      {times.length > 0 && (
+        <dl className="report-kpis report-times" aria-label="Time and pace">
+          {times.map(({ key, label, value }) => (
+            <div key={key} className="report-time" data-time={key}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
         </dl>
       )}
       {report.style !== undefined && (

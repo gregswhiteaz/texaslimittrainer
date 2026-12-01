@@ -13,6 +13,7 @@ import {
   type StyleCounts,
 } from '../stats/style-stats';
 import { isWhole, type HandRecordDecision } from './hand-record';
+import { handsPerHour, playingTimeText } from './session-clock';
 import { buyIn, MAX_SESSION_COUNT, tableStake, type GameType, type Stake } from './session';
 import type { SessionRecord } from './session-record';
 import { GAME_LABEL } from './table-view';
@@ -49,6 +50,9 @@ export interface SessionReport {
   readonly cash: CashResult | null;
   /** Sit-and-go only: copied from the session record; absent on reports whose record had none. */
   readonly finishingPosition?: number;
+  /** Whole ms of playing time copied from the session record (REQ-072.3, TASK-10.11); absent on reports
+   *  stored before TASK-10.11 or built from a record without playingMs (A-1). */
+  readonly playingMs?: number;
   /** The user's style counts over the session's stored hands. Absent on reports without stored hands
    *  (TASK-10.3 A-4). */
   readonly style?: StyleCounts;
@@ -146,6 +150,12 @@ export interface HintTile {
   readonly value: string;
 }
 
+export interface TimeTile {
+  readonly key: 'time' | 'pace';
+  readonly label: 'Playing time' | 'Hands per hour';
+  readonly value: string;
+}
+
 export interface ReportView {
   /** "Cash · 6 players · $4/$8 · 214 hands" */
   readonly header: string;
@@ -204,6 +214,7 @@ export function sessionReport(
     ...(config.gameType === 'sit-and-go' && session.finishingPosition !== undefined
       ? { finishingPosition: session.finishingPosition }
       : {}),
+    ...(session.playingMs === undefined ? {} : { playingMs: session.playingMs }),
   };
   if (hands.length === 0) return report;
   const style = hands
@@ -326,6 +337,7 @@ export function parseSessionReport(value: unknown): SessionReport {
     if (report.gameType === 'cash') throw invalid('finishingPosition');
     whole(report.finishingPosition, 'finishingPosition', 1, report.players as number);
   }
+  if (report.playingMs !== undefined) whole(report.playingMs, 'playingMs', 0);
   if (report.style !== undefined) parseStyle(report.style, hands);
   if (report.errors !== undefined) parseErrors(report.errors);
   if (report.leakCounts !== undefined) parseLeakCounts(report.leakCounts);
@@ -409,4 +421,15 @@ export function hintTile(report: SessionReport): HintTile | null {
   const pct = decisions === 0 ? '0.0' : bbPer100(hinted, 1, decisions).toFixed(1);
   const noun = decisions === 1 ? 'decision' : 'decisions';
   return { label: 'Hints used', value: `${hinted} of ${decisions} ${noun} (${pct}%)` };
+}
+
+/** [] without playingMs; [time] when handsPerHour(handsPlayed, playingMs) is null (D-4); else [time, pace]. */
+export function timeTiles(report: SessionReport): readonly TimeTile[] {
+  const { handsPlayed, playingMs } = report;
+  if (playingMs === undefined) return [];
+  const time: TimeTile = { key: 'time', label: 'Playing time', value: playingTimeText(playingMs) };
+  const pace = handsPerHour(handsPlayed, playingMs);
+  return pace === null
+    ? [time]
+    : [time, { key: 'pace', label: 'Hands per hour', value: String(pace) }];
 }
