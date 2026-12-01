@@ -1,11 +1,11 @@
 ---
 id: TASK-12.9
 title: Warn me in Settings when the browser can clear my history
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T19:43:00Z'
+updated_date: '2026-12-01T19:44:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-267
 parent_task_id: TASK-12
 priority: medium
 type: feature
@@ -88,4 +89,12 @@ Correction: the save-failure message from TASK-12.2 is tracked in TASK-12.11, no
 From TASK-13.2: the persistent-storage request result is stored in the IndexedDB meta store (DB v5) as {granted} under 'persistentStorage'; read it with readPersistentStorage(): Promise<boolean|null> (null = nothing recorded yet; recommend showing the warning for null too). Reset all data (E12) must also clear the meta store.
 
 Build: one-line amber storage warning in Settings Your data (screen + overlay) when persistent storage is not granted / unknown / unreadable; re-read on each open. No locked-test edits. Gate PASS (10 files, 402 lines).
+
+Step 6a: no follow-up tasks (nothing above the value bar).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Settings now shows one amber line at the end of Your data, 'This browser can clear your history if it runs low on storage.', when the recorded persistent-storage answer is not granted, missing/invalid or unreadable; none when granted. Works on the Settings screen and the overlay over the Table; read on each open via readPersistentStorage(). Verified: npm test 1943 pass, lint/typecheck clean, new e2e 8/8 in Chromium and WebKit, CI green, judge PASS 9/9; review r1 MAJOR (e2e null step passed on stale state) fixed and mutation-proved, r2 clean, security clean. Review: Q-1 wording/colour (auto-accepted) and assumptions A-1..A-6 in the doc. Risks: warning updates only on next open; no follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
