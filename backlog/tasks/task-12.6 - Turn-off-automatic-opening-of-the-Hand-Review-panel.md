@@ -1,11 +1,11 @@
 ---
 id: TASK-12.6
 title: Turn off automatic opening of the Hand Review panel
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T18:12:00Z'
+updated_date: '2026-12-01T18:13:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-265
 parent_task_id: TASK-12
 priority: medium
 type: feature
@@ -80,4 +81,12 @@ Full spec: doit/TASK-12.6/spec.md
 AC added from TASK-9.7 follow-up (code review MINOR badge-click-races-auto-deal-render / judge J-1-02, doc-121): when the hand number changes, setReview(r => r && r.hand.handNumber !== table.handNumber ? null : r).
 
 Build: Settings > Play checkbox 'Open the hand review panel after every hand' (default on); off = review opens only from the badge, scoped to that hand. Locked edits D-5 + Q-2 (settings-overlay count 3->4, owner TASK-12.3). Gate PASS (13 files, budget warn).
+
+Step 6a: no follow-up tasks. Suggested happy-dom Table test for the render-time review drop is a minor test-quality gap (line is covered via pure scopeToHand tests, A-3) and no planned story touches that Table code — recorded as below the value bar.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Settings Play checkbox 'Open the hand review panel after every hand' (default on, saved at once, wired App -> TableScreen -> Table), so a reviewed hand shows the grade badge instead of the panel when off; overlay changes apply from the next hand end. Also fixed the TASK-9.7 badge-click race: Table's hand-number block now drops a held review as well as the badge (pure scopeToHand/reviewFromBadge). Verified: npm test 1937 passed, lint/typecheck clean, Playwright Chromium+WebKit green, CI green, judge PASS 12/12, review clean. Assumptions to review: A-1..A-4 (loading default on, read only at hand end, race proven by pure tests only, reuse .settings-toggle). Locked-test edits: three D-5 edits plus Q-2 re-pin of the overlay input count 3->4 (deviates from SPEC-10's file list). Risk/follow-up: the Table render-time review drop has no direct test (accepted, A-3); one trainer follow-up suggested for a happy-dom Table test.
+<!-- SECTION:FINAL_SUMMARY:END -->

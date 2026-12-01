@@ -1,6 +1,6 @@
 {
   "task": "TASK-12.6",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-12.6",
   "base_commit": "07a282c026347c62034a9120c9e6a294edaaad90",
   "started": "2026-12-01T05:01:21",
@@ -8,8 +8,8 @@
   "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 5,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 2,
+  "assumptions": 4,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -3282,5 +3282,6 @@
   "spec_sha256": "11ab55e0423c9837c9e995faf6fb7bd78846c2b92eced379547c8936fd081251",
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-265"
 }
