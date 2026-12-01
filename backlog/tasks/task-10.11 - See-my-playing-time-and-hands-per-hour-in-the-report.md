@@ -1,10 +1,11 @@
 ---
 id: TASK-10.11
 title: See my playing time and hands per hour in the report
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-01T20:55:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -62,3 +63,14 @@ Plan key: E10-S10 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. sessionReport() copies optional playingMs from the session record (all end paths share it); parse/validate it, no DB bump
+2. Report screen: new 'Time and pace' row after 'Volume and errors' — Playing time (h/min) and Hands per hour (omitted under 10 hands or 0 ms); no row for older reports
+3. Unit, storage (all three end paths), UI and e2e tests incl. 1280x720 wide-font fit
+4. Docs: reports.md and sessions.md
+
+Full spec: doit/TASK-10.11/spec.md
+<!-- SECTION:PLAN:END -->
