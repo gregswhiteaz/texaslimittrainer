@@ -160,7 +160,7 @@ describe('Settings over the table', () => {
       />,
     );
     const inputs = loading.match(/<input [^>]*>/g) ?? [];
-    expect(inputs).toHaveLength(4);
+    expect(inputs).toHaveLength(6);
     for (const input of inputs) expect(input).toContain('disabled=""');
     expect(loading).toContain('<button type="button" class="settings-dialog-close">Close</button>');
   });

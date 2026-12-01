@@ -42,8 +42,16 @@ App has read the settings at launch, and a change is saved at once as `autoOpenR
 each hand ends, so a change applies from the next hand end: off, a reviewed hand shows the grade summary badge
 instead of the panel (see [review.md](review.md)).
 
-**Display: Show opponent styles at the table (TASK-12.2).** The Display section has one native checkbox, `Show
-opponent styles at the table`, checked by default. It is disabled until App has read the settings at launch.
+**Display: Deck colours (TASK-12.7).** The Display section starts with a `Deck colours` group of two native
+radios, `Two-colour` (default) and `Four-colour`, saved at once as the boolean `fourColourDeck` (no storage
+change). Like the other controls, the radios are disabled until App has read the settings at launch. App wraps
+every screen in `DeckColoursContext.Provider` with the saved choice (two-colour while loading), so every card at
+the table, in the result lines and in the Hand Review panel draws in that mode; no call site passes a `deck` prop.
+The group is part of the shared Settings content, so a change made in the overlay over the Table redraws the
+cards of the hand in progress at once. A native radio group is one Tab stop; the arrow keys change the choice.
+
+**Display: Show opponent styles at the table (TASK-12.2).** After the Deck colours group the Display section has
+one native checkbox, `Show opponent styles at the table`, checked by default. It is disabled until App has read the settings at launch.
 Each change is saved at once (see [settings.md](../storage/settings.md)). Unchecked, every bot seat at the table
 shows its name and stack without the style label and its `·` separator; the user's seat and every other seat
 field are unchanged. Style labels elsewhere (Game Config line-up, Session report, Statistics) are not affected.
@@ -289,6 +297,9 @@ message with Retry for a failed write.
 - `tests/ui/auto-open-review.acceptance.test.tsx`, `tests/ui/review-hand-scope.acceptance.test.ts`,
   `e2e/auto-open-review.spec.ts` (every push): the auto-open review checkbox, its save and relaunch, the badge or
   panel at hand end (also after a change in the overlay mid-hand), and no review held past its hand number.
+- `tests/ui/deck-colours.acceptance.test.tsx`, `e2e/deck-colours.spec.ts` (every push): the Deck colours radios,
+  their save and relaunch, keyboard use and the 1280x720 layout with wide fonts, four-colour cards at the table and
+  in the review panel, a change in the overlay mid-hand redrawing the same hand, and no `deck` prop at any call site.
 - `tests/ui/error-screen.acceptance.test.tsx`, `tests/ui/unexpected-error.test.ts`,
   `tests/ui/advice-client-recovery.test.ts`: the error screen markup, which window events count, and the
   replacement of a failed advice client.

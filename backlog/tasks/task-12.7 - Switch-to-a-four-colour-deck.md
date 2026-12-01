@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T18:25:00Z'
+updated_date: '2026-12-01T18:28:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -79,4 +79,6 @@ Full spec: doit/TASK-12.7/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-3.5 follow-up (doc-20).
+
+Deviation Q-2 (auto-accepted): D-5(2) locked edit counts 'name="default-speed"' (=2) because React SSR orders name after disabled; same intent.
 <!-- SECTION:NOTES:END -->

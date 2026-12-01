@@ -1,6 +1,7 @@
 import { SPEEDS } from '../../table/session';
 import { DEFAULT_SETTINGS, type DefaultSpeed, type Settings } from '../../table/settings';
 import { APP_VERSION, versionText } from '../app-version';
+import type { DeckColours } from '../cards/card-art';
 import { SPEED_LABELS } from '../speed-labels';
 import { useHeadingFocus } from '../useHeadingFocus';
 
@@ -41,6 +42,24 @@ export function withDefaultSpeed(
 ): Settings | undefined {
   return settings && { ...settings, defaultSpeed };
 }
+
+/** The deck mode the saved settings ask for; two-colour while settings are still loading. */
+export function deckColoursOf(settings: Settings | undefined): DeckColours {
+  return (settings ?? DEFAULT_SETTINGS).fourColourDeck ? 'four-colour' : 'two-colour';
+}
+
+/** The record after Deck colours changes; undefined (no change) while settings are still loading. */
+export function withDeckColours(
+  settings: Settings | undefined,
+  deck: DeckColours,
+): Settings | undefined {
+  return settings && { ...settings, fourColourDeck: deck === 'four-colour' };
+}
+
+const DECK_COLOURS = [
+  ['two-colour', 'Two-colour'],
+  ['four-colour', 'Four-colour'],
+] as const;
 
 export interface SettingsContentProps {
   /** undefined while loading: controls disabled. */
@@ -98,6 +117,25 @@ export function SettingsContent({
       </section>
       <section className="settings-section" aria-labelledby="settings-display">
         <Heading id="settings-display">Display</Heading>
+        <fieldset className="settings-choice">
+          <legend>Deck colours</legend>
+          {DECK_COLOURS.map(([value, label]) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="deck-colours"
+                value={value}
+                checked={deckColoursOf(settings) === value}
+                disabled={settings === undefined || onSettingsChange === undefined}
+                onChange={() => {
+                  const next = withDeckColours(settings, value);
+                  if (next !== undefined) onSettingsChange?.(next);
+                }}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
         <label className="settings-toggle">
           <input
             type="checkbox"

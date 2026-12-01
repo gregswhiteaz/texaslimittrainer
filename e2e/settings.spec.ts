@@ -79,6 +79,8 @@ test('every Settings control is reachable by Tab, native, keyboard-operable and 
     'Rapid',
     'Realistic',
     'Open the hand review panel after every hand',
+    'Two-colour',
+    'Four-colour',
     'Show opponent styles at the table',
   ]);
   // WebKit on macOS skips buttons on plain Tab when Full Keyboard Access is off; buttonTabKey holds Alt only then.
@@ -89,6 +91,7 @@ test('every Settings control is reachable by Tab, native, keyboard-operable and 
     '← Home',
     'Rapid',
     'Open the hand review panel after every hand',
+    'Two-colour',
     'Show opponent styles at the table',
   ]);
 

@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-09",
+  "reason": "Locked edit D-5 (2) cannot pass as written. The new assertion counts the substring '<input type=\"radio\" name=\"default-speed\"', but React's server renderer emits `name` after the other plain attributes, so a disabled radio renders as '<input type=\"radio\" disabled=\"\" name=\"default-speed\" ...'. The loading-state calls at tests/ui/default-speed.acceptance.test.tsx:69-70 (expectRadios(render(undefined, ...), 'rapid', true)) find 0, not 2. Attribute order in JSX does not change this (react-dom-server-legacy defers `name`, `checked`, `value`; `disabled` is pushed first).",
+  "evidence": "renderToString(<SettingsScreen settings={undefined} .../>) inputs: '<input type=\"radio\" disabled=\"\" name=\"default-speed\" checked=\"\" value=\"rapid\"/>', '<input type=\"radio\" disabled=\"\" name=\"default-speed\" value=\"realistic\"/>', ... '<input type=\"radio\" disabled=\"\" name=\"deck-colours\" checked=\"\" value=\"two-colour\"/>'. With the D-5 (2) edit applied, `npx vitest run tests/ui/default-speed.acceptance.test.tsx` fails: 'expected +0 to be 2' at line 42 via line 70. The loaded cases (no disabled) pass. The original line ('<input type=\"radio\"' = 2) fails too, because the screen now has 4 radios.",
+  "options": [
+    "Recommended: amend D-5 (2) to `expect(occurrences(markup, 'name=\"default-speed\"')).toBe(2);` (counts exactly the two Default speed radios in every state; the fieldset/label/attribute checks below it are unchanged).",
+    "Amend D-5 (2) to count radios inside the Default speed fieldset: `expect(occurrences(radiosMarkupOfFirstFieldset, '<input type=\"radio\"')).toBe(2)` — larger edit.",
+    "Amend D-5 (2) to count all radios on the screen as 4 — loses the 'exactly two Default speed radios' intent."
+  ]
+}

@@ -39,7 +39,7 @@ function render(settings: Settings | undefined, withHandler: boolean): string {
 }
 
 function expectRadios(markup: string, checked: string, disabled: boolean): void {
-  expect(occurrences(markup, '<input type="radio"')).toBe(2);
+  expect(occurrences(markup, 'name="default-speed"')).toBe(2);
   const found = radios(markup);
   expect(found.map((r) => r.label)).toEqual(['Rapid', 'Realistic']);
   expect(found.map((r) => r.attrs)).toEqual(

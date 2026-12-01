@@ -17,11 +17,12 @@ import { restoreObserved, restoreSession, type SessionRecord } from '../table/se
 import type { SessionReport } from '../table/session-report';
 import { DEFAULT_SETTINGS, gameConfigDefaults, type Settings } from '../table/settings';
 import { resumeSummary } from '../table/table-view';
+import { DeckColoursContext } from './cards/PlayingCard';
 import { GameConfigScreen } from './config/GameConfigScreen';
 import { HomeScreen } from './home/HomeScreen';
 import { ReportScreen } from './report/ReportScreen';
 import { createSettingsSaver } from './settings/settings-save';
-import { SettingsScreen } from './settings/SettingsScreen';
+import { deckColoursOf, SettingsScreen } from './settings/SettingsScreen';
 import { StatisticsScreen } from './stats/StatisticsScreen';
 import { TableScreen } from './table/TableScreen';
 import { tableWritesSettled, type ResumedSession } from './table/useTableSession';
@@ -454,122 +455,130 @@ export default function App({
     });
   };
 
-  switch (screen.name) {
-    case 'home':
-      return (
-        <HomeScreen
-          focusHeading={screen.returned}
-          onNewGame={() => {
-            setPaused(undefined);
-            setScreen({ name: 'config' });
-          }}
-          paused={paused && { summary: paused.summary }}
-          onResume={paused ? () => resume(paused.record) : undefined}
-          onStatistics={openStatistics}
-          onSettings={() => {
-            setPaused(undefined);
-            setSettingsSaveFailed(false);
-            setScreen({ name: 'settings' });
-          }}
-          lastSession={lastReport && homeSnapshot(lastReport)}
-          firstUse={firstUse}
-          onOpenReport={
-            lastReport
-              ? () => {
-                  setPaused(undefined);
-                  setScreen({ name: 'report', report: lastReport });
-                }
-              : undefined
-          }
-        />
-      );
-    case 'config':
-      // TASK-2.10 A-6, TASK-2.11 A-1: the screen reads its initial state once, so it mounts only after both
-      // launch reads settle.
-      if (lastConfig === undefined || settings === undefined)
-        return <main className="screen" aria-busy="true"></main>;
-      return (
-        <GameConfigScreen
-          config={gameConfigDefaults(settings)}
-          last={lastConfig}
-          onCancel={() => {
-            startRequest.current++;
-            setEndPrompt(null);
-            setScreen({ name: 'home', returned: true });
-          }}
-          onStart={startGame}
-          endPrompt={
-            endPrompt && {
-              summary: endPrompt.summary,
-              handsPlayed: endPrompt.handsPlayed,
-              ending: endPrompt.ending,
-              onConfirm: confirmEnd,
-              onCancel: cancelEnd,
+  const content = ((): React.JSX.Element => {
+    switch (screen.name) {
+      case 'home':
+        return (
+          <HomeScreen
+            focusHeading={screen.returned}
+            onNewGame={() => {
+              setPaused(undefined);
+              setScreen({ name: 'config' });
+            }}
+            paused={paused && { summary: paused.summary }}
+            onResume={paused ? () => resume(paused.record) : undefined}
+            onStatistics={openStatistics}
+            onSettings={() => {
+              setPaused(undefined);
+              setSettingsSaveFailed(false);
+              setScreen({ name: 'settings' });
+            }}
+            lastSession={lastReport && homeSnapshot(lastReport)}
+            firstUse={firstUse}
+            onOpenReport={
+              lastReport
+                ? () => {
+                    setPaused(undefined);
+                    setScreen({ name: 'report', report: lastReport });
+                  }
+                : undefined
             }
-          }
-        />
-      );
-    case 'table':
-      return (
-        <TableScreen
-          {...('resume' in screen ? { resume: screen.resume } : { config: screen.config })}
-          onLeave={leave}
-          onHome={goHome}
-          autoOpenReview={(settings ?? DEFAULT_SETTINGS).autoOpenReview}
-          showOpponentStyles={(settings ?? DEFAULT_SETTINGS).showOpponentStyles}
-          logCollapsed={logCollapsed}
-          onLogCollapsedChange={changeLogCollapsed}
-          settingsOverlay={{
-            settings,
-            saveFailed: settingsSaveFailed,
-            onSettingsChange: changeSettings,
-            onOpen: () => setSettingsSaveFailed(false),
-          }}
-        />
-      );
-    case 'ending':
-      return <main className="screen" aria-busy="true"></main>;
-    case 'report':
-      return (
-        <ReportScreen
-          report={screen.report}
-          onHome={() => setScreen({ name: 'home', returned: true })}
-          onStatistics={openStatistics}
-        />
-      );
-    case 'stats': {
-      const loaded = 'data' in screen ? screen : null;
-      return (
-        <StatisticsScreen
-          view={screen.view}
-          onHome={() => setScreen({ name: 'home', returned: true })}
-          filter={screen.filter}
-          grouping={screen.grouping}
-          {...(loaded && {
-            onFilterChange: (filter: TrendFilter) =>
-              setScreen({
-                ...loaded,
-                filter,
-                view: filteredStatisticsView(loaded.data, filter, loaded.grouping),
-              }),
-            onGroupingChange: (grouping: TrendGrouping) =>
-              setScreen({
-                ...loaded,
-                grouping,
-                view: filteredStatisticsView(loaded.data, loaded.filter, grouping),
-              }),
-          })}
-        />
-      );
+          />
+        );
+      case 'config':
+        // TASK-2.10 A-6, TASK-2.11 A-1: the screen reads its initial state once, so it mounts only after both
+        // launch reads settle.
+        if (lastConfig === undefined || settings === undefined)
+          return <main className="screen" aria-busy="true"></main>;
+        return (
+          <GameConfigScreen
+            config={gameConfigDefaults(settings)}
+            last={lastConfig}
+            onCancel={() => {
+              startRequest.current++;
+              setEndPrompt(null);
+              setScreen({ name: 'home', returned: true });
+            }}
+            onStart={startGame}
+            endPrompt={
+              endPrompt && {
+                summary: endPrompt.summary,
+                handsPlayed: endPrompt.handsPlayed,
+                ending: endPrompt.ending,
+                onConfirm: confirmEnd,
+                onCancel: cancelEnd,
+              }
+            }
+          />
+        );
+      case 'table':
+        return (
+          <TableScreen
+            {...('resume' in screen ? { resume: screen.resume } : { config: screen.config })}
+            onLeave={leave}
+            onHome={goHome}
+            autoOpenReview={(settings ?? DEFAULT_SETTINGS).autoOpenReview}
+            showOpponentStyles={(settings ?? DEFAULT_SETTINGS).showOpponentStyles}
+            logCollapsed={logCollapsed}
+            onLogCollapsedChange={changeLogCollapsed}
+            settingsOverlay={{
+              settings,
+              saveFailed: settingsSaveFailed,
+              onSettingsChange: changeSettings,
+              onOpen: () => setSettingsSaveFailed(false),
+            }}
+          />
+        );
+      case 'ending':
+        return <main className="screen" aria-busy="true"></main>;
+      case 'report':
+        return (
+          <ReportScreen
+            report={screen.report}
+            onHome={() => setScreen({ name: 'home', returned: true })}
+            onStatistics={openStatistics}
+          />
+        );
+      case 'stats': {
+        const loaded = 'data' in screen ? screen : null;
+        return (
+          <StatisticsScreen
+            view={screen.view}
+            onHome={() => setScreen({ name: 'home', returned: true })}
+            filter={screen.filter}
+            grouping={screen.grouping}
+            {...(loaded && {
+              onFilterChange: (filter: TrendFilter) =>
+                setScreen({
+                  ...loaded,
+                  filter,
+                  view: filteredStatisticsView(loaded.data, filter, loaded.grouping),
+                }),
+              onGroupingChange: (grouping: TrendGrouping) =>
+                setScreen({
+                  ...loaded,
+                  grouping,
+                  view: filteredStatisticsView(loaded.data, loaded.filter, grouping),
+                }),
+            })}
+          />
+        );
+      }
+      case 'settings':
+        return (
+          <SettingsScreen
+            onHome={() => setScreen({ name: 'home', returned: true })}
+            settings={settings}
+            onSettingsChange={changeSettings}
+            saveFailed={settingsSaveFailed}
+          />
+        );
     }
-    case 'settings':
-      return (
-        <SettingsScreen
-          onHome={() => setScreen({ name: 'home', returned: true })}
-          settings={settings}
-          onSettingsChange={changeSettings}
-          saveFailed={settingsSaveFailed}
-        />
-      );
-  }
+  })();
+
+  return (
+    <DeckColoursContext.Provider value={deckColoursOf(settings)}>
+      {content}
+    </DeckColoursContext.Provider>
+  );
 }
