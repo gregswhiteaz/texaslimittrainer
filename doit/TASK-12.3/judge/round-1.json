@@ -1,0 +1,104 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 1934,
+  "failed": 0,
+  "notes": "481 files passed, 12 skipped; 1934 tests passed, 69 skipped, exit 0 (coverage thresholds held). npm run lint exit 0, npm run typecheck exit 0. Branch CI 46638103769 success (all unit, sweep and E2E chromium/webkit shards), Visual 46638103948 success."
+ },
+ "end_to_end": {
+  "command": "npx playwright test e2e/settings-overlay.spec.ts e2e/play-money.spec.ts (inside the SPEC-16 e2e list) plus judge holdout journeys against the built app (npm run build && preview :4173), Chromium and WebKit",
+  "result": "PASS",
+  "expected": "Header gear opens a modal Settings dialog over a still-mounted table; play, auto-deal wait and clock freeze while open; closing (Close or Escape) resumes from the same point with focus on the gear; style toggle applies on the same hand; default speed only affects the next game",
+  "actual": "All 9 settings-overlay tests and the play-money walk pass in both browsers. Holdout journeys in both browsers: two open/close cycles in the auto-deal wait (open at 0.5 s, close, 0.3 s, open again, close) deal the next hand ~0.7 s after the second close, not before 0.6 s; Escape closes and focuses the gear; at Realistic speed with a bot to act, 15 s open changes neither the action count nor the clock text; background Leave table cannot be activated; browser Back while open goes to Home; a failing settings save shows the alert inside the dialog, keeps the checkbox and the table's style labels, and reopening clears the alert; keyboard Space on the toggle then Escape hides style labels and focuses the gear, Enter on the gear reopens with Close focused."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity exit 0. Diff from base bfb56f4f read: no test-input recognition, hard-coded expectations, mocks of units under test or dodging early returns. The frozen branch in the play-loop effect only skips scheduling; resumeDelay is keyed by hand number. Locked-test edits are additions only and match D-6; the play-money.test.ts fixture addition (recorded deviation) is additions only and needed for SPEC-15. The harness __APP_VERSION__ define mirrors vite.config.ts and changes no assertion. The direct dialog.close()+onClose() on Close is idempotent and observed correct (focus returns, resumption timing correct). git diff main is empty for src/engine, bots, advice, stats, playtest, storage, the visual snapshots and the named locked tests."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "tests/ui/settings-overlay.acceptance.test.tsx passes in npm test; it asserts order Speed<Home<Settings<Leave, name text exactly 'Settings', aria-hidden svg, disabled when leaving, markup identical without onSettings, Table/TableScreen without settingsOverlay have no control, h3 sections and no Home in the dialog. Locked settings.acceptance and other Settings screen tests pass unchanged (byte-identical screen HTML). Holdout happy-dom check of SettingsDialog: Close focused on mount, checkbox change calls onSettingsChange with showOpponentStyles false -> pass."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "e2e settings-overlay 'settings opens over the table on my turn...' passes Chromium+WebKit; dialog visible with Default speed group and styles checkbox, no '\u2190 Home', table region/board/6 seats visible. Holdout journeys open the dialog from the gear in both browsers."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Same e2e test compares a full snapshot (header, street, board, stacks, pot, to-act, action count) before and after 5 s open -> equal, actions enabled; passes both browsers."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "e2e 'the session stays active...' passes both browsers (endedAt null, no report, history length unchanged, same session id after). Holdout: browser Back while open returns to Home and removes the dialog."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "e2e 'turning styles off...' passes both browsers. Holdout: keyboard Space toggle then Escape removes all style labels on the same hand; a failed save keeps labels (5) and the checkbox checked."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "e2e tab-trap test passes both browsers (8 Tab and 8 Shift+Tab stay inside, wrap pairs asserted, Escape and Enter-on-Close return focus to gear). Holdout: 15 mixed Tab/Shift+Tab presses stay inside in both browsers; happy-dom check with settings loading: Tab and Shift+Tab are prevented and keep focus on Close; loaded: Shift+Tab from Close goes to checkbox, Tab from checkbox to Close, middle Tab not prevented."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "e2e realistic bot freeze test passes both browsers (count unchanged over 10 s, gap after close within 800-3000 ms). Holdout: 15 s open at Realistic with a bot to act -> action count and clock text unchanged in both browsers. Locked realistic-pace, speed-choice and table-speed specs pass in Chromium and WebKit. Opt-in run TLH_SLOW_TESTS=1 of realistic-pace, speed-choice, table-speed: 25 passed, 1 skipped (the 200-action real-time check is Chromium-only by design; it passed in Chromium)."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "e2e auto-deal remainder test passes both browsers (Hand #1 at C+950, Hand #2 by C+1050). Holdout: re-hold across two open periods (0.5 s + 0.3 s elapsed) deals ~0.7 s after the second close, still Hand #1 at 0.6 s, in both browsers; Escape-close path resumes correctly."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "e2e clock/stored playing time test passes both browsers (Played 12:00 kept across 60 s open; stored playingMs within 100 ms of 720000+T-60000)."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "e2e default-speed test passes both browsers (header Rapid kept, stored config.speed rapid, defaultSpeed realistic, New game preselects Realistic)."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "tests/ui/session-clock-freeze.acceptance.test.tsx passes; asserts timer count 0/1, text unchanged while not ticking, paused clock stays at 660000 across visibility change, resumes to 661000, clockTicking exhaustive table. Holdout e2e confirms clock text unchanged during 15 s open at Realistic."
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "tests/table/frozen-wait.test.ts passes with all spec values. Holdout boundaries: hold at start -> full delay, at exact end -> 0, 1499.999 -> 1 (ceil), resumeDelay leftMs 0 same hand -> 0, other hand -> full -> pass. frozen-wait.ts imports nothing and uses no browser global."
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "e2e axe/44px/fit/requests test passes Chromium+WebKit with default and wide fonts."
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "Unit test asserts exactly one alert right after the header, none when false, 3 disabled inputs and enabled Close while loading. Holdout e2e: real failed save shows the alert inside the dialog; reopening clears it (App onOpen), both browsers."
+  },
+  {
+   "spec": "SPEC-15",
+   "result": "PASS",
+   "evidence": "screen-list acceptance and play-money unit tests pass in npm test; e2e play-money walk (visits settings-dialog) passes in both browsers."
+  },
+  {
+   "spec": "SPEC-16",
+   "result": "PASS",
+   "evidence": "lint, typecheck, npm test exit 0; the SPEC-16 e2e list plus realistic-pace, settings-save-failed, settings-save-held: 160 passed, 2 skipped (opt-in slow realistic-pace test) in Chromium+WebKit; git diff --quiet main on the protected paths exit 0; branch CI and Visual green; docs/ui/navigation.md and play-money.md updated. Opt-in run TLH_SLOW_TESTS=1 of realistic-pace, speed-choice, table-speed: 25 passed, 1 skipped (the 200-action real-time check is Chromium-only by design; it passed in Chromium)."
+  }
+ ],
+ "findings": [],
+ "summary": "All 16 SPEC items pass by observed behaviour in Chromium and WebKit, with holdout checks on re-hold timing, Escape close, Back, save failure, the Tab trap while loading and the realistic freeze. Integrity is clean and the recorded deviations hold up. No findings."
+}

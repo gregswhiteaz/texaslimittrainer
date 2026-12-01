@@ -5,13 +5,30 @@
   "base_commit": "bfb56f4f6410b428f7a5835a33ccc6db130b47de",
   "started": "2026-12-01T03:56:03",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 1,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0,
+    "SPEC-15": 0,
+    "SPEC-16": 0
+  },
   "locked_tests": {
     "e2e/play-money.spec.ts": "5a51d09776b525511948dcbc98dcfa32096018b3c4ee73443b2e5ea8c87001de",
     "e2e/settings-overlay.spec.ts": "c9a84d8817801c1efbf995b82de06c3a70efa38d3feadd6393ffcc2d00daa53f",
@@ -3255,5 +3272,8 @@
   "spec_sha256": "860807545af903d6cbdc80ee88a2f8711782974b883ad6120f478519707bb20c",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
