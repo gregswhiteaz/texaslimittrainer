@@ -1,10 +1,11 @@
 ---
 id: TASK-4.2
 title: See a bot's in-style speech bubble after a table event
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-01T07:16:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -69,3 +70,14 @@ Plan key: E04-S07 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Banter lines per style (JSON, validated >=10)
+2. Banter events (sat down, raised, won big, lost at showdown) with own seeded RNG (code/banter/seat)
+3. Bubble layer in the table ring; timing by speed
+4. Tests: 1,000-hand headless run, AC move strings, e2e layout/axe; no engine/replay change
+
+Full spec: doit/TASK-4.2/spec.md
+<!-- SECTION:PLAN:END -->
