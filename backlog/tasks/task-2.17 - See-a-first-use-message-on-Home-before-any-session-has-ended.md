@@ -1,11 +1,11 @@
 ---
 id: TASK-2.17
 title: See a first-use message on Home before any session has ended
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-12-01T06:26:00Z'
+updated_date: '2026-12-01T06:27:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-258
 parent_task_id: TASK-2
 priority: low
 type: feature
@@ -81,3 +82,9 @@ Full spec: doit/TASK-2.17/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: first-use card on Home when the reports store is empty (isFirstUse, firstUse prop); gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home now shows 'No sessions yet — start a new game to begin training.' in the Last-session slot while the reports store is empty; the TASK-2.16 snapshot replaces it after the first session ends. Verified: judge PASS 11/11, npm test 1897 passed, Playwright Chromium+WebKit pass, lint/typecheck clean. Review Q-1 (placement/look, auto-accepted) and A-1..A-4 (message hidden when reads pending/failed/unreadable; 0-hand session keeps message; static non-focusable text; snapshot wins). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
