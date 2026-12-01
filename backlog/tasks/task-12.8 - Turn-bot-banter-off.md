@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T22:45:00Z'
+updated_date: '2026-12-01T23:03:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -73,3 +73,11 @@ Plan key: E12-S07 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-12.8/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: 'Bot banter' checkbox last in Settings Display (screen + overlay); useBanter(enabled) shows/logs nothing when off, decisions untouched. Locked edits Q-1 (3). Slow opt-in replay spec. Gate PASS (14 files; 709 lines vs 620 warn, mostly tests).
+
+Deviation Q-2: A-6 reversed — bot-banter replay e2e back in every-push suite (runs ~4 s), extended to H+5 hands (review r1 MAJOR).
+<!-- SECTION:NOTES:END -->
