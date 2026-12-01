@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "UI-only change. Bot names (validated by isSeatName, 1-40 chars) flow into AvatarBadge and are rendered as escaped React text children; no dangerouslySetInnerHTML, no attribute/URL/style sink takes user data. Inline style values come from the constant SEAT_BADGE_FILLS palette indexed by engine seat number; seatBadgeFill throws on out-of-range seats (fails closed). Array.from slicing handles surrogate pairs safely. Test-only regex builder escapes names. No new dependencies, secrets, network, randomness or storage. No findings."}

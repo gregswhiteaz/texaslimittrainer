@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T08:17:00Z'
+updated_date: '2026-12-01T08:31:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -81,4 +81,6 @@ Full spec: doit/TASK-4.7/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-6.8 (D-7): bot identity is the never-reused display name (Ava…Ivy, then Jay…Zed, 'Jay 2'…); SessionSeat has no id field — add one only if this story needs more than the name.
+
+Build: initials avatar badges with 10-colour seat palette; macOS baselines regenerated, Linux pending Visual workflow; gate PASS
 <!-- SECTION:NOTES:END -->
