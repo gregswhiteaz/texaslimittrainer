@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T19:12:00Z'
+updated_date: '2026-12-01T19:26:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -86,4 +86,6 @@ From TASK-12.2 (doc-142): settings saves currently only log failures (console.er
 Correction: the save-failure message from TASK-12.2 is tracked in TASK-12.11, not here.
 
 From TASK-13.2: the persistent-storage request result is stored in the IndexedDB meta store (DB v5) as {granted} under 'persistentStorage'; read it with readPersistentStorage(): Promise<boolean|null> (null = nothing recorded yet; recommend showing the warning for null too). Reset all data (E12) must also clear the meta store.
+
+Build: one-line amber storage warning in Settings Your data (screen + overlay) when persistent storage is not granted / unknown / unreadable; re-read on each open. No locked-test edits. Gate PASS (10 files, 402 lines).
 <!-- SECTION:NOTES:END -->

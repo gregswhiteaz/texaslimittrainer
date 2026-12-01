@@ -4,7 +4,7 @@
   "branch": "doit/TASK-12.9",
   "base_commit": "4324eb8226f4625f3aff332aa308f015feb6a8fc",
   "started": "2026-12-01T12:06:44",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 1,
@@ -3288,7 +3288,25 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-01T12:27:15",
+      "event": "unlock",
+      "file": "e2e/storage-warning.spec.ts",
+      "reason": "review r1 MAJOR: strengthen SPEC-01 null step and SPEC-02 fresh-context check (strengthen only)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.9",
-  "spec_sha256": "52105d397639e883d1ac2c88e4eb7e2fd41ced1af7c60461a7cd43ad8d848347"
+  "spec_sha256": "52105d397639e883d1ac2c88e4eb7e2fd41ced1af7c60461a7cd43ad8d848347",
+  "review_findings": {
+    "1": 1
+  },
+  "relock_pending": [
+    "e2e/storage-warning.spec.ts"
+  ],
+  "brief_history": {
+    "e2e/storage-warning.spec.ts:null-step-passes-on-stale-state": [
+      "review r1"
+    ]
+  }
 }
