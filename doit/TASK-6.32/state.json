@@ -1,17 +1,24 @@
 {
   "task": "TASK-6.32",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-6.32",
   "base_commit": "e2f90d0f410961eeb0d06e8f1e7da1c00a701bd6",
   "started": "2026-11-28T22:15:37",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 3,
   "questions": 1,
-  "assumptions": 0,
+  "assumptions": 4,
   "escalations": 1,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0
+  },
   "locked_tests": {
     "tests/playtest/maniac-report.acceptance.test.ts": "b24c7dbf248750890e10f6386b7eeb1dafdd524651de6678a6e0534a600800e8"
   },
@@ -3117,5 +3124,9 @@
   "spec_sha256": "316617b39d089826e9b5a139731f20ecfb30624c36bd3136f920eaa80582633a",
   "review_findings": {
     "1": 0
-  }
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-256"
 }

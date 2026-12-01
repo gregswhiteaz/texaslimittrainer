@@ -157,7 +157,7 @@ Clauses covered: 367/367
 | REQ-029.1 | Bot parameters do not change in response to the user's actions or statistics. | TASK-6.14#AC1, TASK-6.14#AC2 |
 | REQ-029.2 | Bots request advice with the typical-player basis only; observed opponent statistics (REQ-035.2) are never used in bot decisions. | TASK-6.18#AC3 |
 | REQ-030.1 | TAG vs five Calling stations: TAG BB/100 > 0 with 95% confidence. | TASK-6.12#AC1, TASK-6.12#DoD1 |
-| REQ-030.2 | TAG vs five Maniacs: TAG BB/100 > 0 with 95% confidence. | TASK-6.12#AC2, TASK-6.12#DoD1 |
+| REQ-030.2 | TAG vs five Maniacs: TAG BB/100 and its 95% confidence interval are measured and reported; no pass bar (revised 1.20, TASK-6.32 Q-1). | TASK-6.12#AC2, TASK-6.32#AC5 |
 | REQ-030.3 | TAG vs five Rocks: TAG BB/100 > 0 with 95% confidence. | TASK-6.12#AC3, TASK-6.12#DoD1 |
 | REQ-030.4 | The playtest CLI reports each bot's BB/100 with its 95% confidence interval. | TASK-6.10#AC1, TASK-6.10#AC3 |
 | REQ-031.1 | The panel shows VPIP %, PFR %, aggression % and "over N hands" for the current session. | TASK-3.14#AC1 |
