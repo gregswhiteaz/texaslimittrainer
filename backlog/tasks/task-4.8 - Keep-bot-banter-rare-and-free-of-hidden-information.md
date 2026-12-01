@@ -1,7 +1,7 @@
 ---
 id: TASK-4.8
 title: Keep bot banter rare and free of hidden information
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-262
 parent_task_id: TASK-4
 priority: low
 type: feature
@@ -80,3 +81,9 @@ Full spec: doit/TASK-4.8/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: 10-hand banter cap per bot (BanterLog; resume mutes 10 hands), load-time content check for card/hand/strategy words; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Per-bot banter cap (one bubble per 10 hands, by bot id) and a load-time content check that rejects card names, hand names and holdings or plans. Resume mutes all bots for 10 hands (Q-1). Verified: 1,000-hand seeded cap test, hidden-card twin test, 40-hand live run, npm test 1926 passed, CI green; judge PASS 8/8, no blocking review findings. Review: Q-1 and A-1..A-7, especially A-4 (strict check may reject future harmless lines). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
