@@ -70,7 +70,7 @@ hand carries `decisions` (stored hand records always do); a skipped missing or i
 nothing.
 
 The screen shows three tiles in their own list "Volume and errors", after the cash tiles and before the
-style section: **Hands played** (`handsPlayed`, a plain integer), **Major errors /100** and
+style section: **Hands played** (`handsPlayed`, grouped: `1,240`), **Major errors /100** and
 **Minor errors /100**. Each rate is `bbPer100(count, 1, handsPlayed)` shown with one decimal, i.e. integer
 half-up tenths `floor((2000 × count + hands) / (2 × hands))`: 12 Major in 200 hands → `6.0`, 1 in 3 → `33.3`,
 0 → `0.0`. Reports stored before TASK-10.4 have no `errors`; they are not back-filled and the screen shows
@@ -120,7 +120,7 @@ always match (TASK-10.11 A-3). Reports stored before TASK-10.11, and reports bui
 (field `playingMs`).
 
 The screen shows it as a "Time and pace" row after "Volume and errors": **Playing time**, floored to whole
-minutes (`1 h 30 min`, `1 h 0 min`, `45 min`, `0 min`), and **Hands per hour**, a plain integer. The pace is not
+minutes (`1 h 30 min`, `1 h 0 min`, `45 min`, `0 min`), and **Hands per hour**, a grouped integer (`1,000`). The pace is not
 stored: it is `handsPerHour(handsPlayed, playingMs)` (`src/table/session-clock.ts`, the same formula as the
 Table header), worked out when the report is shown, so a reopened report shows the same value. Under 10 hands
 or at 0 ms there is no pace tile. Without `playingMs` the row is not shown.
@@ -134,11 +134,16 @@ unfinished hand is not stored yet, so neither the rebuy nor its chips count.
 - **BB/100** uses integers only and rounds half away from zero: with `d = bigBet × hands`,
   `tenths = sign(result) × floor((2000 × |result| + d) / (2 × d))` and the value is `tenths / 10`. Example: 214
   hands at $4/$8 and a result of $46 give `+2.7`.
-- **Display.** Result `+$46`, `-$40` or `$0`. BB/100 `+2.7`, `-5.0` or `0.0`. Rebuys a plain integer. The
+- **Display.** Result `+$46`, `-$40` or `$0`. BB/100 `+2.7`, `-5.0` or `0.0`. Rebuys an integer. The
   header line is `Cash · 6 players · $4/$8 · 214 hands` (`1 hand` for one). A sit-and-go shows its limits in
   plain chips and, if it has a `finishingPosition`, one tile `Result` `3rd of 6` (`ordinal(position) of
 players`: 1st, 2nd, 3rd, 4th…, 11th–13th; no $ result, BB/100 or rebuys, REQ-044.1); without one it shows
   no tiles.
+- **Thousands (TASK-10.19, REQ-060.4).** Every amount and count on the screen is grouped with commas through
+  `src/table/money.ts`, never the locale: `+$1,240`, `-$160,160`, BB/100 `+1,234.5` (only the integer part),
+  Rebuys `1,000`, `Cash · 6 players · $600/$1,200 · 1,240 hands`, `Sit-and-go · 6 players · 1,000/2,000 · …`,
+  Hands played and Hands per hour `1,240`, Hints used `1,240 of 1,500 decisions (82.7%)`. The error rates and
+  the hint percentage keep plain one-decimal text. Display only: the stored fields stay numbers.
 - **Ending (`endSession`).** One strict transaction over `sessions`, `reports` and `hands`. An absent session writes
   nothing and resolves null. A session that is already ended when this transaction reads it is rejected
   (`ConstraintError`) and nothing is written, even if its report is missing (TASK-2.21). A session with 0 completed hands is deleted and resolves null: no report is

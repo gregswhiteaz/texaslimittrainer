@@ -20,6 +20,7 @@ import {
   TABLE_SIZES,
 } from '../../table/session';
 import { configPrefill, type LastConfig } from '../../table/last-config';
+import { dollars } from '../../table/money';
 import { SPEED_LABELS } from '../speed-labels';
 import { useHeadingFocus } from '../useHeadingFocus';
 import { EndSessionDialog, type EndPrompt } from './EndSessionDialog';
@@ -186,14 +187,14 @@ export function GameConfigScreen({
     >
       {CASH_STAKES.map((s) => (
         <option key={stakeKey(s)} value={stakeKey(s)}>
-          {`$${s.smallBet} / $${s.bigBet}`}
+          {`${dollars(s.smallBet)} / ${dollars(s.bigBet)}`}
         </option>
       ))}
     </select>
   );
   const cashFields: readonly Field[] = [
     ['stake', <label htmlFor="config-stake">Stakes (small bet / big bet)</label>, stakeSelect],
-    ['buy-in', 'Buy-in', `$${stack} (${stack / stake.bigBet} big bets)`],
+    ['buy-in', 'Buy-in', `${dollars(stack)} (${stack / stake.bigBet} big bets)`],
   ];
   const fields: readonly Field[] = [
     ['game', <span id="config-game-type">Game type</span>, gameTypeChoice],

@@ -73,7 +73,7 @@ describe('session report errors', () => {
       { key: 'minor', label: 'Minor errors /100', value: '0.0' },
     ]);
     expect(rates(8, 1)).toEqual(['8', '12.5', '0.0']);
-    expect(rates(1500, 1)).toEqual(['1500', '0.1', '0.0']);
+    expect(rates(1500, 1)).toEqual(['1,500', '0.1', '0.0']);
     expect(Object.keys(report).slice(-4)).toEqual(['style', 'errors', 'leakCounts', 'hints']);
   });
 

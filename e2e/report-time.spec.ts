@@ -165,7 +165,7 @@ test('the Time and pace row fits at 1280 x 720 with default and wide fonts', asy
     );
   const cases: readonly (readonly [SessionReport, string, string])[] = [
     [report('a'.repeat(32), 300, 5_400_000), '1 h 30 min', '200'],
-    [report('b'.repeat(32), 9_999, 36_000_000), '10 h 0 min', '1000'],
+    [report('b'.repeat(32), 9_999, 36_000_000), '10 h 0 min', '1,000'],
   ];
 
   for (const [stored, time, pace] of cases) {

@@ -13,6 +13,7 @@ import {
   type StyleCounts,
 } from '../stats/style-stats';
 import { isWhole, type HandRecordDecision } from './hand-record';
+import { amountText, dollars, groupDigits, type AmountUnit } from './money';
 import { handsPerHour, playingTimeText } from './session-clock';
 import { buyIn, MAX_SESSION_COUNT, tableStake, type GameType, type Stake } from './session';
 import type { SessionRecord } from './session-record';
@@ -348,16 +349,17 @@ export function parseSessionReport(value: unknown): SessionReport {
   return value as SessionReport;
 }
 
-/** "+$46", "-$40", "$0". */
+/** "+$46", "-$1,240", "$0". */
 export function signedDollars(amount: number): string {
   if (amount === 0) return '$0';
-  return `${amount > 0 ? '+' : '-'}$${Math.abs(amount)}`;
+  return `${amount > 0 ? '+' : '-'}${dollars(Math.abs(amount))}`;
 }
 
-/** "+2.7", "-5.0", "0.0". */
+/** "+2.7", "-5.0", "0.0", "+1,234.5". */
 export function signedTenths(value: number): string {
   if (value === 0) return '0.0';
-  return `${value > 0 ? '+' : '-'}${Math.abs(value).toFixed(1)}`;
+  const [whole, tenth] = Math.abs(value).toFixed(1).split('.');
+  return `${value > 0 ? '+' : '-'}${groupDigits(Number(whole))}.${tenth}`;
 }
 
 /** "1st", "2nd", "3rd", "4th", "11th", "21st" for a whole n ≥ 1. */
@@ -375,11 +377,9 @@ export function finishingPositionText(position: number, players: number): string
 /** The report screen's header line and KPI tiles (A-2, A-8). */
 export function reportView(report: SessionReport): ReportView {
   const { gameType, players, stake, handsPlayed, cash, finishingPosition } = report;
-  const limits =
-    gameType === 'cash'
-      ? `$${stake.smallBet}/$${stake.bigBet}`
-      : `${stake.smallBet}/${stake.bigBet}`;
-  const hands = handsPlayed === 1 ? '1 hand' : `${handsPlayed} hands`;
+  const unit: AmountUnit = gameType === 'cash' ? 'dollars' : 'chips';
+  const limits = `${amountText(stake.smallBet, unit)}/${amountText(stake.bigBet, unit)}`;
+  const hands = handsPlayed === 1 ? '1 hand' : `${groupDigits(handsPlayed)} hands`;
   return {
     header: `${GAME_LABEL[gameType]} · ${players} players · ${limits} · ${hands}`,
     tiles:
@@ -387,7 +387,7 @@ export function reportView(report: SessionReport): ReportView {
         ? [
             { key: 'result', label: 'Result', value: signedDollars(cash.result) },
             { key: 'bb100', label: 'BB/100', value: signedTenths(cash.bbPer100) },
-            { key: 'rebuys', label: 'Rebuys', value: String(cash.rebuys) },
+            { key: 'rebuys', label: 'Rebuys', value: groupDigits(cash.rebuys) },
           ]
         : finishingPosition !== undefined
           ? [
@@ -408,7 +408,7 @@ export function rateTiles(report: SessionReport): readonly RateTile[] {
   if (errors === undefined) return [];
   const rate = (count: number): string => bbPer100(count, 1, handsPlayed).toFixed(1);
   return [
-    { key: 'hands', label: 'Hands played', value: String(handsPlayed) },
+    { key: 'hands', label: 'Hands played', value: groupDigits(handsPlayed) },
     { key: 'major', label: 'Major errors /100', value: rate(errors.major) },
     { key: 'minor', label: 'Minor errors /100', value: rate(errors.minor) },
   ];
@@ -420,7 +420,10 @@ export function hintTile(report: SessionReport): HintTile | null {
   const { hinted, decisions } = report.hints;
   const pct = decisions === 0 ? '0.0' : bbPer100(hinted, 1, decisions).toFixed(1);
   const noun = decisions === 1 ? 'decision' : 'decisions';
-  return { label: 'Hints used', value: `${hinted} of ${decisions} ${noun} (${pct}%)` };
+  return {
+    label: 'Hints used',
+    value: `${groupDigits(hinted)} of ${groupDigits(decisions)} ${noun} (${pct}%)`,
+  };
 }
 
 /** [] without playingMs; [time] when handsPerHour(handsPlayed, playingMs) is null (D-4); else [time, pace]. */
@@ -431,5 +434,5 @@ export function timeTiles(report: SessionReport): readonly TimeTile[] {
   const pace = handsPerHour(handsPlayed, playingMs);
   return pace === null
     ? [time]
-    : [time, { key: 'pace', label: 'Hands per hour', value: String(pace) }];
+    : [time, { key: 'pace', label: 'Hands per hour', value: groupDigits(pace) }];
 }

@@ -78,7 +78,8 @@ or with misaligned records is skipped. Stored hand records are validated to have
   `decisions ≥ 8 and 5 × errors ≥ 2 × decisions` (integers only). 4 of 10 is a leak; 7 of 7 is not (too few);
   3 of 10 is not; 3 of 8 (37.5%) is not; 8 of 20 is.
 - **Evidence:** `<errors> of <decisions> <evidence name> graded as errors`, e.g.
-  `4 of 10 turn calls graded as errors` (REQ-047.4).
+  `4 of 10 turn calls graded as errors` (REQ-047.4). Both counts are grouped with commas
+  (`1,240 of 1,500 flop calls graded as errors`, TASK-10.19).
 - **Ranking (REQ-047.3):** leaks are listed most costly first, by, in turn: unhinted Major errors (more
   first); error rate `errors / decisions` (higher first, compared in integers as
   `a.errors × b.decisions > b.errors × a.decisions`); errors (more first); then the category order below (the

@@ -1,6 +1,7 @@
 import type { ActionType, Grade } from '../advice/grade';
 import type { ActionRecord, SeatNumber } from '../engine/hand';
 import { userMade } from '../table/hand-record';
+import { groupDigits } from '../table/money';
 // The JSON import stays last, as in src/stats/healthy-ranges.ts.
 import leakCategories from './leak-categories.json' with { type: 'json' };
 
@@ -309,7 +310,7 @@ export function isLeak(count: CategoryCount): boolean {
 /** '4 of 10 turn calls graded as errors' (REQ-047.4). */
 export function leakEvidence(count: CategoryCount): string {
   const { evidenceName } = BY_ID.get(count.category) as LeakCategory;
-  return `${count.errors} of ${count.decisions} ${evidenceName} graded as errors`;
+  return `${groupDigits(count.errors)} of ${groupDigits(count.decisions)} ${evidenceName} graded as errors`;
 }
 
 export interface Leak {
