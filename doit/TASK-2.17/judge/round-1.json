@@ -1,0 +1,21 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 1897, "failed": 0, "notes": "466 files passed, 12 skipped; 69 tests skipped; coverage Lines 91.55%, thresholds held"},
+ "end_to_end": {"command": "npm run build && npm run preview (Playwright drove the built app at 1280x720, Chromium and WebKit)", "result": "PASS",
+   "expected": "Fresh: message beside the menu, no panel; Home control after starting a hand: Resume session plus the message; resume, finish hand 1, Leave table, Back to Home: panel with Hands 1, no message; reload: the same; wide fonts: beside the menu, not clipped, no horizontal scroll",
+   "actual": "All observed as expected in both browsers. Screenshots show the card to the right of the menu (default and wide fonts) and the Last session panel with Hands 1 after leaving"},
+ "integrity": {"result": "PASS", "notes": "doit.py test-integrity exit 0; diff touches only the 8 spec files; no locked test edited; no special-casing, hard-coded values or mocks of the unit under test; isFirstUse is the plain report===null && rejected.length===0 rule"},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS", "evidence": "Named test passes and asserts the exact paragraph, placement after </nav>, nav/button equality, paused variant, snapshot-wins and byte-identical renders without the prop. Holdout render check: exact markup, one occurrence, after the nav, no tabindex/role/aria-live, firstUse=false is byte-identical, snapshot wins -> pass"},
+  {"spec": "SPEC-02", "result": "PASS", "evidence": "e2e test passes in Chromium and WebKit (Tab order, axe and same-origin checked). Holdout: fresh install shows the message once -> pass"},
+  {"spec": "SPEC-03", "result": "PASS", "evidence": "e2e test (seeded and played) passes in both browsers. Holdout: Table Home control mid-hand -> Resume session and the message both shown -> pass"},
+  {"spec": "SPEC-04", "result": "PASS", "evidence": "e2e test passes in both browsers. Holdout: pause, resume, finish, leave -> panel shown, 'No sessions yet' count 0, also after reload -> pass"},
+  {"spec": "SPEC-05", "result": "PASS", "evidence": "Unit test passes and asserts all five cases. Holdout: null, undefined, numbers, a valid report mixed with invalid ones, and a report given with an empty rejected list all give false; empty store gives true -> pass"},
+  {"spec": "SPEC-06", "result": "PASS", "evidence": "Spec command: 8 files and 11 tests pass; no locked Home test edited"},
+  {"spec": "SPEC-07", "result": "PASS", "evidence": "e2e test passes in both browsers (one read error logged, neither the message nor a panel, New game works). Holdout: a valid stored report shows the panel and the message never appears during load (watched with a MutationObserver) -> pass; a session left with 0 hands stores no report and keeps the message (A-2) -> pass"},
+  {"spec": "SPEC-08", "result": "PASS", "evidence": "e2e test passes in both browsers. Holdout screenshots at 1280x720 with default and wide fonts: card to the right of the menu, text not clipped, scrollWidth <= 1280"},
+  {"spec": "SPEC-09", "result": "PASS", "evidence": "lint exit 0, typecheck exit 0, npm test exit 0 with coverage held; home-snapshot.ts has no new import; engine/bots/advice/stats unchanged"},
+  {"spec": "SPEC-10", "result": "PASS", "evidence": "CI 46589595659 success and Visual 46589595645 success on head 2f2c7cbb; no locked test edited; docs/ui/home-snapshot.md has the First use section (text, A-1 conditions, paused and 0-hand cases, in-place replacement) and the Not yet bullet is removed. The story doc (backlog doc create) is published after the Judge in the docs stage, so that part is not verified here"},
+  {"spec": "SPEC-11", "result": "PASS", "evidence": "git diff --stat main -- src/engine src/bots src/advice src/stats is empty; the golden tests pass inside the green npm test run"}
+ ],
+ "findings": [],
+ "summary": "All 11 items pass. Full suite green, CI green, end-to-end scenario observed in Chromium and WebKit, holdout checks pass, no tampering found. Story doc publication (SPEC-10) happens in the docs stage after the Judge."}
