@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T08:51:00Z'
-updated_date: '2026-12-01T06:37:00Z'
+updated_date: '2026-12-01T06:50:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -42,3 +42,9 @@ Since TASK-2.13 the user sits at a random seat each session. Game Config still l
 
 Full spec: doit/TASK-2.25/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: bot rows labelled Seat k by clockwise position; nine locked tests re-pinned (Q-2); gate PASS
+<!-- SECTION:NOTES:END -->

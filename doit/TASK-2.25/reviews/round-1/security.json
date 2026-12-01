@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "The only production change is in src/ui/config/GameConfigScreen.tsx: the bot-row label now uses the array index (`Seat {i + 1}`) instead of the composition seat number. It reads no untrusted input, the number is rendered as React-escaped text, and the row key is unchanged. The rest of the diff is test files. There are no new dependencies, storage, network calls or randomness. This matches spec section 8. No findings."}

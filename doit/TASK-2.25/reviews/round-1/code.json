@@ -1,0 +1,24 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/ui/game-config-row-position.acceptance.test.tsx:redundant-minus-one-plus-one", "severity": "NIT",
+   "file": "tests/ui/game-config-row-position.acceptance.test.tsx", "line": 39,
+   "issue": "Seat formula `((config.userSeat - 1 + i + 1) % config.players) + 1` carries a -1 +1 pair.",
+   "evidence": "Equivalent to `(config.userSeat + i) % config.players + 1`; the long form mirrors the spec's k = i + 1 wording, so it is a readability preference only.",
+   "fix": "Optionally simplify to `((config.userSeat + i) % config.players) + 1`."}
+ ],
+ "summary": "Production change is the single label expression `Seat {i + 1}`; edits key and li key unchanged. SPEC-01 test checks labels, independently computed clockwise names, You row and the 6-max no-`Seat 6` case for every size/preset, so it fails under the old `Seat {s.seat}` label. SPEC-02 exhaustively checks names and styles after every seating draw. SPEC-03 e2e pins both runs with exact seats, styles and a clockwise-order cross-check. All nine locked-test amendments match spec §5 exactly: only label strings re-pinned, lineup-choice join maps position to seat via ((4+k)%6)+1 (correct for user at seat 5 of 6) with the sorted-equality assertion kept, and the two Vitest files drop only the unused userSeat/botSeats locals. expect( counts unchanged in all nine; the four must-not-change files are byte-identical to main. Targeted Vitest (5 files, 13 tests) and Chromium Playwright (config-row-order, lineup-choice) pass."}
