@@ -3,9 +3,11 @@ id: TASK-10.19
 title: >-
   Group thousands in every amount on the Report, Statistics and Game Config
   screens
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-29T14:16:00Z'
+updated_date: '2026-12-01T21:50:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -32,3 +34,15 @@ TASK-3.19 added src/table/money.ts (groupDigits/dollars/chips, locale-independen
 - [ ] #2 Given the Statistics screen with totals of 1,000 or more, When it is shown, Then every amount and count uses the same grouping as the Table (money.ts / groupDigits)
 - [ ] #3 Given a sit-and-go report, When it is shown, Then chip amounts are grouped and carry no $ sign
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Report: group money (dollars for cash, chips for sit-and-go), counts and BB/100 via money.ts groupDigits
+2. Game Config: group stake options and buy-in
+3. Statistics: group BB/100 (counts already grouped)
+4. Re-pin report-time.spec pace 1000->1,000 (TASK-10.11, Q-1) and session-report-errors unit test
+5. Unit/UI/e2e tests incl. 1280x720 wide-font fit; docs. Playtest CLI and Home tile out of scope
+
+Full spec: doit/TASK-10.19/spec.md
+<!-- SECTION:PLAN:END -->

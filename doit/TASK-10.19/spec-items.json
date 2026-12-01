@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/ui/report-money.acceptance.test.tsx::a cash report groups every amount and count`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/ui/report-money.acceptance.test.tsx::a sit-and-go report groups chips with no dollar sign`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/ui/game-config-money.acceptance.test.tsx::the stake list and buy-in read with thousands separators`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/ui/statistics-money.acceptance.test.tsx::statistics groups every amount and count`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "unit `tests/table/session-report-grouping.test.ts::report text groups thousands without reading the locale`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#3",
+    "verification": "acceptance `e2e/report-money.spec.ts::a big stored report reads with thousands separators`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/report-money.spec.ts::the grouped report fits at 1280 x 720 with default and wide fonts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "command `npm test && npm run lint && npm run typecheck && npm run e2e`",
+    "status": "pending"
+  }
+]

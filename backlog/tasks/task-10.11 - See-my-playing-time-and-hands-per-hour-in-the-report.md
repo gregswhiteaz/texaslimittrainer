@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T21:34:00Z'
+updated_date: '2026-12-01T21:50:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -82,6 +82,8 @@ Full spec: doit/TASK-10.11/spec.md
 Build: Session Report copies optional playingMs on all end paths; report screen 'Time and pace' row (Playing time, Hands per hour; pace omitted under 10 hands / 0 ms; no row for older reports). No locked-test edits. Gate PASS (11 files, 669 lines; first gate run collided with builder's Playwright run).
 
 Step 6a: D-3 key-order test strengthening added as AC to TASK-13.15. Other items below the value bar.
+
+Locked test e2e/report-time.spec.ts:168 re-pinned under TASK-10.19 Q-1 (pace grouped 1,000).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

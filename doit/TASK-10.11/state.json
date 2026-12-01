@@ -3344,7 +3344,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-01T14:50:26",
+      "event": "unlock",
+      "file": "e2e/report-time.spec.ts",
+      "reason": "TASK-10.19 Q-1: Report counts grouped, pace 1000 -> 1,000"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-10.11",
   "spec_sha256": "0bf82e454580c19933289db6c067856bdd23a35c3958fbe4c32a13328726a7db",
   "review_findings": {
@@ -3353,5 +3360,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-269"
+  "doc_id": "doc-269",
+  "relock_pending": [
+    "e2e/report-time.spec.ts"
+  ]
 }
