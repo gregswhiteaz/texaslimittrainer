@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T05:32:00Z'
+updated_date: '2026-12-01T05:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -78,4 +78,6 @@ Full spec: doit/TASK-13.7/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-13.6 follow-up (migrations.ts:75/:103 swallow step errors)
+
+Build: MigrationError with step+cause, failMigration records first error, launch shows MigrationErrorScreen (no controls); unlocked migrations.test.ts assertion tightened to MigrationError; gate PASS
 <!-- SECTION:NOTES:END -->
