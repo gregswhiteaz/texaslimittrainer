@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T07:40:00Z'
+updated_date: '2026-12-01T08:01:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -44,31 +44,31 @@ Plan key: E04-S07 · Dream: limit-holdem-trainer
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a 1,000-hand seeded 6-max Mixed session with banter on, When every bubble is logged with the event before it, Then each bubble follows one of: the bot won a pot of 10 big bets or more, the bot lost at showdown, the bot was raised, a new player sat down; each of the four events triggers at least one bubble, and every bubble that follows a new player sitting down is spoken by the bot that just sat down [REQ-071.1, REQ-071.7]
-- [ ] #2 Given a bot wins an uncontested $72 pot at $4/$8 (9 big bets) and no other trigger event occurs in the hand, When the hand ends, Then that bot shows no bubble [REQ-071.1]
-- [ ] #3 Given a bot wins an uncontested $80 pot at $4/$8 (exactly 10 big bets), has not spoken in the last 10 hands and the banter generator is seeded to speak on that event, When the hand ends, Then that bot shows a bubble [REQ-071.1]
-- [ ] #4 Given the banter line files, When they are loaded, Then TAG, Calling station, Maniac and Rock each have at least 10 lines, and a file with fewer than 10 lines fails validation naming the style [REQ-071.2]
-- [ ] #5 Given a bot of each style speaks, When the bubble text is read, Then it is one of that style's lines [REQ-071.2]
-- [ ] #6 Given Realistic speed, When a bubble appears, Then it is visible for 3 seconds (2.9-3.1 s); and Given Rapid speed, Then it is visible for 1.5 seconds (1.4-1.6 s) [REQ-071.3]
-- [ ] #7 Given tables of 2 to 10 seats at 1280 x 720 during the user's turn, When a bubble shows at each bot seat, Then its bounding box does not intersect the action bar or the user's hole cards [REQ-071.3]
-- [ ] #8 Given seat 3's bot Cal busts, is replaced by a new bot Gus, no bot has spoken in the last 10 hands and the banter generator is seeded to speak on the sit-down event, When the next hand is dealt, Then Gus shows a bubble and no other bot shows a bubble for that event [REQ-071.7]
+- [x] #1 Given a 1,000-hand seeded 6-max Mixed session with banter on, When every bubble is logged with the event before it, Then each bubble follows one of: the bot won a pot of 10 big bets or more, the bot lost at showdown, the bot was raised, a new player sat down; each of the four events triggers at least one bubble, and every bubble that follows a new player sitting down is spoken by the bot that just sat down [REQ-071.1, REQ-071.7]
+- [x] #2 Given a bot wins an uncontested $72 pot at $4/$8 (9 big bets) and no other trigger event occurs in the hand, When the hand ends, Then that bot shows no bubble [REQ-071.1]
+- [x] #3 Given a bot wins an uncontested $80 pot at $4/$8 (exactly 10 big bets), has not spoken in the last 10 hands and the banter generator is seeded to speak on that event, When the hand ends, Then that bot shows a bubble [REQ-071.1]
+- [x] #4 Given the banter line files, When they are loaded, Then TAG, Calling station, Maniac and Rock each have at least 10 lines, and a file with fewer than 10 lines fails validation naming the style [REQ-071.2]
+- [x] #5 Given a bot of each style speaks, When the bubble text is read, Then it is one of that style's lines [REQ-071.2]
+- [x] #6 Given Realistic speed, When a bubble appears, Then it is visible for 3 seconds (2.9-3.1 s); and Given Rapid speed, Then it is visible for 1.5 seconds (1.4-1.6 s) [REQ-071.3]
+- [x] #7 Given tables of 2 to 10 seats at 1280 x 720 during the user's turn, When a bubble shows at each bot seat, Then its bounding box does not intersect the action bar or the user's hole cards [REQ-071.3]
+- [x] #8 Given seat 3's bot Cal busts, is replaced by a new bot Gus, no bot has spoken in the last 10 hands and the banter generator is seeded to speak on the sit-down event, When the next hand is dealt, Then Gus shows a bubble and no other bot shows a bubble for that event [REQ-071.7]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Every banter line is reviewed: original text written for this project, matches its style, and does not insult the user [REQ-071.2]
-- [ ] #2 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
-- [ ] #3 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]
-- [ ] #4 The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]
-- [ ] #5 Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]
-- [ ] #6 Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]
-- [ ] #7 Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]
-- [ ] #8 Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]
-- [ ] #9 No new network requests beyond the app's own files [REQ-058.1]
-- [ ] #10 Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]
-- [ ] #11 CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]
-- [ ] #12 Story documentation is written and published to Backlog.md
-- [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
+- [x] #1 Every banter line is reviewed: original text written for this project, matches its style, and does not insult the user [REQ-071.2]
+- [x] #2 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
+- [x] #3 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]
+- [x] #4 The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]
+- [x] #5 Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]
+- [x] #6 Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]
+- [x] #7 Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]
+- [x] #8 Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]
+- [x] #9 No new network requests beyond the app's own files [REQ-058.1]
+- [x] #10 Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]
+- [x] #11 CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]
+- [x] #12 Story documentation is written and published to Backlog.md
+- [x] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
 ## Implementation Plan

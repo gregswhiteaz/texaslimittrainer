@@ -3,84 +3,84 @@
     "id": "SPEC-01",
     "verifies": "AC#1, AC#5",
     "verification": "acceptance `tests/table/banter.acceptance.test.ts::a 1,000-hand seeded Mixed session shows bubbles only after the four events and sit-down bubbles only from the new bot`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `tests/table/banter.acceptance.test.ts::a bot that wins an uncontested 72 dollar pot at 4/8 shows no bubble`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `tests/table/banter.acceptance.test.ts::a bot that wins an uncontested 80 dollar pot at 4/8 shows a bubble when seeded to speak`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/table/banter.acceptance.test.ts::each style has at least 10 lines and a file with fewer fails naming its style`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `tests/table/banter.acceptance.test.ts::a bot of each style speaks one of its own style's lines`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `tests/ui/banter.acceptance.test.tsx::a bubble stays 3 seconds at Realistic and 1.5 seconds at Rapid`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7, DoD#8",
     "verification": "acceptance `e2e/banter.spec.ts::bubbles at every bot seat stay clear of the action bar and the user's cards at 2 to 10 seats`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8, AC#1",
     "verification": "acceptance `tests/table/banter.acceptance.test.ts::a replacement bot that sits down speaks and no other bot does`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1, AC#2",
     "verification": "unit `tests/table/banter.test.ts::events follow the raise, big-win and showdown-loss rules from public facts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#1, AC#3, AC#5",
     "verification": "unit `tests/table/banter.test.ts::choice is seeded per seat from the replay code, at most once per hand, prefix-stable and apart from bot seeds`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#5, AC#7, DoD#8",
     "verification": "acceptance `tests/ui/banter.acceptance.test.tsx::the table draws bubbles in their own layer at the seat and nothing without bubbles`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#5, AC#6, DoD#8, DoD#9",
     "verification": "acceptance `e2e/banter.spec.ts::a live game shows a style line in a bubble that goes after 1.5 seconds at Rapid`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#11, DoD#12, DoD#13",
     "verification": "command `npm run lint && npm run typecheck && npm test && git diff --quiet main -- src/engine src/bots src/advice src/stats src/playtest src/storage src/table/session.ts src/table/hand-record.ts src/table/session-record.ts tests/ui/english-copy.acceptance.test.tsx e2e/table.visual.spec.ts e2e/table.visual.spec.ts-snapshots`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#1, DoD#10",
     "verification": "unit `tests/table/banter.test.ts::every line is short, plain and free of money, number and insult words`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
