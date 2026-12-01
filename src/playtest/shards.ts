@@ -24,6 +24,10 @@ export const STRENGTH_LINE_UPS: readonly StrengthLineUp[] = [
   'tag,maniac,maniac,maniac,maniac,maniac',
   'tag,rock,rock,rock,rock,rock',
 ];
+/** Line-ups whose TAG result is reported with no pass bar (REQ-030.2, TASK-6.32 Q-1). */
+export const REPORT_ONLY_LINE_UPS: readonly StrengthLineUp[] = [
+  'tag,maniac,maniac,maniac,maniac,maniac',
+];
 export const STRENGTH_HANDS = 300_000;
 const STRENGTH_SHARD_HANDS = 100_000;
 const STRENGTH_SEED = 42;
@@ -89,7 +93,7 @@ export const MILLION_USAGE =
   'Usage: npm run playtest:million -- [--hands <9-1000000000>] [--lineups | --strength | --games]\n' +
   'Defaults: --hands 1000000; cash hands spread over table sizes 2 to 10, one shard per size with seed 1000000 + size\n' +
   '--lineups: cash hands spread over line-ups mixed, tough and soft at table sizes 2 to 10, one shard per line-up and size (27 or more hands)\n' +
-  "--strength: TAG against five Calling stations, five Maniacs and five Rocks at table size 6 (300000 hands by default, 6 or more), at most 100000 hands per shard, seeds 42 up within each line-up; fails unless TAG's pooled lower 95% bound is above 0 BB/100 at every table\n" +
+  "--strength: TAG against five Calling stations, five Maniacs and five Rocks at table size 6 (300000 hands by default, 6 or more), at most 100000 hands per shard, seeds 42 up within each line-up; fails unless TAG's pooled lower 95% bound is above 0 BB/100 against the Calling stations and the Rocks; the Maniac table is reported only (REQ-030.2)\n" +
   '--games: cash and sit-and-go hands, half each (cash gets the odd hand), over line-ups mixed, tough and soft at table sizes 2 to 10, one shard per game type, line-up and size (54 or more hands); each sit-and-go shard checks 1500 starting chips, the level for each hand number, no refilled seat and one player holding all the chips at the end\n';
 
 /** Leftover hands go one each to the smallest table sizes first (A-2). */
@@ -349,7 +353,7 @@ export function poolStrength(results: readonly ShardResult[]): PooledRate[] {
   });
 }
 
-/** The pooled and TAG strength lines of every strength line-up, and whether every TAG lower bound is above 0. */
+/** The pooled and TAG strength lines of every strength line-up, and whether every judged TAG lower bound is above 0. */
 function strengthLines(results: readonly ShardResult[]): { lines: string[]; passed: boolean } {
   const pooled = poolStrength(results);
   let passed = true;
@@ -357,7 +361,9 @@ function strengthLines(results: readonly ShardResult[]): { lines: string[]; pass
     const rows = pooled.filter((row) => row.lineUp === lineUp);
     const lower = rows.find((row) => row.style === 'TAG')?.rate.lower ?? null;
     const ok = lower !== null && lower > 0;
-    passed &&= ok;
+    const reportOnly = REPORT_ONLY_LINE_UPS.includes(lineUp);
+    if (!reportOnly) passed &&= ok;
+    const verdict = reportOnly ? 'REPORTED (REQ-030.2: no pass bar)' : ok ? 'PASS' : 'FAIL';
     return [
       ...rows.map(({ style, rate }) => {
         const ci =
@@ -366,7 +372,7 @@ function strengthLines(results: readonly ShardResult[]): { lines: string[]; pass
             : `${fixed(rate.lower)} to ${fixed(rate.upper)}`;
         return `Pooled for line-up ${lineUp}: ${style}, ${rate.hands} hands, ${fixed(rate.bbPer100)} BB/100, 95% CI ${ci}`;
       }),
-      `TAG strength for line-up ${lineUp}: lower 95% bound ${lower === null ? 'n/a' : fixed(lower)} BB/100, ${ok ? 'PASS' : 'FAIL'}`,
+      `TAG strength for line-up ${lineUp}: lower 95% bound ${lower === null ? 'n/a' : fixed(lower)} BB/100, ${verdict}`,
     ];
   });
   return { lines, passed };

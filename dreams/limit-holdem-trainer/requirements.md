@@ -550,13 +550,13 @@ Dream slug: limit-holdem-trainer   ·   Vision: dreams/limit-holdem-trainer/visi
 - Area: Opponents
 - Priority: Should
 - Status: Confirmed
-- Statement: In headless playtests of 100,000 hands, a TAG bot seated with five bots of any single weaker style shall win at a positive rate.
+- Statement: In headless playtests of 100,000 hands, a TAG bot seated with five Calling stations or five Rocks shall win at a positive rate; its result against five Maniacs is measured and reported.
 - Clauses:
   - REQ-030.1: TAG vs five Calling stations: TAG BB/100 > 0 with 95% confidence.
-  - REQ-030.2: TAG vs five Maniacs: TAG BB/100 > 0 with 95% confidence.
+  - REQ-030.2: TAG vs five Maniacs: TAG BB/100 and its 95% confidence interval are measured and reported; there is no pass bar (TASK-6.32 Q-1: the shared advice cannot beat five Maniacs without breaking golden spots and healthy WTSD).
   - REQ-030.3: TAG vs five Rocks: TAG BB/100 > 0 with 95% confidence.
   - REQ-030.4: The playtest CLI reports each bot's BB/100 with its 95% confidence interval.
-- Fit criterion: Three harness runs (one per weak style) each report TAG's lower 95% bound above 0.
+- Fit criterion: Two harness runs (five Calling stations, five Rocks) each report TAG's lower 95% bound above 0; the five-Maniac run is reported with its 95% confidence interval.
 - Rationale: Q-51; beating the bots must mean something (G-3, R-5).
 - Source: Q-51; confirmed Q-52
 - Depends on: REQ-027
@@ -1377,3 +1377,4 @@ Entity × lifecycle (every cell is a clause below or N/A):
 | 1.17 | 2026-11-27 | TASK-3.24: REQ-019.5 and REQ-019.8 apply automatic show/muck to the user's hand as well as the bots'; no Show/Muck control; an uncalled winner is never shown | User (TASK-3.24 Q-1) |
 | 1.18 | 2026-11-27 | TASK-7.45: REQ-035.6 scales observed open-raise ranges by PFR relative to the typical PFR and calling ranges by VPIP relative to the typical VPIP for the table size, instead of by raw PFR and VPIP | User (TASK-7.45 Q-1) |
 | 1.19 | 2026-11-27 | TASK-6.30: REQ-028 fit criterion judges a mixed spot's one-action rule only when the spot came up at least 10 times in the run; rarer spots are listed as not judged | User (TASK-6.30 Q-1) |
+| 1.20 | 2026-11-30 | TASK-6.32: REQ-030.2 TAG vs five Maniacs is measured and reported with no pass bar (the shared advice cannot beat five Maniacs without breaking golden spots and healthy WTSD); REQ-030 statement and fit criterion name Calling stations and Rocks only | User (TASK-6.32 Q-1) |

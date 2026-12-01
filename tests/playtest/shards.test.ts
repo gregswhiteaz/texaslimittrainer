@@ -10,6 +10,7 @@ import {
   planLineUpShards,
   planShards,
   planStrengthShards,
+  REPORT_ONLY_LINE_UPS,
   STRENGTH_LINE_UPS,
   readShard,
   runShards,
@@ -416,7 +417,7 @@ describe('Shards', () => {
       'Usage: npm run playtest:million -- [--hands <9-1000000000>] [--lineups | --strength | --games]',
     );
     expect(MILLION_USAGE).toContain(
-      "\n--strength: TAG against five Calling stations, five Maniacs and five Rocks at table size 6 (300000 hands by default, 6 or more), at most 100000 hands per shard, seeds 42 up within each line-up; fails unless TAG's pooled lower 95% bound is above 0 BB/100 at every table\n",
+      "\n--strength: TAG against five Calling stations, five Maniacs and five Rocks at table size 6 (300000 hands by default, 6 or more), at most 100000 hands per shard, seeds 42 up within each line-up; fails unless TAG's pooled lower 95% bound is above 0 BB/100 against the Calling stations and the Rocks; the Maniac table is reported only (REQ-030.2)\n",
     );
 
     const [stations, maniacs, rocks] = STRENGTH_LINE_UPS;
@@ -466,6 +467,15 @@ describe('Shards', () => {
     expect(result.problem).toBeNull();
     expect(result.passed).toBe(true);
     expect(parseBotRows(result.run.stdout).map((row) => row.style)).toContain('Rock');
+  });
+
+  it('report-only strength line-ups', () => {
+    expect(REPORT_ONLY_LINE_UPS).toEqual(['tag,maniac,maniac,maniac,maniac,maniac']);
+    for (const lineUp of REPORT_ONLY_LINE_UPS) expect(STRENGTH_LINE_UPS).toContain(lineUp);
+    expect(MILLION_USAGE).toContain(
+      'against the Calling stations and the Rocks; the Maniac table is reported only (REQ-030.2)',
+    );
+    expect(MILLION_USAGE).not.toContain('at every table\n');
   });
 
   it('--games parsing and the game shard plan', async () => {

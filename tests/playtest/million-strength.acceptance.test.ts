@@ -101,7 +101,7 @@ describe('Million-tool TAG strength', () => {
     const verdicts = combined.split('\n').filter((line) => line.startsWith('TAG strength'));
     expect(verdicts).toEqual([
       `TAG strength for line-up ${STATIONS}: lower 95% bound 4.29 BB/100, PASS`,
-      `TAG strength for line-up ${MANIACS}: lower 95% bound 2.29 BB/100, PASS`,
+      `TAG strength for line-up ${MANIACS}: lower 95% bound 2.29 BB/100, REPORTED (REQ-030.2: no pass bar)`,
       `TAG strength for line-up ${ROCKS}: lower 95% bound 5.18 BB/100, PASS`,
     ]);
     expect(combined.endsWith('Result: PASS\n')).toBe(true);
@@ -137,7 +137,7 @@ describe('Million-tool TAG strength', () => {
     expect(Math.abs((tag?.rate.upper ?? NaN) - (want.upper ?? NaN))).toBeLessThanOrEqual(0.02);
   });
 
-  it('a TAG lower bound at or below 0 or a missing TAG row fails the run', async () => {
+  it('a five-Maniac lower bound at or below 0 is reported and a crashed shard fails the run', async () => {
     const low = await capture(
       ['--strength', '--hands', '600000'],
       fakeRunner('0.50 BB/100, 95% CI -0.50 to 1.50'),
@@ -146,10 +146,10 @@ describe('Million-tool TAG strength', () => {
     const verdicts = low.out.split('\n').filter((line) => line.startsWith('TAG strength'));
     expect(verdicts.map((line) => line.endsWith(', PASS'))).toEqual([true, false, true]);
     expect(verdicts[1]).toMatch(
-      /^TAG strength for line-up tag,maniac,.*: lower 95% bound -0\.\d\d BB\/100, FAIL$/,
+      /^TAG strength for line-up tag,maniac,.*: lower 95% bound -0\.\d\d BB\/100, REPORTED \(REQ-030\.2: no pass bar\)$/,
     );
-    expect(low.out.endsWith('Result: FAIL\n')).toBe(true);
-    expect(low.code).toBe(1);
+    expect(low.out.endsWith('Result: PASS\n')).toBe(true);
+    expect(low.code).toBe(0);
 
     const good = fakeRunner('3.00 BB/100, 95% CI 2.00 to 4.00');
     const crashed = await capture(['--strength', '--hands', '6'], (shard) =>
@@ -159,7 +159,7 @@ describe('Million-tool TAG strength', () => {
     );
     expect(crashed.out).toContain('Shard 2 failed: stopped before finishing\n');
     expect(crashed.out).toContain(
-      `TAG strength for line-up ${MANIACS}: lower 95% bound n/a BB/100, FAIL\n`,
+      `TAG strength for line-up ${MANIACS}: lower 95% bound n/a BB/100, REPORTED (REQ-030.2: no pass bar)\n`,
     );
     expect(crashed.out).not.toContain(`Pooled for line-up ${MANIACS}:`);
     expect(crashed.out.endsWith('Result: FAIL\n')).toBe(true);

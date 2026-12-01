@@ -165,10 +165,11 @@ five Rocks at table size 6: 300,000 cash hands by default (`--hands <6-100000000
 over the three tables, at most 100,000 hands per shard, seeds 42 up within each table. After the
 shard reports, the combined report pools each style's BB/100 and 95% confidence interval across a
 table's shards (`Pooled for line-up …` lines) and prints one `TAG strength for line-up …` line per
-table, `PASS` when TAG's pooled lower 95% bound is above 0 BB/100. The run exits 0 only when every
-shard and every table passes. `.github/workflows/tag-strength.yml` runs it on manual dispatch only
-(90-minute limit): `gh workflow run tag-strength.yml --ref main`. Until TASK-6.32 makes TAG beat the
-five-Maniac table, that table fails, so the run exits 1.
+table. The Calling-station and Rock lines end `PASS` when TAG's pooled lower 95% bound is above
+0 BB/100, `FAIL` otherwise. The five-Maniac line ends `REPORTED (REQ-030.2: no pass bar)` and doesn't
+affect the result: TASK-6.32 revised REQ-030.2 to report that table without a pass bar. The run
+exits 0 when every shard passes and both judged tables pass. `.github/workflows/tag-strength.yml`
+runs it on manual dispatch only (90-minute limit): `gh workflow run tag-strength.yml --ref main`.
 
 ### Card visual baselines
 
