@@ -1,0 +1,19 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/table/banter.ts:quietseats-redundant-sort", "severity": "NIT", "file": "src/table/banter.ts", "line": 270,
+   "issue": "quietSeats sorts its result, but the only caller that needs order is tableBanter, which turns the result into a Set; table.seats is already in seat order.",
+   "evidence": ".map((s) => s.seat).sort((a, b) => a - b) after filtering table.seats.",
+   "fix": "Optional: drop the .sort if table.seats is guaranteed ascending; otherwise leave it, since the spec says 'Ascending'."}
+ ],
+ "summary": "All six files match the spec. The cap is pure, keyed by bot id, with a [N, N+10) window. tableBanter's default log {} keeps TASK-4.2 behaviour. The hook freezes handLog for each hand and seeds resumedLog on the first hand of a resumed mount. The content rules match the regexes in spec section 5, run after the length/$/digit check, and use the specified messages. The tests would catch a broken cap: they check spacing of at least 10 hands, that capped equals uncapped minus quiet seats, that removed > 0, and that all four kinds appear. They also check the boundaries at hands 41-49 and 50, the resumed and fresh mounts, each bad line's exact RangeError, the twin and sealed-getter hidden-card checks, and the whole-word and case cases. The 6 targeted banter test files pass (21 tests). The SPEC-08 protected paths are unchanged against the base commit. The only finding is a NIT. Line count is 676 against a budget of 650, mostly tests; this is a warning only."}
