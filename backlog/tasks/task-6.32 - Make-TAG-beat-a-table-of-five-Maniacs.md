@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T04:20:00Z'
-updated_date: '2026-11-29T05:44:00Z'
+updated_date: '2026-12-01T02:27:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -36,8 +36,22 @@ Split from TASK-6.12 (autopilot Q-3, 2026-11-28). REQ-030.2 requires TAG to win 
 - [ ] #5 Given tuning cannot meet AC#1 without breaking AC#2, When that is shown with measurements, Then the user decides whether to revise REQ-030.2 and the decision is recorded
 <!-- AC:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. --strength: Maniac table measured and reported, no pass bar (crashed shard still fails)
+2. Re-pin million-strength locked test (TASK-6.12) and shards unit usage text
+3. Revise REQ-030.2 in requirements.md (changelog 1.20, Q-1); README strength paragraph
+4. Prove AC#2 (no advice diff, golden + bands) and AC#4 (opt-in 100k Rocks/Calling-station re-runs)
+5. Story doc probe table (AC#3) and the seed-42 Maniac measurement
+
+Full spec: doit/TASK-6.32/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 doit: parked — needs the user's requirements decision (AC#5): no advice-rule change both beats 5 Maniacs and keeps golden spots/REQ-035.5/REQ-046 WTSD green (v1 passes 100k +2.75, CI +1.30..+4.20, bands OK, but flips 13 golden spots and WTSD 63.5%); Maniac-only retunes break the TAG aggression band. Recommended: option B, reword REQ-030.2 to report-only (no pass bar). Alternatives A (adopt v1 + re-author golden spots + WTSD fix), B2 (lowered bar), C (Maniac retune, measured not viable). See doit/TASK-6.32/spec.md and probe table.
+
+Q-1 (AC#5): user chose option B (2026-11-30) — keep advice; REQ-030.2 becomes measured and reported, no pass bar. Resuming from park.
 <!-- SECTION:NOTES:END -->

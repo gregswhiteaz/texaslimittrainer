@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#5, AC#1",
+    "verification": "acceptance `tests/playtest/maniac-report.acceptance.test.ts::the five-Maniac verdict is reported and does not fail the run`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#4, AC#5",
+    "verification": "acceptance `tests/playtest/maniac-report.acceptance.test.ts::a failing Stations or Rocks bound or a crashed shard still fails the run`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#5, AC#3",
+    "verification": "manual `grep -n \"REQ-030.2\\|^| 1.20 \" dreams/limit-holdem-trainer/requirements.md` and a read of `doit/TASK-6.32/story-doc.md`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2",
+    "verification": "command `npx vitest run tests/golden && TLH_SLOW_TESTS=1 npx vitest run tests/bots/style-bands.acceptance.test.ts tests/playtest/check-styles.acceptance.test.ts` (band runs opt-in, slow)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4, AC#1",
+    "verification": "command `TLH_SLOW_TESTS=1 npx vitest run tests/playtest/tag-strength.acceptance.test.ts` plus the AC#1 playtest command (both opt-in, slow; never in `npm test` or push CI)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#5",
+    "verification": "unit `tests/playtest/shards.test.ts::report-only strength line-ups`",
+    "status": "pending"
+  }
+]

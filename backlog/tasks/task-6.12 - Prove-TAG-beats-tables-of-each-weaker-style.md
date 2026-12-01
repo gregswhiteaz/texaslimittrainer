@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T05:11:00Z'
+updated_date: '2026-12-01T02:27:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -88,6 +88,8 @@ AC#2 (five Maniacs, REQ-030.2) moved to TASK-6.32 per autopilot Q-3 (recommended
 Build: per-seat --lineup lists, runner seatStyles, million --strength pooling, manual tag-strength workflow; AC#1 100k Calling stations TAG 10.91 BB/100 (CI 9.74-12.07) PASS; 1629 unit pass; gate PASS
 
 Follow-ups: TASK-6.32 (five-Maniac pass bar, created at spec time per Q-3). Rest not tracked (doc-211).
+
+Locked million-strength test re-pinned by TASK-6.32 Q-1 (user chose B: REQ-030.2 report-only); every check kept.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

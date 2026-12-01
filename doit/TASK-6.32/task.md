@@ -3,11 +3,13 @@ File: /Users/gregwhite/Documents/claudeworkspaces/limitholdem/backlog/tasks/task
 Task TASK-6.32 - Make TAG beat a table of five Maniacs
 ==================================================
 
-Status: ○ To Do
+Status: ◒ In Progress
 Priority: High
 Type: feature
 Ordinal: 279000
+Assignee: @claude
 Created: 2026-11-29 04:20 (UTC)
+Updated: 2026-11-29 05:44 (UTC)
 Labels: dream-limit-holdem-trainer, follow-up
 Milestone: m-2
 Parent: TASK-6 - Face distinct opponents
@@ -63,4 +65,8 @@ Acceptance Criteria:
 Definition of Done:
 --------------------------------------------------
 No Definition of Done items defined
+
+Implementation Notes:
+--------------------------------------------------
+doit: parked — needs the user's requirements decision (AC#5): no advice-rule change both beats 5 Maniacs and keeps golden spots/REQ-035.5/REQ-046 WTSD green (v1 passes 100k +2.75, CI +1.30..+4.20, bands OK, but flips 13 golden spots and WTSD 63.5%); Maniac-only retunes break the TAG aggression band. Recommended: option B, reword REQ-030.2 to report-only (no pass bar). Alternatives A (adopt v1 + re-author golden spots + WTSD fix), B2 (lowered bar), C (Maniac retune, measured not viable). See doit/TASK-6.32/spec.md and probe table.
 
