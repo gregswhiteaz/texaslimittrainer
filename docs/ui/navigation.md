@@ -10,7 +10,7 @@ or deep links: the URL stays `/` on every screen.
 | Table          | Start game (a new session); Resume session                                                                   | Home control or browser Back → Home; Leave table → Session report (or Home)                                                        |
 | Session report | Leave table (after at least one completed hand); Open session report in Home's Last session panel            | View statistics → Statistics; Back to Home → Home                                                                                  |
 | Statistics     | Statistics on Home; View statistics on the Session report                                                    | ← Home → Home                                                                                                                      |
-| Settings       | Settings on Home                                                                                             | ← Home → Home                                                                                                                      |
+| Settings       | Settings on Home (also opens over the Table from its header, see below)                                      | ← Home → Home                                                                                                                      |
 | Error screen   | any unexpected error (TASK-13.1)                                                                             | Return Home → Home                                                                                                                 |
 
 Each return to Home moves focus to Home's `TLH Trainer` heading.
@@ -44,9 +44,9 @@ field are unchanged. Style labels elsewhere (Game Config line-up, Session report
 If a change cannot be saved, the checkbox goes back to the stored value and a `role="alert"` line, `Your change
 could not be saved, so the setting is unchanged.`, shows after the Settings header (TASK-12.11); it is not
 focusable and clears on the next change or when Settings is opened again.
-Settings opens only from Home in this slice, so a change applies the next time a Table is shown (New game or
-Resume session). App passes the value to the Table on every render, so a later in-table Settings overlay
-(TASK-12.3) applies it on the next render.
+A change made on the Settings screen applies the next time a Table is shown (New game or Resume session). App
+passes the value to the Table on every render, so a change made in the Settings overlay over the Table applies
+at once, on the same hand (see [Settings over the table](#settings-over-the-table-task-123)).
 
 **Last session (TASK-2.16).** When a Session Report is stored, Home shows a `Last session` panel after the Main
 menu; its `Open session report` button opens that stored report on the Session report screen, with its heading
@@ -61,7 +61,7 @@ returns to Home, which shows no Resume for the ended session.
 
 ## The Home control (REQ-004.9)
 
-The Table header shows `Home` before `Leave table` (a later Settings control will go between them). Choosing it
+The Table header shows `Home`, then the Settings control, then `Leave table`. Choosing Home
 **pauses** the session and opens Home, where Resume session shows it:
 
 - The session is never ended: nothing is written, no `endedAt` is set and no report is created. The stored
@@ -72,6 +72,32 @@ The Table header shows `Home` before `Leave table` (a later Settings control wil
 - In the middle of a hand, that unfinished hand is dropped exactly as when the app is closed: it has no record
   and no effect on stats. Resume deals the same hand number again from the stacks at the end of the last
   completed hand.
+
+## Settings over the table (TASK-12.3)
+
+The Table header's Settings control (a 44 × 44 gear named `Settings`, between `Home` and `Leave table`) opens the
+Settings content in a modal dialog over the table: the heading `Settings`, a `Close` button, then Play, Display,
+Your data and the version line (section headings are `h3` here). There is no `← Home`. It is only shown on the
+App's Table (`settingsOverlay` prop); the test harnesses render the header without it. It is disabled while
+leaving.
+
+- **Not a pause, not an end.** Nothing is written, no history entry is added, no report is made, and the Table
+  stays mounted behind the dialog. The stored session stays unended (`endedAt` absent or null).
+- **Play is frozen while it is open.** No bot acts (a scheduled bot action and a worker reply in flight are
+  dropped; after closing the bot waits a fresh pacing delay and makes the same decision). The next-hand wait and
+  the sit-and-go end wait are suspended keeping their remaining time: opened 0.5 s into the 1.5 s auto-deal
+  wait, the next hand is dealt 1.0 s after closing (`src/table/frozen-wait.ts`). The session clock stops and
+  its refresh timer is off, so the shown and stored playing time leave out the time it was open. Bot speech
+  bubbles keep their own expiry timers.
+- **Changes apply at once.** A change goes through the same save as on the Settings screen. Hiding opponent
+  styles takes effect behind the dialog, on the same hand. `Default speed` only sets the next Game Config; the
+  running session keeps its speed. A save failure shows the same `role="alert"` line under the dialog header;
+  it clears the next time the overlay opens.
+- **Focus.** On open the `Close` button is focused. Tab and Shift+Tab wrap inside the dialog. `Close` or Escape
+  closes it (a click on the backdrop does nothing) and focus returns to the Settings control.
+- **Back.** Browser Back while it is open behaves as Back on the Table: it pauses to Home.
+
+The Leave-now dialog freezes only bots and dealing, not the clock or the next-hand wait (TASK-10.2).
 
 ## Leave table ends the session (TASK-10.1, REQ-004.5)
 

@@ -34,29 +34,28 @@ export function withDefaultSpeed(
   return settings && { ...settings, defaultSpeed };
 }
 
-export function SettingsScreen({
-  onHome,
-  version = APP_VERSION,
+export interface SettingsContentProps {
+  /** undefined while loading: controls disabled. */
+  readonly settings?: Settings;
+  readonly onSettingsChange?: (settings: Settings) => void;
+  /** The version shown; defaults to the build's version. */
+  readonly version?: string;
+  /** Section heading level: 2 on the screen (default), 3 in the Table's overlay (TASK-12.3 A-2). */
+  readonly headingLevel?: 2 | 3;
+}
+
+/** The Play, Display and Your data sections and the version line, in that order (TASK-12.3). */
+export function SettingsContent({
   settings,
   onSettingsChange,
-  saveFailed = false,
-}: SettingsScreenProps): React.JSX.Element {
-  const heading = useHeadingFocus(true);
+  version = APP_VERSION,
+  headingLevel = 2,
+}: SettingsContentProps): React.JSX.Element {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2';
   return (
-    <main className="screen settings-screen">
-      <header className="settings-header">
-        <h1 ref={heading}>Settings</h1>
-        <button type="button" className="link-button" onClick={onHome}>
-          ← Home
-        </button>
-      </header>
-      {saveFailed && (
-        <p role="alert" className="settings-error">
-          Your change could not be saved, so the setting is unchanged.
-        </p>
-      )}
+    <>
       <section className="settings-section" aria-labelledby="settings-play">
-        <h2 id="settings-play">Play</h2>
+        <Heading id="settings-play">Play</Heading>
         <fieldset className="settings-choice">
           <legend>Default speed</legend>
           {SPEEDS.map((value) => (
@@ -78,7 +77,7 @@ export function SettingsScreen({
         </fieldset>
       </section>
       <section className="settings-section" aria-labelledby="settings-display">
-        <h2 id="settings-display">Display</h2>
+        <Heading id="settings-display">Display</Heading>
         <label className="settings-toggle">
           <input
             type="checkbox"
@@ -93,13 +92,39 @@ export function SettingsScreen({
         </label>
       </section>
       <section className="settings-section" aria-labelledby="settings-data">
-        <h2 id="settings-data">Your data</h2>
+        <Heading id="settings-data">Your data</Heading>
         <p>
           Hands, sessions and statistics are stored only in this browser. Clearing browser data
           deletes them, and there is no backup in this version.
         </p>
       </section>
       <p className="settings-version">{versionText(version)}</p>
+    </>
+  );
+}
+
+export function SettingsScreen({
+  onHome,
+  version = APP_VERSION,
+  settings,
+  onSettingsChange,
+  saveFailed = false,
+}: SettingsScreenProps): React.JSX.Element {
+  const heading = useHeadingFocus(true);
+  return (
+    <main className="screen settings-screen">
+      <header className="settings-header">
+        <h1 ref={heading}>Settings</h1>
+        <button type="button" className="link-button" onClick={onHome}>
+          ← Home
+        </button>
+      </header>
+      {saveFailed && (
+        <p role="alert" className="settings-error">
+          Your change could not be saved, so the setting is unchanged.
+        </p>
+      )}
+      <SettingsContent settings={settings} onSettingsChange={onSettingsChange} version={version} />
     </main>
   );
 }

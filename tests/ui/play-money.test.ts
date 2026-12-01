@@ -29,6 +29,7 @@ const UI_FILES = [
   { path: 'src/ui/table/HintCard.tsx', source: '<section aria-label="Hint">…</section>' },
   { path: 'src/ui/table/LeaveDialog.tsx', source: '<dialog ref={dialog}>…</dialog>' },
   { path: 'src/ui/table/SaveFailedDialog.tsx', source: '<dialog ref={dialog}>…</dialog>' },
+  { path: 'src/ui/settings/SettingsDialog.tsx', source: '<dialog ref={dialog}>…</dialog>' },
 ];
 
 describe('realMoneyOffers', () => {
@@ -82,7 +83,13 @@ describe('appScreens', () => {
   it('finds the Screen union routes and the dialog components, sorted', () => {
     expect(appScreens(APP_SOURCE, UI_FILES)).toEqual({
       routes: ['config', 'ending', 'home', 'report', 'settings', 'stats', 'table'],
-      dialogs: ['BustDialog', 'EndSessionDialog', 'LeaveDialog', 'SaveFailedDialog'],
+      dialogs: [
+        'BustDialog',
+        'EndSessionDialog',
+        'LeaveDialog',
+        'SaveFailedDialog',
+        'SettingsDialog',
+      ],
     });
     expect(unlistedScreens(appScreens(APP_SOURCE, UI_FILES), SCREEN_LIST)).toEqual([]);
   });
@@ -116,6 +123,7 @@ describe('appScreens', () => {
       'EndSessionDialog',
       'LeaveDialog',
       'SaveFailedDialog',
+      'SettingsDialog',
     ]);
   });
 

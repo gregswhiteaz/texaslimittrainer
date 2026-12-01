@@ -12,6 +12,7 @@ export const SCREEN_LIST = [
   { id: 'bust-dialog', kind: 'dialog', component: 'BustDialog' },
   { id: 'save-failed-dialog', kind: 'dialog', component: 'SaveFailedDialog' },
   { id: 'leave-dialog', kind: 'dialog', component: 'LeaveDialog' },
+  { id: 'settings-dialog', kind: 'dialog', component: 'SettingsDialog' },
   { id: 'ending', kind: 'screen', route: 'ending' },
   { id: 'session-report', kind: 'screen', route: 'report' },
   { id: 'statistics', kind: 'screen', route: 'stats' },

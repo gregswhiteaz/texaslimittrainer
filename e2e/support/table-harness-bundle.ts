@@ -4,6 +4,11 @@ import type { Page } from '@playwright/test';
 import react from '@vitejs/plugin-react';
 import { build, type Rolldown } from 'vite';
 
+const APP_VERSION = (
+  JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
+    version: string;
+  }
+).version;
 const HARNESS_ENTRY = fileURLToPath(new URL('./table-harness.tsx', import.meta.url));
 const SCENES_ENTRY = fileURLToPath(new URL('./table-scenes.tsx', import.meta.url));
 const ADVICE_ENTRY = fileURLToPath(new URL('./advice-harness.tsx', import.meta.url));
@@ -144,7 +149,11 @@ async function buildIife(entry: string, name: string): Promise<string> {
     configFile: false,
     logLevel: 'silent',
     plugins: [react()],
-    define: { 'process.env.NODE_ENV': '"production"' },
+    // As vite.config.ts: the Table imports the Settings overlay, whose version line reads __APP_VERSION__.
+    define: {
+      'process.env.NODE_ENV': '"production"',
+      __APP_VERSION__: JSON.stringify(APP_VERSION),
+    },
     build: {
       write: false,
       minify: false,

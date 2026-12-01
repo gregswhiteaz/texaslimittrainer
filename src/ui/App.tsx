@@ -518,6 +518,12 @@ export default function App({
           showOpponentStyles={(settings ?? DEFAULT_SETTINGS).showOpponentStyles}
           logCollapsed={logCollapsed}
           onLogCollapsedChange={changeLogCollapsed}
+          settingsOverlay={{
+            settings,
+            saveFailed: settingsSaveFailed,
+            onSettingsChange: changeSettings,
+            onOpen: () => setSettingsSaveFailed(false),
+          }}
         />
       );
     case 'ending':

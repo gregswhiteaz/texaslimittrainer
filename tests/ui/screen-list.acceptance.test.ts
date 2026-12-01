@@ -19,6 +19,12 @@ it('the screen list names every App screen and every dialog component', () => {
   expect(missing, missing.join('\n')).toEqual([]);
   expect(found).toEqual({
     routes: ['config', 'ending', 'home', 'report', 'settings', 'stats', 'table'],
-    dialogs: ['BustDialog', 'EndSessionDialog', 'LeaveDialog', 'SaveFailedDialog'],
+    dialogs: [
+      'BustDialog',
+      'EndSessionDialog',
+      'LeaveDialog',
+      'SaveFailedDialog',
+      'SettingsDialog',
+    ],
   });
 });

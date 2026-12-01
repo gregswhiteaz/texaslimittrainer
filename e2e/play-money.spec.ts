@@ -133,6 +133,12 @@ test('every listed screen and dialog shows only play money', async ({ page }) =>
   await resumeButton(page).click();
   await expect(header(page)).toHaveText(headerFor(13));
   await checkPlayMoney(page, 'table');
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const settingsDialog = page.getByRole('dialog', { name: 'Settings' });
+  await expect(settingsDialog).toBeVisible();
+  await checkPlayMoney(page, 'settings-dialog');
+  await settingsDialog.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(settingsDialog).toBeHidden();
   await armWriteFault(page, 'hands', 1);
 
   await runUntil(page, async () => (await handOver(page).count()) > 0, {

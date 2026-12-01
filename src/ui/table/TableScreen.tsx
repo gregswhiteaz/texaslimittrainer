@@ -1,4 +1,5 @@
 import type { SessionConfig } from '../../table/session';
+import type { SettingsOverlayOptions } from '../settings/SettingsDialog';
 import { useHeadingFocus } from '../useHeadingFocus';
 import { Table } from './Table';
 import type { ResumedSession } from './useTableSession';
@@ -12,6 +13,7 @@ export function TableScreen({
   showOpponentStyles,
   logCollapsed,
   onLogCollapsedChange,
+  settingsOverlay,
 }: {
   readonly config?: SessionConfig;
   readonly resume?: ResumedSession;
@@ -22,6 +24,8 @@ export function TableScreen({
   /** The action log's collapsed state (TASK-4.3). */
   readonly logCollapsed?: boolean;
   readonly onLogCollapsedChange?: (collapsed: boolean) => void;
+  /** The header Settings control and its overlay (TASK-12.3); absent: no Settings control. */
+  readonly settingsOverlay?: SettingsOverlayOptions;
 }): React.JSX.Element {
   const heading = useHeadingFocus(true);
   return (
@@ -35,6 +39,7 @@ export function TableScreen({
         showOpponentStyles={showOpponentStyles}
         logCollapsed={logCollapsed}
         onLogCollapsedChange={onLogCollapsedChange}
+        settingsOverlay={settingsOverlay}
       />
     </main>
   );

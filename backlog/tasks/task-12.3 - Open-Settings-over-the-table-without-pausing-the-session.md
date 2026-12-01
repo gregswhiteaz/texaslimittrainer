@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T11:06:00Z'
+updated_date: '2026-12-01T11:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -91,4 +91,6 @@ Full spec: doit/TASK-12.3/spec.md
 AC added from TASK-12.5 Q-3 (overlay path of TASK-12.5 AC#4).
 
 AC added from TASK-4.9 follow-up (doc-263: SessionClock ticking prop has no unit test; REQ-050.8 clock pause will touch the same component)
+
+Builder BLOCKED (SPEC-15): spec D-6 missed tests/ui/play-money.test.ts (fixture lists dialogs). Resolved as a recorded deviation: fixture-only SettingsDialog addition, unlocked with reason (same as TASK-13.3).
 <!-- SECTION:NOTES:END -->

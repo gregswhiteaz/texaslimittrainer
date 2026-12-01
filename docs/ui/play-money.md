@@ -39,6 +39,7 @@ payment-provider hosts (Stripe, PayPal, Braintree, Adyen, Square, Klarna, …) a
 | `table`              | screen | `table`            |
 | `bust-dialog`        | dialog | `BustDialog`       |
 | `leave-dialog`       | dialog | `LeaveDialog`      |
+| `settings-dialog`    | dialog | `SettingsDialog`   |
 | `ending`             | screen | `ending`           |
 | `session-report`     | screen | `report`           |
 | `statistics`         | screen | `stats`            |

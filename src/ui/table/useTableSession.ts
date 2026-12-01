@@ -30,6 +30,7 @@ import {
   type UserDecision,
 } from '../../table/session';
 import { scheduleBotAction } from '../../table/bot-pace';
+import { holdWait, resumeDelay, type HeldWait, type RunningWait } from '../../table/frozen-wait';
 import {
   gradedDecisions,
   NO_GRADES,
@@ -67,6 +68,9 @@ export interface TableSessionOptions {
   readonly resume?: ResumedSession;
   /** While true no deal or bot step is scheduled, and a bot reply in flight is dropped (TASK-10.2 A-2). */
   readonly paused?: boolean;
+  /** TASK-12.3: while true, everything `paused` does, plus the done-step wait (next hand or sit-and-go end) is
+   *  suspended keeping its remaining time, and the session clock stops. */
+  readonly frozen?: boolean;
   /** Called once: after leave() once the hand is done and its write has settled, or 1.5 s after a hand that
    *  ended the sit-and-go and once its write has succeeded (TASK-5.7 A-5, TASK-13.3 Q-3). */
   readonly onLeft?: () => void;
@@ -192,6 +196,7 @@ export function useTableSession({
   handStore,
   resume,
   paused = false,
+  frozen = false,
   onLeft,
   clockNow,
 }: TableSessionOptions): {
@@ -225,7 +230,10 @@ export function useTableSession({
   const observed = useRef(shownObserved);
   const [sessionId] = useState(() => resume?.sessionId ?? newSessionId());
   const [startedAt] = useState(() => resume?.startedAt ?? new Date());
-  const elapsedMs = useSessionClock(resume?.playingMs ?? 0, clockNow);
+  const elapsedMs = useSessionClock(resume?.playingMs ?? 0, clockNow, frozen);
+  // TASK-12.3 D-3: the done-step wait now scheduled, and the remainder kept while frozen.
+  const runningWait = useRef<RunningWait | null>(null);
+  const heldWait = useRef<HeldWait | null>(null);
   // The start record (A-3): written once per mount from the seated table; each hand's write waits for it.
   // A failure is logged and does not stop dealing, as every hand's write puts the full session record.
   // A resumed session is already stored ready for this hand, so nothing is written (A-6).
@@ -246,7 +254,9 @@ export function useTableSession({
   const callback = useRef(onHandComplete);
   const gradedCallback = useRef(onHandGraded);
   const leftCallback = useRef(onLeft);
+  const waitNow = useRef(clockNow);
   useEffect(() => {
+    waitNow.current = clockNow;
     callback.current = onHandComplete;
     gradedCallback.current = onHandGraded;
     leftCallback.current = onLeft;
@@ -294,7 +304,7 @@ export function useTableSession({
       requestDecisionGrade(createAdviceWorker, d),
     );
     const step = nextStep(table);
-    if (paused && (step === 'deal' || step === 'bot')) return undefined;
+    if ((paused || frozen) && (step === 'deal' || step === 'bot')) return undefined;
     if (step === 'deal') {
       const timer = setTimeout(() => {
         // Drawn outside the updater so a doubled updater call cannot draw twice.
@@ -355,34 +365,42 @@ export function useTableSession({
     }
     // No timed end or deal while the last hand is unsaved (TASK-13.3 D-1).
     if (handSave !== 'saved') return undefined;
+    const now = (): number => waitNow.current?.() ?? performance.now();
+    if (frozen) {
+      const running = runningWait.current;
+      if (running !== null && running.handNumber === table.handNumber) {
+        heldWait.current = holdWait(running, now());
+        runningWait.current = null;
+      }
+      return undefined;
+    }
     const end = sitAndGoEndDelay(table, holdNextHand || leaving);
-    if (end !== null) {
-      const timer = setTimeout(() => {
+    const full = end ?? nextHandDelay(table, holdNextHand || leaving);
+    if (full === null) {
+      runningWait.current = null;
+      return undefined;
+    }
+    const delay = resumeDelay(heldWait.current, table.handNumber, full);
+    heldWait.current = null;
+    runningWait.current = { handNumber: table.handNumber, startedAt: now(), delayMs: delay };
+    const timer = setTimeout(() => {
+      if (end !== null) {
         write.current.then(notify, () => undefined);
-      }, end);
-      return () => {
-        cancelled = true;
-        clearTimeout(timer);
-      };
-    }
-    const delay = nextHandDelay(table, holdNextHand || leaving);
-    if (delay !== null) {
-      const timer = setTimeout(() => {
-        write.current.then(
-          () => {
-            if (cancelled) return;
-            const code = newCode();
-            setTable((t) => dealAfterDone(t, code));
-          },
-          () => undefined,
-        );
-      }, delay);
-      return () => {
-        cancelled = true;
-        clearTimeout(timer);
-      };
-    }
-    return undefined;
+        return;
+      }
+      write.current.then(
+        () => {
+          if (cancelled) return;
+          const code = newCode();
+          setTable((t) => dealAfterDone(t, code));
+        },
+        () => undefined,
+      );
+    }, delay);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [
     table,
     newCode,
@@ -392,6 +410,7 @@ export function useTableSession({
     sessionId,
     startedAt,
     paused,
+    frozen,
     leaving,
     handSave,
     writeHand,

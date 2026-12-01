@@ -35,6 +35,7 @@ import {
   nextStep,
   sitAndGoOver,
   SPEEDS,
+  type NextStep,
   userBusted,
   type CompletedHand,
   type ObservedCounts,
@@ -53,6 +54,11 @@ import {
   createAdviceWorker as createProductionWorker,
 } from '../advice/advice-client';
 import { CardBack, PlayingCard } from '../cards/PlayingCard';
+import {
+  SettingsDialog,
+  type SettingsDialogProps,
+  type SettingsOverlayOptions,
+} from '../settings/SettingsDialog';
 import { SPEED_LABELS } from '../speed-labels';
 import { ActionBar } from './ActionBar';
 import { ActionLog } from './ActionLog';
@@ -94,6 +100,11 @@ export interface TableViewProps {
   readonly onLeave: () => void;
   /** Pauses to Home (REQ-004.9). The Home button is rendered only when given (A-6). */
   readonly onHome?: () => void;
+  /** Opens Settings over the table (TASK-12.3). The Settings control is rendered only when given (A-7). */
+  readonly onSettings?: () => void;
+  readonly settingsRef?: React.Ref<HTMLButtonElement>;
+  /** Non-null while the Settings overlay is open (TASK-12.3 D-5). */
+  readonly settingsDialog?: SettingsDialogProps | null;
   /** Changes the session's speed (REQ-011.3). The Speed control is rendered only when given (D-2). */
   readonly onSpeedChange?: (speed: Speed) => void;
   /** Non-null while a reviewed hand is held (A-3). Optional: earlier callers render as before. */
@@ -407,6 +418,28 @@ function BanterLayer({
   );
 }
 
+/** The header Settings control's gear (TASK-12.3 D-1), drawn in code: eight teeth round a ring. */
+function GearIcon(): React.JSX.Element {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      stroke="currentColor"
+    >
+      <path
+        strokeWidth="3.5"
+        d="M18 12L22 12M16.24 16.24L19.07 19.07M12 18L12 22M7.76 16.24L4.93 19.07M6 12L2 12M7.76 7.76L4.93 4.93M12 6L12 2M16.24 7.76L19.07 4.93"
+      />
+      <circle cx="12" cy="12" r="6" strokeWidth="2.5" />
+      <circle cx="12" cy="12" r="2.5" strokeWidth="2" />
+    </svg>
+  );
+}
+
 /** Presentational table (D-7): everything shown comes from tableView, and the seat stats panels from
  *  opponentStats (TASK-3.14). */
 export function TableView({
@@ -414,6 +447,9 @@ export function TableView({
   onAct,
   onLeave,
   onHome,
+  onSettings,
+  settingsRef,
+  settingsDialog = null,
   onSpeedChange,
   review = null,
   onDealNext,
@@ -506,6 +542,18 @@ export function TableView({
           {onHome && (
             <button type="button" className="table-home" disabled={leaving} onClick={onHome}>
               Home
+            </button>
+          )}
+          {onSettings && (
+            <button
+              ref={settingsRef}
+              type="button"
+              className="table-settings"
+              disabled={leaving}
+              onClick={onSettings}
+            >
+              <GearIcon />
+              <span className="visually-hidden">Settings</span>
             </button>
           )}
           <button
@@ -665,6 +713,7 @@ export function TableView({
       {leavePrompt !== null && (
         <LeaveDialog onConfirm={leavePrompt.onConfirm} onCancel={leavePrompt.onCancel} />
       )}
+      {settingsDialog !== null && <SettingsDialog {...settingsDialog} />}
     </>
   );
 }
@@ -680,7 +729,14 @@ export type TableProps = TableSessionOptions & {
   /** The action log's collapsed state, held by the caller (TASK-4.3 D-2; default expanded). */
   readonly logCollapsed?: boolean;
   readonly onLogCollapsedChange?: (collapsed: boolean) => void;
+  /** The header Settings control and its overlay (TASK-12.3); absent: no Settings control (A-7). */
+  readonly settingsOverlay?: SettingsOverlayOptions;
 };
+
+/** The header clock refreshes only when this is true (TASK-12.3 AC#10). */
+export function clockTicking(step: NextStep, prompting: boolean, settingsOpen: boolean): boolean {
+  return !settingsOpen && (prompting || step !== 'bot');
+}
 
 /** The badge's hand and its stored entries (null until graded). */
 interface BadgeState {
@@ -697,6 +753,7 @@ export function Table({
   showOpponentStyles = true,
   logCollapsed = false,
   onLogCollapsedChange,
+  settingsOverlay,
   ...options
 }: TableProps): React.JSX.Element {
   const [review, setReview] = useState<HeldReview | null>(null);
@@ -725,6 +782,7 @@ export function Table({
     [],
   );
   const [prompting, setPrompting] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const {
     table,
     sessionId,
@@ -745,6 +803,7 @@ export function Table({
     onHandGraded,
     holdNextHand: holdNextHand || review !== null,
     paused: prompting,
+    frozen: settingsOpen,
     onLeft: () => onLeave(sessionId),
   });
   const bubbles = useBanter(table, banterWords, options.resume !== undefined);
@@ -831,12 +890,36 @@ export function Table({
       }
     : null;
 
+  const settingsButton = useRef<HTMLButtonElement>(null);
+  const openSettings =
+    settingsOverlay &&
+    (() => {
+      settingsOverlay.onOpen();
+      setSettingsOpen(true);
+    });
+  const settingsDialog =
+    settingsOverlay && settingsOpen
+      ? {
+          settings: settingsOverlay.settings,
+          saveFailed: settingsOverlay.saveFailed,
+          onSettingsChange: settingsOverlay.onSettingsChange,
+          onClose: () => {
+            setSettingsOpen(false);
+            // WebKit does not focus a clicked button, so focus is set here (as for Leave table).
+            settingsButton.current?.focus();
+          },
+        }
+      : null;
+
   return (
     <TableView
       table={table}
       onAct={onAct}
       onLeave={onLeaveClick}
       onHome={onHome}
+      onSettings={openSettings}
+      settingsRef={settingsButton}
+      settingsDialog={settingsDialog}
       onSpeedChange={setSpeed}
       review={review}
       onDealNext={onDealNext}
@@ -863,7 +946,7 @@ export function Table({
         <SessionClock
           elapsedMs={elapsedMs}
           hands={handsCompleted(table)}
-          ticking={prompting || nextStep(table) !== 'bot'}
+          ticking={clockTicking(nextStep(table), prompting, settingsOpen)}
         />
       }
     />

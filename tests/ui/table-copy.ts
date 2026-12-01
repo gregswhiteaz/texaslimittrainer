@@ -20,6 +20,8 @@ export const TABLE_COPY = {
   rapid: ['Rapid'],
   realistic: ['Realistic'],
   home: ['Home'],
+  // TASK-12.3: the header Settings control; in no SCENE_COPY scene, as only the App's Table shows it (A-7).
+  settings: ['Settings'],
   leave: ['Leave table'],
   table: ['Table'],
   board: ['Board'],

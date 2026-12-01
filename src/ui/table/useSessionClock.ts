@@ -3,9 +3,14 @@ import { clockAt, elapsedMs, startClock, stopClock } from '../../table/session-c
 
 const monotonicNow = (): number => performance.now();
 
-/** The mounted Table's playing time (D-1, D-5): starts at `initialMs`, runs while mounted and the page is
- *  visible. Returns a stable function reading the current whole-ms total. */
-export function useSessionClock(initialMs: number, now: () => number = monotonicNow): () => number {
+/** The mounted Table's playing time (D-1, D-5): starts at `initialMs`, runs while mounted, the page is
+ *  visible and not `paused` (TASK-12.3: Settings is open). Returns a stable function reading the current
+ *  whole-ms total. */
+export function useSessionClock(
+  initialMs: number,
+  now: () => number = monotonicNow,
+  paused = false,
+): () => number {
   const clock = useRef(clockAt(initialMs));
   const nowRef = useRef(now);
   useEffect(() => {
@@ -13,18 +18,18 @@ export function useSessionClock(initialMs: number, now: () => number = monotonic
   });
   useEffect(() => {
     const read = (): number => nowRef.current();
-    if (document.visibilityState !== 'hidden') clock.current = startClock(clock.current, read());
-    const onVisibility = (): void => {
+    const sync = (): void => {
       clock.current =
-        document.visibilityState === 'hidden'
+        paused || document.visibilityState === 'hidden'
           ? stopClock(clock.current, read())
           : startClock(clock.current, read());
     };
-    document.addEventListener('visibilitychange', onVisibility);
+    sync();
+    document.addEventListener('visibilitychange', sync);
     return () => {
-      document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener('visibilitychange', sync);
       clock.current = stopClock(clock.current, read());
     };
-  }, []);
+  }, [paused]);
   return useCallback(() => elapsedMs(clock.current, nowRef.current()), []);
 }

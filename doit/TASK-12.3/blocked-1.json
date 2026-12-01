@@ -1,0 +1,9 @@
+{
+  "spec": "SPEC-15",
+  "reason": "tests/ui/play-money.test.ts (TASK-2.15 unit test, not in spec D-6 or the section 7 lists) fails 3 tests once SCREEN_LIST gains the settings-dialog entry the spec requires: its UI_FILES fixture has no SettingsDialog file, so unlistedScreens reports 'screen list entry settings-dialog matches no screen or dialog in the app'. The fix is fixture-only, but my edit to that test file was refused by the permission check, so I did not change it.",
+  "evidence": "npm test: 3 failed in tests/ui/play-money.test.ts ('finds the Screen union routes and the dialog components, sorted', 'unlistedScreens names an unlisted screen, an unlisted dialog and a stale entry', 'names a stale dialog entry whose component is gone'), each now also listing settings-dialog as stale. TASK-13.3's build made the same fixture edit for SaveFailedDialog (commit bac76b2c). The file is in test_snapshot (13 asserts), not in any story's locked_tests.",
+  "options": [
+    "Allow the fixture-only edit (same as TASK-13.3): add { path: 'src/ui/settings/SettingsDialog.tsx', source: '<dialog ref={dialog}>…</dialog>' } to UI_FILES, and add 'SettingsDialog' to the two expected dialogs lists (after 'SaveFailedDialog'). The assertion count stays the same and nothing is loosened.",
+    "Amend the spec to list tests/ui/play-money.test.ts as a required edit under D-6, then rerun the build."
+  ]
+}
