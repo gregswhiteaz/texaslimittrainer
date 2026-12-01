@@ -1,0 +1,14 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": "src/table/session-record.ts:playing-ms-no-upper-bound",
+   "severity": "MINOR", "file": "src/table/session-record.ts", "line": 265,
+   "issue": "parseSessionRecord accepts any safe integer >= 0 for playingMs (no upper bound, unlike handsPlayed's MAX_SESSION_COUNT). A stored value near Number.MAX_SAFE_INTEGER resumes fine, but once elapsedMs adds real time the sum is no longer a safe integer, so the next handWrite throws RangeError('Invalid session record: playingMs') every time. Every hand after that shows the save-failed dialog, and retrying cannot clear it.",
+   "evidence": "IndexedDB session record (can only be changed by the local user editing their own DB in devtools) -> parseSessionRecord (whole(..., 0)) -> App.resume playingMs -> useSessionClock clockAt (accepts) -> elapsedMs floor(base + delta) > MAX_SAFE_INTEGER -> handWrite whole() throws -> writeHand catch -> handSave 'failed'. It fails closed: no corruption, no crash, nothing written. No attacker gains anything; the only effect is on the user's own tampered data.",
+   "fix": "Optional: cap playingMs in parseSessionRecord/sessionRecord at a realistic maximum (e.g. 1e12 ms, about 31 years) so a bad stored value is rejected at the trust boundary and goes down the normal invalid-session path instead."},
+  {"fingerprint": "src/table/session-clock.ts:clock-text-unbounded-hours",
+   "severity": "NIT", "file": "src/table/session-clock.ts", "line": 57,
+   "issue": "clockText prints hours with no limit. The largest value the parser accepts (MAX_SAFE_INTEGER ms) shows as about 'Played 2501999792:..:..', roughly 10 more characters, which could make the header line wider. It renders as React text, so there is no injection risk.",
+   "evidence": "tampered playingMs -> sessionClockText -> <p class=table-clock> text node",
+   "fix": "The cap in the finding above also fixes this. No separate change needed."}
+ ],
+ "summary": "No BLOCKER or MAJOR findings. The stored playingMs is checked at the IndexedDB trust boundary (parseSessionRecord: safe integer >= 0, no type coercion) and again in clockAt. Negative, fractional, string, null and NaN values are rejected and covered by tests. A rejected record goes down the existing invalid-session path. The clock uses performance.now() and Math.max(0, now - since), so it never goes backwards. The text renders through React with no HTML sink. No new dependencies, network calls, secrets or randomness. One MINOR: there is no upper bound, so a value near MAX_SAFE_INTEGER in a tampered record makes later hand saves fail (they fail closed). Targeted test tests/table/session-clock.test.ts passes."}

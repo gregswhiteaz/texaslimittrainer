@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T10:00:00Z'
+updated_date: '2026-12-01T10:17:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -77,3 +77,9 @@ Plan key: E04-S09 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-4.9/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: header clock 'Played m:ss · N hands/hr'; optional playingMs saved with start record and each hand (no DB bump); stops while hidden; gate PASS
+<!-- SECTION:NOTES:END -->
