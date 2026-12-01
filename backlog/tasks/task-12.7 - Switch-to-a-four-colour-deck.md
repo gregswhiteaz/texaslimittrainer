@@ -1,11 +1,11 @@
 ---
 id: TASK-12.7
 title: Switch to a four-colour deck
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T18:59:00Z'
+updated_date: '2026-12-01T19:00:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-266
 parent_task_id: TASK-12
 priority: medium
 type: feature
@@ -83,4 +84,12 @@ AC added from TASK-3.5 follow-up (doc-20).
 Deviation Q-2 (auto-accepted): D-5(2) locked edit counts 'name="default-speed"' (=2) because React SSR orders name after disabled; same intent.
 
 Build: Deck colours radios (Two-colour default / Four-colour) first in Settings Display; App provides DeckColoursContext so table + Hand Review cards follow it, overlay change redraws current hand. Locked edits Q-1 (3) + Q-2 wording deviation. Gate PASS (8 files; 871 lines vs 560 budget warn — mostly App.tsx re-indent).
+
+Step 6a: no follow-up tasks. deck= scan / faces() regex hardening is a minor test-quality gap (guard works for every current call site) — below the value bar.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Deck colours radio group (Two-colour default, Four-colour) first in Settings Display, shared with the Table overlay. It writes the existing fourColourDeck field. App wraps every screen in DeckColoursContext.Provider, so all cards (table, board, results, Hand Review) follow the saved choice and the current hand redraws when it changes in the overlay. Verified: judge round 1 PASS on 12 of 12 items, npm test 1941 passed, Chromium and WebKit e2e passed, CI green. Review for you: assumptions A-1 to A-4, and the auto-accepted Q-1 (three locked-test edits) and Q-2 (D-5 (2) wording amended because of React SSR attribute order). Follow-up: harden the PlayingCard deck= scan regex in the new test (two NITs plus judge LOW). Changed lines 871 vs budget 560, mostly the App.tsx re-indent.
+<!-- SECTION:FINAL_SUMMARY:END -->
