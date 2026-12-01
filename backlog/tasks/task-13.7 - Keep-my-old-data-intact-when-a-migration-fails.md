@@ -1,11 +1,11 @@
 ---
 id: TASK-13.7
 title: Keep my old data intact when a migration fails
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T05:56:00Z'
+updated_date: '2026-12-01T05:57:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-257
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -80,4 +81,12 @@ Full spec: doit/TASK-13.7/spec.md
 AC added from TASK-13.6 follow-up (migrations.ts:75/:103 swallow step errors)
 
 Build: MigrationError with step+cause, failMigration records first error, launch shows MigrationErrorScreen (no controls); unlocked migrations.test.ts assertion tightened to MigrationError; gate PASS
+
+Follow-ups: TASK-13.8 AC added (newer-DB VersionError at launch). Not tracked: 'did not finish' wording (developer-bug only), test-strength nits. doc-257.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+A failing migration step now rolls back to the old data and shows a "Your data could not be updated" screen naming the step (no Home, no controls), with the step and cause logged once. Verified: 12/12 SPEC items, 1895 tests, Chromium and WebKit e2e on the built app, CI green. Review the Q-1..Q-3 screen text decisions and A-1..A-9. Risks: other open failures (blocked, timeout, VersionError on downgrade) still open Home; "did not finish" shows "Nothing was changed" although the upgrade committed.
+<!-- SECTION:FINAL_SUMMARY:END -->

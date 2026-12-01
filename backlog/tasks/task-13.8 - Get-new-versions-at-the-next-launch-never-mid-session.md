@@ -4,7 +4,7 @@ title: Get new versions at the next launch, never mid-session
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-01T05:57:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -48,6 +48,7 @@ Plan key: E13-S08 · Dream: limit-holdem-trainer
 - [ ] #4 Given the first launch of version N+1 after an update from N, When Home opens, Then it shows "Updated to version N+1" with the actual version number [REQ-065.3]
 - [ ] #5 Given the update notice was shown once, When the app is launched again on the same version, Then Home does not show the notice [REQ-065.3]
 - [ ] #6 Given a fresh install of version N+1 with no earlier version, When Home opens, Then no update notice is shown [REQ-065.3]
+- [ ] #7 Given the stored database is newer than the running build (VersionError on open, e.g. an older cached build after an update), When the app launches, Then it does not show Home over failing storage but tells the user to reload to get the latest version, and writes nothing
 <!-- AC:END -->
 
 ## Definition of Done
@@ -65,3 +66,9 @@ Plan key: E13-S08 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-13.7 follow-up (doc-257: VersionError/blocked/timeout opens still show Home with failing storage)
+<!-- SECTION:NOTES:END -->
