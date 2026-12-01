@@ -9,7 +9,7 @@
 - `docs/storage/persistent-storage.md` — "Reading the result" describes what Settings now does.
 - `tests/ui/storage-warning.test.ts` — new unit test (SPEC-06).
 - `tests/ui/storage-warning.acceptance.test.tsx` — new markup acceptance test (SPEC-05).
-- `e2e/storage-warning.spec.ts` — new Playwright tests (SPEC-01 to SPEC-04).
+- `e2e/storage-warning.spec.ts` — new Playwright tests (SPEC-01 to SPEC-04); fix r1: null step starts from a settled no-warning state, granted checks re-asserted after the read settles.
 - `doit/TASK-12.9/changes.md`, `doit/TASK-12.9/build-log.md` — doit work records.
 
 No new dependencies.

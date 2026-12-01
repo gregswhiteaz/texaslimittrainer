@@ -7,19 +7,19 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 1,
+  "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/storage-warning.spec.ts": "1da0b1188fd04dcd38857dc421eb1e61f7d2edbfe4ae399df23eee658665f7ba",
+    "e2e/storage-warning.spec.ts": "b27bdc8e0bf0cbf1284a06c46c7d2b2fe3452a373dfab67bb3f4465df90929e7",
     "tests/ui/storage-warning.acceptance.test.tsx": "d3d17be5063256a722a781c4a2f944a80c7bd146a360d8a14ffb94340b68510d"
   },
   "test_snapshot": {
     "e2e/storage-warning.spec.ts": {
-      "sha": "1da0b1188fd04dcd38857dc421eb1e61f7d2edbfe4ae399df23eee658665f7ba",
-      "asserts": 29,
+      "sha": "b27bdc8e0bf0cbf1284a06c46c7d2b2fe3452a373dfab67bb3f4465df90929e7",
+      "asserts": 33,
       "skips": 0
     },
     "tests/ui/storage-warning.acceptance.test.tsx": {
@@ -3301,9 +3301,7 @@
   "review_findings": {
     "1": 1
   },
-  "relock_pending": [
-    "e2e/storage-warning.spec.ts"
-  ],
+  "relock_pending": [],
   "brief_history": {
     "e2e/storage-warning.spec.ts:null-step-passes-on-stale-state": [
       "review r1"

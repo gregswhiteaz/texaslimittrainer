@@ -147,12 +147,21 @@ test('Settings warns in Your data when persistent storage is not granted', async
   await expect(warningIn(page)).toHaveCount(1);
   await expectNoSeriousAxeViolations(page);
 
-  // Nothing recorded (null) also warns.
+  // Nothing recorded (null) also warns. Start from a settled no-warning state so the warning can only
+  // reappear because of the null read.
+  await goHome(page);
+  await setRecord(page, { granted: true });
+  await openSettings(page);
+  await expect(warningIn(page)).toHaveCount(0);
+  await page.waitForTimeout(500);
+  await expect(warningIn(page)).toHaveCount(0);
   await goHome(page);
   await setRecord(page, undefined);
   await openSettings(page);
   await expect(warningIn(yourData(page))).toHaveCount(1);
   await expect(warningIn(page)).toHaveCount(1);
+  await page.waitForTimeout(500);
+  await expect(warningIn(yourData(page))).toHaveCount(1);
 
   expect(requests.length).toBeGreaterThan(0);
   expect(requests.map((url) => new URL(url).origin)).toEqual(requests.map(() => ORIGIN));
@@ -180,6 +189,8 @@ test('Settings shows no storage warning when persistent storage is granted', asy
     const fresh = await context.newPage();
     await launchWithRecord(fresh, true);
     await openSettings(fresh);
+    await expect(warningIn(fresh)).toHaveCount(0);
+    await fresh.waitForTimeout(500);
     await expect(warningIn(fresh)).toHaveCount(0);
   } finally {
     await context.close();
