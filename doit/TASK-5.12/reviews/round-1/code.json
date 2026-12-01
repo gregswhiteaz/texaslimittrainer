@@ -1,0 +1,31 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"},
+  {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"},
+  {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/storage/hand-store.ts:ascending-order-untested", "severity": "NIT", "file": "src/storage/hand-store.ts", "line": 554,
+   "issue": "The ascending updatedAt/sessionId sort (A-4, documented on FinishedSessionsEnd.reports) is not exercised by any test: every test stores at most one endable record, so removing the sort would not fail anything.",
+   "evidence": "tests/storage/end-finished.acceptance.test.ts has one endable record (a); tests/storage/end-finished.test.ts stores one endable record per store (SNG, or A). No SPEC item requires the order, so this is not a test-strength failure.",
+   "fix": "Optional: in SPEC-05's unit test, store a second finished unended sit-and-go with an earlier updatedAt and assert result.reports.map(r => r.sessionId) is in ascending updatedAt order."}
+ ],
+ "summary": "All nine SPEC items are implemented as specified, and their tests would catch a broken implementation. endFinishedSessions reuses the private `ended` transaction. It filters on !isEnded, finishingPosition and handsPlayed >= 1 (D-4), so the 0-hand delete branch can never be reached and no stored record can be deleted. Invalid values are skipped silently (A-5). A ConstraintError is skipped (A-2) and any other failure goes to `rejected` (A-4). Idempotence and concurrency (AC#2) are covered. The double-call unit test fails if the ConstraintError skip is removed, because both getAll reads run before either end transaction. The endFinishedSessions/endSession race is checked against a single stored report with a matching endedAt. SPEC-03 checks that a second call writes nothing by deep-equality on all sessions and on the raw reports. The D-4 guard is covered by the EMPTY record in SPEC-05. App chains the end before latestReport and logs failures without blocking the read. The A-3 fallback applies only to ConstraintError and falls back to log-then-Home when getReport is null or fails. I ran the new Playwright spec with --repeat-each=2 in Chromium and WebKit: 16/16 passed. Gate build-1 passed lint, typecheck, npm test and scope. The full Playwright run and the slow statistics check (SPEC-09) were not re-run in this review. No BLOCKER or MAJOR findings."}

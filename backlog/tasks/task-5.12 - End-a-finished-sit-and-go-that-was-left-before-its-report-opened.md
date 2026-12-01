@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-30T07:42:00Z'
-updated_date: '2026-12-01T20:01:00Z'
+updated_date: '2026-12-01T20:19:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -39,3 +39,9 @@ If the user presses Home or closes the tab within the 1.5 s between a sit-and-go
 
 Full spec: doit/TASK-5.12/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: endFinishedSessions() ends unended sit-and-gos with a finishing position and >=1 hand at their updatedAt on each Home load (idempotent, ConstraintError skipped); ending-screen falls back to an existing report. No locked-test edits. Gate PASS (8 files, 690 lines).
+<!-- SECTION:NOTES:END -->

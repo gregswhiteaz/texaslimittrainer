@@ -1,0 +1,9 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": "src/storage/hand-store.ts:end-finished-filter-not-rechecked-in-transaction",
+   "severity": "NIT", "file": "src/storage/hand-store.ts", "line": 186,
+   "issue": "endFinishedSessions filters on handsPlayed >= 1 and finishingPosition from a separate read-only getAll; ended() re-reads the record in its own transaction and would delete it if handsPlayed were 0 at that moment. No reachable path: the app never lowers handsPlayed on an existing record, and anyone able to rewrite the record between the two transactions can already delete it directly in DevTools.",
+   "evidence": "tampered IndexedDB sessions value (handsPlayed>=1, finishingPosition) -> getAll filter passes -> [record rewritten to handsPlayed 0 in between] -> ended() sessions.delete",
+   "fix": "Optional: pass an 'only end, never delete' flag to ended() or re-check handsPlayed/finishingPosition inside the transaction. Not required."}
+ ],
+ "summary": "No BLOCKER/MAJOR. Untrusted stored session values go through parseSessionRecord before use (finishingPosition whole 1..players and sit-and-go only, handsPlayed bounded by MAX_SESSION_COUNT, updatedAt validated ISO string), and ended() re-parses inside its strict transaction, re-checks isEnded (ConstraintError, so no duplicate/overwritten report), and builds the report via the existing sessionReport with parsed hand records. The handsPlayed >= 1 filter keeps the 0-hand delete path out of reach, so the Home-load sweep cannot delete data. Work is bounded by the user's own local store: one getAll plus one transaction per unended finished record (each record ended once, idempotent thereafter), and per-record hand reads are capped by MAX_SESSION_COUNT. The App.tsx ConstraintError fallback only reads a report by the in-memory sessionId. No new dependencies, network, secrets, randomness or injection sinks; logs carry error objects only."}
