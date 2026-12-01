@@ -1,10 +1,11 @@
 ---
 id: TASK-4.7
 title: Recognise each bot by an initials avatar badge
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-22T17:47:00Z'
+updated_date: '2026-12-01T08:17:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -63,6 +64,18 @@ Plan key: E04-S06 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Seat palette (10 colours) in theme.ts; initials helper
+2. Avatar pill before each bot name (hidden from screen readers; none for user/empty seats)
+3. table-copy avatar entry; harness scenes players-2..10
+4. Tests: contrast, axe, layout at 1280x720 wide font, replacement keeps seat colour
+5. Regenerate 4 TASK-4.4 table baselines (2 macOS local, 2 Linux via Visual workflow)
+
+Full spec: doit/TASK-4.7/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
