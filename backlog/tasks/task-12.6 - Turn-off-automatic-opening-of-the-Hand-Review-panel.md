@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T12:08:00Z'
+updated_date: '2026-12-01T18:01:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -78,4 +78,6 @@ Full spec: doit/TASK-12.6/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-9.7 follow-up (code review MINOR badge-click-races-auto-deal-render / judge J-1-02, doc-121): when the hand number changes, setReview(r => r && r.hand.handNumber !== table.handNumber ? null : r).
+
+Build: Settings > Play checkbox 'Open the hand review panel after every hand' (default on); off = review opens only from the badge, scoped to that hand. Locked edits D-5 + Q-2 (settings-overlay count 3->4, owner TASK-12.3). Gate PASS (13 files, budget warn).
 <!-- SECTION:NOTES:END -->
