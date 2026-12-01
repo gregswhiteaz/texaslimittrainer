@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T12:10:00Z'
+updated_date: '2026-12-01T18:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -98,6 +98,8 @@ Builder BLOCKED (SPEC-15): spec D-6 missed tests/ui/play-money.test.ts (fixture 
 Build: Settings overlay over the table (gear control, SettingsDialog), frozen session (bots, waits, clock), D-6 locked test extensions, play-money fixture deviation; gate PASS
 
 Locked test re-pinned by TASK-12.6 (overlay input count 3->4 for the new review toggle); no assertion dropped.
+
+Locked test edit approved under TASK-12.7 Q-1 (Deck colours radios).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

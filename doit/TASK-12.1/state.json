@@ -2022,6 +2022,12 @@
       "event": "unlock",
       "file": "e2e/settings.spec.ts",
       "reason": "TASK-12.6 Q-1 (D-5): new Play-section review toggle"
+    },
+    {
+      "t": "2026-12-01T11:25:13",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-12.7 Q-1: add Deck colours radios to control list and Tab order"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.1",
@@ -2037,6 +2043,7 @@
     "e2e/settings.spec.ts",
     "tests/ui/screen-list.acceptance.test.ts",
     "e2e/play-money.spec.ts",
+    "e2e/settings.spec.ts",
     "e2e/settings.spec.ts"
   ]
 }

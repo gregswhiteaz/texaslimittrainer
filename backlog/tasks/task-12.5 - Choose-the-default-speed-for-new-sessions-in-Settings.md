@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T12:08:00Z'
+updated_date: '2026-12-01T18:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -88,6 +88,8 @@ AC added from TASK-12.2 follow-up (doc-142).
 Build: Settings Play 'Default speed' radios (Rapid/Realistic) saved via writeSettings; locked Settings tests re-pinned (Q-4); happy-dom 21.0.4 dev dependency for the real-event test (Q-1); gate PASS
 
 Locked test amended by TASK-12.6 Q-1 (D-5) for the new review-panel toggle; no assertion dropped.
+
+Locked test edit approved under TASK-12.7 Q-1 (Deck colours radios).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

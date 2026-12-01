@@ -3273,6 +3273,12 @@
       "event": "unlock",
       "file": "tests/ui/settings-overlay.acceptance.test.tsx",
       "reason": "TASK-12.6 blocked-1 (SPEC-10): loading overlay now has 4 inputs (new Play checkbox); re-pin toHaveLength(3)->4, all other checks kept"
+    },
+    {
+      "t": "2026-12-01T11:25:13",
+      "event": "unlock",
+      "file": "tests/ui/settings-overlay.acceptance.test.tsx",
+      "reason": "TASK-12.7 Q-1: overlay input count 4->6 for Deck colours radios"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.3",
@@ -3285,6 +3291,7 @@
   },
   "doc_id": "doc-264",
   "relock_pending": [
+    "tests/ui/settings-overlay.acceptance.test.tsx",
     "tests/ui/settings-overlay.acceptance.test.tsx"
   ]
 }

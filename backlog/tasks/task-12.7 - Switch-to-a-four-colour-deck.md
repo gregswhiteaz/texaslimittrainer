@@ -1,10 +1,11 @@
 ---
 id: TASK-12.7
 title: Switch to a four-colour deck
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-18T20:51:00Z'
+updated_date: '2026-12-01T18:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -61,6 +62,18 @@ Plan key: E12-S06 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Deck colours radio group (Two-colour default / Four-colour) first in Settings Display, shared by Settings screen and in-table overlay
+2. Save via existing fourColourDeck field (no storage change)
+3. App provides DeckColoursContext from saved choice; table and Hand Review cards follow it, overlay change redraws current hand
+4. Locked edits D-5 (Q-1): settings.spec control list/Tab order, default-speed radio count scope, overlay input count 4->6
+5. Acceptance + e2e tests, docs
+
+Full spec: doit/TASK-12.7/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

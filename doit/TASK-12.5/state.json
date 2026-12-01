@@ -3090,6 +3090,12 @@
       "event": "unlock",
       "file": "tests/ui/settings-events.acceptance.test.tsx",
       "reason": "TASK-12.6 Q-1 (D-5): new Play-section review toggle"
+    },
+    {
+      "t": "2026-12-01T11:25:13",
+      "event": "unlock",
+      "file": "tests/ui/default-speed.acceptance.test.tsx",
+      "reason": "TASK-12.7 Q-1: scope radio count to default-speed group"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.5",
@@ -3102,6 +3108,7 @@
   },
   "doc_id": "doc-253",
   "relock_pending": [
-    "tests/ui/settings-events.acceptance.test.tsx"
+    "tests/ui/settings-events.acceptance.test.tsx",
+    "tests/ui/default-speed.acceptance.test.tsx"
   ]
 }
