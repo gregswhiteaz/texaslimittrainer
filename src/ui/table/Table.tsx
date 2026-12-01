@@ -32,6 +32,7 @@ import {
   buyIn,
   completedHand,
   handInProgress,
+  nextStep,
   sitAndGoOver,
   SPEEDS,
   userBusted,
@@ -858,7 +859,13 @@ export function Table({
       logCollapsed={logCollapsed}
       onLogCollapsedChange={onLogCollapsedChange}
       bubbles={bubbles}
-      clock={<SessionClock elapsedMs={elapsedMs} hands={handsCompleted(table)} />}
+      clock={
+        <SessionClock
+          elapsedMs={elapsedMs}
+          hands={handsCompleted(table)}
+          ticking={prompting || nextStep(table) !== 'bot'}
+        />
+      }
     />
   );
 }

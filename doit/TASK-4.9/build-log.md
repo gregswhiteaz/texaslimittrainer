@@ -6,3 +6,8 @@
 - `npx playwright test e2e/session-clock.spec.ts`: 12 passed (Chromium + WebKit).
 - `npx playwright test` sit-and-go-level-header, home-control, history, table.visual, branded-table, session-records, seat-chips, resume, save-failed: 68 passed.
 - No locked test, visual baseline, migration or DB version changed.
+
+## FIX round 1
+- Item 1 (SPEC-10) / J-1-01: fixed. Cause: Playwright's paused clock yields a real task after every fake timer it fires; the 1 s clock interval firing after a bot's gate let React commit and post the next bot's decision inside the previous meter window. `SessionClock` now reads `elapsedMs()` on each render and runs its 1 s interval only while `ticking`; `Table` passes `ticking={prompting || nextStep(table) !== 'bot'}`. Confirmed by experiment (interval disabled -> test passed). realistic-pace:221, speed-choice:350, table-speed:239 + session-clock.spec: 18/18 passed (Chromium + WebKit).
+- Item 3 / J-1-02: fixed. SPEC-07 test makes 8 handWrite calls (~50 ms each alone) plus IndexedDB; given an explicit 30_000 timeout (project convention, e.g. action-log.acceptance.test.ts), assertions unchanged. 449 ms alone.
+- Commands: typecheck clean; eslint clean; vitest session-clock + tests/ui/table: 19/19 passed; full `npx playwright test` (alone): 703 passed, 33 skipped, 0 failed.

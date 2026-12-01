@@ -156,5 +156,6 @@ describe('session clock', () => {
     const ended = await store.getSession(SESSION_ID);
     expect(ended?.endedAt).toBe('2026-12-01T11:00:00.000Z');
     expect(ended?.playingMs).toBe(45_000);
-  });
+    // Eight handWrite calls (~50 ms each alone) plus IndexedDB: took 5.7 s on a loaded CI runner.
+  }, 30_000);
 });
