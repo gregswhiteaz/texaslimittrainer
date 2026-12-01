@@ -2,7 +2,8 @@
 
 Every completed hand is written once to IndexedDB as a permanent hand record. Later screens (hand review,
 session report, statistics) rebuild hands from these records. Records are only ever added: nothing in the app
-changes or deletes them.
+changes or deletes them, except the one-time version 6 migration that marks hands stored before decisions were
+recorded as unreviewable (TASK-13.6, below).
 
 - `src/table/hand-record.ts` (headless): the `HandRecord` type, `handRecord(…)` builder, `parseHandRecord(…)`
   validator and the `HandStore` interface.
@@ -15,17 +16,17 @@ changes or deletes them.
 
 ## Database
 
-| Item         | Value                                                                                           |
-| ------------ | ----------------------------------------------------------------------------------------------- |
-| Database     | `tlh-trainer`, version `5` (the only version marker; no per-store versions)                     |
-| Object store | `hands` (and `sessions` since version 2, `reports` since 3, `settings` since 4, `meta` since 5) |
-| Key          | `keyPath: ['sessionId', 'handNumber']` (compound, no auto-increment)                            |
-| Indexes      | none besides the primary key                                                                    |
+| Item         | Value                                                                                              |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| Database     | `tlh-trainer`, version `6` (the schema version of every store; see [migrations.md](migrations.md)) |
+| Object store | `hands` (and `sessions` since version 2, `reports` since 3, `settings` since 4, `meta` since 5)    |
+| Key          | `keyPath: ['sessionId', 'handNumber']` (compound, no auto-increment)                               |
+| Indexes      | none besides the primary key                                                                       |
 
-The store is created in `onupgradeneeded` when `oldVersion < 1`; version 2 adds `sessions` when
-`oldVersion < 2` and leaves `hands` and its records untouched. Version 3 adds `reports` and version 4 adds
-`settings` with its default record ([settings.md](settings.md)) the same way; version 5 adds `meta`. Later
-stores are added the same way with a higher version and an `oldVersion` check. An open connection closes itself on `versionchange`. If
+The upgrade runs the ordered migration steps of `APP_SCHEMA` ([migrations.md](migrations.md)): step 0→1
+creates `hands`; 1→2 adds `sessions` and leaves `hands` and its records untouched. Step 2→3 adds `reports`,
+3→4 adds `settings` with its default record ([settings.md](settings.md)), 4→5 adds `meta`, and 5→6 marks
+legacy hands unreviewable. An open connection closes itself on `versionchange`. If
 another connection does not close (`blocked`, e.g. an older build), the open rejects with
 `UpgradeBlockedError` instead of waiting (the callers show their existing failure states),
 and the next store call retries the open. While the blocked request is still pending, a new open would queue
@@ -56,6 +57,7 @@ Values are plain structured-clone data. Cards are engine integers 0..51 (`src/en
 | `actions`       | `{ street, seat, type, amount, added }[]`        | Blinds first, then every action in order (`ActionRecord`)                                                                       |
 | `decisions`     | decision entries (below), 0..400                 | One per user decision, in order (since TASK-3.12)                                                                               |
 | `forcedFold`    | `true`, optional                                 | Only on a hand the user left mid-hand (TASK-10.2): the user's last non-blind action is a fold that is not a decision            |
+| `unreviewable`  | `true`, optional                                 | Only on a hand stored before decisions were recorded (TASK-13.6); its `decisions` is `[]`                                       |
 | `board`         | `Card[]`, 0..5                                   | Community cards dealt                                                                                                           |
 | `shown`         | `{ shown: { seat, holeCards }[] }` \| null       | Hands shown at showdown; null for a fold-out                                                                                    |
 | `result`        | `{ endedBy, showdown, awards, returned? }`       | `HandResult`: shown hands with rank, pot awards (`{ pot, amount, winners: { seat, amount }[] }`), and any uncalled bet returned |
@@ -166,8 +168,8 @@ Since TASK-3.10 it also checks the fields against each other and bounds every li
 - Each seat shows one pair of two different cards; a seat named again must show the same pair, and the
   user's pair is `userHoleCards`. No card appears twice across `board` and the seats' pairs (`cards`).
 
-Since TASK-3.12 it also checks `decisions` (a missing field is invalid: records from earlier builds fail with
-`Invalid hand record: decisions` and are not migrated or deleted):
+Since TASK-3.12 it also checks `decisions` (a missing field is invalid: `Invalid hand record: decisions`; the
+version 6 migration marks such records unreviewable, below):
 
 - At most 400 entries. `street` is a street; `action` and `recommended` are the user's seat with a known type
   and a whole amount ≥ 0 for call, bet and raise; `alternative` is null or a known type.
@@ -190,6 +192,16 @@ Error rates, hint usage and leaks read `decisions` only, so the forced fold neve
 - With `forcedFold`, the user's non-blind `actions` number the decisions plus one (else `decisions`), the last
   of them is a `fold` (else `forcedFold`), and the entries match the actions before it as above.
 
+Since TASK-13.6 a record may carry `unreviewable`. The version 5 → 6 migration (`legacyHandRecord`) adds
+`decisions: []` and `unreviewable: true` to each stored record that has no `decisions` key and is then valid;
+every other field is unchanged, and any other stored value (already current, or invalid in another way) is left
+as it is. `handRecord(…)` never writes the marker. Unreviewable hands count in hand counts, style stats, BB/100
+and sit-and-go results, and as hands with 0 major errors in the error chart (TASK-13.6 D-3).
+
+- `unreviewable` is absent or exactly `true` (else `unreviewable`).
+- With `unreviewable`, `decisions` must be `[]` (else `decisions`) and is not matched against `actions`; with
+  `forcedFold` too, the user's last non-blind action must still be a `fold` (else `forcedFold`).
+
 Error fields name the path, for example `Invalid hand record: decisions[2].grade.ruleId`.
 
 The observed-stats snapshot is checked where it is read (`estimateOpponentRanges`): an entry that is not an
@@ -205,7 +217,7 @@ the effect, so importing the hook in Node never touches IndexedDB). The e2e reco
 page timer before the real `add`, or one that always rejects. No delay or failure code ships in the app.
 
 Vitest uses `fake-indexeddb` (`new IDBFactory()` per test, passed to `openHandStore`). Playwright reads the
-real browser's `tlh-trainer` stores directly at version 2 (`e2e/support/hand-records.ts`: `storedRecords`,
+real browser's `tlh-trainer` stores directly at version 6 (`e2e/support/hand-records.ts`: `storedRecords`,
 `storedSessions`).
 
 ## Kill-the-browser check (opt-in)

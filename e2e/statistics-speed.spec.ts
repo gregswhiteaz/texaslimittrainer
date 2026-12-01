@@ -93,7 +93,7 @@ async function seedScaleHands({
   sessions: ScaleSeed[];
 }): Promise<void> {
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onsuccess = () => resolve(open.result);
     open.onerror = () => reject(open.error);
   });

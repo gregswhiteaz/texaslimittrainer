@@ -4,10 +4,10 @@ import { expect, type Page } from '@playwright/test';
 // helper that plays the user's hands by folding.
 
 /** Runs in the page: every value in tlh-trainer's `store` ('hands', 'sessions', 'reports', 'settings' or 'meta') in key
- *  order, after opening the database at v5 (creating the stores as the app does if they are missing). */
+ *  order, after opening the database at v6 (creating the stores as the app does if they are missing). */
 export function readStore(store: string): Promise<unknown[]> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onupgradeneeded = (event) => {
       if (event.oldVersion < 1) {
         open.result.createObjectStore('hands', { keyPath: ['sessionId', 'handNumber'] });
@@ -41,10 +41,10 @@ export function readStore(store: string): Promise<unknown[]> {
   });
 }
 
-/** Runs in the page: adds `records` straight into tlh-trainer/hands (v5) in one transaction. */
+/** Runs in the page: adds `records` straight into tlh-trainer/hands (v6) in one transaction. */
 export function seedStoredRecords(records: unknown[]): Promise<void> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onupgradeneeded = (event) => {
       if (event.oldVersion < 1) {
         open.result.createObjectStore('hands', { keyPath: ['sessionId', 'handNumber'] });
@@ -80,10 +80,10 @@ export function seedStoredRecords(records: unknown[]): Promise<void> {
   });
 }
 
-/** Runs in the page: puts `records` as they are into tlh-trainer/sessions (v5) in one transaction. */
+/** Runs in the page: puts `records` as they are into tlh-trainer/sessions (v6) in one transaction. */
 export function seedStoredSessions(records: unknown[]): Promise<void> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onupgradeneeded = (event) => {
       if (event.oldVersion < 1) {
         open.result.createObjectStore('hands', { keyPath: ['sessionId', 'handNumber'] });
@@ -119,10 +119,10 @@ export function seedStoredSessions(records: unknown[]): Promise<void> {
   });
 }
 
-/** Runs in the page: puts `records` as they are into tlh-trainer/reports (v5) in one transaction. */
+/** Runs in the page: puts `records` as they are into tlh-trainer/reports (v6) in one transaction. */
 export function seedStoredReports(records: unknown[]): Promise<void> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onupgradeneeded = (event) => {
       if (event.oldVersion < 1) {
         open.result.createObjectStore('hands', { keyPath: ['sessionId', 'handNumber'] });

@@ -4,12 +4,13 @@ import App from './App';
 import { ErrorScreen } from './error/ErrorScreen';
 import { unexpectedFromErrorEvent, unexpectedFromRejection } from './error/unexpected-error';
 import { SplashScreen } from './splash/SplashScreen';
-import { loadStrategy } from './splash/strategy-load';
+import { launchReady } from './splash/launch';
 
 interface State {
   readonly error: boolean;
   readonly returned: boolean;
-  /** TASK-2.12 D-3: the splash shows until the advice worker is ready; set once per page load (A-3). */
+  /** TASK-2.12 D-3: the splash shows until the advice worker is ready and (TASK-13.6) the database open, with
+   *  every due migration, has settled; set once per page load (A-3). */
   readonly launch: 'loading' | 'failed' | 'ready';
 }
 
@@ -67,7 +68,7 @@ export class AppRoot extends Component<object, State> {
   readonly #load = (): void => {
     const token = ++this.#loadToken;
     this.setState({ launch: 'loading' });
-    loadStrategy().then(
+    launchReady().then(
       () => {
         if (token !== this.#loadToken) return;
         this.setState({ launch: 'ready' });

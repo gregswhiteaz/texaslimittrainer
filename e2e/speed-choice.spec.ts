@@ -61,10 +61,10 @@ function countWorker(): void {
   window.Worker = CountingWorker;
 }
 
-/** Runs in the page: replaces the settings record (out-of-line key 'settings') in tlh-trainer v5. */
+/** Runs in the page: replaces the settings record (out-of-line key 'settings') in tlh-trainer v6. */
 function storeSettings(record: Json): Promise<void> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       const db = open.result;

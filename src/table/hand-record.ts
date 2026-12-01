@@ -100,6 +100,8 @@ export interface HandRecord {
   /** Present (true) only on a hand the user left mid-hand: the user's last non-blind action is a fold that is
    *  not a decision (REQ-004.8). Absent otherwise. */
   readonly forcedFold?: true;
+  /** Present (true) only on a hand stored before decisions were recorded (TASK-13.6); its `decisions` is []. */
+  readonly unreviewable?: true;
   readonly board: readonly Card[];
   /** null for a fold-out. */
   readonly shown: EarlierShowdown | null;
@@ -459,8 +461,9 @@ function checkDecisions(
 /** Validates an untrusted stored value; returns it typed (not copied). Extra properties are ignored.
  *  Besides each field's shape it checks the fields against each other: every seat named is a dealt-in seat,
  *  each seat shows one pair (the user's is userHoleCards), no card appears twice, the level matches the
- *  game type, and the decisions are the user's non-blind actions in order (plus a final fold iff forcedFold).
- *  RangeError('Invalid hand record: <field>') naming the first failing field. */
+ *  game type, and the decisions are the user's non-blind actions in order (plus a final fold iff forcedFold),
+ *  or [] when `unreviewable` is true (TASK-13.6). RangeError('Invalid hand record: <field>') naming the first
+ *  failing field. */
 export function parseHandRecord(value: unknown): HandRecord {
   const record = object(value, 'record');
   if (typeof record.sessionId !== 'string' || !SESSION_ID.test(record.sessionId)) {
@@ -504,13 +507,22 @@ export function parseHandRecord(value: unknown): HandRecord {
     whole(action.added, `${field}.added`, 0);
   });
   if (record.forcedFold !== undefined && record.forcedFold !== true) throw invalid('forcedFold');
-  checkDecisions(
-    record.decisions,
-    record.actions as readonly ActionRecord[],
-    record.userSeat,
-    seats,
-    record.forcedFold === true,
-  );
+  if (record.unreviewable !== undefined && record.unreviewable !== true) {
+    throw invalid('unreviewable');
+  }
+  if (record.unreviewable === true) {
+    array(record.decisions, 'decisions', 0, 0);
+    const made = userMade(record.actions as readonly ActionRecord[], record.userSeat);
+    if (record.forcedFold === true && made.at(-1)?.type !== 'fold') throw invalid('forcedFold');
+  } else {
+    checkDecisions(
+      record.decisions,
+      record.actions as readonly ActionRecord[],
+      record.userSeat,
+      seats,
+      record.forcedFold === true,
+    );
+  }
   const board = cards(record.board, 'board', 0, 5);
   if (record.shown !== null) {
     const shown = object(record.shown, 'shown');
@@ -525,4 +537,17 @@ export function parseHandRecord(value: unknown): HandRecord {
   const dealt = [...board, ...[...holeCards.pairs.values()].flat()];
   if (new Set(dealt).size !== dealt.length) throw invalid('cards');
   return value as HandRecord;
+}
+
+/** A stored hand from before decisions were recorded (TASK-3.12) as an unreviewable record: `value` plus
+ *  `decisions: []` and `unreviewable: true` (TASK-13.6 D-2). Null when `value` is not an object, already has
+ *  `decisions`, or is invalid in any other way. */
+export function legacyHandRecord(value: unknown): HandRecord | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
+  if (Object.hasOwn(value, 'decisions')) return null;
+  try {
+    return parseHandRecord({ ...value, decisions: [], unreviewable: true });
+  } catch {
+    return null;
+  }
 }

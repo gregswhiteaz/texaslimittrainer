@@ -47,19 +47,26 @@ import {
   type SettingsReader,
   type SettingsWriter,
 } from '../table/settings';
+import {
+  APP_SCHEMA,
+  HANDS_STORE,
+  META_STORE,
+  REPORTS_STORE,
+  SESSIONS_STORE,
+  SETTINGS_KEY,
+  SETTINGS_STORE,
+  checkSchema,
+  runMigrations,
+  schemaVersions,
+  type Schema,
+  type SchemaVersions,
+} from './migrations';
 
 export const DB_NAME = 'tlh-trainer';
-/** The only version marker until REQ-054 adds per-store schema versions. v2 added SESSIONS_STORE, v3
- *  REPORTS_STORE, v4 SETTINGS_STORE, v5 META_STORE. */
-export const DB_VERSION = 5;
-export const HANDS_STORE = 'hands';
-export const SESSIONS_STORE = 'sessions';
-export const REPORTS_STORE = 'reports';
-export const SETTINGS_STORE = 'settings';
-/** The out-of-line key of the one settings record in SETTINGS_STORE. */
-export const SETTINGS_KEY = 'settings';
-/** App metadata records under out-of-line keys (TASK-13.2). */
-export const META_STORE = 'meta';
+/** The schema version of every logical store (TASK-13.6 D-1). v2 added SESSIONS_STORE, v3 REPORTS_STORE,
+ *  v4 SETTINGS_STORE, v5 META_STORE, v6 marked legacy hands unreviewable (APP_SCHEMA). */
+export const DB_VERSION = APP_SCHEMA.version;
+export { HANDS_STORE, SESSIONS_STORE, REPORTS_STORE, SETTINGS_STORE, SETTINGS_KEY, META_STORE };
 /** The META_STORE key of the persistent-storage record, { granted: boolean }. */
 export const PERSISTENT_STORAGE_KEY = 'persistentStorage';
 /** The META_STORE key of the last-configuration record (TASK-2.10 D-1), validated by parseLastConfig. */
@@ -82,17 +89,21 @@ const BLOCKED_GRACE_MS = 100;
  *  another tab's blocked upgrade gets none; first answers normally take ~1 ms, so 10 s only catches that case. */
 export const OPEN_TIMEOUT_MS = 10_000;
 
-/** Opens the database. If the open is blocked, or gets no answer within `timeoutMs`, it rejects with
- *  UpgradeBlockedError, and `onBlocked` gets a promise that resolves when that request finally settles (until
- *  then, a new open would queue behind it). */
+/** Opens the database at `schema.version`, running every due migration step (TASK-13.6). If the open is
+ *  blocked, or gets no answer within `timeoutMs`, it rejects with UpgradeBlockedError, and `onBlocked` gets a
+ *  promise that resolves when that request finally settles (until then, a new open would queue behind it). An
+ *  upgrade whose steps did not all finish rejects with Error('Migration did not finish: step N→N+1') (A-4). */
 function opened(
   factory: IDBFactory,
   name: string,
   onBlocked: (settled: Promise<void>) => void,
   timeoutMs: number,
+  schema: Schema,
 ): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = factory.open(name, DB_VERSION);
+    const request = factory.open(name, schema.version);
+    let unfinished: (() => number) | null = null;
+    let finished = false;
     let settle: (() => void) | null = null;
     const giveUp = (): void => {
       if (settle !== null) return;
@@ -106,21 +117,10 @@ function opened(
     };
     request.onupgradeneeded = (event) => {
       clearTimeout(timer);
-      if (event.oldVersion < 1) {
-        request.result.createObjectStore(HANDS_STORE, { keyPath: ['sessionId', 'handNumber'] });
-      }
-      // Each later version appends one `oldVersion < N` step; existing stores and records are never touched.
-      if (event.oldVersion < 2) {
-        request.result.createObjectStore(SESSIONS_STORE, { keyPath: 'sessionId' });
-      }
-      if (event.oldVersion < 3) {
-        request.result.createObjectStore(REPORTS_STORE, { keyPath: 'sessionId' });
-      }
-      if (event.oldVersion < 4) {
-        request.result.createObjectStore(SETTINGS_STORE).put({ ...DEFAULT_SETTINGS }, SETTINGS_KEY);
-      }
-      // No record: its absence means persistent storage has not been requested yet.
-      if (event.oldVersion < 5) request.result.createObjectStore(META_STORE);
+      const context = { db: request.result, transaction: request.transaction as IDBTransaction };
+      unfinished = runMigrations(context, schema, event.oldVersion, () => {
+        finished = true;
+      });
     };
     request.onsuccess = () => {
       clearTimeout(timer);
@@ -129,6 +129,12 @@ function opened(
       if (settle !== null) {
         db.close();
         settle();
+        return;
+      }
+      if (unfinished !== null && !finished) {
+        db.close();
+        const from = unfinished();
+        reject(new Error(`Migration did not finish: step ${from}→${from + 1}`));
         return;
       }
       db.onversionchange = () => db.close();
@@ -386,7 +392,12 @@ type AppStore = HandStore &
   LastConfigReader &
   LastConfigWriter &
   ActionLogPreferenceReader &
-  ActionLogPreferenceWriter;
+  ActionLogPreferenceWriter & {
+    /** Resolves once the database is open with every due migration step done; rejects as any call does. */
+    ready(): Promise<void>;
+    /** The schema version of every logical store (D-1). */
+    schemaVersions(): Promise<SchemaVersions>;
+  };
 
 /**
  * An IndexedDB HandStore: add-only hand records, one replaceable record per session and one write-once report
@@ -394,13 +405,16 @@ type AppStore = HandStore &
  * error, except that a blocked open, or one that gets no answer within `openTimeoutMs`, rejects with
  * UpgradeBlockedError and is retried on the next call; while that request is still pending, calls reject with
  * UpgradeBlockedError after a short wait. Records are validated by parseHandRecord / parseSessionRecord /
- * parseSessionReport / parseSettings when read.
+ * parseSessionReport / parseSettings when read. The open upgrades to `schema` (tests pass a fixture schema);
+ * a malformed schema throws RangeError('Invalid schema: steps') here (TASK-13.6 A-5).
  */
 export function openHandStore(
   factory: IDBFactory = indexedDB,
   name = DB_NAME,
   openTimeoutMs = OPEN_TIMEOUT_MS,
+  schema: Schema = APP_SCHEMA,
 ): AppStore {
+  checkSchema(schema);
   let db: Promise<IDBDatabase> | null = null;
   // Settles when the last blocked (or timed-out) open request finishes; null until an open is blocked.
   let blockedOpen: Promise<void> | null = null;
@@ -424,6 +438,7 @@ export function openHandStore(
           blockedOpen = settled;
         },
         openTimeoutMs,
+        schema,
       );
       db = opening;
       opening.catch((error: unknown) => {
@@ -435,6 +450,12 @@ export function openHandStore(
   const readOnly = async (store: string): Promise<IDBObjectStore> =>
     (await database()).transaction(store, 'readonly').objectStore(store);
   return {
+    async ready() {
+      await database();
+    },
+    async schemaVersions() {
+      return schemaVersions(await database());
+    },
     async add(record, session) {
       const transaction = (await database()).transaction(
         session === undefined

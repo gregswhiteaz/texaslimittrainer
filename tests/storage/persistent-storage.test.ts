@@ -197,7 +197,7 @@ describe('meta store', () => {
       meta: await request(db.transaction(META_STORE, 'readonly').objectStore(META_STORE).count()),
     }));
     expect(fresh).toEqual({
-      version: 5,
+      version: 6,
       names: ['hands', 'meta', 'reports', 'sessions', 'settings'],
       meta: 0,
     });
@@ -272,7 +272,7 @@ describe('meta store', () => {
       };
     });
     expect(stored).toEqual({
-      version: 5,
+      version: 6,
       names: ['hands', 'meta', 'reports', 'sessions', 'settings'],
       hands: [hand],
       sessions: [session],

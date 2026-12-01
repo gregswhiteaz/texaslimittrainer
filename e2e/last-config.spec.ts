@@ -74,7 +74,7 @@ function rowTexts(page: Page): Promise<string[]> {
 /** Runs in the page: the meta record under `key` in tlh-trainer (already created by the app). */
 function readMeta(key: string): Promise<unknown> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       const db = open.result;
@@ -91,7 +91,7 @@ function readMeta(key: string): Promise<unknown> {
 /** Runs in the page: puts `value` under `key` in tlh-trainer/meta (already created by the app). */
 function seedMeta([key, value]: [string, unknown]): Promise<void> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       const db = open.result;

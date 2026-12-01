@@ -164,7 +164,7 @@ describe('session end storage acceptance', () => {
     });
 
     const store = openHandStore(factory);
-    expect(DB_VERSION).toBe(5); // TASK-12.1 Q-1: v4 adds the settings store; TASK-13.2 Q-1: v5 adds meta.
+    expect(DB_VERSION).toBe(6); // TASK-12.1 Q-1: v4 adds the settings store; TASK-13.2 Q-1: v5 adds meta; TASK-13.6 Q-4: v6 marks legacy hands.
     expect(await store.count()).toBe(1);
     const names = await new Promise<string[]>((resolve) => {
       const open = factory.open(DB_NAME);

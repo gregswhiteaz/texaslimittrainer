@@ -64,7 +64,7 @@ const putMeta = (factory: IDBFactory, key: string, value: unknown): Promise<unkn
 
 describe('last configuration store (TASK-2.10)', () => {
   it('the last configuration is written to and read from the meta store', async () => {
-    expect(DB_VERSION).toBe(5);
+    expect(DB_VERSION).toBe(6);
     expect(LAST_CONFIG_KEY).toBe('lastConfig');
     const factory = new IDBFactory();
     const store = openHandStore(factory);

@@ -52,7 +52,7 @@ function withDb<T>(factory: IDBFactory, body: (db: IDBDatabase) => Promise<T>): 
 
 describe('latest report store (TASK-2.16)', () => {
   it('latestReport returns the latest stored session report', async () => {
-    expect(DB_VERSION).toBe(5);
+    expect(DB_VERSION).toBe(6);
     const factory = new IDBFactory();
     const store = openHandStore(factory);
     await expect(store.latestReport()).resolves.toEqual({ report: null, rejected: [] });
