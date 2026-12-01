@@ -31,6 +31,10 @@ is logged as `Strategy data could not be loaded` and never shown in detail. The 
 Retry returns the splash to its loading state. `sharedAdviceClient()` sees the failed client and builds a new
 worker, which is asked for `'ready'` again. Only the latest attempt sets the state.
 
+A failed stored-data migration (TASK-13.7) is different: `launchReady` rejects with the `MigrationError` and
+the splash is replaced by the migration error screen naming the failing step, with no Retry, and Home never
+opens. See `docs/storage/migrations.md`, "When a migration fails".
+
 ## Look and accessibility
 
 Centred in the dark theme: the 440 px logo (`src/assets/tlh-logo.jpg`, the same file Home uses; no copy), the

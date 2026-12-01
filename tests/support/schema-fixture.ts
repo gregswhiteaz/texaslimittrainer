@@ -93,6 +93,22 @@ export function testSchema(log: string[]): Schema {
   return { version: 3, steps };
 }
 
+/** testSchema with step 2→3 replaced by `run` (TASK-13.7: shared by the migration tests). */
+export function failingAt2(run: MigrationStep['run'], log: string[] = []): Schema {
+  const { steps } = testSchema(log);
+  return {
+    version: 3,
+    steps: [steps[0] as MigrationStep, steps[1] as MigrationStep, { from: 2, run }],
+  };
+}
+
+/** The broken test build: step 1→2 rewrites every hand, step 2→3 throws `error` synchronously. */
+export function throwingAt2(error: Error): Schema {
+  return failingAt2(() => {
+    throw error;
+  });
+}
+
 export function request<T>(r: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
     r.onsuccess = () => resolve(r.result);
@@ -164,5 +180,33 @@ export function seedV1(factory: IDBFactory, name: string, fixture: Fixture): Pro
       };
       transaction.onerror = () => reject(transaction.error);
     };
+  });
+}
+
+export interface RawStores {
+  readonly version: number;
+  /** Every object store in name order, with all its keys and values. */
+  readonly stores: {
+    readonly name: string;
+    readonly keys: IDBValidKey[];
+    readonly values: unknown[];
+  }[];
+}
+
+/** The raw database version and every key and value of every object store, read without upgrading. */
+export function rawStores(factory: IDBFactory, name: string): Promise<RawStores> {
+  return withRawDb(factory, name, async (db) => {
+    const names = [...db.objectStoreNames].sort();
+    const transaction = db.transaction(names, 'readonly');
+    const stores = [];
+    for (const storeName of names) {
+      const store = transaction.objectStore(storeName);
+      const [keys, values] = await Promise.all([
+        request(store.getAllKeys()),
+        request(store.getAll()),
+      ]);
+      stores.push({ name: storeName, keys, values });
+    }
+    return { version: db.version, stores };
   });
 }

@@ -55,7 +55,9 @@ import {
   SESSIONS_STORE,
   SETTINGS_KEY,
   SETTINGS_STORE,
+  MigrationError,
   checkSchema,
+  migrationFailure,
   runMigrations,
   schemaVersions,
   type Schema,
@@ -91,8 +93,9 @@ export const OPEN_TIMEOUT_MS = 10_000;
 
 /** Opens the database at `schema.version`, running every due migration step (TASK-13.6). If the open is
  *  blocked, or gets no answer within `timeoutMs`, it rejects with UpgradeBlockedError, and `onBlocked` gets a
- *  promise that resolves when that request finally settles (until then, a new open would queue behind it). An
- *  upgrade whose steps did not all finish rejects with Error('Migration did not finish: step N→N+1') (A-4). */
+ *  promise that resolves when that request finally settles (until then, a new open would queue behind it). A
+ *  failed upgrade rejects with MigrationError naming the failing step and its cause (TASK-13.7); one whose steps
+ *  did not all finish rejects with MigrationError('Migration did not finish: step N→N+1') (13.6 A-4). */
 function opened(
   factory: IDBFactory,
   name: string,
@@ -103,6 +106,7 @@ function opened(
   return new Promise((resolve, reject) => {
     const request = factory.open(name, schema.version);
     let unfinished: (() => number) | null = null;
+    let upgrade: IDBTransaction | null = null;
     let finished = false;
     let settle: (() => void) | null = null;
     const giveUp = (): void => {
@@ -117,7 +121,8 @@ function opened(
     };
     request.onupgradeneeded = (event) => {
       clearTimeout(timer);
-      const context = { db: request.result, transaction: request.transaction as IDBTransaction };
+      upgrade = request.transaction as IDBTransaction;
+      const context = { db: request.result, transaction: upgrade };
       unfinished = runMigrations(context, schema, event.oldVersion, () => {
         finished = true;
       });
@@ -134,7 +139,9 @@ function opened(
       if (unfinished !== null && !finished) {
         db.close();
         const from = unfinished();
-        reject(new Error(`Migration did not finish: step ${from}→${from + 1}`));
+        reject(
+          new MigrationError(from, undefined, `Migration did not finish: step ${from}→${from + 1}`),
+        );
         return;
       }
       db.onversionchange = () => db.close();
@@ -143,7 +150,13 @@ function opened(
     request.onerror = () => {
       clearTimeout(timer);
       settle?.();
-      reject(request.error);
+      if (unfinished === null || upgrade === null) {
+        reject(request.error);
+        return;
+      }
+      // TASK-13.7 A-1, A-2: a failure after every step's done() is the commit of the last step.
+      const from = finished ? schema.version - 1 : unfinished();
+      reject(new MigrationError(from, migrationFailure(upgrade) ?? upgrade.error ?? request.error));
     };
   });
 }

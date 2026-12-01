@@ -10,8 +10,9 @@ time, the first time the new build opens the database.
   `APP_SCHEMA.version`. `store.ready()` resolves once the open, with every due step, has finished;
   `store.schemaVersions()` reports the schema version of each logical store.
 - `src/ui/splash/launch.ts`: `launchReady()` keeps the launch splash up until both the strategy data and the
-  database open (with its migrations) have settled. A storage failure is logged
-  (`Stored data could not be opened`) and Home still opens; store calls then fail as before.
+  database open (with its migrations) have settled. A failed migration stops launch (see "When a migration
+  fails"). Any other storage failure is logged (`Stored data could not be opened`) and Home still opens; store
+  calls then fail as before.
 
 ## Schema version
 
@@ -38,13 +39,41 @@ versions cannot drift apart because every step runs in the same transaction (TAS
   Step k + 1 starts only from step k's first `done()`; later `done()` calls are ignored.
 - **Atomic.** Every step runs inside the one versionchange transaction, using only `context.transaction` (or
   `context.db` to create stores). A step that throws, a `rewriteRecords` change that throws, or a failed request
-  aborts the transaction: every store change and the version roll back, and the open rejects. The next launch
-  tries again from the old version. (The error screen for this is TASK-13.7.)
+  aborts the transaction: every store change and the version roll back, and the open rejects with a
+  `MigrationError` (see below). The next launch tries again from the old version.
 - **Callbacks, not promises.** A step makes its requests and calls `done()` from their callbacks (or at once if
   it makes none). An IndexedDB transaction commits as soon as no request is pending, so a step must never wait on
   a promise or a timer. A step that never calls `done()` lets the transaction commit early; the open then rejects
-  with `Error('Migration did not finish: step N→N+1')`.
+  with a `MigrationError` whose message is `Migration did not finish: step N→N+1`.
 - **Never edit a released step.** Users may be at any earlier version, so steps only ever get appended.
+
+## When a migration fails
+
+TASK-13.7 (REQ-054.3).
+
+- **The error.** A failed upgrade rejects the open with `MigrationError` (`name` `'MigrationError'`, `from`,
+  `to = from + 1`, `cause`), message `Migration failed: step N→N+1`. `from` is the step not yet done when the
+  open failed; if every step had called `done()` (the commit itself failed), it is the last step. `cause` is the
+  error the step or `rewriteRecords` change threw (recorded by `failMigration`, first error wins), else the
+  transaction's error (for example a `ConstraintError` from a failed request), else the open's `AbortError`. A
+  step must report a failure by throwing, or by calling `failMigration(transaction, error)`, never by a bare
+  `abort()`. Other open failures (blocked, timed out, a newer database) are not wrapped.
+- **Rollback.** The one versionchange transaction aborts, so every store and the version stay exactly as they
+  were before the launch. The store keeps the rejected open, so every store call in that page load rejects with
+  the same `MigrationError` and nothing can write.
+- **Log.** `launchReady` logs it once as `console.error('Migration failed: step N→N+1', cause)` and rejects with
+  it, even if the strategy data also failed to load.
+- **Screen.** `AppRoot` then shows `MigrationErrorScreen` (`src/ui/error/MigrationErrorScreen.tsx`) in place of
+  the whole app: the heading `Your data could not be updated`, `Could not update your data from version N to
+N+1.` and a line saying nothing was changed. It shows no error detail and has no controls, so Home never opens
+  and no session can start.
+- **Retry.** Nothing about the failure is stored. Every launch tries again from the old version, so a later
+  build with a working step migrates the same data normally.
+- **Tests.** `tests/storage/migration-failure.acceptance.test.ts` (rollback byte for byte, the error and its
+  log, a working build afterwards), `tests/ui/migration-error.acceptance.test.tsx` (the screen in `AppRoot`),
+  `tests/storage/migrations.test.ts` (`failMigration`, step and cause per failure kind) and
+  `e2e/migration-failure.spec.ts` (the built app with `IDBCursor.prototype.update` made to throw by an init
+  script, then a page without it).
 
 ## Adding a step
 

@@ -48,8 +48,48 @@ export function checkSchema(schema: Schema): void {
   }
 }
 
+/** A failed upgrade (TASK-13.7 D-1): the step from `from` to `to` failed with `cause`, and the whole upgrade was
+ *  rolled back. */
+export class MigrationError extends Error {
+  override name = 'MigrationError';
+  readonly from: number;
+  readonly to: number;
+
+  constructor(
+    from: number,
+    cause?: unknown,
+    message = `Migration failed: step ${from}→${from + 1}`,
+  ) {
+    super(message, { cause });
+    this.from = from;
+    this.to = from + 1;
+  }
+}
+
+const failures = new WeakMap<IDBTransaction, unknown>();
+
+/** Records `error` as the upgrade's failure cause (first call per transaction wins) and aborts it once (A-3). */
+export function failMigration(transaction: IDBTransaction, error: unknown): void {
+  if (failures.has(transaction)) return;
+  failures.set(transaction, error);
+  try {
+    transaction.abort();
+  } catch (abortError) {
+    // The transaction already finished (e.g. a later step's request failure aborted it).
+    if (!(abortError instanceof DOMException && abortError.name === 'InvalidStateError')) {
+      throw abortError;
+    }
+  }
+}
+
+/** The error recorded by failMigration for `transaction`, or undefined. */
+export function migrationFailure(transaction: IDBTransaction): unknown {
+  return failures.get(transaction);
+}
+
 /** Runs steps[oldVersion..version-1] in order, each started only from the previous one's first done() (A-1,
- *  A-4), and calls onFinished() after the last one's done(). A step that throws aborts the transaction (A-2).
+ *  A-4), and calls onFinished() after the last one's done(). A step that throws fails the upgrade with its error
+ *  (failMigration).
  *  Returns a reader of the `from` of the step not yet done (schema.version once every step is done). */
 export function runMigrations(
   context: MigrationContext,
@@ -58,7 +98,6 @@ export function runMigrations(
   onFinished: () => void,
 ): () => number {
   let current = oldVersion;
-  let aborted = false;
   const run = (index: number): void => {
     current = index;
     if (index === schema.version) {
@@ -72,10 +111,8 @@ export function runMigrations(
         called = true;
         run(index + 1);
       });
-    } catch {
-      // A throw after this step's done() may follow a later step's abort; abort() twice would throw.
-      if (!aborted) context.transaction.abort();
-      aborted = true;
+    } catch (error) {
+      failMigration(context.transaction, error);
     }
   };
   run(oldVersion);
@@ -83,8 +120,8 @@ export function runMigrations(
 }
 
 /** Visits every record of `store` with a cursor. When change(value) returns a value other than undefined, the
- *  record is replaced with it (cursor.update). Calls done() after the last record. A throw aborts the
- *  transaction (A-2). */
+ *  record is replaced with it (cursor.update). Calls done() after the last record. A throw fails the upgrade
+ *  with its error (failMigration). */
 export function rewriteRecords(
   store: IDBObjectStore,
   change: (value: unknown) => unknown,
@@ -100,8 +137,8 @@ export function rewriteRecords(
     try {
       const next = change(cursor.value);
       if (next !== undefined) cursor.update(next);
-    } catch {
-      store.transaction.abort();
+    } catch (error) {
+      failMigration(store.transaction, error);
       return;
     }
     cursor.continue();

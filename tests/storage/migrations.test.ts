@@ -1,13 +1,17 @@
 import { IDBFactory } from 'fake-indexeddb';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { OPEN_TIMEOUT_MS, openHandStore } from '../../src/storage/hand-store';
 import {
   APP_SCHEMA,
+  MigrationError,
   checkSchema,
+  failMigration,
+  migrationFailure,
   type MigrationStep,
   type Schema,
 } from '../../src/storage/migrations';
 import {
+  failingAt2,
   rawContents,
   seedV1,
   testSchema,
@@ -21,15 +25,6 @@ const step = (from: number, run: MigrationStep['run'] = (_, done) => done()): Mi
   from,
   run,
 });
-
-/** testSchema with step 2→3 replaced by `run`. */
-function failingAt2(run: MigrationStep['run'], log: string[] = []): Schema {
-  const { steps } = testSchema(log);
-  return {
-    version: 3,
-    steps: [steps[0] as MigrationStep, steps[1] as MigrationStep, step(2, run)],
-  };
-}
 
 async function expectV1(factory: IDBFactory, data: Fixture): Promise<void> {
   expect(await rawContents(factory, 'fixture')).toEqual({
@@ -140,7 +135,113 @@ describe('migrations (TASK-13.6)', () => {
       ],
     };
     const store = openHandStore(factory, 'stuck', OPEN_TIMEOUT_MS, stuck);
-    await expect(store.ready()).rejects.toThrow(new Error('Migration did not finish: step 1→2'));
+    await expect(store.ready()).rejects.toThrow(
+      new MigrationError(1, undefined, 'Migration did not finish: step 1→2'),
+    );
     expect(later).toEqual([]);
+  });
+});
+
+/** Opens a fresh database at version 1 with one store and returns a readwrite transaction on it. */
+function openTransaction(): Promise<IDBTransaction> {
+  return new Promise((resolve, reject) => {
+    const open = new IDBFactory().open('tx', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('hands');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => resolve(open.result.transaction('hands', 'readwrite'));
+  });
+}
+
+async function rejection(promise: Promise<unknown>): Promise<unknown> {
+  try {
+    await promise;
+  } catch (error) {
+    return error;
+  }
+  throw new Error('Expected a rejection');
+}
+
+describe('migration errors (TASK-13.7)', () => {
+  it('migration failures carry their step and cause', async () => {
+    const transaction = await openTransaction();
+    expect(migrationFailure(transaction)).toBeUndefined();
+    const abort = vi.spyOn(transaction, 'abort');
+    const e1 = new Error('first');
+    failMigration(transaction, e1);
+    failMigration(transaction, new Error('second'));
+    expect(abort).toHaveBeenCalledTimes(1);
+    expect(migrationFailure(transaction)).toBe(e1);
+
+    // A transaction that already finished is not aborted again.
+    const finished = await openTransaction();
+    finished.abort();
+    expect(() => failMigration(finished, e1)).not.toThrow();
+    expect(migrationFailure(finished)).toBe(e1);
+
+    const cause = new Error('c');
+    const error = new MigrationError(4, cause);
+    expect(error).toBeInstanceOf(Error);
+    expect(error).toMatchObject({ name: 'MigrationError', from: 4, to: 5, cause });
+    expect(error.message).toBe('Migration failed: step 4→5');
+
+    const full = v1Fixture();
+    const data: Fixture = { ...full, records: full.records.slice(0, 3) };
+    const [first] = data.records as [Fixture['records'][number]];
+    const thrown = new Error('step 2→3 failed');
+    const failures: Record<string, [Schema, (cause: unknown) => void]> = {
+      throws: [
+        failingAt2(() => {
+          throw thrown;
+        }),
+        (c) => expect(c).toBe(thrown),
+      ],
+      'put violating the key path': [
+        failingAt2(({ transaction: tx }, done) => {
+          tx.objectStore('hands').put({ note: 'no key' });
+          done();
+        }),
+        (c) => expect(c).toMatchObject({ name: 'DataError' }),
+      ],
+      'failed request': [
+        failingAt2(({ transaction: tx }, done) => {
+          tx.objectStore('hands').add(first).onsuccess = () => done();
+        }),
+        (c) => expect(c).toMatchObject({ name: 'ConstraintError' }),
+      ],
+      'change that throws': [
+        {
+          version: 3,
+          steps: [...testSchema([]).steps.slice(0, 1), step(1), ...testSchema([]).steps.slice(2)],
+        },
+        (c) => expect(c).toEqual(new Error('Hand record not migrated to v2')),
+      ],
+    };
+    for (const [name, [schema, checkCause]] of Object.entries(failures)) {
+      const factory = new IDBFactory();
+      await seedV1(factory, 'fixture', data);
+      const failed = await rejection(
+        openHandStore(factory, 'fixture', OPEN_TIMEOUT_MS, schema).ready(),
+      );
+      expect(failed, name).toBeInstanceOf(MigrationError);
+      expect(failed, name).toMatchObject({ from: 2, to: 3, message: 'Migration failed: step 2→3' });
+      checkCause((failed as MigrationError).cause);
+    }
+
+    const stuck: Schema = { version: 3, steps: [step(0), step(1, () => undefined), step(2)] };
+    const unfinished = await rejection(
+      openHandStore(new IDBFactory(), 'stuck', OPEN_TIMEOUT_MS, stuck).ready(),
+    );
+    expect(unfinished).toBeInstanceOf(MigrationError);
+    expect(unfinished).toMatchObject({ from: 1, message: 'Migration did not finish: step 1→2' });
+
+    // A newer database: no upgrade ran, so the VersionError is not wrapped.
+    const factory = new IDBFactory();
+    await openHandStore(factory, 'newer', OPEN_TIMEOUT_MS, testSchema([])).ready();
+    const older: Schema = { version: 2, steps: testSchema([]).steps.slice(0, 2) };
+    const downgrade = await rejection(
+      openHandStore(factory, 'newer', OPEN_TIMEOUT_MS, older).ready(),
+    );
+    expect(downgrade).not.toBeInstanceOf(MigrationError);
+    expect(downgrade).toMatchObject({ name: 'VersionError' });
   });
 });
