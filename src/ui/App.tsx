@@ -10,7 +10,7 @@ import {
 } from '../stats/trends';
 import type { LineUpPreset } from '../bots/lineup';
 import { sharedHandStore } from '../storage/hand-store';
-import { homeSnapshot } from '../table/home-snapshot';
+import { homeSnapshot, isFirstUse } from '../table/home-snapshot';
 import { lastConfigOf, type LastConfig } from '../table/last-config';
 import { configWithSeating, drawSeating, type SessionConfig } from '../table/session';
 import { restoreObserved, restoreSession, type SessionRecord } from '../table/session-record';
@@ -211,6 +211,7 @@ export default function App({
   const [lastRead, setLastRead] = useState<{
     readonly home: Screen;
     readonly report: SessionReport | null;
+    readonly firstUse: boolean;
   } | null>(null);
   useEffect(() => {
     if (home === null) return undefined;
@@ -218,15 +219,16 @@ export default function App({
     tableWritesSettled()
       .then(() => sharedHandStore().latestReport())
       .then(
-        ({ report, rejected }) => {
+        (latest) => {
           if (cancelled) return;
-          for (const error of rejected) console.error('Session report could not be read', error);
-          setLastRead({ home, report });
+          for (const error of latest.rejected)
+            console.error('Session report could not be read', error);
+          setLastRead({ home, report: latest.report, firstUse: isFirstUse(latest) });
         },
         (error: unknown) => {
           if (cancelled) return;
           console.error('Last session could not be read', error);
-          setLastRead({ home, report: null });
+          setLastRead({ home, report: null, firstUse: false });
         },
       );
     return () => {
@@ -234,6 +236,7 @@ export default function App({
     };
   }, [home]);
   const lastReport = lastRead !== null && lastRead.home === screen ? lastRead.report : undefined;
+  const firstUse = lastRead !== null && lastRead.home === screen && lastRead.firstUse;
 
   const onStats = screen.name === 'stats';
   useEffect(() => {
@@ -468,6 +471,7 @@ export default function App({
             setScreen({ name: 'settings' });
           }}
           lastSession={lastReport && homeSnapshot(lastReport)}
+          firstUse={firstUse}
           onOpenReport={
             lastReport
               ? () => {

@@ -59,6 +59,11 @@ export function findLatestReport(values: readonly unknown[]): LatestReport {
   return { report, rejected };
 }
 
+/** True only when the reports store held no value at all (TASK-2.17 A-1). */
+export function isFirstUse(latest: LatestReport): boolean {
+  return latest.report === null && latest.rejected.length === 0;
+}
+
 /** The panel's text for `report`, through the report screen's own functions so the values match (D-1). */
 export function homeSnapshot(report: SessionReport): HomeSnapshot {
   const { gameType, players, stake, handsPlayed } = report;

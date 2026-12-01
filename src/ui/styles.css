@@ -79,6 +79,19 @@ h1[tabindex='-1']:focus {
   border-radius: 10px;
 }
 
+.home-first-use {
+  flex: 1 1 340px;
+  box-sizing: border-box;
+  max-width: 508px;
+  margin: 0;
+  padding: 24px;
+  color: #a7aeb8;
+  font-size: 15px;
+  background: #1a1d22;
+  border: 1px solid #343a43;
+  border-radius: 10px;
+}
+
 .home-snapshot h2 {
   margin: 0;
   font-size: 18px;

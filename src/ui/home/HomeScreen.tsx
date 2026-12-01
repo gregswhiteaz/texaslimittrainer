@@ -16,7 +16,12 @@ export interface HomeScreenProps {
   /** undefined: still loading or not provided; null: no stored report; else the "Last session" panel (TASK-2.16). */
   readonly lastSession?: HomeSnapshot | null;
   readonly onOpenReport?: () => void;
+  /** True when no session has ended yet: shows the first-use message instead of a snapshot (TASK-2.17). */
+  readonly firstUse?: boolean;
 }
+
+/** REQ-003.3's first-use text (TASK-2.17). */
+export const FIRST_USE_MESSAGE = 'No sessions yet — start a new game to begin training.';
 
 /** The latest stored Session Report at a glance, with a link that reopens it (TASK-2.16). */
 function LastSession({
@@ -60,6 +65,7 @@ export function HomeScreen({
   onSettings,
   lastSession,
   onOpenReport,
+  firstUse,
 }: HomeScreenProps): React.JSX.Element {
   const heading = useHeadingFocus(focusHeading);
   return (
@@ -97,7 +103,11 @@ export function HomeScreen({
             </button>
           )}
         </nav>
-        {lastSession != null && <LastSession snapshot={lastSession} onOpenReport={onOpenReport} />}
+        {lastSession != null ? (
+          <LastSession snapshot={lastSession} onOpenReport={onOpenReport} />
+        ) : (
+          firstUse === true && <p className="home-first-use">{FIRST_USE_MESSAGE}</p>
+        )}
       </div>
     </main>
   );

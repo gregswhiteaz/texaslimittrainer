@@ -47,9 +47,25 @@ it fails (logged as `Last session could not be read`), no panel is shown and the
 only shown on the Home it was read for. Reports are write-once, so `Open session report` opens the report read
 for that Home without reading again; it adds no history entry.
 
+## First use (TASK-2.17, REQ-003.3)
+
+While no session has ended, Home shows the text `No sessions yet — start a new game to begin training.` in the
+panel's place beside the Main menu, as a card styled like the panel with no heading. It is plain static text: not
+a heading, link, button or live region, and Tab does not reach it.
+
+- It shows only when Home's read succeeds and the reports store holds no value at all
+  (`isFirstUse(latest)` in `src/table/home-snapshot.ts`; `firstUse` on `HomeScreen`). It does not show while the
+  read is pending, after a failed read, or when every stored report is unreadable; then Home shows neither the
+  message nor a panel.
+- A paused session alone keeps it, shown together with `Resume session`. A session left with 0 completed hands
+  stores no report, so it keeps it too.
+- When the first session ends (Leave table, then Back to Home) the snapshot replaces the message in place.
+- Tests: `tests/table/home-first-use.test.ts`, `tests/ui/home-first-use.acceptance.test.tsx`,
+  `e2e/home-first-use.spec.ts` (fresh install, paused session, first session ended, unreadable reports, layout at
+  1280×720 with default and wide fonts).
+
 ## Not yet
 
-- With no stored report Home shows no panel. The first-use message is TASK-2.17.
 - The sit-and-go finishing position is TASK-5.9.
 
 ## Tests
