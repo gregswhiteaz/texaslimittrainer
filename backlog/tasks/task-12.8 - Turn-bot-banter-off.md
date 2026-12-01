@@ -1,10 +1,11 @@
 ---
 id: TASK-12.8
 title: Turn bot banter off
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-01T22:45:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,3 +61,15 @@ Plan key: E12-S07 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. 'Bot banter' checkbox (default on) last in Settings Display, shared screen + overlay; saves existing botBanter field (no format change)
+2. App -> TableScreen -> Table -> useBanter(enabled): off shows and logs nothing, bot decisions untouched
+3. Locked edits Q-1: settings.spec control list/Tab order, overlay input count 6->7, Display checkbox count 1->2
+4. Tests: 1,000-hand no-bubble + on/off identical actions (vitest), e2e toggle/persist; slow opt-in browser replay check
+5. Docs
+
+Full spec: doit/TASK-12.8/spec.md
+<!-- SECTION:PLAN:END -->

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/ui/bot-banter.acceptance.test.tsx::Display offers Bot banter, on by default, on the screen and in the overlay`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `tests/ui/bot-banter.acceptance.test.tsx::toggling Bot banter sends the whole record with only botBanter changed and nothing while loading`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2, DoD#1",
+    "verification": "unit `tests/ui/bot-banter.test.tsx::with banter off no state of a hand shows a bubble or starts a timer`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, DoD#1",
+    "verification": "unit `tests/ui/bot-banter.test.tsx::turning banter off hides a shown bubble and turning it on shows only later events`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `tests/ui/bot-banter.acceptance.test.tsx::with Bot banter off a 1,000-hand seeded 6-max Mixed session shows zero speech bubbles`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `tests/ui/bot-banter.acceptance.test.tsx::the same seed with Bot banter on and off gives identical bot actions in every hand`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#2, AC#3, DoD#7, DoD#8",
+    "verification": "acceptance `e2e/bot-banter-replay.spec.ts::with Bot banter off a live game shows no bubble and every action matches the same game with banter on`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, DoD#7, DoD#8, DoD#12",
+    "verification": "acceptance `e2e/bot-banter.spec.ts::a fresh install shows Bot banter on in Display on the screen and in the overlay`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#4, DoD#7",
+    "verification": "acceptance `e2e/bot-banter.spec.ts::turning Bot banter off is saved at once and kept after a relaunch`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#1, DoD#1, DoD#2",
+    "verification": "command `npx playwright test e2e/settings.spec.ts e2e/settings-overlay.spec.ts e2e/opponent-styles.spec.ts e2e/auto-open-review.spec.ts e2e/deck-colours.spec.ts e2e/default-speed.spec.ts e2e/storage-warning.spec.ts e2e/banter.spec.ts && npx vitest run tests/ui/settings-events.acceptance.test.tsx tests/ui/opponent-styles.acceptance.test.tsx tests/ui/default-speed.acceptance.test.tsx tests/ui/settings-overlay.acceptance.test.tsx tests/ui/settings.acceptance.test.tsx tests/ui/auto-open-review.acceptance.test.tsx tests/ui/deck-colours.acceptance.test.tsx tests/ui/banter.acceptance.test.tsx tests/ui/banter-cap.acceptance.test.tsx tests/table/banter.acceptance.test.ts tests/table/banter-cap.acceptance.test.ts tests/table/settings.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#10",
+    "verification": "command `npm run lint && npm run typecheck && npm test && git diff --quiet main -- src/engine src/bots src/advice src/stats src/playtest src/storage src/table tests/ui/settings-events.acceptance.test.tsx e2e/settings-overlay.spec.ts tests/ui/banter.acceptance.test.tsx tests/ui/banter-cap.acceptance.test.tsx`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#9",
+    "verification": "acceptance `tests/ui/bot-banter.acceptance.test.tsx::Display offers Bot banter, on by default, on the screen and in the overlay`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#11",
+    "verification": "manual `grep -n \"Bot banter\" docs/ui/navigation.md` finds the paragraph; `backlog doc list --plain` shows the TASK-12.8 doc.",
+    "status": "pending"
+  }
+]

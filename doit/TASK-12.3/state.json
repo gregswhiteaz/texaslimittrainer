@@ -3279,6 +3279,12 @@
       "event": "unlock",
       "file": "tests/ui/settings-overlay.acceptance.test.tsx",
       "reason": "TASK-12.7 Q-1: overlay input count 4->6 for Deck colours radios"
+    },
+    {
+      "t": "2026-12-01T15:44:37",
+      "event": "unlock",
+      "file": "tests/ui/settings-overlay.acceptance.test.tsx",
+      "reason": "TASK-12.8 Q-1: overlay input count 6->7"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.3",
@@ -3291,6 +3297,7 @@
   },
   "doc_id": "doc-264",
   "relock_pending": [
+    "tests/ui/settings-overlay.acceptance.test.tsx",
     "tests/ui/settings-overlay.acceptance.test.tsx",
     "tests/ui/settings-overlay.acceptance.test.tsx"
   ]
