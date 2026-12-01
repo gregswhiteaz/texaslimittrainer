@@ -4,6 +4,7 @@ title: Tell me when my session report could not be saved on Leave table
 status: To Do
 assignee: []
 created_date: '2026-12-01T00:08:00Z'
+updated_date: '2026-12-01T21:34:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -25,4 +26,11 @@ From TASK-13.3 Q-3. When ending a session (Leave table / See results) fails to w
 <!-- AC:BEGIN -->
 - [ ] #1 Given ending a session fails to write the Session Report, When the user leaves the table, Then a message says the report could not be saved and offers Retry, and the app does not silently go Home
 - [ ] #2 Given that message, When Retry succeeds, Then the Session Report opens with the stored hands and the session is ended exactly once
+- [ ] #3 Given a Session Report built from a session with stored hands and a playingMs, When its keys are listed, Then playingMs comes before style (TASK-10.11 D-3), and the test in tests/table/session-report-time.test.ts fails if that order is swapped
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-10.11 follow-up (doc-269): D-3 key-order test could not fail (no-hand report).
+<!-- SECTION:NOTES:END -->

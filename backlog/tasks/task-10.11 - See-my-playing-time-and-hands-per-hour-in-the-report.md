@@ -1,11 +1,11 @@
 ---
 id: TASK-10.11
 title: See my playing time and hands per hour in the report
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T21:33:00Z'
+updated_date: '2026-12-01T21:34:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-269
 parent_task_id: TASK-10
 priority: low
 type: feature
@@ -79,4 +80,12 @@ Full spec: doit/TASK-10.11/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: Session Report copies optional playingMs on all end paths; report screen 'Time and pace' row (Playing time, Hands per hour; pace omitted under 10 hands / 0 ms; no row for older reports). No locked-test edits. Gate PASS (11 files, 669 lines; first gate run collided with builder's Playwright run).
+
+Step 6a: D-3 key-order test strengthening added as AC to TASK-13.15. Other items below the value bar.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Report now shows a 'Time and pace' row (Playing time, Hands per hour) copied from the session record's playingMs at session end; pace derived on display, omitted under 10 hands or 0 ms; optional persisted playingMs, no DB bump, no timer added. Verified: judge r1 PASS 13/13, npm test 1954 pass, e2e 759 pass (Chromium+WebKit), end to end incl. Settings 40 min and hidden 50 min excluded, reopened report identical. Review and security clean (2 test NITs). Assumptions A-1..A-6 and auto-accepted Q-1..Q-3 to review (persisted format, short-session pace, labels). Follow-up: strengthen D-3 key-order test.
+<!-- SECTION:FINAL_SUMMARY:END -->
