@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-30T07:42:00Z'
-updated_date: '2026-12-01T20:19:00Z'
+updated_date: '2026-12-01T20:37:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -25,8 +25,8 @@ If the user presses Home or closes the tab within the 1.5 s between a sit-and-go
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a sit-and-go whose final hand stored a finishing position but whose session was never ended (the user pressed Home within 1.5 s), When Home next loads, Then that session is ended with its Session Report written, and Home's Last session panel shows its Result
-- [ ] #2 Given that session has been ended this way, When Home loads again, Then it is not ended a second time and no second Session Report exists for it
+- [x] #1 Given a sit-and-go whose final hand stored a finishing position but whose session was never ended (the user pressed Home within 1.5 s), When Home next loads, Then that session is ended with its Session Report written, and Home's Last session panel shows its Result
+- [x] #2 Given that session has been ended this way, When Home loads again, Then it is not ended a second time and no second Session Report exists for it
 <!-- AC:END -->
 
 ## Implementation Plan
