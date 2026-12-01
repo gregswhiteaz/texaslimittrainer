@@ -1,11 +1,11 @@
 ---
 id: TASK-4.7
 title: Recognise each bot by an initials avatar badge
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T08:41:00Z'
+updated_date: '2026-12-01T08:42:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-261
 parent_task_id: TASK-4
 priority: low
 type: feature
@@ -84,3 +85,9 @@ From TASK-6.8 (D-7): bot identity is the never-reused display name (Ava…Ivy, t
 
 Build: initials avatar badges with 10-colour seat palette; macOS baselines regenerated, Linux pending Visual workflow; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Each bot seat now shows an aria-hidden initials badge (first two letters of the name) on a seat-indexed colour; replacements keep the seat colour. Verified: npm test 1919 passed, 110 e2e passed, judge r1 PASS 11/11, review 0 blocking. Review: Q-1 (AC#4 'Gus' tested as Jay -> 'Ja'), Q-2 pill layout, Q-3 palette, A-1..A-8; 4 regenerated table-preflop baselines await your review (only name rows changed). Risk: none known; one NIT on PLAYER_SCENES duplication.
+<!-- SECTION:FINAL_SUMMARY:END -->
