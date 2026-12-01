@@ -1,17 +1,19 @@
 ---
 id: TASK-5.12
 title: End a finished sit-and-go that was left before its report opened
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-30T07:42:00Z'
-updated_date: '2026-12-01T20:37:00Z'
+updated_date: '2026-12-01T20:38:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
 milestone: m-2
 dependencies:
   - TASK-5.9
+documentation:
+  - doc-268
 parent_task_id: TASK-5
 priority: low
 ordinal: 285000
@@ -44,4 +46,14 @@ Full spec: doit/TASK-5.12/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: endFinishedSessions() ends unended sit-and-gos with a finishing position and >=1 hand at their updatedAt on each Home load (idempotent, ConstraintError skipped); ending-screen falls back to an existing report. No locked-test edits. Gate PASS (8 files, 690 lines).
+
+Branch CI 46736670129 failed once on unrelated WebKit timing test e2e/settings-overlay.spec.ts:315 (TASK-12.3, next hand dealt early on slow runner); re-run of failed job passed.
+
+Step 6a: no follow-up tasks. settings-overlay.spec.ts:315 WebKit timing flake (1 branch failure, passed on re-run) is on the autopilot watch list — becomes a fix story if it fails again, especially on main.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home now ends a finished-but-unended sit-and-go (final hand stored a finishing position, but Home was pressed or the tab closed inside the 1.5 s) before reading the latest report. It ends the session through the existing one-transaction path at the session's own updatedAt, so the Session Report is written and the Last session panel shows the Result. Later loads write nothing (idempotent, concurrency-safe). Added endFinishedSessions() in the store plus an ending-screen fallback to the stored report (A-3). Verified: lint and typecheck pass, npm test 1946 passed, Playwright 755 passed, judge round 1 PASS on all 9 SPEC items. Review: clean, 2 NITs. Review: Q-1 (auto-accepted) means Home now writes endedAt and a report onto already-stored left-over sit-and-go records; it adds only, deletes nothing, no format change. Also A-3 (scope extra) and D-4 (0-hand guard). Risk: branch CI failed once on an unrelated WebKit timing test (e2e/settings-overlay.spec.ts:315, TASK-12.3) and passed on re-run.
+<!-- SECTION:FINAL_SUMMARY:END -->
