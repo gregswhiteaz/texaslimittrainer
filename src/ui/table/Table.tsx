@@ -926,6 +926,7 @@ export function Table({
           settings: settingsOverlay.settings,
           saveFailed: settingsOverlay.saveFailed,
           onSettingsChange: settingsOverlay.onSettingsChange,
+          storageWarning: settingsOverlay.storageWarning,
           onClose: () => {
             setSettingsOpen(false);
             // WebKit does not focus a clicked button, so focus is set here (as for Leave table).

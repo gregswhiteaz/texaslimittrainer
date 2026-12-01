@@ -17,6 +17,15 @@ export interface SettingsScreenProps {
   readonly onSettingsChange?: (settings: Settings) => void;
   /** TASK-12.11: the latest change could not be saved; shows a message after the header. */
   readonly saveFailed?: boolean;
+  /** TASK-12.9: shows the storage warning in Your data. */
+  readonly storageWarning?: boolean;
+}
+
+/** TASK-12.9: whether Settings warns that the browser can clear history. `recorded` is the
+ *  readPersistentStorage() result: undefined = not read yet (no warning), true = granted (no warning),
+ *  false = not granted, null = nothing valid recorded or the read failed (warning, A-1). */
+export function showsStorageWarning(recorded: boolean | null | undefined): boolean {
+  return recorded === false || recorded === null;
 }
 
 /** The record after the toggle changes; undefined (no change) while settings are still loading. */
@@ -69,6 +78,8 @@ export interface SettingsContentProps {
   readonly version?: string;
   /** Section heading level: 2 on the screen (default), 3 in the Table's overlay (TASK-12.3 A-2). */
   readonly headingLevel?: 2 | 3;
+  /** TASK-12.9: persistent storage is not granted or unknown; shows the warning in Your data. */
+  readonly storageWarning?: boolean;
 }
 
 /** The Play, Display and Your data sections and the version line, in that order (TASK-12.3). */
@@ -77,6 +88,7 @@ export function SettingsContent({
   onSettingsChange,
   version = APP_VERSION,
   headingLevel = 2,
+  storageWarning = false,
 }: SettingsContentProps): React.JSX.Element {
   const Heading = headingLevel === 3 ? 'h3' : 'h2';
   return (
@@ -155,6 +167,11 @@ export function SettingsContent({
           Hands, sessions and statistics are stored only in this browser. Clearing browser data
           deletes them, and there is no backup in this version.
         </p>
+        {storageWarning && (
+          <p className="settings-storage-warning">
+            This browser can clear your history if it runs low on storage.
+          </p>
+        )}
       </section>
       <p className="settings-version">{versionText(version)}</p>
     </>
@@ -167,6 +184,7 @@ export function SettingsScreen({
   settings,
   onSettingsChange,
   saveFailed = false,
+  storageWarning = false,
 }: SettingsScreenProps): React.JSX.Element {
   const heading = useHeadingFocus(true);
   return (
@@ -182,7 +200,12 @@ export function SettingsScreen({
           Your change could not be saved, so the setting is unchanged.
         </p>
       )}
-      <SettingsContent settings={settings} onSettingsChange={onSettingsChange} version={version} />
+      <SettingsContent
+        settings={settings}
+        onSettingsChange={onSettingsChange}
+        version={version}
+        storageWarning={storageWarning}
+      />
     </main>
   );
 }

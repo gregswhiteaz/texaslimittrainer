@@ -9,6 +9,8 @@ export interface SettingsOverlayOptions {
   readonly onSettingsChange: (settings: Settings) => void;
   /** Called each time the overlay opens (App clears saveFailed, A-5). */
   readonly onOpen: () => void;
+  /** TASK-12.9: shows the storage warning in Your data. */
+  readonly storageWarning?: boolean;
 }
 
 export interface SettingsDialogProps {
@@ -18,6 +20,7 @@ export interface SettingsDialogProps {
   /** Any close: the close control or Escape. Safe to call twice (the close event may follow the control). */
   readonly onClose: () => void;
   readonly version?: string;
+  readonly storageWarning?: boolean;
 }
 
 /** Tab from the last control goes to the first and Shift+Tab from the first to the last (TASK-12.3). */
@@ -45,6 +48,7 @@ export function SettingsDialog({
   onSettingsChange,
   onClose,
   version,
+  storageWarning = false,
 }: SettingsDialogProps): React.JSX.Element {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -87,6 +91,7 @@ export function SettingsDialog({
         onSettingsChange={onSettingsChange}
         version={version}
         headingLevel={3}
+        storageWarning={storageWarning}
       />
     </dialog>
   );

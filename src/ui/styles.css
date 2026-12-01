@@ -2154,6 +2154,10 @@ h1[tabindex='-1']:focus {
   font-size: 14px;
 }
 
+.settings-storage-warning {
+  color: #ffb44c;
+}
+
 .settings-toggle {
   display: flex;
   align-items: center;

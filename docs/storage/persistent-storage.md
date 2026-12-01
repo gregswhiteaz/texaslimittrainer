@@ -52,8 +52,12 @@ The function never rejects, so no failure reaches the error screen and Home alwa
 ## Reading the result (TASK-12.9)
 
 `readPersistentStorage()` resolves `true` or `false` for a stored answer and `null` when nothing valid is
-stored (not asked yet, the write failed, or the record is invalid). The recommended Settings handling is to show
-the warning for `false` and for `null`. Tests can set the record directly by putting `{ granted: false }` under
+stored (not asked yet, the write failed, or the record is invalid). Settings (the screen and the overlay over the
+Table) reads it through `sharedHandStore().readPersistentStorage()` each time it opens and, for `false`, `null` or
+a failed read (logged as `Persistent storage could not be checked`), shows `This browser can clear your history if
+it runs low on storage.` at the end of Your data (`.settings-storage-warning`; `showsStorageWarning` in
+`src/ui/settings/SettingsScreen.tsx`). Until the first read settles nothing is shown; on later opens the previous
+result stays until the new read settles. Tests can set the record directly by putting `{ granted: false }` under
 `'persistentStorage'` in `meta`.
 
 ## Reset all data

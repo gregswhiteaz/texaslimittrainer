@@ -26,6 +26,10 @@ says that hands, sessions and statistics are stored only in this browser, with n
 `Version <x>`, where `<x>` is `package.json`'s `version` inlined at build time (`__APP_VERSION__` in
 `vite.config.ts`, read as `APP_VERSION` from `src/ui/app-version.ts`). `← Home` returns to Home. Settings adds
 no history entry.
+Each time Settings opens, App reads the recorded persistent-storage answer (TASK-12.9, see
+[persistent storage](../storage/persistent-storage.md)). When it is not granted or unknown (no valid record, or
+the read failed), Your data ends with one amber line, `This browser can clear your history if it runs low on
+storage.` (`<p class="settings-storage-warning">`, no role, not focusable); when it is granted there is no warning.
 
 On Settings and Statistics `← Home` follows the h1 in the DOM (CSS `order: -1` still shows it first), so one
 Tab (`Alt+Tab` in WebKit) from the focused heading reaches `← Home` (TASK-12.10).
@@ -109,6 +113,9 @@ leaving.
   it clears the next time the overlay opens.
 - **Focus.** On open the `Close` button is focused. Tab and Shift+Tab wrap inside the dialog. `Close` or Escape
   closes it (a click on the backdrop does nothing) and focus returns to the Settings control.
+- **Storage warning.** Each open re-reads the persistent-storage answer (the overlay's `onOpen`); Your data
+  shows the same `settings-storage-warning` line as the Settings screen when it is not granted or unknown
+  (TASK-12.9).
 - **Back.** Browser Back while it is open behaves as Back on the Table: it pauses to Home.
 
 The Leave-now dialog freezes only bots and dealing, not the clock or the next-hand wait (TASK-10.2).

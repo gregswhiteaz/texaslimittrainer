@@ -22,7 +22,7 @@ import { GameConfigScreen } from './config/GameConfigScreen';
 import { HomeScreen } from './home/HomeScreen';
 import { ReportScreen } from './report/ReportScreen';
 import { createSettingsSaver } from './settings/settings-save';
-import { deckColoursOf, SettingsScreen } from './settings/SettingsScreen';
+import { deckColoursOf, SettingsScreen, showsStorageWarning } from './settings/SettingsScreen';
 import { StatisticsScreen } from './stats/StatisticsScreen';
 import { TableScreen } from './table/TableScreen';
 import { tableWritesSettled, type ResumedSession } from './table/useTableSession';
@@ -101,6 +101,8 @@ export default function App({
   const [settings, setSettings] = useState<Settings | undefined>(undefined);
   // TASK-12.11: true after the latest settings save failed; cleared by the next change and on opening Settings.
   const [settingsSaveFailed, setSettingsSaveFailed] = useState(false);
+  // TASK-12.9: undefined until the first read settles (A-2); then the last read result, null if the read failed.
+  const [persistentStorage, setPersistentStorage] = useState<boolean | null | undefined>(undefined);
   // TASK-2.10: undefined until the launch read settles (A-6), null when none is stored or the read failed.
   const [lastConfig, setLastConfig] = useState<LastConfig | null | undefined>(undefined);
   const saver = useRef(
@@ -455,6 +457,16 @@ export default function App({
     });
   };
 
+  /** TASK-12.9: reads the recorded persistent-storage answer each time Settings or its overlay opens. */
+  const checkPersistentStorage = (): void => {
+    sharedHandStore()
+      .readPersistentStorage()
+      .then(setPersistentStorage, (error: unknown) => {
+        console.error('Persistent storage could not be checked', error);
+        setPersistentStorage(null);
+      });
+  };
+
   const content = ((): React.JSX.Element => {
     switch (screen.name) {
       case 'home':
@@ -471,6 +483,7 @@ export default function App({
             onSettings={() => {
               setPaused(undefined);
               setSettingsSaveFailed(false);
+              checkPersistentStorage();
               setScreen({ name: 'settings' });
             }}
             lastSession={lastReport && homeSnapshot(lastReport)}
@@ -525,7 +538,11 @@ export default function App({
               settings,
               saveFailed: settingsSaveFailed,
               onSettingsChange: changeSettings,
-              onOpen: () => setSettingsSaveFailed(false),
+              onOpen: () => {
+                setSettingsSaveFailed(false);
+                checkPersistentStorage();
+              },
+              storageWarning: showsStorageWarning(persistentStorage),
             }}
           />
         );
@@ -571,6 +588,7 @@ export default function App({
             settings={settings}
             onSettingsChange={changeSettings}
             saveFailed={settingsSaveFailed}
+            storageWarning={showsStorageWarning(persistentStorage)}
           />
         );
     }
