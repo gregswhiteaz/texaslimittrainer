@@ -32,14 +32,14 @@
     "SPEC-18": 0
   },
   "locked_tests": {
-    "tests/golden/graded-examples.json": "305d2a6911179fd4cf04ce3d570aaa9c19dca009127b28f7eea9e6dbcfd33ae4",
-    "tests/golden/postflop-spots.json": "edad48485a180de4cd1c457f84df8bc92a4bda3c364c880feb48e59067f5a660",
+    "tests/golden/graded-examples.json": "7773d7d73007334c1bdd7891a38d99c0977177a6156d11417b843c28e0323bd1",
+    "tests/golden/postflop-spots.json": "f77bc1db5b002109196699770af49e9ab711d063a4d9a3d627a53e90413f994f",
     "tests/golden/postflop.acceptance.test.ts": "4469df95046d3de3d28cb2a2b4505f2cd8cbd39366d0414c9dc4b0e8cf4d7bda",
     "tests/golden/suite.acceptance.test.ts": "90198a895b0e5c2db04ab19899b52483647ecd159113cfd052edd4033387ff97"
   },
   "test_snapshot": {
     "tests/golden/graded-examples.json": {
-      "sha": "305d2a6911179fd4cf04ce3d570aaa9c19dca009127b28f7eea9e6dbcfd33ae4",
+      "sha": "7773d7d73007334c1bdd7891a38d99c0977177a6156d11417b843c28e0323bd1",
       "asserts": 0,
       "skips": 0
     },
@@ -49,7 +49,7 @@
       "skips": 0
     },
     "tests/golden/postflop-spots.json": {
-      "sha": "edad48485a180de4cd1c457f84df8bc92a4bda3c364c880feb48e59067f5a660",
+      "sha": "f77bc1db5b002109196699770af49e9ab711d063a4d9a3d627a53e90413f994f",
       "asserts": 0,
       "skips": 0
     },
@@ -1557,19 +1557,7 @@
     "2": 1,
     "3": 0
   },
-  "relock_pending": [
-    "tests/golden/postflop-spots.json",
-    "tests/golden/graded-examples.json",
-    "tests/golden/postflop-spots.json",
-    "tests/golden/postflop-spots.json",
-    "tests/golden/postflop-spots.json",
-    "tests/golden/postflop-spots.json",
-    "tests/golden/postflop-spots.json",
-    "tests/golden/postflop-spots.json",
-    "tests/golden/graded-examples.json",
-    "tests/golden/postflop-spots.json",
-    "tests/golden/postflop-spots.json"
-  ],
+  "relock_pending": [],
   "brief_history": {
     "tests/golden/postflop-spots.json:justifications-misname-made-hand": [
       "review r1"

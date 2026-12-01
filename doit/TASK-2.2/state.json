@@ -1184,6 +1184,24 @@
       "event": "unlock",
       "file": "e2e/players-choice.spec.ts",
       "reason": "TASK-2.10 Q-2: Game Config now pre-fills the last started size; line 152 expects label instead of 6 (6-max)"
+    },
+    {
+      "t": "2026-11-29T01:22:01",
+      "event": "unlock",
+      "file": "tests/ui/game-config-players.acceptance.test.tsx",
+      "reason": "TASK-2.13 AC#4 (Q-3): You row text"
+    },
+    {
+      "t": "2026-11-29T01:22:01",
+      "event": "unlock",
+      "file": "e2e/players-choice.spec.ts",
+      "reason": "TASK-2.13 AC#4 (Q-3): You row text"
+    },
+    {
+      "t": "2026-11-30T06:37:52",
+      "event": "unlock",
+      "file": "tests/table/table-size.acceptance.test.ts",
+      "reason": "TASK-5.5 Q-1: sit-and-go Table header now shows Level, limits and hands to next level; expected header string re-pinned, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.2",
@@ -1201,6 +1219,9 @@
     "tests/ui/game-config-players.acceptance.test.tsx",
     "tests/table/table-size.acceptance.test.ts",
     "e2e/players-choice.spec.ts",
-    "e2e/players-choice.spec.ts"
+    "e2e/players-choice.spec.ts",
+    "tests/ui/game-config-players.acceptance.test.tsx",
+    "e2e/players-choice.spec.ts",
+    "tests/table/table-size.acceptance.test.ts"
   ]
 }

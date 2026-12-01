@@ -25,12 +25,12 @@
     "SPEC-11": 0
   },
   "locked_tests": {
-    "tests/engine/input-hardening.acceptance.test.ts": "a33876b594e093c5ea366582ea36b3744a8f480949db2323284f69c61a25bc50"
+    "tests/engine/input-hardening.acceptance.test.ts": "193861a146de91e0bb607aa8e69080263c9448b3f8f1ec85b625d88d7d2120e8"
   },
   "test_snapshot": {
     "tests/engine/input-hardening.acceptance.test.ts": {
-      "sha": "a33876b594e093c5ea366582ea36b3744a8f480949db2323284f69c61a25bc50",
-      "asserts": 29,
+      "sha": "193861a146de91e0bb607aa8e69080263c9448b3f8f1ec85b625d88d7d2120e8",
+      "asserts": 30,
       "skips": 0
     },
     "e2e/action-bar.spec.ts": {
@@ -528,9 +528,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/engine/input-hardening.acceptance.test.ts",
-    "tests/engine/input-hardening.acceptance.test.ts",
-    "tests/engine/input-hardening.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

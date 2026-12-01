@@ -2407,7 +2407,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-30T18:36:59",
+      "event": "unlock",
+      "file": "e2e/home-snapshot.spec.ts",
+      "reason": "TASK-13.6 Q-4: DB_VERSION 5 -> 6"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.16",
   "spec_sha256": "247a4605924287a132490fc5fff341c381538120ee52a4f42dfd2f239dbed17f",
   "review_findings": {
@@ -2416,5 +2423,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-209"
+  "doc_id": "doc-209",
+  "relock_pending": [
+    "e2e/home-snapshot.spec.ts"
+  ]
 }

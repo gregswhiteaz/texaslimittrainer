@@ -41,6 +41,7 @@ describe('Table header Home control (REQ-004.9)', () => {
 
     const plain = renderToString(<Table />);
     expect(plain).not.toContain('table-home');
-    expect(plain.match(/<button[\s>]/g)).toHaveLength(1);
+    // Leave table, the 5 bot seats' stats buttons and the action log toggle (TASK-3.17, TASK-4.3).
+    expect(plain.match(/<button[\s>]/g)).toHaveLength(7);
   });
 });

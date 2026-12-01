@@ -1,0 +1,152 @@
+{
+ "reviewer": "code",
+ "round": 2,
+ "rubric": [
+  {
+   "item": "SPEC-01 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-01 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-02 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-02 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-03 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-03 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-04 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-04 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-05 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-05 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-06 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-06 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-07 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-07 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-08 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-08 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-09 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-09 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-10 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-10 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-11 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-11 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-12 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-12 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-13 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-13 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "scope",
+   "result": "pass"
+  },
+  {
+   "item": "concision",
+   "result": "pass"
+  },
+  {
+   "item": "clarity",
+   "result": "pass"
+  }
+ ],
+ "findings": [
+  {
+   "fingerprint": "src/stats/style-summary.ts:size-names-duplicate-table-size-labels",
+   "severity": "MINOR",
+   "file": "src/stats/style-summary.ts",
+   "line": 25,
+   "issue": "SIZE_NAMES copies the three Table size option labels from TABLE_SIZE_OPTIONS (trends.ts:183-188), which the spec's reuse list names. If a label changes, the caption and the filter can drift apart.",
+   "evidence": "Importing TABLE_SIZE_OPTIONS as a value would create a runtime cycle: trends.ts imports styleSummary, and style-summary.ts imports from trends. So the builder's reason holds. Nothing in the tests ties the two lists together.",
+   "fix": "Either move SIZE_NAMES into a module both files import and build TABLE_SIZE_OPTIONS labels from it, or add a one-line unit assertion that SIZE_NAMES matches the TABLE_SIZE_OPTIONS labels."
+  },
+  {
+   "fingerprint": "src/stats/trends.ts:second-orderHands-sort-per-filter",
+   "severity": "MINOR",
+   "file": "src/stats/trends.ts",
+   "line": 548,
+   "issue": "With a single table size chosen, filteredStatisticsView sorts the filtered hands with orderHands for the style window. statisticsView then sorts the same array again with its own lazy order(). The second sort is a full O(n log n) sort with Map lookups, and it runs on every filter change.",
+   "evidence": "trends.ts:489 order() inside statisticsView, and :548 orderHands(filtered) in filteredStatisticsView. Estimate at 100k hands: read time adds one handStyleCounts per hand (two filters plus a scan over about 20-30 actions, and one 8-field object), roughly 50-200 ms once per Statistics load and about 8-10 MB of small objects. Each filter change adds one extra sort, roughly 100-200 ms. The spec (section 9) accepts this and gives 100k timing to TASK-11.12, so it is not an obvious regression to block on.",
+   "fix": "In TASK-11.12, share one ordered array between statisticsView and styleSummary (for example, an optional pre-ordered parameter), or take the last 1,000 without a full sort."
+  },
+  {
+   "fingerprint": "src/stats/trends.ts:duplicate-all-guard",
+   "severity": "NIT",
+   "file": "src/stats/trends.ts",
+   "line": 545,
+   "issue": "filteredStatisticsView and styleSummary both check tableSize === 'all'. The outer check exists only to skip the sort, which is not obvious to a reader.",
+   "evidence": "style-summary.ts:62 and trends.ts:545-548.",
+   "fix": "Add a short comment that the outer guard skips the sort under All, or have styleSummary take the unordered filtered data and sort only after its 'all' check."
+  }
+ ],
+ "summary": "Round 2. The fix for the security MAJOR style-counts-trust-inconsistent-record is correct: handStyleCounts (src/stats/style-stats.ts:59-61) now counts a showdown, and so a showdown win, only when sawFlop holds. That keeps showdowns <= sawFlop and showdownsWon <= showdowns for any stored record. Real records give the same results: the engine always deals to the river before a showdown (hand.ts endRound loops dealNextStreet until river), so a real showdown has 5 board cards. A user who reaches a showdown has not folded, so not foldedPreflop either, which means sawFlop was already true whenever showdown was true. Session Report, playtest, opponent-stats and storage consumers of handStyleCounts are therefore unchanged. tests/table, tests/storage, tests/playtest and tests/stats all pass (153+23 files), and gate fix-2 passes test, lint and typecheck. The regression test (style-stats.test.ts:156) uses boards of 0, 1 and 2 cards with endedBy 'showdown', no fold by seat 5, and an award to seat 5. Without the guard it would get showdowns=1 and showdownsWon=1, so it fails against the old code. The change is a 3-line guard in the reused TASK-7.12 function, asked for by review, and does not add new counting, so scope still passes. No new issues. The round-1 MINOR/NIT findings are unchanged and still open; none are blocking."
+}

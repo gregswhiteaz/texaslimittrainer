@@ -28,9 +28,19 @@ function expectSeatedTable(html: string, stack: string): void {
   expect(rows.map((r) => r.stack)).toEqual(Array(6).fill(stack));
   expect(rows.map((r) => r.user)).toEqual([false, false, false, false, false, true]);
   expect(html).toMatch(/<section aria-label="Table"/);
-  expect(html.match(/<button[\s>]/g)).toHaveLength(1);
+  // Leave table, the 5 bot seats' stats buttons and the action log toggle (TASK-3.17, TASK-4.3).
+  expect(html.match(/<button[\s>]/g)).toHaveLength(7);
+  const statsButtons = /<button type="button" class="seat-stats-target"[^>]*>.*?<\/button>/gs;
+  expect(html.match(statsButtons)).toHaveLength(5);
   expect(
-    html.replace(/<button type="button" class="table-leave">Leave table<\/button>/, ''),
+    html
+      .replace(statsButtons, '')
+      .replace(/<div role="radiogroup" aria-labelledby="table-speed".*?<\/div>/s, '')
+      .replace(/<button type="button" class="table-leave">Leave table<\/button>/, '')
+      .replace(
+        /<button type="button" class="action-log-toggle" aria-expanded="true">Collapse<\/button>/,
+        '',
+      ),
   ).not.toMatch(/<(input|select|textarea|a|button)[\s>]/);
   expect(html).not.toMatch(/data-card=/);
 }

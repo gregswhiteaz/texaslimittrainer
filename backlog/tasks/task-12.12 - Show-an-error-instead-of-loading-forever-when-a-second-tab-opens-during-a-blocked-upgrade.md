@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T11:43:00Z'
-updated_date: '2026-11-27T13:02:00Z'
+updated_date: '2026-12-01T01:36:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -54,6 +54,8 @@ AC added from TASK-12.11 follow-up (review MINOR / judge J-1-01)
 Build: OPEN_TIMEOUT_MS 10 s to first open event (A-1) via blocked-open path; tidy-ups; hold-writes can hold settings; new held-write e2e; gate PASS
 
 Step 6a: none created (docs rewrap NIT has no behaviour change; slowed-upgrade test MINOR is covered by design per spec D-2).
+
+Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

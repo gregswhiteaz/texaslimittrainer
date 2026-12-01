@@ -75,7 +75,7 @@ describe('Home and Game Config acceptance', () => {
       ['Seat 2', 'Cal', 'Maniac'],
       ['Seat 3', 'Dee', 'Rock'],
       ['Seat 4', 'Eli', 'Tight-aggressive'],
-      ['You', 'Seat 5'],
+      ['You', 'Seat chosen at random each session'],
     ]);
     const buttons = [...html.matchAll(/<button[^>]*>(.*?)<\/button>/g)].map(([, label]) => label);
     expect(buttons).toEqual(['← Home', 'Randomise line-up', 'Cancel', 'Start game']);
@@ -85,6 +85,8 @@ describe('Home and Game Config acceptance', () => {
       '<input ',
       '<select ',
       '<select ',
+      '<input ',
+      '<input ',
       '<input ',
       '<input ',
       '<input ',

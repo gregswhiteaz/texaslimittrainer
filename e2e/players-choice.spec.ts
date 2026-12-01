@@ -117,7 +117,7 @@ test('each table size from 2 to 10 starts with that many players and the right a
     expect(await selectedText(page)).toBe(label);
     await expectNote(page, n);
     await expect(opponents(page)).toHaveCount(n - 1);
-    await expect(youRow(page)).toHaveText(new RegExp(`^You\\s*Seat ${Math.min(5, n)}$`));
+    await expect(youRow(page)).toHaveText(/^You\s*Seat chosen at random each session$/);
     if (n === 7) await axeWithPausedClock(page);
   }
   await playersSelect(page).selectOption({ label: '6 (6-max)' });

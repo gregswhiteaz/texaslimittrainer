@@ -12,15 +12,16 @@ export interface LatestReport {
 }
 
 export interface SnapshotTile {
-  readonly key: 'hands' | 'bb100' | 'major';
-  readonly label: 'Hands' | 'BB/100' | 'Major errors /100';
+  readonly key: 'hands' | 'bb100' | 'finish' | 'major';
+  readonly label: 'Hands' | 'BB/100' | 'Result' | 'Major errors /100';
   readonly value: string;
 }
 
 export interface HomeSnapshot {
   /** "Cash · 6 players · $4/$8" or "Sit-and-go · 6 players" (A-3). */
   readonly line: string;
-  /** Hands, then BB/100 (cash only), then Major errors /100 (only with `errors`, A-5). */
+  /** Hands, then BB/100 (cash only) or Result (sit-and-go with a finishing position, TASK-5.9), then
+   *  Major errors /100 (only with `errors`, A-5). */
   readonly tiles: readonly SnapshotTile[];
   /** The first-ranked leak's title, 'none', or null when the report has no leakCounts (A-5). */
   readonly topLeak: string | null;
@@ -63,8 +64,11 @@ export function homeSnapshot(report: SessionReport): HomeSnapshot {
   const { gameType, players, stake, handsPlayed } = report;
   const cash = gameType === 'cash';
   const tiles: SnapshotTile[] = [{ key: 'hands', label: 'Hands', value: String(handsPlayed) }];
-  const bb100 = reportView(report).tiles.find((tile) => tile.key === 'bb100');
+  const viewTiles = reportView(report).tiles;
+  const bb100 = viewTiles.find((tile) => tile.key === 'bb100');
   if (bb100 !== undefined) tiles.push({ key: 'bb100', label: 'BB/100', value: bb100.value });
+  const finish = viewTiles.find((tile) => tile.key === 'finish');
+  if (finish !== undefined) tiles.push({ key: 'finish', label: 'Result', value: finish.value });
   const major = rateTiles(report).find((tile) => tile.key === 'major');
   if (major !== undefined) {
     tiles.push({ key: 'major', label: 'Major errors /100', value: major.value });

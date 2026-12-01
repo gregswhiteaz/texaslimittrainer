@@ -51,3 +51,21 @@ export function gradedDecisions(
   }
   return Promise.all(grades.pending);
 }
+
+/** The tracker with each pending grade replaced by `p.catch(() => request(table.userDecisions[i]))`, so only
+ *  the grades that rejected are requested again, when awaited (TASK-13.3 A-3). Each new promise is marked
+ *  handled, as in requestNewGrades. */
+export function retryFailedGrades(
+  grades: DecisionGrades,
+  table: TableState,
+  request: (decision: UserDecision) => Promise<HandRecordDecision>,
+): DecisionGrades {
+  return {
+    handNumber: grades.handNumber,
+    pending: grades.pending.map((grade, i) => {
+      const retried = grade.catch(() => request(table.userDecisions[i] as UserDecision));
+      retried.catch(() => undefined);
+      return retried;
+    }),
+  };
+}

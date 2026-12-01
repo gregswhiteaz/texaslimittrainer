@@ -31,13 +31,17 @@ import {
   PLAYTEST_STAKES,
   PLAYTEST_USER_SEAT,
   recordStacks,
+  replayHand,
   replayWithBots,
-  SNG_STAKES,
-  SNG_STARTING_CHIPS,
   type ActionHook,
   type PlayedHand,
   type PolicyFactory,
 } from '../../src/playtest/runner';
+import {
+  SIT_AND_GO_STARTING_CHIPS,
+  sitAndGoLevel,
+  sitAndGoStakes,
+} from '../../src/engine/sit-and-go';
 import { FAULTS, MAX_ACTIONS_PER_HAND } from '../support/faulty-engine';
 
 const draws = (code: string, seat: number) => {
@@ -320,10 +324,12 @@ describe('playtest runner units', () => {
     expect(handReplayCode(42, 1, 'sng')).toBe('000000000000002a0000000100000001');
     expect(handReplayCode(42, 1, 'cash')).toBe(handReplayCode(42, 1));
     expect(GAMES.sng).toEqual({
-      stakes: SNG_STAKES,
-      startingStack: SNG_STARTING_CHIPS,
+      stakes: sitAndGoStakes(1),
+      startingStack: SIT_AND_GO_STARTING_CHIPS,
       rebuy: false,
       codeWord: 1,
+      gameType: 'sit-and-go',
+      level: 1,
     });
 
     // Seats with 0 are not dealt in; the record keeps the table size and game.
@@ -332,7 +338,12 @@ describe('playtest runner units', () => {
       { seat: 2, stack: 900 },
       { seat: 4, stack: 2100 },
     ]);
-    expect(sng.record).toMatchObject({ game: 'sng', size: 4, stakes: SNG_STAKES, button: 2 });
+    expect(sng.record).toMatchObject({
+      game: 'sng',
+      size: 4,
+      stakes: sitAndGoStakes(1),
+      button: 2,
+    });
     expect(sng.dealViolations).toEqual([]);
 
     // A violating hand restarts the table: button 1, every seat at the starting stack. The flag is on the
@@ -611,5 +622,65 @@ describe('playtest runner units', () => {
       RangeError,
     );
     expect(() => runPlaytest({ hands: 1, seed: 0, size: 4, seatStyles })).toThrow(RangeError);
+  });
+
+  it('sit-and-go hands are dealt at their level and replay at it', () => {
+    const code = handReplayCode(9, 1, 'sng');
+    const level4 = playHand(code, 6, 1, 1, {}, { game: 'sng', level: 4 });
+    expect(level4.final.stakes).toEqual({
+      smallBlind: 30,
+      bigBlind: 60,
+      smallBet: 60,
+      bigBet: 120,
+    });
+    expect(level4.record.stakes).toEqual(sitAndGoStakes(4));
+    expect(level4.final.level).toBe(4);
+    expect(level4.record.level).toBe(4);
+    const blinds = level4.final.actions.slice(0, 2).map((a) => [a.type, a.amount]);
+    expect(blinds).toEqual([
+      ['small-blind', 30],
+      ['big-blind', 60],
+    ]);
+    expect(level4.violations).toBe(0);
+
+    const replayed = replayHand(level4.record);
+    expect(replayed.level).toBe(4);
+    expect(replayed.stakes).toEqual(sitAndGoStakes(4));
+    expect(replayed.players).toEqual(level4.final.players);
+    const rebotted = replayWithBots(level4.record, undefined, seededTagPolicy(code));
+    expect(rebotted.record.level).toBe(4);
+    expect(rebotted.final.players).toEqual(level4.final.players);
+
+    const level1 = playHand(code, 6, 1, 1, {}, { game: 'sng' });
+    expect(level1.final.stakes).toEqual(sitAndGoStakes(1));
+    expect(level1.record.level).toBe(1);
+    expect(level1.final.level).toBe(1);
+
+    const cashCode = handReplayCode(9, 1);
+    const cash = playHand(cashCode, 6, 1, 1, {}, { level: 4 });
+    expect(cash.record).not.toHaveProperty('level');
+    expect(cash.final.level).toBeNull();
+    expect(cash.final.stakes).toEqual(PLAYTEST_STAKES);
+    expect(cash.record).toEqual(playHand(cashCode, 6, 1).record);
+
+    const played: PlayedHand[] = [];
+    // Seed 5's first heads-up sit-and-go ends at hand 62 (it lasts past hand 40, the spec's example count).
+    runPlaytest({ hands: 80, seed: 5, size: 2, game: 'sng' }, (hand) => played.push(hand));
+    let sngHand = 0;
+    let fresh = true;
+    let restarts = 0;
+    for (const hand of played) {
+      if (fresh && hand.number > 1) {
+        restarts++;
+        expect(hand.record.level).toBe(1);
+      }
+      sngHand = fresh ? 1 : sngHand + 1;
+      expect(hand.record.level).toBe(sitAndGoLevel(sngHand));
+      expect(hand.final.level).toBe(sitAndGoLevel(sngHand));
+      expect(hand.record.stakes).toEqual(sitAndGoStakes(sitAndGoLevel(sngHand)));
+      fresh = hand.final.players.filter((p) => p.stack > 0).length < 2;
+    }
+    expect(restarts).toBeGreaterThan(0);
+    expect(played.some((hand) => (hand.record.level ?? 0) > 1)).toBe(true);
   });
 });

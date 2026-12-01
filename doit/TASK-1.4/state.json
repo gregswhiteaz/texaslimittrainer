@@ -32,17 +32,17 @@
     "SPEC-17": 0
   },
   "locked_tests": {
-    "tests/engine/hand.acceptance.test.ts": "99d05f8964c83837034f08f6c6a8488329f96b496145c516656b6e904413021e",
-    "tests/engine/hand.property.test.ts": "d6be301e956e6aa7c911faed6c9b34f05d248d28c66aeb9799cc5a11a8e0b74f"
+    "tests/engine/hand.acceptance.test.ts": "c09afbf05f2929c6b662efbd0371c21c2ff6b89b4d7fe44b89d13d477a6aea1e",
+    "tests/engine/hand.property.test.ts": "12d1b18728c6e7d37317caf67d29469fc0fb51044168ad55c2a8d3dd70653bfc"
   },
   "test_snapshot": {
     "tests/engine/hand.acceptance.test.ts": {
-      "sha": "99d05f8964c83837034f08f6c6a8488329f96b496145c516656b6e904413021e",
+      "sha": "c09afbf05f2929c6b662efbd0371c21c2ff6b89b4d7fe44b89d13d477a6aea1e",
       "asserts": 86,
       "skips": 0
     },
     "tests/engine/hand.property.test.ts": {
-      "sha": "d6be301e956e6aa7c911faed6c9b34f05d248d28c66aeb9799cc5a11a8e0b74f",
+      "sha": "12d1b18728c6e7d37317caf67d29469fc0fb51044168ad55c2a8d3dd70653bfc",
       "asserts": 9,
       "skips": 0
     },
@@ -222,9 +222,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/engine/hand.acceptance.test.ts",
-    "tests/engine/hand.acceptance.test.ts",
-    "tests/engine/hand.property.test.ts"
-  ]
+  "relock_pending": []
 }

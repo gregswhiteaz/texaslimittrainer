@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import react from '@vitejs/plugin-react';
@@ -9,8 +10,12 @@ const ADVICE_ENTRY = fileURLToPath(new URL('./advice-harness.tsx', import.meta.u
 const PACE_ENTRY = fileURLToPath(new URL('./pace-harness.tsx', import.meta.url));
 const RECORDS_ENTRY = fileURLToPath(new URL('./records-harness.tsx', import.meta.url));
 const REALISTIC_ENTRY = fileURLToPath(new URL('./realistic-harness.tsx', import.meta.url));
+const BOT_SPEED_ENTRY = fileURLToPath(new URL('./bot-speed-harness.ts', import.meta.url));
+const HINT_SPEED_ENTRY = fileURLToPath(new URL('./hint-speed-harness.tsx', import.meta.url));
+const REVIEW_SPEED_ENTRY = fileURLToPath(new URL('./review-speed-harness.tsx', import.meta.url));
 const HARNESS_HTML =
   '<!doctype html><html lang="en"><head><title>Table harness</title></head><body><div id="root"></div></body></html>';
+const APP_CSS = readFileSync(new URL('../../src/ui/styles.css', import.meta.url), 'utf8');
 /** Harness pages are served at the app's origin, so workers can start (D-4). */
 const HARNESS_ORIGIN = 'http://localhost:4173';
 
@@ -40,20 +45,92 @@ export interface AdviceRecord {
   events: AdviceEvent[];
 }
 
+/** One Hint click (TASK-8.3 A-3), in the page's performance.now() timebase. */
+export interface HintSpeedSample {
+  players: number;
+  /** section[aria-label="Table"] data-street at the click. */
+  street: string;
+  /** The click's event.timeStamp. */
+  clickAt: number;
+  /** rAF timestamp after [data-part="hint-action"] appears; null until then. */
+  paintedAt: number | null;
+}
+export interface HintSpeedRecord {
+  hints: HintSpeedSample[];
+  longTasks: { start: number; duration: number }[];
+}
+
+/** One hand that opened a review (TASK-9.8 A-3), in the page's performance.now() timebase. */
+export interface ReviewSpeedHand {
+  players: number;
+  /** performance.now() in onHandComplete. */
+  endAt: number;
+  /** rAF timestamp after aside.review-panel appears; null until then (or never). */
+  paintedAt: number | null;
+}
+/** One advice worker request: main-thread post and reply-receipt times (TASK-9.8 A-10). */
+export interface AdviceRequestStamp {
+  id: number;
+  kind: string;
+  postAt: number;
+  replyAt: number | null;
+}
+export interface ReviewSpeedRecord {
+  hands: ReviewSpeedHand[];
+  requests: AdviceRequestStamp[];
+}
+
 declare global {
   interface Window {
     __tlhAdvice: AdviceRecord;
+    __tlhHintSpeed: HintSpeedRecord;
+    __tlhReviewSpeed: ReviewSpeedRecord;
+    __replayDraws: number;
   }
 }
 
 /**
- * Makes every 4-word Uint32Array request (one replay code) receive `words`; other requests use the
- * real generator (A-11). Runs in the page, via addInitScript or evaluate.
+ * Makes every 4-word Uint32Array request (one replay code) receive `words` and every 2-word request (the
+ * session seating, TASK-2.13 D-6) receive `0, 0`, today's seating; other requests use the real generator
+ * (A-11). Runs in the page, via addInitScript or evaluate.
  */
 export function stubReplayWords(words: readonly number[]): void {
   const original = crypto.getRandomValues.bind(crypto);
   crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
     if (array instanceof Uint32Array && array.length === 4) {
+      array.set(words);
+      return array;
+    }
+    if (array instanceof Uint32Array && array.length === 2) {
+      array.set([0, 0]);
+      return array;
+    }
+    return original(array);
+  }) as typeof crypto.getRandomValues;
+}
+
+/** Init script (after stubReplayWords): counts replay-code draws, i.e. 4-word Uint32Array requests. */
+export function countReplayDraws(): void {
+  const stubbed = crypto.getRandomValues.bind(crypto);
+  window.__replayDraws = 0;
+  crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
+    if (array instanceof Uint32Array && array.length === 4) window.__replayDraws += 1;
+    return stubbed(array);
+  }) as typeof crypto.getRandomValues;
+}
+
+/** Replay-code draws counted by countReplayDraws. */
+export const replayDraws = (page: Page) => page.evaluate(() => window.__replayDraws);
+
+/**
+ * Makes every 2-word Uint32Array request (the session seating, TASK-2.13 D-6) receive `words` (length 2);
+ * other requests go to the function it wraps, so added after stubReplayWords it overrides that zero pin.
+ * Runs in the page, via addInitScript or evaluate.
+ */
+export function stubSeatingWords(words: readonly number[]): void {
+  const original = crypto.getRandomValues.bind(crypto);
+  crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
+    if (array instanceof Uint32Array && array.length === 2) {
       array.set(words);
       return array;
     }
@@ -100,6 +177,21 @@ export function buildAdviceHarness(): Promise<string> {
 /** Builds the test-only 10-max pace harness (pace-harness.tsx) as one IIFE script. */
 export function buildPaceHarness(): Promise<string> {
   return buildIife(PACE_ENTRY, 'TlhPaceHarness');
+}
+
+/** Builds the test-only bot decision timing harness (bot-speed-harness.ts) as one IIFE script. */
+export function buildBotSpeedHarness(): Promise<string> {
+  return buildIife(BOT_SPEED_ENTRY, 'TlhBotSpeedHarness');
+}
+
+/** Builds the test-only hint timing harness (hint-speed-harness.tsx) as one IIFE script. */
+export function buildHintSpeedHarness(): Promise<string> {
+  return buildIife(HINT_SPEED_ENTRY, 'TlhHintSpeedHarness');
+}
+
+/** Builds the test-only review timing harness (review-speed-harness.tsx) as one IIFE script. */
+export function buildReviewSpeedHarness(): Promise<string> {
+  return buildIife(REVIEW_SPEED_ENTRY, 'TlhReviewSpeedHarness');
 }
 
 /** Builds the test-only Realistic-speed harness (realistic-harness.tsx) as one IIFE script. */
@@ -182,6 +274,8 @@ export async function openRecordsHarness(
     'records',
     `<!doctype html><html lang="en"><head><title>Records harness</title></head><body><div id="root" data-store="${store}" data-delay-ms="${delayMs}" data-churn="${churn ? '1' : '0'}" data-auto-open="${autoOpen ? '1' : '0'}"></div></body></html>`,
   );
+  // The app's styles (TASK-3.16): unstyled, an open stats panel pushes the page down under the pointer.
+  await page.addStyleTag({ content: APP_CSS });
   await page.addScriptTag({ content: bundle });
   await page.getByRole('region', { name: 'Table' }).waitFor();
 }
@@ -231,6 +325,103 @@ export function instrumentAdvice(): void {
 }
 
 /**
+ * Init script for the hint timing harness (TASK-8.3 A-3, A-10): creates window.__tlhHintSpeed, records long
+ * tasks (when supported), each click on the Hint toggle, and the first frame after its ready card appears.
+ */
+export function instrumentHintSpeed(): void {
+  const record: HintSpeedRecord = { hints: [], longTasks: [] };
+  window.__tlhHintSpeed = record;
+  if (PerformanceObserver.supportedEntryTypes.includes('longtask')) {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        record.longTasks.push({ start: entry.startTime, duration: entry.duration });
+      }
+    }).observe({ type: 'longtask', buffered: true });
+  }
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target;
+      const toggle = target instanceof Element ? target.closest('button.hint-toggle') : null;
+      if (toggle === null || toggle.textContent !== 'Hint') return;
+      record.hints.push({
+        players: Number(document.getElementById('root')?.dataset.players),
+        street:
+          document.querySelector('section[aria-label="Table"]')?.getAttribute('data-street') ?? '',
+        clickAt: event.timeStamp,
+        paintedAt: null,
+      });
+    },
+    { capture: true },
+  );
+  let shown = false;
+  new MutationObserver(() => {
+    const present = document.querySelector('[data-part="hint-action"]') !== null;
+    if (present && !shown) {
+      requestAnimationFrame((at) => {
+        const pending = record.hints.findLast((h) => h.paintedAt === null);
+        if (pending !== undefined) pending.paintedAt = at;
+      });
+    }
+    shown = present;
+  }).observe(document, { subtree: true, childList: true });
+}
+
+/** Renders the hint timing harness at the app's origin with `players` seats (TASK-8.3 A-2). */
+export async function openHintSpeedHarness(
+  page: Page,
+  bundle: string,
+  players: number,
+): Promise<void> {
+  await page.addInitScript(instrumentHintSpeed);
+  await openHarnessPage(
+    page,
+    'hint-speed',
+    `<!doctype html><html lang="en"><head><title>Hint speed</title></head><body><div id="root" data-players="${players}"></div></body></html>`,
+  );
+  await page.addStyleTag({ content: APP_CSS });
+  await page.addScriptTag({ content: bundle });
+  await page.getByRole('region', { name: 'Table' }).waitFor();
+}
+
+/**
+ * Init script for the review timing harness (TASK-9.8 A-3): creates window.__tlhReviewSpeed and stamps the
+ * first frame after aside.review-panel appears on the last hand still waiting for it.
+ */
+export function instrumentReviewSpeed(): void {
+  const record: ReviewSpeedRecord = { hands: [], requests: [] };
+  window.__tlhReviewSpeed = record;
+  let shown = false;
+  new MutationObserver(() => {
+    const present = document.querySelector('aside.review-panel') !== null;
+    if (present && !shown) {
+      requestAnimationFrame((at) => {
+        const pending = record.hands.findLast((h) => h.paintedAt === null);
+        if (pending !== undefined) pending.paintedAt = at;
+      });
+    }
+    shown = present;
+  }).observe(document, { subtree: true, childList: true });
+}
+
+/** Renders the review timing harness at the app's origin with `players` seats (TASK-9.8 A-2). */
+export async function openReviewSpeedHarness(
+  page: Page,
+  bundle: string,
+  players: number,
+): Promise<void> {
+  await page.addInitScript(instrumentReviewSpeed);
+  await openHarnessPage(
+    page,
+    'review-speed',
+    `<!doctype html><html lang="en"><head><title>Review speed</title></head><body><div id="root" data-players="${players}"></div></body></html>`,
+  );
+  await page.addStyleTag({ content: APP_CSS });
+  await page.addScriptTag({ content: bundle });
+  await page.getByRole('region', { name: 'Table' }).waitFor();
+}
+
+/**
  * Renders the advice harness at the app's origin: replay codes pinned to `words`, every bot decision
  * taking at least `slowMs` in the test-only slow worker (D-5).
  */
@@ -262,11 +453,37 @@ export type TableScene =
   | 'side-pot-river'
   | 'side-pot-showdown'
   | 'split-side-pot'
+  | 'side-pot-held'
+  | 'split-side-pot-held'
   | 'ten-seat-hint'
   | 'ten-seat-review'
+  | 'ten-seat-nine-rows'
+  | 'ten-seat-side-pot'
+  | 'nine-seat-eight-rows'
   | 'review-header'
   | 'review-shown'
-  | 'review-fold-out';
+  | 'review-fold-out'
+  | 'stats-20'
+  | 'stats-10'
+  | 'stats-9'
+  | 'stats-replaced'
+  | 'big-pot'
+  | 'big-blind-999'
+  | 'sit-and-go-dealt'
+  | 'sit-and-go-empty-seat'
+  | 'preflop-raise'
+  | 'six-seat-bets'
+  | 'ten-seat-bets'
+  | 'kings-showdown'
+  | 'six-seat-hint'
+  | 'seven-seat-hint'
+  | 'eight-seat-hint'
+  | 'short-stack-hint'
+  | 'five-seat-review'
+  | 'six-seat-review'
+  | 'eight-seat-review'
+  | 'short-stack-review'
+  | 'motion';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */
 export async function openTableScene(page: Page, bundle: string, scene: TableScene): Promise<void> {

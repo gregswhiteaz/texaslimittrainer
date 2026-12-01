@@ -1,0 +1,80 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/table-art.spec.ts::the felt sample averages #2F6B4F`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/table-art.spec.ts::the felt sample has a subtle texture`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `e2e/table-art.spec.ts::the rail is #24543E and darker than the felt`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/ui/table-art.acceptance.test.tsx::every chip denomination is drawn in red, navy and silver`; acceptance `e2e/table-art.spec.ts::every chip at the table is red, navy or silver and all three appear`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#9",
+    "verification": "acceptance `e2e/table-art.spec.ts::felt, rail, chips and dealer button are drawn in code and load no image`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `tests/toolchain/build-images.acceptance.test.ts::the build output's only image is the TLH logo`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `tests/ui/image-assets.acceptance.test.ts::npm test fails naming any image file other than the TLH logo`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#8",
+    "verification": "acceptance `tests/ui/table-art.acceptance.test.tsx::the drawn dealer button keeps data-part dealer and its accessible text`; acceptance `e2e/table-art.spec.ts::the dealer button is drawn in SVG and named Dealer button`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#1",
+    "verification": "acceptance `e2e/table.visual.spec.ts::the table matches its approved visual snapshot`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#8, DoD#2",
+    "verification": "acceptance `e2e/table-art.spec.ts::the table with drawn art has no serious axe violations`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#3, AC#4",
+    "verification": "acceptance `tests/ui/table-art.acceptance.test.tsx::brand tokens match REQ-067.4 and the felt CSS`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#4, DoD#5",
+    "verification": "unit `tests/table/chips.test.ts::chipStack picks navy, red and silver chips for a street amount`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#10, DoD#11, DoD#12, DoD#13",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pass"
+  }
+]

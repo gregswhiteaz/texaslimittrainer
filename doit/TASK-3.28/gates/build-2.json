@@ -1,0 +1,59 @@
+{
+  "task": "TASK-3.28",
+  "phase": "build",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 238,
+  "changed_files": [
+    "e2e/result-lines.spec.ts",
+    "e2e/side-pot-result.spec.ts",
+    "src/ui/styles.css"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n 269               \n storage           |   96.53 |    93.33 |   93.33 |    97.1 |                   \n  hand-store.ts    |   96.13 |    91.93 |   92.85 |   96.79 | ...04-206,215,430 \n table             |    98.9 |    97.68 |     100 |   99.61 |                   \n  bot-pace.ts      |     100 |     90.9 |     100 |     100 | 58                \n  ...nent-stats.ts |     100 |    92.85 |     100 |     100 | 36                \n  ...ion-record.ts |   92.95 |    89.83 |     100 |   97.32 | 221,236,260       \n  session.ts       |   98.76 |    96.96 |     100 |   99.62 | 341               \n  table-view.ts    |     100 |     98.9 |     100 |     100 | 165               \n ui                |   17.05 |     9.28 |    4.81 |   19.61 |                   \n  App.tsx          |   16.03 |      9.4 |    1.47 |   18.35 | ...10-419,430-525 \n  AppRoot.tsx      |   13.72 |    10.52 |    8.33 |   16.27 | 30-94             \n  ...adingFocus.ts |    37.5 |        0 |      50 |   42.85 | 10-13             \n ui/advice         |   94.91 |    96.42 |   94.11 |      96 |                   \n  advice-client.ts |   96.42 |    96.29 |   93.33 |   97.91 | 145               \n  advice.worker.ts |       0 |      100 |     100 |       0 | 3                 \n ui/config         |    59.3 |    44.73 |   45.16 |      64 |                   \n  ...ionDialog.tsx |   30.76 |    16.66 |      20 |      40 | 26-28,36-58       \n  ...figScreen.tsx |   64.38 |    57.69 |      50 |   67.69 | ...72-273,300-311 \n ui/settings       |      80 |     87.5 |    87.5 |   85.71 |                   \n  ...ngsScreen.tsx |      50 |    83.33 |   66.66 |      60 | 59-60             \n ui/splash         |   86.36 |       50 |      75 |   90.47 |                   \n  SplashScreen.tsx |      80 |       50 |      50 |   88.88 | 21                \n  strategy-load.ts |   91.66 |       50 |   83.33 |   91.66 | 9                 \n ui/stats          |   89.18 |      100 |   83.33 |   86.66 |                   \n  ...icsScreen.tsx |   89.18 |      100 |   83.33 |   86.66 | 182,201,220,238   \n ui/table          |   37.74 |    57.14 |   34.64 |    42.2 |                   \n  ActionBar.tsx    |      75 |       50 |     100 |     100 | 19                \n  BustDialog.tsx   |   33.33 |        0 |      25 |   42.85 | 15-16,23-26       \n  HintCard.tsx     |     100 |    91.66 |     100 |     100 | 23                \n  LeaveDialog.tsx  |   44.44 |        0 |   33.33 |      50 | 15-17,32          \n  Table.tsx        |   41.66 |    65.77 |   32.07 |    46.9 | ...42,647-653,672 \n  ...bleSession.ts |   28.27 |    32.43 |   23.63 |   30.57 | ...63-366,370-371 \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 92.05% ( 5994/6511 )\nBranches     : 92.41% ( 4337/4693 )\nFunctions    : 87.39% ( 1324/1515 )\nLines        : 92.47% ( 5051/5462 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@0.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@0.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "238 changed lines vs budget 220 (fail above 440)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "3 files vs budget 3"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "2 acceptance test file(s) locked; 518 test files snapshotted"
+    }
+  ]
+}

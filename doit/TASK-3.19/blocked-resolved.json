@@ -1,0 +1,9 @@
+{
+  "spec": "SPEC-09",
+  "reason": "D-4 (Q-1 = a, chips grouped) conflicts with a second locked test that the spec says does not exist. tests/table/action-bar-limits.acceptance.test.ts (owner TASK-3.7, in doit/TASK-3.7/state.json locked_tests) has an oracle that formats sit-and-go chips as ungrouped digits, and its seeded sweep includes sit-and-go L10 (600/1200), so npm test fails. Spec §5 'Locked-test edits' says the builder must stop and report any other such test.",
+  "evidence": "tests/table/action-bar-limits.acceptance.test.ts:29 adds { smallBet: 600, bigBet: 1200 } in chips; :57 `const money = unit === 'chips' ? String(amount) : `$${amount}`;`. npm test: 1 failed | 1677 passed | 62 skipped (1740). Failure at :106 in 'the bar equals the engine's legal set in 100,000 capped and short-stack states': expected [ 'Fold', 'Call 600', 'Raise to 1200' ], received 'Raise to 1,200'. Everything else is green: lint, typecheck, all other Vitest files, and full npm run e2e (513 passed, 21 skipped). The other TASK-3.7 locked files (tests/ui/action-bar-limits.acceptance.test.tsx, e2e/action-bar-limits.spec.ts) pass. The cash oracle (`$${amount}`) is not hit because cash stacks in that sweep stay under $1,000.",
+  "options": [
+    "(a, recommended) Unlock tests/table/action-bar-limits.acceptance.test.ts under TASK-3.7 and change only line 57 so the oracle groups digits the same way as D-4, for example `const grouped = String(amount).replace(/\\B(?=(\\d{3})+$)/g, ','); const money = unit === 'chips' ? grouped : `$${grouped}`;`. The oracle stays independent of src/table/money.ts, and the check is no weaker: it still asserts every label exactly, now in the D-4 format.",
+    "(b) Revisit Q-1 and pick plain chip digits (TASK-3.7 D-4 kept). This needs a spec change: SPEC-03/SPEC-04/SPEC-08 and the e2e/game-type-choice.spec.ts:95 edit all assume '1,500'."
+  ]
+}

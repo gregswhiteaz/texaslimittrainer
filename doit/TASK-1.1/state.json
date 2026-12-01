@@ -44,7 +44,7 @@
     "tests/toolchain/boundary.property.test.ts": "fac3eccaeb87838390df011e51b3370286a1f1a77cecdae3e04764631d0a32bf",
     "tests/toolchain/boundary.test.ts": "469d9c2a27e5dc7c68783db76c2707e3fc75cdd93f7fe767f406f9734dbae572",
     "tests/toolchain/build.test.ts": "b2ab2335d769dc7490129d06e3d6a41e86307f1effa226066c72de88d1e75f24",
-    "tests/toolchain/coverage.test.ts": "4d89b456086e68389f854fecccdee34fc1ea741d87ca1ce8d4452952da61152c",
+    "tests/toolchain/coverage.test.ts": "b29635ef7b0d17a47fecacf7d2d04140080d48c72d17653c150fb6d9c039f983",
     "tests/toolchain/lint.test.ts": "fd630f668d01409729d2a7c58a5e8cbf2a7ae3dbf82b756b61d5f568586981ba",
     "tests/toolchain/test-command.test.ts": "d3ac8c091ec592d12cb45e23361870660f73594556777ccf9bd4f2b146b624e6",
     "tests/toolchain/typecheck.test.ts": "b6d8be168555d2abd103c089d323c0555641402b96bca3ef84172ef444eccf17"
@@ -81,8 +81,8 @@
       "skips": 0
     },
     "tests/toolchain/coverage.test.ts": {
-      "sha": "4d89b456086e68389f854fecccdee34fc1ea741d87ca1ce8d4452952da61152c",
-      "asserts": 10,
+      "sha": "b29635ef7b0d17a47fecacf7d2d04140080d48c72d17653c150fb6d9c039f983",
+      "asserts": 11,
       "skips": 0
     },
     "tests/toolchain/lint.test.ts": {
@@ -123,7 +123,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-5",
-  "relock_pending": [
-    "tests/toolchain/coverage.test.ts"
-  ]
+  "relock_pending": []
 }

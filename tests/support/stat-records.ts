@@ -186,3 +186,29 @@ export function shuffled<T>(items: readonly T[]): T[] {
   }
   return out;
 }
+
+/** `session.hands` clones of `pool` (sit-and-go hands seating `players`) as hands 1… of `session`, and its
+ *  sit-and-go session record, with `finishingPosition` when given (TASK-11.9). */
+export function cloneSitAndGo(
+  pool: readonly HandRecord[],
+  session: StatSession,
+  finishingPosition?: number,
+  players = 6,
+): { records: HandRecord[]; session: SessionRecord } {
+  const { records } = cloneRecords(pool, session);
+  const last = completedAt(session, session.hands);
+  const record = sessionRecord(seatSession({ gameType: 'sit-and-go', players }), {
+    sessionId: session.sessionId,
+    startedAt: session.startedAt,
+    updatedAt: last,
+  });
+  return {
+    records,
+    session: {
+      ...record,
+      handsPlayed: session.hands,
+      ...(session.ended && { endedAt: last.toISOString() }),
+      ...(finishingPosition !== undefined && { finishingPosition }),
+    },
+  };
+}

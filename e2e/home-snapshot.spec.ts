@@ -135,7 +135,7 @@ async function reportContent(
 /** Runs in the page: deletes every value in tlh-trainer/reports (already created by the app). */
 function clearReports(): Promise<void> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('tlh-trainer', 5);
+    const open = indexedDB.open('tlh-trainer', 6);
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       const db = open.result;

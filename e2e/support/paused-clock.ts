@@ -1,6 +1,24 @@
 import type { Page } from '@playwright/test';
 import { expectNoSeriousAxeViolations } from './axe';
 
+/** Fake timers that only advance through clock.runFor (no timer runs until then). */
+export async function installPausedClock(page: Page): Promise<void> {
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
+}
+
+/**
+ * clock.runFor(1000) in 50 ms slices: React commits in a real (unfaked) task, so each bot timer is
+ * scheduled only after the previous slice returns.
+ */
+export async function runFor1000(page: Page): Promise<void> {
+  for (let ms = 0; ms < 1000; ms += 50) await page.clock.runFor(50);
+}
+
+export async function slices(page: Page, count: number): Promise<void> {
+  for (let slice = 0; slice < count; slice++) await page.clock.runFor(50);
+}
+
 /**
  * Under a paused clock: runs 50 ms fake slices until `check` returns a truthy value, and returns it. Each
  * slice waits for the previous one, so a bot timer set after a real-time worker reply still gets its turn.
@@ -28,6 +46,23 @@ export async function runUntil<T>(
     await page.clock.runFor(50);
     fake += 50;
   }
+}
+
+/**
+ * Runs 50 ms slices until `done` holds; returns whether it did. With `max`, at most `max` slices; without,
+ * runUntil's fake and real-time bounds (throws past them).
+ */
+export async function slicesUntil(
+  page: Page,
+  done: () => Promise<boolean>,
+  max?: number,
+): Promise<boolean> {
+  if (max === undefined) return runUntil(page, done);
+  for (let slice = 0; slice < max; slice++) {
+    if (await done()) return true;
+    await page.clock.runFor(50);
+  }
+  return done();
 }
 
 /** runUntil a Your actions button is enabled. */

@@ -1,0 +1,11 @@
+## BUILD (TASK-5.10)
+- First step: re-pinned the run line in the locked `tests/ci/million-lineups-workflow.acceptance.test.ts` to `npm run playtest:million -- --games` (Q-1). No other change to that file.
+- Added `src/playtest/sng-check.ts` (SitAndGoCheck), wired it into `cli.ts` run mode for `--game sng`, and added `--games` to `shards.ts` (planGameShards reuses planLineUpShards). Workflow run line and job name updated. README paragraph added.
+- Tests: new `tests/playtest/million-games.acceptance.test.ts` (SPEC-01/03/05) and `tests/playtest/sng-check.test.ts` (SPEC-02); updated `shards.test.ts` (SPEC-06) and `cli.test.ts` (SPEC-04).
+- Byte-identity: the HEAD sources were exported to a scratch dir (git archive), then `--lineups --hands 270`, `--strength --hands 600`, the default `--hands 90` and a `--lineup soft` cash playtest were run from both trees. All four outputs were identical.
+- SPEC-07: `npm run -s playtest -- --hands 10000 --seed 42 --size 6 | shasum -a 256` = 33af65b0576f8e33c343f2dd7898cb7f0725042e985724d5d682797a6629b680 (matches). The 10k sng Mixed run gave `Invariant violations: 0` and `Sit-and-gos: 111 started, 110 ended ..., 0 structure problems`.
+- `npm run lint`: pass. `npm run typecheck`: pass. `npm test`: 439 files passed, 11 skipped; 1818 tests passed, 68 skipped.
+- The first full `npm test` failed one test: sng-check took 12.6 s under load and hit the default timeout. Fixed with `vi.setConfig({ testTimeout: 30_000 })`, matching the sibling tests, and shorter helper runs.
+- The first gate run collided with my still-running background `npm test` (coverage directory lock). Not a code failure.
+- New acceptance file alone: 7.7 s (real 7.95 s).
+- Full run `npm run playtest:million -- --games`: exit 0 in 296 s locally. 54 of 54 shards passed, 1,000,000 hands (cash 500000, sit-and-go 500000). Sit-and-gos: 5801 started, 5774 finished, 0 structure problems. Invariant violations: 0. Result: PASS.

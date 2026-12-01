@@ -21,9 +21,9 @@
     "SPEC-07": 0
   },
   "locked_tests": {
-    "tests/bots/maniac.acceptance.test.ts": "ace46503605538a45a2f29b2ba15698f2ed211ce875d0a82734978bcf0957979",
-    "tests/bots/style-bands.acceptance.test.ts": "810613d5abe2b208135b7c4bb154807d9ae2ae99333658b0791c27b9fa3b3e13",
-    "tests/playtest/check-styles.acceptance.test.ts": "29c7ffab2e4b9a016f6bc0812e8a8ee5ce9ea689b93cb953fd8cfbb8d1c45698",
+    "tests/bots/maniac.acceptance.test.ts": "af2bcbfef559715a0cd845b1ed7bd2d3a8ed7289813ac2908b9548483f87d49e",
+    "tests/bots/style-bands.acceptance.test.ts": "551827dc35f99e7833e19182692f3b30a8ebf28707d19d567438a1b38e0d1bf7",
+    "tests/playtest/check-styles.acceptance.test.ts": "ae79c97f68840e43f2aaae61d31d3f154dcc0e24145603fd084d04ac52dee405",
     "tests/playtest/mixed-composition.acceptance.test.ts": "9272c71202394d1067b5c2e30ae748c641af97e6e13fa274f39ae4dc36e89fba"
   },
   "test_snapshot": {
@@ -528,8 +528,8 @@
       "skips": 0
     },
     "tests/bots/maniac.acceptance.test.ts": {
-      "sha": "ace46503605538a45a2f29b2ba15698f2ed211ce875d0a82734978bcf0957979",
-      "asserts": 119,
+      "sha": "af2bcbfef559715a0cd845b1ed7bd2d3a8ed7289813ac2908b9548483f87d49e",
+      "asserts": 120,
       "skips": 0
     },
     "tests/bots/maniac.test.ts": {
@@ -563,7 +563,7 @@
       "skips": 0
     },
     "tests/bots/style-bands.acceptance.test.ts": {
-      "sha": "810613d5abe2b208135b7c4bb154807d9ae2ae99333658b0791c27b9fa3b3e13",
+      "sha": "551827dc35f99e7833e19182692f3b30a8ebf28707d19d567438a1b38e0d1bf7",
       "asserts": 6,
       "skips": 0
     },
@@ -993,7 +993,7 @@
       "skips": 0
     },
     "tests/playtest/check-styles.acceptance.test.ts": {
-      "sha": "29c7ffab2e4b9a016f6bc0812e8a8ee5ce9ea689b93cb953fd8cfbb8d1c45698",
+      "sha": "ae79c97f68840e43f2aaae61d31d3f154dcc0e24145603fd084d04ac52dee405",
       "asserts": 50,
       "skips": 0
     },
@@ -1823,10 +1823,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-130",
-  "relock_pending": [
-    "tests/bots/style-bands.acceptance.test.ts",
-    "tests/bots/maniac.acceptance.test.ts",
-    "tests/bots/maniac.acceptance.test.ts",
-    "tests/playtest/check-styles.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

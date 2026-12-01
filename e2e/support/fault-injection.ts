@@ -10,6 +10,7 @@ interface FaultWindow {
   __tlhFault?: Fault;
   __tlhWorkers?: number;
   __tlhGradeFaulted?: boolean;
+  __tlhGradeRequests?: number;
 }
 
 /**
@@ -17,12 +18,14 @@ interface FaultWindow {
  * bot fault is armed in `__tlhFault`, the next bot request is not forwarded: on a microtask its worker
  * dispatches an illegal action (seat 0 is never to act), an `ok:false` reply, or an `error` event. While
  * `reject-grade` is armed, the next grade request gets an `ok:false` reply on a microtask instead (the worker
- * stays healthy) and `__tlhGradeFaulted` is set. The `report-render` fault throws from the Session report heading's focus call (ReportScreen's mount effect).
+ * stays healthy) and `__tlhGradeFaulted` is set. Grade requests posted are counted in `__tlhGradeRequests`
+ * (TASK-13.3). The `report-render` fault throws from the Session report heading's focus call (ReportScreen's mount effect).
  * Every fault fires once.
  */
 export function installFaults(): void {
   const faults = window as FaultWindow;
   faults.__tlhWorkers = 0;
+  faults.__tlhGradeRequests = 0;
   const RealWorker = window.Worker;
   class FaultyWorker extends RealWorker {
     constructor(url: string | URL, options?: WorkerOptions) {
@@ -35,6 +38,8 @@ export function installFaults(): void {
     ): void {
       const fault = faults.__tlhFault;
       const request = message as { kind?: unknown; id?: unknown };
+      if (request.kind === 'grade')
+        faults.__tlhGradeRequests = (faults.__tlhGradeRequests ?? 0) + 1;
       if (
         (fault === 'illegal-bot' || fault === 'reject-bot' || fault === 'worker-error') &&
         request.kind === 'bot'
@@ -93,6 +98,10 @@ export async function armFault(page: Page, fault: Fault): Promise<void> {
 /** Whether a `reject-grade` fault has fired. */
 export const gradeFaulted = (page: Page): Promise<boolean> =>
   page.evaluate(() => (window as FaultWindow).__tlhGradeFaulted === true);
+
+/** How many grade requests the page has posted to a worker since it loaded. */
+export const gradeRequests = (page: Page): Promise<number> =>
+  page.evaluate(() => (window as FaultWindow).__tlhGradeRequests ?? 0);
 
 /** How many Workers the page has constructed since it loaded. */
 export const workerCount = (page: Page): Promise<number> =>

@@ -25,8 +25,8 @@
     "SPEC-11": 0
   },
   "locked_tests": {
-    "tests/ci/workflow.test.ts": "70cbff08942ea2a2d9785737e7568b2dd080b7b2de13a3ad3892b72f7919558a",
-    "tests/playtest/invariants.acceptance.test.ts": "912f4a9498aa7ed137a257eb5824a1f7a93bb67e372736dc628c2364744eee8a"
+    "tests/ci/workflow.test.ts": "0a4982c7fb72fe0a7d048e39bb0f2611a2edf1439a251ccb5a0bc2bc564e275c",
+    "tests/playtest/invariants.acceptance.test.ts": "e90f7a47422889e496bfecdf9358acab3e8aefac03c309e01fba1d47be1d1f70"
   },
   "test_snapshot": {
     "tests/engine/invariants.perf.test.ts": {
@@ -40,7 +40,7 @@
       "skips": 0
     },
     "tests/playtest/invariants.acceptance.test.ts": {
-      "sha": "912f4a9498aa7ed137a257eb5824a1f7a93bb67e372736dc628c2364744eee8a",
+      "sha": "e90f7a47422889e496bfecdf9358acab3e8aefac03c309e01fba1d47be1d1f70",
       "asserts": 41,
       "skips": 0
     },
@@ -135,8 +135,8 @@
       "skips": 0
     },
     "tests/ci/workflow.test.ts": {
-      "sha": "70cbff08942ea2a2d9785737e7568b2dd080b7b2de13a3ad3892b72f7919558a",
-      "asserts": 31,
+      "sha": "0a4982c7fb72fe0a7d048e39bb0f2611a2edf1439a251ccb5a0bc2bc564e275c",
+      "asserts": 41,
       "skips": 0
     },
     "tests/engine/cards.test.ts": {
@@ -330,9 +330,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/playtest/invariants.acceptance.test.ts",
-    "tests/ci/workflow.test.ts",
-    "tests/ci/workflow.test.ts"
-  ]
+  "relock_pending": []
 }

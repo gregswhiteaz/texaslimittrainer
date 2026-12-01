@@ -96,6 +96,9 @@ export function ReviewPanel({
               {' · '}
               <strong>Advice:</strong> <span data-part="advice">{entry.adviceText}</span>
             </p>
+            {entry.approximateLabel !== undefined && (
+              <p data-part="approximate">{entry.approximateLabel}</p>
+            )}
             {entry.chartBasis !== null && <p data-part="chart">{entry.chartBasis}</p>}
             {entry.equity !== null && entry.requiredEquity !== null && (
               <p className="review-numbers">
@@ -104,6 +107,9 @@ export function ReviewPanel({
               </p>
             )}
             <p data-part="explanation">{entry.explanation}</p>
+            {entry.shortStackNote !== undefined && (
+              <p data-part="short-stack">{entry.shortStackNote}</p>
+            )}
             {entry.opponents.length > 0 && (
               <ul aria-label="Opponent ranges" className="review-opponents">
                 {entry.opponents.map((o) => (

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/ui/review-labels.acceptance.test.tsx::every entry at 5 players shows approximate (based on 6-max) and at 8 approximate (based on full ring)`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `tests/ui/review-labels.acceptance.test.tsx::no entry at 2, 6, 9 or 10 players shows an approximate label`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `tests/ui/review-labels.acceptance.test.tsx::a sit-and-go entry at 9 big bets shows one short-stack sentence and an entry at 10 shows none`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1, AC#3",
+    "verification": "acceptance `tests/ui/review-labels.acceptance.test.tsx::each entry shows the same label and note as the hint at that decision`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#2, AC#3, DoD#9",
+    "verification": "unit `tests/table/review-labels.test.ts::stored review entries carry the label and note only when present`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3",
+    "verification": "unit `tests/table/review-labels.test.ts::postflop entries carry the short-stack note from their own view`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#2, AC#3, DoD#1, DoD#7, DoD#8, DoD#12",
+    "verification": "acceptance `e2e/review-labels.spec.ts::review entries show the approximate label and the short-stack note`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#7",
+    "verification": "acceptance `e2e/review-labels.spec.ts::the label and note fit inside review entries with default and wide fonts`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#8, DoD#10",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test e2e/review-labels.spec.ts e2e/review.spec.ts e2e/review-numbers.spec.ts e2e/review-hinted.spec.ts e2e/review-header.spec.ts e2e/sit-and-go-chips.spec.ts`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#9, DoD#11",
+    "verification": "manual `backlog doc list --plain` shows the TASK-9.9 story doc",
+    "status": "pass"
+  }
+]

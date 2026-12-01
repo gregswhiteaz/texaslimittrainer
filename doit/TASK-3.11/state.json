@@ -31,18 +31,18 @@
     "SPEC-17": 0
   },
   "locked_tests": {
-    "e2e/rebuy.spec.ts": "c45404860a70c2ae1768cfc8b8cbfa4c517b94196f98c1311708594925b727b1",
-    "tests/table/rebuy.acceptance.test.ts": "d669c3890892b6da7a64337be7556e62ac0137b55fc45cd12c00072c74774a92",
-    "tests/ui/bust-dialog.acceptance.test.tsx": "21370d7a743c831415f1764a8e61bdcdaf0a454c50e9da6dfbb837ac32ff2ebb"
+    "e2e/rebuy.spec.ts": "6f18d172138c94f659507e83b0d3b2f700d8107a78ffccbc420aceac4bb29dc7",
+    "tests/table/rebuy.acceptance.test.ts": "c9583f4772ef1862b2b79d5a6fb060ad113b44748072f5cd632ad4455bc9e28b",
+    "tests/ui/bust-dialog.acceptance.test.tsx": "6de8670e516b2072c9ddfbf1784e9531615691a74ea6d92f02452e03f145d8fc"
   },
   "test_snapshot": {
     "e2e/rebuy.spec.ts": {
-      "sha": "c45404860a70c2ae1768cfc8b8cbfa4c517b94196f98c1311708594925b727b1",
-      "asserts": 44,
+      "sha": "6f18d172138c94f659507e83b0d3b2f700d8107a78ffccbc420aceac4bb29dc7",
+      "asserts": 43,
       "skips": 0
     },
     "tests/table/rebuy.acceptance.test.ts": {
-      "sha": "d669c3890892b6da7a64337be7556e62ac0137b55fc45cd12c00072c74774a92",
+      "sha": "c9583f4772ef1862b2b79d5a6fb060ad113b44748072f5cd632ad4455bc9e28b",
       "asserts": 82,
       "skips": 0
     },
@@ -52,8 +52,8 @@
       "skips": 0
     },
     "tests/ui/bust-dialog.acceptance.test.tsx": {
-      "sha": "21370d7a743c831415f1764a8e61bdcdaf0a454c50e9da6dfbb837ac32ff2ebb",
-      "asserts": 14,
+      "sha": "6de8670e516b2072c9ddfbf1784e9531615691a74ea6d92f02452e03f145d8fc",
+      "asserts": 15,
       "skips": 0
     },
     "e2e/action-bar-limits.spec.ts": {
@@ -1445,6 +1445,12 @@
       "event": "unlock",
       "file": "e2e/rebuy.spec.ts",
       "reason": "TASK-10.1 D-4: Leave table now ends the session and opens the Session Report (replace the interim pause expectation; nothing loosened)"
+    },
+    {
+      "t": "2026-11-29T19:32:09",
+      "event": "unlock",
+      "file": "tests/table/rebuy.acceptance.test.ts",
+      "reason": "TASK-5.2 Q-4 (AC#7): the interim sit-and-go stop is removed; a bot on 0 plays on, only the user on 0 or one player left stops dealing ('over'); expected values re-pinned, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.11",
@@ -1457,8 +1463,6 @@
   },
   "doc_id": "doc-109",
   "relock_pending": [
-    "tests/table/rebuy.acceptance.test.ts",
-    "tests/ui/bust-dialog.acceptance.test.tsx",
-    "e2e/rebuy.spec.ts"
+    "tests/table/rebuy.acceptance.test.ts"
   ]
 }

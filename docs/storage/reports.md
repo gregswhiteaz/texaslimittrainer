@@ -23,20 +23,21 @@ paused session (TASK-2.7) also ends sessions, through `endPausedSessions`, witho
 
 ## Fields
 
-| Field         | Type                       | Meaning                                                                       |
-| ------------- | -------------------------- | ----------------------------------------------------------------------------- |
-| `sessionId`   | string, 32 lowercase hex   | The session's id; the key                                                     |
-| `startedAt`   | string, ISO-8601 UTC       | The session's `startedAt`                                                     |
-| `endedAt`     | string, ISO-8601 UTC       | When the session was ended; equal to the session record's `endedAt`           |
-| `gameType`    | `'cash'` \| `'sit-and-go'` | The game played                                                               |
-| `players`     | integer 2–10               | `config.players`                                                              |
-| `stake`       | `{ smallBet, bigBet }`     | The limits played (`tableStake(config)`); `bigBet = 2 × smallBet`             |
-| `handsPlayed` | integer ≥ 1                | Completed hands                                                               |
-| `cash`        | object \| null             | The cash result below; null for a sit-and-go (finishing position: TASK-10.12) |
-| `style`       | object, optional           | The user's style counts over the session's stored hands (TASK-10.3)           |
-| `errors`      | object, optional           | `{ major, minor }`: the user's unhinted Major / Minor decisions (TASK-10.4)   |
-| `leakCounts`  | array, optional            | Unhinted counts per leak category (postflop TASK-10.5, preflop TASK-10.6)     |
-| `hints`       | object, optional           | `{ hinted, decisions }`: the user's decisions and how many were hinted (10.7) |
+| Field               | Type                       | Meaning                                                                                                                                                                   |
+| ------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessionId`         | string, 32 lowercase hex   | The session's id; the key                                                                                                                                                 |
+| `startedAt`         | string, ISO-8601 UTC       | The session's `startedAt`                                                                                                                                                 |
+| `endedAt`           | string, ISO-8601 UTC       | When the session was ended; equal to the session record's `endedAt`                                                                                                       |
+| `gameType`          | `'cash'` \| `'sit-and-go'` | The game played                                                                                                                                                           |
+| `players`           | integer 2–10               | `config.players`                                                                                                                                                          |
+| `stake`             | `{ smallBet, bigBet }`     | The limits played (`tableStake(config)`); `bigBet = 2 × smallBet`                                                                                                         |
+| `handsPlayed`       | integer ≥ 1                | Completed hands                                                                                                                                                           |
+| `cash`              | object \| null             | The cash result below; null for a sit-and-go                                                                                                                              |
+| `finishingPosition` | integer, optional          | Sit-and-go only: the user's finishing position, whole 1..`players`, copied from the session record (TASK-10.12); absent if the record had none. Rejected on a cash report |
+| `style`             | object, optional           | The user's style counts over the session's stored hands (TASK-10.3)                                                                                                       |
+| `errors`            | object, optional           | `{ major, minor }`: the user's unhinted Major / Minor decisions (TASK-10.4)                                                                                               |
+| `leakCounts`        | array, optional            | Unhinted counts per leak category (postflop TASK-10.5, preflop TASK-10.6)                                                                                                 |
+| `hints`             | object, optional           | `{ hinted, decisions }`: the user's decisions and how many were hinted (10.7)                                                                                             |
 
 `cash`:
 
@@ -115,7 +116,9 @@ unfinished hand is not stored yet, so neither the rebuy nor its chips count.
   hands at $4/$8 and a result of $46 give `+2.7`.
 - **Display.** Result `+$46`, `-$40` or `$0`. BB/100 `+2.7`, `-5.0` or `0.0`. Rebuys a plain integer. The
   header line is `Cash · 6 players · $4/$8 · 214 hands` (`1 hand` for one). A sit-and-go shows its limits in
-  plain chips and no tiles.
+  plain chips and, if it has a `finishingPosition`, one tile `Result` `3rd of 6` (`ordinal(position) of
+players`: 1st, 2nd, 3rd, 4th…, 11th–13th; no $ result, BB/100 or rebuys, REQ-044.1); without one it shows
+  no tiles.
 - **Ending (`endSession`).** One strict transaction over `sessions`, `reports` and `hands`. An absent session writes
   nothing and resolves null. A session that is already ended when this transaction reads it is rejected
   (`ConstraintError`) and nothing is written, even if its report is missing (TASK-2.21). A session with 0 completed hands is deleted and resolves null: no report is
@@ -165,6 +168,9 @@ unfinished hand is not stored yet, so neither the rebuy nor its chips count.
 - `tests/storage/end-paused.acceptance.test.ts` (`fake-indexeddb`): `endPausedSessions` with older, 0-hand,
   ended and invalid sessions, and its failures.
 - `tests/ui/report-screen.acceptance.test.tsx`: the Session Report markup.
+- `tests/table/session-report-finish.acceptance.test.ts`, `tests/table/session-report-finish.test.ts`,
+  `tests/ui/report-finish.acceptance.test.tsx` and `e2e/report-finish.spec.ts`: the sit-and-go
+  `finishingPosition` and its Result tile.
 - `tests/table/session-report-style.acceptance.test.ts`, `tests/storage/session-end-style.test.ts`,
   `tests/ui/report-style.acceptance.test.tsx` and `e2e/report-style.spec.ts`: the stored `style` counts and
   the style section.

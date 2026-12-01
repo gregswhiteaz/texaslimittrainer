@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T18:06:00Z'
+updated_date: '2026-12-01T01:36:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -104,6 +104,8 @@ Locked tests/storage/session-end.acceptance.test.ts and e2e/session-report.spec.
 Locked test unlocked for TASK-12.1 Q-1 (DB v4 settings store); DB version and store names re-pinned.
 
 Locked test unlocked for TASK-13.2 Q-1 (DB v5 meta store); version/store names re-pinned.
+
+Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

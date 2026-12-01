@@ -41,7 +41,7 @@ function playOut(table: TableState): TableState {
 describe('game type', () => {
   it('header names the game type and shows sit-and-go limits without a dollar sign', () => {
     expect(headerText(seatSession({ gameType: 'sit-and-go' }).config, 1)).toBe(
-      'Sit-and-go · 6 players · 20/40 · Hand #1',
+      'Sit-and-go · 6 players · Level 1 · 20/40 · 10 hands to next level · Hand #1',
     );
     expect(headerText(DEFAULT_SESSION_CONFIG, 3)).toBe('Cash · 6 players · $4/$8 · Hand #3');
   });

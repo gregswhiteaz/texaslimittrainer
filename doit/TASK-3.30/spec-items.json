@@ -1,0 +1,20 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/rapid-pace.spec.ts::200 rapid hands with a folding user finish in under 60 minutes`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "command `TLH_SLOW_TESTS=1 PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/rapid-200.json npx playwright test e2e/rapid-pace.spec.ts -g \"200 rapid hands\" --project=chromium --repeat-each=3 --workers=1 --reporter=list,json` (exit 0, 3 passed). Then `git diff de07c1934c59558c8e173dc8b3ae2396e52b9273 -- e2e/rapid-pace.spec.ts` and the `grep \u2026 | wc -l` count above. The run takes about 30 minutes or more, so start it in the background.",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "command `npx playwright test e2e/rapid-pace.spec.ts && npm run lint && npm run typecheck`",
+    "status": "pass"
+  }
+]

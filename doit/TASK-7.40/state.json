@@ -27,10 +27,10 @@
     "SPEC-13": 0
   },
   "locked_tests": {
-    "tests/advice/preflop-voided-raise.acceptance.test.ts": "2cf3f674ff882f1339b9d5a3a32a1e4491bd1d390daf58b1f36766090827335e",
-    "tests/advice/re-raise-split.acceptance.test.ts": "653adaf525330ba297053ef194047c59d90a2ab0996a5013b391997725c8fc90",
-    "tests/advice/six-max-chart.acceptance.test.ts": "aa82b90f59ab7dddc648617e83b8bb3dba3a03b748e17c6bb97eba0c9fa2a8aa",
-    "tests/bots/rock.acceptance.test.ts": "13e5ca12d4b1adb4d6147e528e8022079bb363dd1776564515c8bf1c09db4486",
+    "tests/advice/preflop-voided-raise.acceptance.test.ts": "75aee6871b00324cc91f4277adaf4515979bf10f022ae6f1f182e8a3ce045aef",
+    "tests/advice/re-raise-split.acceptance.test.ts": "714977b0e23892db6e93b49248c44fc8b35321ac2f170b00b3e70fb8a22a66b4",
+    "tests/advice/six-max-chart.acceptance.test.ts": "b0436ac3ca08cea0d2967d885d925335881dfaca2fb57d777d638c54d5582f71",
+    "tests/bots/rock.acceptance.test.ts": "b089afc428e142e971a73e787b5f02d6491eeb650db15e0c5e6d77f5df633b11",
     "tests/golden/preflop.acceptance.test.ts": "a86780cba5a045eacf9ae18f3f132abb019b3ab7f193dbed08bcfda45b6186e4"
   },
   "test_snapshot": {
@@ -605,7 +605,7 @@
       "skips": 0
     },
     "tests/advice/preflop-voided-raise.acceptance.test.ts": {
-      "sha": "2cf3f674ff882f1339b9d5a3a32a1e4491bd1d390daf58b1f36766090827335e",
+      "sha": "75aee6871b00324cc91f4277adaf4515979bf10f022ae6f1f182e8a3ce045aef",
       "asserts": 11,
       "skips": 0
     },
@@ -630,7 +630,7 @@
       "skips": 0
     },
     "tests/advice/re-raise-split.acceptance.test.ts": {
-      "sha": "653adaf525330ba297053ef194047c59d90a2ab0996a5013b391997725c8fc90",
+      "sha": "714977b0e23892db6e93b49248c44fc8b35321ac2f170b00b3e70fb8a22a66b4",
       "asserts": 32,
       "skips": 0
     },
@@ -640,7 +640,7 @@
       "skips": 0
     },
     "tests/advice/six-max-chart.acceptance.test.ts": {
-      "sha": "aa82b90f59ab7dddc648617e83b8bb3dba3a03b748e17c6bb97eba0c9fa2a8aa",
+      "sha": "b0436ac3ca08cea0d2967d885d925335881dfaca2fb57d777d638c54d5582f71",
       "asserts": 18,
       "skips": 0
     },
@@ -760,7 +760,7 @@
       "skips": 0
     },
     "tests/bots/rock.acceptance.test.ts": {
-      "sha": "13e5ca12d4b1adb4d6147e528e8022079bb363dd1776564515c8bf1c09db4486",
+      "sha": "b089afc428e142e971a73e787b5f02d6491eeb650db15e0c5e6d77f5df633b11",
       "asserts": 74,
       "skips": 0
     },
@@ -2366,11 +2366,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-199",
-  "relock_pending": [
-    "tests/advice/re-raise-split.acceptance.test.ts",
-    "tests/advice/six-max-chart.acceptance.test.ts",
-    "tests/advice/re-raise-split.acceptance.test.ts",
-    "tests/advice/preflop-voided-raise.acceptance.test.ts",
-    "tests/bots/rock.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

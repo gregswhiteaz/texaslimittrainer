@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#2",
+    "verification": "acceptance `e2e/bot-speed.spec.ts::each bot style decides within 100 ms at the 95th percentile`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#2",
+    "verification": "acceptance `tests/support/bot-speed.test.ts::slowStyles names each style over the limit with its p95`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "manual `TLH_SLOW_TESTS=1 BOT_DECISION_LIMIT_MS=0.01 npx playwright test e2e/bot-speed.spec.ts --project=chromium` (expect exit 1 and the style lines)",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1",
+    "verification": "unit `tests/support/bot-speed.test.ts::p95 report and quotas`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#2",
+    "verification": "unit `tests/support/bot-speed.test.ts::decisionLimitMs`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#3, DoD#11",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test e2e/bot-speed.spec.ts` (the last shows 2 skipped)",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#1, DoD#12",
+    "verification": "manual `TLH_SLOW_TESTS=1 npx playwright test e2e/bot-speed.spec.ts --project=chromium` then compare the printed lines with the story notes",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8, DoD#9, DoD#10, DoD#13",
+    "verification": "command `npm test && git diff --name-only main... -- src | wc -l` (expect 0 src files)",
+    "status": "pass"
+  }
+]

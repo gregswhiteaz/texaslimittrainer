@@ -1,8 +1,24 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
-import { expectNoSeriousAxeViolations } from './support/axe';
-import { runUntil } from './support/paused-clock';
-
-// Helpers copied from next-hand.spec.ts and table-display.spec.ts; TASK-3.16 moves them into e2e/support.
+import { expect, test, type Page } from '@playwright/test';
+import {
+  axeWithPausedClock,
+  installPausedClock,
+  runUntil,
+  slices,
+  slicesUntil,
+} from './support/paused-clock';
+import { stubSeatingWords } from './support/table-harness-bundle';
+import {
+  box,
+  checkOrCall,
+  clickAction,
+  enabledActions,
+  expectSeatsFit,
+  handOver,
+  header,
+  seatItems,
+  tableSection,
+  winnerLines,
+} from './support/table-locators';
 
 const ORIGIN = 'http://localhost:4173';
 /** Pinned replay code words: 9e3779b9 00000001 00000002 00000003. */
@@ -63,112 +79,16 @@ function recordResults(): void {
 async function openApp(page: Page, sequence: readonly (readonly number[])[]): Promise<void> {
   await page.addInitScript(pinReplayCodes, sequence);
   await page.addInitScript(recordResults);
+  await page.addInitScript(stubSeatingWords, [0, 0]);
   await page.goto('/');
   await page.getByRole('button', { name: 'New game' }).click();
   await page.getByRole('button', { name: 'Start game' }).click();
 }
 
-/** Fake timers that only advance through clock.runFor. */
-async function installPausedClock(page: Page): Promise<void> {
-  await page.clock.install({ time: 0 });
-  await page.clock.pauseAt(1000);
-}
-
-interface TimerWindow {
-  __pausedTimers?: [typeof setTimeout, typeof clearTimeout];
-}
-
-/** Runs in the page: real timers from a Web Worker (untouched by the fake clock) for axe. */
-function useWorkerTimers(): void {
-  const source =
-    'const t = new Map(); onmessage = ({ data: [id, ms] }) => { if (ms === null) { clearTimeout(t.get(id)); t.delete(id); } else t.set(id, setTimeout(() => { t.delete(id); postMessage(id); }, ms)); };';
-  const worker = new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })));
-  const callbacks = new Map<number, () => void>();
-  let next = 1;
-  worker.onmessage = ({ data }: MessageEvent<number>) => {
-    const callback = callbacks.get(data);
-    callbacks.delete(data);
-    callback?.();
-  };
-  (window as TimerWindow).__pausedTimers = [window.setTimeout, window.clearTimeout];
-  window.setTimeout = ((callback: (...args: unknown[]) => void, ms = 0, ...args: unknown[]) => {
-    const id = next++;
-    callbacks.set(id, () => callback(...args));
-    worker.postMessage([id, Number(ms) || 0]);
-    return id;
-  }) as typeof setTimeout;
-  window.clearTimeout = ((id: number) => {
-    callbacks.delete(id);
-    worker.postMessage([id, null]);
-  }) as typeof clearTimeout;
-}
-
-function restorePausedTimers(): void {
-  const timers = (window as TimerWindow).__pausedTimers;
-  if (timers) [window.setTimeout, window.clearTimeout] = timers;
-}
-
-/** axe needs running timers; under the paused clock it gets worker timers for the duration of the scan. */
-async function axeWithPausedClock(page: Page): Promise<void> {
-  await page.evaluate(useWorkerTimers);
-  try {
-    await expectNoSeriousAxeViolations(page);
-  } finally {
-    await page.evaluate(restorePausedTimers);
-  }
-}
-
-const tableSection = (page: Page) => page.getByRole('region', { name: 'Table' });
-const yourActions = (page: Page) => page.getByRole('group', { name: 'Your actions' });
-const enabledActions = (page: Page) =>
-  page.locator('[aria-label="Your actions"] button:not(:disabled)');
-const handOver = (page: Page) => page.getByRole('status').filter({ hasText: 'Hand over' });
-const winnerLines = (page: Page) => handOver(page).locator('li[data-seat]');
-const header = (page: Page) => page.locator('.table-header-line');
-const seatItems = (page: Page) =>
-  page.getByRole('list', { name: 'Seats' }).locator('li[data-seat]');
 const reviewPanel = (page: Page) => page.getByRole('complementary');
 const dealNextButton = (page: Page) => page.getByRole('button', { name: 'Deal next hand' });
 const draws = (page: Page) => page.evaluate(() => window.__reviewDraws);
 const record = (page: Page) => page.evaluate(() => window.__reviewResult);
-
-async function actionCount(page: Page): Promise<number> {
-  return Number(await tableSection(page).getAttribute('data-action-count'));
-}
-
-async function clickAction(page: Page, name: string | RegExp): Promise<void> {
-  const before = await actionCount(page);
-  await yourActions(page)
-    .getByRole('button', { name, exact: typeof name === 'string' })
-    .click();
-  await expect.poll(() => actionCount(page)).toBeGreaterThan(before);
-}
-
-async function checkOrCall(page: Page): Promise<void> {
-  const texts = await yourActions(page).getByRole('button').allTextContents();
-  await clickAction(page, texts.includes('Check') ? 'Check' : /^Call \$\d+$/);
-}
-
-/**
- * Runs 50 ms slices until `done` holds; returns whether it did. With `max`, at most `max` slices; without,
- * runUntil's fake and real-time bounds (throws past them).
- */
-async function slicesUntil(
-  page: Page,
-  done: () => Promise<boolean>,
-  max?: number,
-): Promise<boolean> {
-  if (max === undefined) return runUntil(page, done);
-  for (let slice = 0; slice < max; slice++) {
-    if (await done()) return true;
-    await page.clock.runFor(50);
-  }
-  return done();
-}
-
-async function slices(page: Page, count: number): Promise<void> {
-  for (let slice = 0; slice < count; slice++) await page.clock.runFor(50);
-}
 
 /** Checks or calls every turn until the result appears. */
 async function checkOrCallToResult(page: Page): Promise<void> {
@@ -214,35 +134,6 @@ async function expectNextDeal(page: Page, handNumber: number): Promise<void> {
   expect(gap).toBeLessThanOrEqual(1600);
   await expect(page.getByRole('status')).toHaveCount(0);
   expect(await draws(page)).toBe(drawn + 1);
-}
-
-async function box(locator: Locator) {
-  const rect = await locator.boundingBox();
-  if (rect === null) throw new Error('Element is not rendered');
-  return rect;
-}
-
-/** No horizontal scroll, every seat inside x ∈ [0, 1280] and no two seats overlapping. */
-async function expectSeatsFit(page: Page): Promise<void> {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-  const boxes = await seatItems(page).evaluateAll((lis) =>
-    lis.map((li) => {
-      const r = li.getBoundingClientRect();
-      return { seat: li.getAttribute('data-seat'), x: r.x, y: r.y, w: r.width, h: r.height };
-    }),
-  );
-  expect(boxes).toHaveLength(6);
-  for (const [i, a] of boxes.entries()) {
-    expect(a.x).toBeGreaterThanOrEqual(0);
-    expect(a.x + a.w).toBeLessThanOrEqual(1280);
-    for (const b of boxes.slice(i + 1)) {
-      const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
-      expect(apart, `seats ${a.seat} and ${b.seat} overlap`).toBe(true);
-    }
-  }
 }
 
 async function expectNoReview(page: Page): Promise<void> {

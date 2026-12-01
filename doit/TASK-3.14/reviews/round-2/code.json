@@ -1,0 +1,153 @@
+{
+ "reviewer": "code",
+ "round": 2,
+ "rubric": [
+  {
+   "item": "SPEC-01 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-01 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-02 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-02 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-03 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-03 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-04 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-04 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-05 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-05 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-06 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-06 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-07 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-07 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-08 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-08 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-09 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-09 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-10 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-10 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-11 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-11 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-12 correctness",
+   "result": "pass"
+  },
+  {
+   "item": "SPEC-12 test strength",
+   "result": "pass"
+  },
+  {
+   "item": "scope",
+   "result": "pass"
+  },
+  {
+   "item": "concision",
+   "result": "pass"
+  },
+  {
+   "item": "clarity",
+   "result": "pass"
+  }
+ ],
+ "findings": [
+  {
+   "fingerprint": "e2e/opponent-stats.spec.ts:open-panel-across-hand-end-untested",
+   "severity": "MINOR",
+   "file": "e2e/opponent-stats.spec.ts",
+   "line": 143,
+   "issue": "SPEC-09 hovers only after hand 1 has reached its result, so the D-2 case of a panel that is already open while the hand ends is not tested. The hover's own re-render would show updated values even with a stale render source.",
+   "evidence": "`playToResult(...)` runs first and `seat(page, botSeat).hover()` comes after it. The microtask `setShownObserved` path (useTableSession.ts:260) is the only thing that updates an already-open panel.",
+   "fix": "Hover a bot seat before the last bot or user action of hand 1, keep the mouse there, finish the hand, then assert that the open panel changes from 'over 0 hands' to 'over 1 hand'. If the user's action buttons need the pointer, pin the panel with a click instead."
+  },
+  {
+   "fingerprint": "src/ui/table/useTableSession.ts:observed-ref-vs-state-naming",
+   "severity": "MINOR",
+   "file": "src/ui/table/useTableSession.ts",
+   "line": 186,
+   "issue": "The ref is named `observed` and the render copy is `shownObserved`, but the hook returns the render copy as `observed`. Inside the hook, `observed` means the ref; outside, it means the state.",
+   "evidence": "`const observed = useRef(shownObserved);` ... `observed: shownObserved,`",
+   "fix": "Rename the ref to `observedRef` (or `countsRef`) and the state to `observed`, so the returned name matches the local name."
+  },
+  {
+   "fingerprint": "e2e/support/table-scenes.tsx:duplicated-after20hands-and-counted",
+   "severity": "MINOR",
+   "file": "e2e/support/table-scenes.tsx",
+   "line": 58,
+   "issue": "`after20Hands` is copied into e2e/opponent-stats.spec.ts, and `counted` is copied into tests/table/opponent-stats.acceptance.test.ts. The scenes and the tests can silently drift apart.",
+   "evidence": "Identical `after20Hands` bodies at table-scenes.tsx:68-75 and opponent-stats.spec.ts:46-53. Identical `counted` at table-scenes.tsx:59-66 and opponent-stats.acceptance.test.ts:34-41.",
+   "fix": "Move both into tests/support/table-scenarios.ts (or session-play.ts) and import them from all three places. table-scenes.tsx already imports from tests/support."
+  },
+  {
+   "fingerprint": "tests/table/observed-record.test.ts:postflop-expectations-echo-counts",
+   "severity": "NIT",
+   "file": "tests/table/observed-record.test.ts",
+   "line": 52,
+   "issue": "The literal per-entry expectations now take the new fields from `counts[...]`, the same source the writer copies from, instead of literal numbers.",
+   "evidence": "`postflopAggressive: counts[1]?.postflopAggressive` next to literal `hands: 5, vpipHands: 2, pfrHands: 1`.",
+   "fix": "Use the literal values for bot 1 and bot 2, as the existing fields do."
+  }
+ ],
+ "summary": "The round-1 MAJOR (e2e/opponent-stats.spec.ts:touch-pointerleave-check-cannot-fail) is fixed in 4462d2f6. The touch test now taps pinned seat 2 again, waits 300 ms, asserts 0 panels, then taps again to reopen before the board tap. Without the A-4 filter, a re-tap on a pinned seat goes touch pointerenter -> {hover}, pointerleave -> null, click -> {tap}, so the panel stays open and the count-0 assertion fails. This matches the builder's report of 'Expected 0, Received 1'. The new step also covers A-3 tap-to-close on a pinned seat. The commit changes only the test (7 added lines, none removed or loosened) plus doit bookkeeping. The locked sha in state.json matches the file on disk (4932a3d1...). No source code changed, so nothing else can have regressed. The fix-3 gate passes for test, lint and typecheck. The scope warning is 708 lines against a budget of 700, well under the fail limit of 1400. I re-ran e2e/opponent-stats.spec.ts: 6/6 passed in Chromium and WebKit. The round-1 MINOR and NIT findings are still open and carried forward unchanged. None of them blocks."
+}

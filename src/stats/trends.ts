@@ -1,18 +1,26 @@
 import type { Grade } from '../advice/grade';
 import { referenceSizeOf } from '../advice/preflop';
 import type { ReferenceSize } from '../advice/preflop-chart';
+import type { Card } from '../engine/cards';
 import type { ActionRecord, HandResult, SeatNumber } from '../engine/hand';
+import { groupDigits } from '../table/money';
 import { netResult } from '../table/review';
 import type { GameType, LineUpName } from '../table/session';
 import { bbPer100, signedTenths } from '../table/session-report';
+import { handStyleCounts, type StyleCounts } from './style-stats';
+import { STYLE_SIZE_ORDER, styleBlocks, styleSummary, type StyleSummary } from './style-summary';
 
 // TASK-11.1: the Statistics screen's Major-error trend over the stored hands (REQ-048). TASK-11.2: the cash-only
 // BB/100 trend. TASK-11.3: the G-2 target line on the Major-error trend. TASK-11.4: the table size and game type
-// filters. TASK-11.5: grouping per session or per local day. TASK-11.7: the line-up filter. See docs/stats/trends.md.
+// filters. TASK-11.5: grouping per session or per local day. TASK-11.7: the line-up filter. TASK-11.9: the average
+// sit-and-go finishing position per group. TASK-11.8: the style counts per hand and the style summary. TASK-11.11: the
+// G-2 verdict after 5,000 stored hands. See docs/stats/trends.md.
 
 export const GROUP_SIZE = 500;
 /** Hands in the G-2 baseline (REQ-048.9). */
 export const G2_BASELINE_HANDS = 1000;
+/** Stored hands needed before the G-2 verdict is shown (REQ-049.4). */
+export const G2_VERDICT_HANDS = 5000;
 
 /** One stored hand as the trends need it. */
 export interface TrendHand {
@@ -27,6 +35,8 @@ export interface TrendHand {
   readonly dealtIn?: number;
   /** The hand record's line-up name; absent only in synthetic input (A-2). */
   readonly lineUp?: LineUpName;
+  /** The user's REQ-045 counts in this hand (TASK-11.8 A-3). */
+  readonly style?: StyleCounts;
 }
 
 export interface CashSummary {
@@ -44,8 +54,12 @@ interface TrendSourceBase {
     readonly grade: { readonly grade: Grade };
     readonly hinted: boolean;
   }[];
-  readonly seats?: readonly unknown[];
+  readonly seats?: readonly { readonly seat: SeatNumber }[];
   readonly lineUp?: LineUpName;
+  readonly userSeat?: SeatNumber;
+  readonly actions?: readonly ActionRecord[];
+  readonly board?: readonly Card[];
+  readonly result?: HandResult;
 }
 
 /** A stored cash hand: it always carries its stake and the fields netResult reads. */
@@ -68,6 +82,8 @@ export interface TrendData {
   readonly hands: readonly TrendHand[];
   /** sessionId → session startedAt (ISO) for every valid stored session record. */
   readonly sessionStarts: ReadonlyMap<string, string>;
+  /** sessionId → finishingPosition for every valid stored session record that has one (TASK-11.9 A-1). */
+  readonly finishes?: ReadonlyMap<string, number>;
 }
 
 export interface TrendReader {
@@ -102,6 +118,17 @@ export type Bb100Chart =
   | { readonly kind: 'more-cash'; readonly needed: number }
   | { readonly kind: 'points'; readonly points: readonly Bb100Point[] };
 
+export interface SitAndGoRow {
+  /** Same as the matching Major point's firstHand/lastHand/group. */
+  readonly firstHand: number;
+  readonly lastHand: number;
+  readonly group?: TrendGroup;
+  /** Ended sit-and-gos whose last filtered hand is in this group. */
+  readonly count: number;
+  /** bbPer100(Σ positions, 100, count); null when count is 0. */
+  readonly average: number | null;
+}
+
 export interface StatisticsView {
   readonly hands: number;
   readonly sessions: number;
@@ -110,6 +137,21 @@ export interface StatisticsView {
   readonly bb100: Bb100Chart;
   /** Half the G-2 baseline rate over every stored hand; null below G2_BASELINE_HANDS stored hands. */
   readonly g2Target: number | null;
+  /** One row per Major point; present iff the Major chart has points and a hand is not cash (TASK-11.9 A-6). */
+  readonly sitAndGo?: readonly SitAndGoRow[];
+  /** Present iff built by filteredStatisticsView (TASK-11.8 A-4). */
+  readonly style?: StyleSummary;
+  /** Present iff `all` has ≥ G2_VERDICT_HANDS hands (TASK-11.11 A-4). */
+  readonly g2Verdict?: G2Verdict;
+}
+
+export interface G2Verdict {
+  /** Unhinted Major errors per 100 hands over ordered hands 1–1,000: bbPer100(m, 1, 1000), exact tenths. */
+  readonly baseline: number;
+  /** The same over ordered hands 4,001–5,000. */
+  readonly later: number;
+  /** 2 × later Majors ≤ baseline Majors (D-2). */
+  readonly met: boolean;
 }
 
 export const NO_HANDS_MESSAGE = 'Play your first hand to see trends.';
@@ -118,25 +160,36 @@ export const CHART_NOTE = 'Each point is 500 hands. Lower is better.';
 export const LOAD_FAILED_MESSAGE = 'Your statistics could not be loaded.';
 export const NO_CASH_MESSAGE = 'No cash-game hands yet.';
 export const BB100_TITLE = 'Big bets won per 100 hands';
-export const BB100_GOAL = 'Dashed line: break-even';
+export const BB100_GOAL = 'Dashed line: break-even (G-3)';
 export const BB100_NOTE =
   'Each point is 500 cash hands. Above the dashed line means you are winning.';
 export const G2_CAPTION = 'Dashed line: half your first-1,000 rate (G-2)';
+export const SNG_TITLE = 'Sit-and-go results';
+export const SNG_GROUP_HEADER = 'Group';
+export const SNG_AVERAGE_HEADER = 'Average finish';
+export const SNG_COUNT_HEADER = 'Sit-and-gos';
+export const SNG_NOTE = 'Lower is better. 1.0 means you won every sit-and-go.';
 
-/** The hand's unhinted Major decisions; a forced fold has no decision entry, so it never counts (REQ-004.8). */
+/** The hand's unhinted Major decisions; a forced fold has no decision entry, so it never counts (REQ-004.8). The
+ *  user's style counts when the source carries the hand fields they need (TASK-11.8 A-3). */
 export function trendHand(record: TrendSource): TrendHand {
   let unhintedMajors = 0;
   for (const { grade, hinted } of record.decisions) {
     if (!hinted && grade.grade === 'major') unhintedMajors++;
   }
-  const { sessionId, handNumber, completedAt } = record;
+  const { sessionId, handNumber, completedAt, userSeat, seats, actions, board, result } = record;
   const base = {
     sessionId,
     handNumber,
     completedAt,
     unhintedMajors,
-    ...(record.seats && { dealtIn: record.seats.length }),
+    ...(seats && { dealtIn: seats.length }),
     ...(record.lineUp && { lineUp: record.lineUp }),
+    ...(userSeat !== undefined &&
+      seats &&
+      actions &&
+      board &&
+      result && { style: handStyleCounts({ seats, actions, board, result }, userSeat) }),
   };
   if (record.gameType !== 'cash') return base;
   const cash = { net: netResult(record), bigBet: record.stake.bigBet };
@@ -219,6 +272,7 @@ export function filterTrendData(data: TrendData, filter: TrendFilter): TrendData
         typeMatches(h) && sizeMatches(h.sessionId) && (lineUp === 'all' || h.lineUp === lineUp),
     ),
     sessionStarts: data.sessionStarts,
+    ...(data.finishes && { finishes: data.finishes }),
   };
 }
 
@@ -405,13 +459,67 @@ function groupedBb100Points(groups: readonly HandGroup[]): readonly Bb100Point[]
  *  orderHands order), rounded to tenths; null when there are fewer than G2_BASELINE_HANDS hands. */
 export function g2Target(ordered: readonly TrendHand[]): number | null {
   if (ordered.length < G2_BASELINE_HANDS) return null;
-  let majors = 0;
-  for (let i = 0; i < G2_BASELINE_HANDS; i++) majors += (ordered[i] as TrendHand).unhintedMajors;
-  return bbPer100(majors, 2, G2_BASELINE_HANDS);
+  return bbPer100(unhintedMajorsIn(ordered, 0, G2_BASELINE_HANDS), 2, G2_BASELINE_HANDS);
 }
 
-/** `data` drives the totals and charts; `all` (every stored hand, default `data`) drives the G-2 target, so a
- *  filter never moves it. Session and Day groupings plot every group from the first hand on (REQ-048.10). */
+const unhintedMajorsIn = (ordered: readonly TrendHand[], from: number, to: number): number => {
+  let majors = 0;
+  for (let i = from; i < to; i++) majors += (ordered[i] as TrendHand).unhintedMajors;
+  return majors;
+};
+
+/** `ordered` = every stored hand in orderHands order. The unhinted Major rates over hands 1–1,000 and 4,001–5,000,
+ *  met iff the later count is at most half the baseline count (exact, D-2); null below G2_VERDICT_HANDS hands. */
+export function g2Verdict(ordered: readonly TrendHand[]): G2Verdict | null {
+  if (ordered.length < G2_VERDICT_HANDS) return null;
+  const baselineMajors = unhintedMajorsIn(ordered, 0, G2_BASELINE_HANDS);
+  const laterMajors = unhintedMajorsIn(
+    ordered,
+    G2_VERDICT_HANDS - G2_BASELINE_HANDS,
+    G2_VERDICT_HANDS,
+  );
+  return {
+    baseline: bbPer100(baselineMajors, 1, G2_BASELINE_HANDS),
+    later: bbPer100(laterMajors, 1, G2_BASELINE_HANDS),
+    met: 2 * laterMajors <= baselineMajors,
+  };
+}
+
+/** The verdict line (Q-1). */
+export function g2VerdictText({ baseline, later, met }: G2Verdict): string {
+  return met
+    ? `G-2 goal met: ${later.toFixed(1)} Major errors per 100 hands in hands 4,001–5,000, at most half your first-1,000 rate of ${baseline.toFixed(1)}.`
+    : `G-2 goal not met: ${later.toFixed(1)} Major errors per 100 hands in hands 4,001–5,000, more than half your first-1,000 rate of ${baseline.toFixed(1)}.`;
+}
+
+/** One row per Major point, `pointHands[i]` being point i's hands: the ended sit-and-gos (a finish in `finishes`)
+ *  whose last hand in `ordered` is among the point's hands (TASK-11.9 A-1..A-4). */
+function sitAndGoRows(
+  ordered: readonly TrendHand[],
+  points: readonly TrendPoint[],
+  pointHands: (i: number) => readonly TrendHand[],
+  finishes: ReadonlyMap<string, number>,
+): readonly SitAndGoRow[] {
+  const lastHands = new Set(
+    ordered.filter(
+      (h, i) => finishes.has(h.sessionId) && ordered[i + 1]?.sessionId !== h.sessionId,
+    ),
+  );
+  return points.map(({ firstHand, lastHand, group }, i) => {
+    let count = 0;
+    let sum = 0;
+    for (const hand of pointHands(i)) {
+      if (!lastHands.has(hand)) continue;
+      count++;
+      sum += finishes.get(hand.sessionId) as number;
+    }
+    const average = count === 0 ? null : bbPer100(sum, 100, count);
+    return { firstHand, lastHand, ...(group && { group }), count, average };
+  });
+}
+
+/** `data` drives the totals and charts; `all` (every stored hand, default `data`) drives the G-2 target and verdict,
+ *  so a filter never moves them. Session and Day groupings plot every group from the first hand on (REQ-048.10). */
 export function statisticsView(
   data: TrendData,
   all: TrendData = data,
@@ -424,6 +532,7 @@ export function statisticsView(
   const cashHands = data.hands.filter((h) => h.cash !== undefined).length;
   let chart: MajorErrorChart;
   let bb100: Bb100Chart;
+  let groups: readonly HandGroup[] = [];
   if (grouping === 'hands') {
     chart =
       hands === 0
@@ -438,7 +547,7 @@ export function statisticsView(
           ? { kind: 'more-cash', needed: GROUP_SIZE - cashHands }
           : { kind: 'points', points: bb100Points(order()) };
   } else {
-    const groups = hands === 0 ? [] : groupHands(order(), grouping, sessionStartTimes(data));
+    groups = hands === 0 ? [] : groupHands(order(), grouping, sessionStartTimes(data));
     chart =
       hands === 0 ? { kind: 'no-hands' } : { kind: 'points', points: groupedMajorPoints(groups) };
     bb100 =
@@ -446,21 +555,46 @@ export function statisticsView(
         ? { kind: 'no-cash' }
         : { kind: 'points', points: groupedBb100Points(groups) };
   }
-  const target =
-    all.hands.length < G2_BASELINE_HANDS
-      ? null
-      : g2Target(all === data ? order() : orderHands(all));
-  return { hands, sessions, totals: totalsLine(hands, sessions), chart, bb100, g2Target: target };
+  const orderedAll =
+    all.hands.length < G2_BASELINE_HANDS ? null : all === data ? order() : orderHands(all);
+  const target = orderedAll && g2Target(orderedAll);
+  const verdict = orderedAll && g2Verdict(orderedAll);
+  const view = {
+    hands,
+    sessions,
+    totals: totalsLine(hands, sessions),
+    chart,
+    bb100,
+    g2Target: target,
+    ...(verdict && { g2Verdict: verdict }),
+  };
+  if (chart.kind !== 'points' || !data.hands.some((h) => h.cash === undefined)) return view;
+  const pointHands = (i: number): readonly TrendHand[] =>
+    grouping === 'hands'
+      ? order().slice(i * GROUP_SIZE, (i + 1) * GROUP_SIZE)
+      : (groups[i] as HandGroup).hands;
+  const finishes = data.finishes ?? new Map<string, number>();
+  return { ...view, sitAndGo: sitAndGoRows(order(), chart.points, pointHands, finishes) };
 }
 
 /** The view of `data`'s hands matching `filter`, grouped by `grouping`, with the G-2 target from every hand in
- *  `data` (every stored hand), so a filter never moves it. */
+ *  `data` (every stored hand), so a filter never moves it, and the style summary of the filtered hands. */
 export function filteredStatisticsView(
   data: TrendData,
   filter: TrendFilter,
   grouping: TrendGrouping,
 ): StatisticsView {
-  return statisticsView(filterTrendData(data, filter), data, grouping);
+  const filtered = filterTrendData(data, filter);
+  const style: StyleSummary =
+    filter.tableSize === 'all'
+      ? styleBlocks(
+          STYLE_SIZE_ORDER.map(
+            (size) =>
+              [size, orderHands(filterTrendData(data, { ...filter, tableSize: size }))] as const,
+          ),
+        )
+      : styleSummary(orderHands(filtered), filter.tableSize);
+  return { ...statisticsView(filtered, data, grouping), style };
 }
 
 /** `value` when it is one of `options`' ids, else 'all': a select value that is not a known option counts as All. */
@@ -473,7 +607,7 @@ export function filterOption<T extends string>(
 
 /** A whole count with comma thousands separators, independent of the browser locale (A-7). */
 export function countText(n: number): string {
-  return String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+  return groupDigits(n);
 }
 
 const counted = (n: number, word: string): string => `${countText(n)} ${word}${n === 1 ? '' : 's'}`;
@@ -490,6 +624,15 @@ const groupText = (group: TrendGroup): string =>
   group.kind === 'session'
     ? `Session ${countText(group.number)}, ${dayText(group.day)}`
     : dayText(group.day);
+
+/** A point's or row's group: 'Hands 501–1,000', 'Session 2, 12 Nov 2026' or '12 Nov 2026'. */
+export function groupLabel(p: {
+  readonly firstHand: number;
+  readonly lastHand: number;
+  readonly group?: TrendGroup;
+}): string {
+  return p.group ? groupText(p.group) : `Hands ${countText(p.firstHand)}–${countText(p.lastHand)}`;
+}
 
 /** What one point stands for in the chart labels. */
 const perPoint = (grouping: TrendGrouping, hands: string): string =>
@@ -536,4 +679,26 @@ export function bb100ChartLabel(
 ): string {
   const values = points.map((p) => signedTenths(p.bb100)).join(', ');
   return `${BB100_TITLE}, one point per ${perPoint(grouping, 'cash hands')}: ${values}`;
+}
+
+/** The Major chart's top: max(1, every majorPer100, target ?? 0), by a loop so any number of points works
+ *  (TASK-11.12 AC#4: spreading ~150,000 values into Math.max overflows the call stack). */
+export function majorScaleMax(points: readonly TrendPoint[], target: number | null): number {
+  let max = Math.max(1, target ?? 0);
+  for (const { majorPer100 } of points) if (majorPer100 > max) max = majorPer100;
+  return max;
+}
+
+/** The BB/100 chart's range: hi = max(1, every bb100), lo = min(−1, every bb100), by a loop (TASK-11.12 AC#4). */
+export function bb100Scale(points: readonly Bb100Point[]): {
+  readonly hi: number;
+  readonly lo: number;
+} {
+  let hi = 1;
+  let lo = -1;
+  for (const { bb100 } of points) {
+    if (bb100 > hi) hi = bb100;
+    if (bb100 < lo) lo = bb100;
+  }
+  return { hi, lo };
 }

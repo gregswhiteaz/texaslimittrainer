@@ -1196,7 +1196,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T01:22:02",
+      "event": "unlock",
+      "file": "e2e/randomise-lineup.spec.ts",
+      "reason": "TASK-2.13 AC#1-2 (Q-3): pin seating words 0,0"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.9",
   "spec_sha256": "63c565e015d97701d5b132599ce5867899834a392eedf013356c2e13974e065d",
   "review_findings": {
@@ -1205,5 +1212,8 @@
   "doc_id": "doc-91",
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "relock_pending": [
+    "e2e/randomise-lineup.spec.ts"
+  ]
 }

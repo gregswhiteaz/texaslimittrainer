@@ -1,30 +1,35 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { expectNoSeriousAxeViolations } from './support/axe';
-import { runUntil, runUntilMyTurn } from './support/paused-clock';
-import { buildTableScenes, openTableScene, stubReplayWords } from './support/table-harness-bundle';
-import { expectToAct } from './support/table-locators';
+import {
+  axeWithPausedClock,
+  installPausedClock,
+  runUntil,
+  runUntilMyTurn,
+} from './support/paused-clock';
+import {
+  buildTableScenes,
+  countReplayDraws,
+  openTableScene,
+  replayDraws,
+  stubReplayWords,
+} from './support/table-harness-bundle';
+import {
+  box,
+  checkOrCall,
+  clickAction,
+  expectSeatsFit,
+  expectToAct,
+  handOver,
+  nextTurn,
+  tableSection,
+  yourActions,
+} from './support/table-locators';
 
 const ORIGIN = 'http://localhost:4173';
 /** Pinned replay code words: 9e3779b9 00000001 00000002 00000003. */
 const WORDS = [0x9e3779b9, 1, 2, 3];
 const CODE = '9e3779b9000000010000000200000003';
 const RED = 'rgb(215, 38, 46)';
-
-declare global {
-  interface Window {
-    __tableDisplayDraws: number;
-  }
-}
-
-/** Init script (after stubReplayWords): counts replay-code draws, i.e. 4-word Uint32Array requests. */
-function countReplayDraws(): void {
-  const stubbed = crypto.getRandomValues.bind(crypto);
-  window.__tableDisplayDraws = 0;
-  crypto.getRandomValues = ((array: ArrayBufferView<ArrayBuffer>) => {
-    if (array instanceof Uint32Array && array.length === 4) window.__tableDisplayDraws += 1;
-    return stubbed(array);
-  }) as typeof crypto.getRandomValues;
-}
 
 async function openApp(page: Page): Promise<void> {
   await page.addInitScript(stubReplayWords, WORDS);
@@ -34,115 +39,7 @@ async function openApp(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Start game' }).click();
 }
 
-/** Fake timers that only advance through clock.runFor. */
-async function installPausedClock(page: Page): Promise<void> {
-  await page.clock.install({ time: 0 });
-  await page.clock.pauseAt(1000);
-}
-
-interface TimerWindow {
-  __pausedTimers?: [typeof setTimeout, typeof clearTimeout];
-}
-
-/** Runs in the page: real timers from a Web Worker (untouched by the fake clock) for axe. */
-function useWorkerTimers(): void {
-  const source =
-    'const t = new Map(); onmessage = ({ data: [id, ms] }) => { if (ms === null) { clearTimeout(t.get(id)); t.delete(id); } else t.set(id, setTimeout(() => { t.delete(id); postMessage(id); }, ms)); };';
-  const worker = new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })));
-  const callbacks = new Map<number, () => void>();
-  let next = 1;
-  worker.onmessage = ({ data }: MessageEvent<number>) => {
-    const callback = callbacks.get(data);
-    callbacks.delete(data);
-    callback?.();
-  };
-  (window as TimerWindow).__pausedTimers = [window.setTimeout, window.clearTimeout];
-  window.setTimeout = ((callback: (...args: unknown[]) => void, ms = 0, ...args: unknown[]) => {
-    const id = next++;
-    callbacks.set(id, () => callback(...args));
-    worker.postMessage([id, Number(ms) || 0]);
-    return id;
-  }) as typeof setTimeout;
-  window.clearTimeout = ((id: number) => {
-    callbacks.delete(id);
-    worker.postMessage([id, null]);
-  }) as typeof clearTimeout;
-}
-
-function restorePausedTimers(): void {
-  const timers = (window as TimerWindow).__pausedTimers;
-  if (timers) [window.setTimeout, window.clearTimeout] = timers;
-}
-
-async function axeWithPausedClock(page: Page): Promise<void> {
-  await page.evaluate(useWorkerTimers);
-  try {
-    await expectNoSeriousAxeViolations(page);
-  } finally {
-    await page.evaluate(restorePausedTimers);
-  }
-}
-
-const tableSection = (page: Page) => page.getByRole('region', { name: 'Table' });
-const yourActions = (page: Page) => page.getByRole('group', { name: 'Your actions' });
-const handOver = (page: Page) => page.getByRole('status').filter({ hasText: 'Hand over' });
 const seat = (page: Page, n: number) => page.locator(`li[data-seat="${n}"]`);
-const seatItems = (page: Page) => page.getByRole('list', { name: 'Seats' }).getByRole('listitem');
-
-async function actionCount(page: Page): Promise<number> {
-  return Number(await tableSection(page).getAttribute('data-action-count'));
-}
-
-/** Waits for the user's turn (enabled buttons) or the end of the hand. */
-async function nextTurn(page: Page): Promise<'user' | 'done'> {
-  await page
-    .locator('[aria-label="Your actions"] button:not(:disabled), [role="status"]')
-    .first()
-    .waitFor();
-  return (await handOver(page).count()) > 0 ? 'done' : 'user';
-}
-
-async function clickAction(page: Page, name: string | RegExp): Promise<void> {
-  const before = await actionCount(page);
-  await yourActions(page)
-    .getByRole('button', { name, exact: typeof name === 'string' })
-    .click();
-  await expect.poll(() => actionCount(page)).toBeGreaterThan(before);
-}
-
-async function checkOrCall(page: Page): Promise<void> {
-  const texts = await yourActions(page).getByRole('button').allTextContents();
-  await clickAction(page, texts.includes('Check') ? 'Check' : /^Call \$\d+$/);
-}
-
-async function box(locator: Locator) {
-  const rect = await locator.boundingBox();
-  if (rect === null) throw new Error('Element is not rendered');
-  return rect;
-}
-
-/** No horizontal scroll, every seat inside x ∈ [0, 1280] and no two seats overlapping. */
-async function expectSeatsFit(page: Page): Promise<void> {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-  const boxes = await seatItems(page).evaluateAll((lis) =>
-    lis.map((li) => {
-      const r = li.getBoundingClientRect();
-      return { seat: li.getAttribute('data-seat'), x: r.x, y: r.y, w: r.width, h: r.height };
-    }),
-  );
-  expect(boxes).toHaveLength(6);
-  for (const [i, a] of boxes.entries()) {
-    expect(a.x).toBeGreaterThanOrEqual(0);
-    expect(a.x + a.w).toBeLessThanOrEqual(1280);
-    for (const b of boxes.slice(i + 1)) {
-      const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
-      expect(apart, `seats ${a.seat} and ${b.seat} overlap`).toBe(true);
-    }
-  }
-}
 
 let scenes: string;
 test.beforeAll(async () => {
@@ -198,7 +95,7 @@ test('the header shows the session and Leave table during hand 1 ends it after t
   await openApp(page);
   expect(await nextTurn(page)).toBe('user');
   await expect(page.locator('.table-header-line')).toHaveText('Cash · 6 players · $4/$8 · Hand #1');
-  expect(await page.evaluate(() => window.__tableDisplayDraws)).toBe(1);
+  expect(await replayDraws(page)).toBe(1);
 
   await page.getByRole('button', { name: 'Leave table' }).click();
   await page
@@ -212,7 +109,7 @@ test('the header shows the session and Leave table during hand 1 ends it after t
   await expect(page.locator('.report-header-line')).toHaveText('Cash · 6 players · $4/$8 · 1 hand');
   await expect(tableSection(page)).toHaveCount(0);
   await page.waitForTimeout(1000);
-  expect(await page.evaluate(() => window.__tableDisplayDraws)).toBe(1);
+  expect(await replayDraws(page)).toBe(1);
   await expect(tableSection(page)).toHaveCount(0);
 });
 

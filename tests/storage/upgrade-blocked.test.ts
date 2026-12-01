@@ -66,7 +66,7 @@ describe('blocked database upgrade', () => {
     blocker.close();
     expect(await store.count()).toBe(0);
     const { db } = await openRaw(factory, DB_VERSION);
-    expect(db.version).toBe(5);
+    expect(db.version).toBe(6);
     expect([...db.objectStoreNames]).toContain(SETTINGS_STORE);
     db.close();
   });
@@ -94,7 +94,7 @@ describe('blocked database upgrade', () => {
     blocker.close();
     // Queued behind the late upgrade to 5; openRaw rejects if that late connection is still open and blocks it.
     const { db, oldVersion } = await openRaw(factory, DB_VERSION + 1);
-    expect(oldVersion).toBe(5);
+    expect(oldVersion).toBe(DB_VERSION);
     db.close();
   });
 
@@ -121,7 +121,7 @@ describe('blocked database upgrade', () => {
       .toBe(0);
     // Queued behind every late open; openRaw rejects if a late connection is still open and blocks it.
     const { db, oldVersion } = await openRaw(factory, DB_VERSION + 1);
-    expect(oldVersion).toBe(5);
+    expect(oldVersion).toBe(DB_VERSION);
     db.close();
   });
 
@@ -141,7 +141,7 @@ describe('blocked database upgrade', () => {
     expect(await openHandStore(factory).count()).toBe(0);
 
     const { db, oldVersion } = await openRaw(factory, DB_VERSION + 1);
-    expect(oldVersion).toBe(5);
+    expect(oldVersion).toBe(DB_VERSION);
     db.close();
   });
 });

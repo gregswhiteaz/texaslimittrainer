@@ -4,7 +4,12 @@ import { nextReplacementName } from '../../src/bots/lineup';
 import { replayCodeFromWords, type ReplayCode } from '../../src/engine/deck';
 import { legalActions, type Action, type HandState } from '../../src/engine/hand';
 import { checkState } from '../../src/engine/invariants';
-import { HANDS_STORE, SESSIONS_STORE, openHandStore } from '../../src/storage/hand-store';
+import {
+  HANDS_STORE,
+  META_STORE,
+  SESSIONS_STORE,
+  openHandStore,
+} from '../../src/storage/hand-store';
 import type { HandStore } from '../../src/table/hand-record';
 import {
   DEFAULT_SESSION_CONFIG,
@@ -125,9 +130,13 @@ describe('session records acceptance', () => {
     const transaction = vi.spyOn(IDBDatabase.prototype, 'transaction');
     try {
       await store.add(write3.record, write3.session);
-      expect(transaction).toHaveBeenCalledWith([HANDS_STORE, SESSIONS_STORE], 'readwrite', {
-        durability: 'strict',
-      });
+      expect(transaction).toHaveBeenCalledWith(
+        [HANDS_STORE, META_STORE, SESSIONS_STORE],
+        'readwrite',
+        {
+          durability: 'strict',
+        },
+      );
     } finally {
       transaction.mockRestore();
     }

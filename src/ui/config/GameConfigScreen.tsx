@@ -15,10 +15,12 @@ import {
   type GameType,
   type SessionConfig,
   type Speed,
+  SPEEDS,
   type Stake,
   TABLE_SIZES,
 } from '../../table/session';
 import { configPrefill, type LastConfig } from '../../table/last-config';
+import { SPEED_LABELS } from '../speed-labels';
 import { useHeadingFocus } from '../useHeadingFocus';
 import { EndSessionDialog, type EndPrompt } from './EndSessionDialog';
 
@@ -38,7 +40,6 @@ const GAME_TYPE_LABELS: Record<GameType, string> = {
   cash: 'Cash game',
   'sit-and-go': 'Sit-and-go',
 };
-const SPEED_LABELS: Record<Speed, string> = { rapid: 'Rapid', realistic: 'Realistic' };
 const STYLE_LABELS: Record<BotStyle, string> = {
   TAG: 'Tight-aggressive',
   'Calling station': 'Calling station',
@@ -79,7 +80,7 @@ const isBotStyle = (value: string): value is BotStyle =>
 const cryptoWord = (): number => globalThis.crypto.getRandomValues(new Uint32Array(1))[0] as number;
 
 /** Summary of `config` (TASK-2.1 D-6) plus the game-type (TASK-2.4 D-4), players (TASK-2.2 D-1), stake
- *  (TASK-2.3 D-1), line-up (TASK-2.5) and per-seat style (TASK-2.8) choices; Start game hands over the chosen
+ *  (TASK-2.3 D-1), line-up (TASK-2.5), per-seat style (TASK-2.8) and speed (TASK-2.11) choices; Start game hands over the chosen
  *  size seated with the chosen line-up and seat edits, the chosen game type, and the chosen stake for a cash
  *  game. */
 export function GameConfigScreen({
@@ -109,6 +110,8 @@ export function GameConfigScreen({
   const [preset, setPreset] = useState<LineUpPreset>(prefill.preset);
   // TASK-2.8 A-2: per-seat style edits; a preset or players change discards them.
   const [edits, setEdits] = useState<Readonly<Record<number, BotStyle>>>(prefill.edits);
+  // TASK-2.11 D-4: starts at the config's speed (the Settings default), never the last session's.
+  const [speed, setSpeed] = useState<Speed>(config.speed);
   // TASK-2.9 A-1: a randomise replaces every edit; later row edits apply on top.
   const seated = configWithSeatStyles(configForLineUp(config, players, preset), preset, edits);
   const note = playersNote(players);
@@ -125,6 +128,22 @@ export function GameConfigScreen({
             onChange={() => setGameType(value)}
           />
           {GAME_TYPE_LABELS[value]}
+        </label>
+      ))}
+    </div>
+  );
+  const speedChoice = (
+    <div role="radiogroup" aria-labelledby="config-speed" className="config-choice">
+      {SPEEDS.map((value) => (
+        <label key={value}>
+          <input
+            type="radio"
+            name="speed"
+            value={value}
+            checked={speed === value}
+            onChange={() => setSpeed(value)}
+          />
+          {SPEED_LABELS[value]}
         </label>
       ))}
     </div>
@@ -180,7 +199,7 @@ export function GameConfigScreen({
     ['game', <span id="config-game-type">Game type</span>, gameTypeChoice],
     ['players', <label htmlFor="config-players">Players at the table</label>, playersChoice],
     ...(gameType === 'cash' ? cashFields : []),
-    ['speed', 'Speed', SPEED_LABELS[config.speed]],
+    ['speed', <span id="config-speed">Speed</span>, speedChoice],
   ];
   const bots = botsClockwise(seated);
 
@@ -265,7 +284,7 @@ export function GameConfigScreen({
             ))}
             <li>
               <span className="seat-label">You</span>
-              <span>Seat {seated.userSeat}</span>
+              <span>Seat chosen at random each session</span>
             </li>
           </ul>
         </section>
@@ -278,7 +297,7 @@ export function GameConfigScreen({
           ref={start}
           type="button"
           className="button-primary"
-          onClick={() => onStart(configForGameType(seated, gameType, stake), preset)}
+          onClick={() => onStart({ ...configForGameType(seated, gameType, stake), speed }, preset)}
         >
           Start game
         </button>

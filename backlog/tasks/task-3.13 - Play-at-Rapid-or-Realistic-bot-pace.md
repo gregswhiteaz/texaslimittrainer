@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T00:07:00Z'
+updated_date: '2026-11-29T23:40:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -95,6 +95,8 @@ Locked e2e/rapid-pace.spec.ts unlocked for TASK-3.27 Q-2 (user-approved strength
 Locked e2e/rapid-pace.spec.ts helper fixed for TASK-2.5 Q-5 (fold only when Fold exists).
 
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
+
+TASK-3.30 Q-1: e2e/rapid-pace.spec.ts unlocked to handle the Rebuy dialog in the 200-hand slow test (no assertion changed).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

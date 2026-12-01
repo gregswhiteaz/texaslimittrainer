@@ -1,0 +1,14 @@
+## BUILD (2026-11-30)
+- Version 5 → 6 re-pins first (D-4, Q-4): the 7 unlocked locked files edited only with the Edit tool, version literal only (session-end comment extended as §5 says; upgrade-blocked `oldVersion` → `DB_VERSION`); the 6 unlocked files likewise. Every assertion kept.
+- Implemented `src/storage/migrations.ts` (schema, runner, `rewriteRecords`, `APP_SCHEMA` v6), `hand-store.ts` (runner in `onupgradeneeded`, A-4 unfinished-chain rejection, `ready()`, `schemaVersions()`, schema parameter), `hand-record.ts` (`unreviewable`, `legacyHandRecord`), `src/ui/splash/launch.ts` and `AppRoot#load` → `launchReady()`.
+- Builder choices: `migrations.ts` owns the store-name constants and `hand-store.ts` re-exports them (spec §5 allowed either). `runMigrations` returns a reader of the unfinished step's `from` (used for the A-4 message `Migration did not finish: step N→N+1`); otherwise the signature is as specified.
+- Added `tests/support/schema-fixture.ts` (shared fixture "test build" schema v1→2→3 and the 1,000-hand v1 fixture) because three new Vitest files use it; not named in spec §5.
+- `e2e/schema-migration.spec.ts` SPEC-06: an init script delays the app's view of the open's `success` by 1 s (as after a slow migration). Without that the check passed even with `AppRoot` reverted to `loadStrategy()`, because `main.tsx` opens the database early. Mutation check: with `AppRoot` reverted, SPEC-06 fails in Chromium; source restored.
+- SPEC-09 test runs four full-fixture upgrades plus rollbacks (~1.6 s alone); it timed out at 5 s under the full parallel suite, so it has a 30 s test timeout.
+- `npm run format`, `npm run lint`, `npm run typecheck`: clean.
+- New Vitest files alone: schema-migration 5/5, launch 2/2, migrations 2/2, hand-record 4/4.
+- `npm test` (solo): 461 files passed, 12 skipped; 1885 tests passed, 69 skipped; all files 90.91% statements; `migrations.ts` 100% statements.
+- `npm run build && npx playwright test e2e/schema-migration.spec.ts`: 6 passed (Chromium + WebKit).
+- `npx playwright test` (full, solo): 665 passed, 33 skipped.
+- `npm run -s playtest -- --hands 10000 --seed 42`: Invariant violations: 0.
+- Not updated (outside the planned file list and at the file budget): `docs/storage/settings.md`, `sessions.md` and `persistent-storage.md` still say database version 5.

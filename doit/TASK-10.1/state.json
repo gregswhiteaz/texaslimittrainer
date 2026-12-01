@@ -30,19 +30,19 @@
   "locked_tests": {
     "e2e/bust-continue.spec.ts": "39ce8c6ad0563140298fabf57efdf0178f531c818f64d7bf31b80c25d9b268d4",
     "e2e/rebuy.spec.ts": "6f18d172138c94f659507e83b0d3b2f700d8107a78ffccbc420aceac4bb29dc7",
-    "e2e/session-report.spec.ts": "55040629e0d7736c2cc9e990f6d41b0b36ce0042ae87a77b6abadf56e4448cc6",
-    "tests/storage/session-end.acceptance.test.ts": "b95a686f1c286b01f59b824eaa2d7705b613cf00af2ff20940f916516bdf1c34",
+    "e2e/session-report.spec.ts": "559e030dc2dc0c78eca19746b1378a05a776c1f5bb156c69e21345d1b2492801",
+    "tests/storage/session-end.acceptance.test.ts": "d9d5cbbb3ae5fd630addcf54df54f301f73103623bd7990618319b181e09a6d9",
     "tests/table/session-report.acceptance.test.ts": "88ec41b6381cf6af76a9e004bafe15e8b6e5ed276f2b71ce850ba1fad47ff81b",
     "tests/ui/report-screen.acceptance.test.tsx": "2842e28bcf0425e7bd2508214529f6ca396de6f5aec97d5d2966a69907a78a27"
   },
   "test_snapshot": {
     "e2e/session-report.spec.ts": {
-      "sha": "55040629e0d7736c2cc9e990f6d41b0b36ce0042ae87a77b6abadf56e4448cc6",
+      "sha": "559e030dc2dc0c78eca19746b1378a05a776c1f5bb156c69e21345d1b2492801",
       "asserts": 51,
       "skips": 0
     },
     "tests/storage/session-end.acceptance.test.ts": {
-      "sha": "b95a686f1c286b01f59b824eaa2d7705b613cf00af2ff20940f916516bdf1c34",
+      "sha": "d9d5cbbb3ae5fd630addcf54df54f301f73103623bd7990618319b181e09a6d9",
       "asserts": 31,
       "skips": 0
     },
@@ -1672,6 +1672,12 @@
       "event": "unlock",
       "file": "tests/storage/session-end.acceptance.test.ts",
       "reason": "TASK-13.2 Q-1 (auto-accepted): DB v5 adds a meta store; re-pin DB version and store names / open version, keep every check"
+    },
+    {
+      "t": "2026-11-30T18:36:58",
+      "event": "unlock",
+      "file": "tests/storage/session-end.acceptance.test.ts",
+      "reason": "TASK-13.6 Q-4: DB_VERSION 5 -> 6"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-10.1",
@@ -1682,9 +1688,6 @@
     "3": 0
   },
   "relock_pending": [
-    "tests/storage/session-end.acceptance.test.ts",
-    "e2e/session-report.spec.ts",
-    "tests/storage/session-end.acceptance.test.ts",
     "tests/storage/session-end.acceptance.test.ts"
   ],
   "brief_history": {

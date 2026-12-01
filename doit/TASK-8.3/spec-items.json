@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/hint-speed.spec.ts::the hint card shows within 1.0 s at the 95th percentile over 200 hints`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#2",
+    "verification": "acceptance `e2e/hint-speed.spec.ts::no main-thread task over 100 ms while a multiway river hint is computed`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, DoD#2",
+    "verification": "acceptance `tests/support/hint-speed.test.ts::slowHints reports a p95 over the limit`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, DoD#2",
+    "verification": "acceptance `tests/support/hint-speed.test.ts::blockingTasks names long tasks inside hint windows`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1",
+    "verification": "unit `tests/support/hint-speed.test.ts::hintLimitMs`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1",
+    "verification": "manual `TLH_SLOW_TESTS=1 HINT_CARD_LIMIT_MS=1 npx playwright test e2e/hint-speed.spec.ts --project=chromium -g \"95th percentile\"` (expect exit 1 and the line)",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#3, DoD#11",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test e2e/hint-speed.spec.ts` (the last shows 4 skipped)",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#1, DoD#12",
+    "verification": "manual `TLH_SLOW_TESTS=1 npx playwright test e2e/hint-speed.spec.ts --project=chromium` then compare the printed lines with the story notes",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8, DoD#9, DoD#10, DoD#13",
+    "verification": "command `npm test && git diff --name-only main... -- src | wc -l` (expect 0 src files)",
+    "status": "pass"
+  }
+]

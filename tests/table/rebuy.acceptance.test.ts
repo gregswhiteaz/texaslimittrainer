@@ -98,7 +98,7 @@ describe('rebuy acceptance', () => {
     expect(userBusted(sitAndGo)).toBe(false);
     expect(nextHandDelay(sitAndGo)).toBeNull();
     expect(nextHand(sitAndGo).stacks[4]).toEqual({ seat: 5, stack: 0 });
-    expect(nextStep(nextHand(sitAndGo))).toBe('stopped');
+    expect(nextStep(nextHand(sitAndGo))).toBe('over');
   });
 
   it('rebuy sets the user to the buy-in, deals the next hand and counts one rebuy', () => {
@@ -202,9 +202,7 @@ describe('rebuy acceptance', () => {
       },
       META,
     );
-    expect(() => parseSessionRecord(sitAndGo)).toThrow(
-      new RangeError('Stack at seat 5 must be an integer of at least 1'),
-    );
+    expect(parseSessionRecord(sitAndGo)).toEqual(sitAndGo);
 
     // A-6: the e2e seed (user on $4 in the big blind) busts with the pinned words.
     const seed = sessionRecord(seededShortStack(), META);

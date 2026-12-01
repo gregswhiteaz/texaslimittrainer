@@ -896,6 +896,12 @@
       "event": "unlock",
       "file": "tests/table/action-bar-limits.acceptance.test.ts",
       "reason": "TASK-7.18 Q-3 (auto-accepted): global testTimeout removed; add one vi.setConfig({ testTimeout: 30_000 }) line only, no assertion touched"
+    },
+    {
+      "t": "2026-11-29T06:32:31",
+      "event": "unlock",
+      "file": "tests/table/action-bar-limits.acceptance.test.ts",
+      "reason": "TASK-3.19 Q-2 (autopilot): oracle at line 57 groups chip digits per D-4/Q-1; check stays exact"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.7",
@@ -905,6 +911,7 @@
   },
   "relock_pending": [
     "e2e/action-bar-limits.spec.ts",
+    "tests/table/action-bar-limits.acceptance.test.ts",
     "tests/table/action-bar-limits.acceptance.test.ts"
   ],
   "doc_id": "doc-68",

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T00:07:00Z'
+updated_date: '2026-11-30T23:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -110,6 +110,8 @@ Locked test tests/storage/hand-records.acceptance.test.ts unlocked for TASK-3.12
 Locked e2e/hand-records.spec.ts unlocked for TASK-3.12 Q-4 (oldRecord fixture gains decisions; no assertion change).
 
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
+
+TASK-13.3 Q-5: locked test(s) re-pinned for the save-failed dialog (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

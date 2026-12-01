@@ -1,15 +1,8 @@
-import { styleSection, type RangeLabel } from '../../stats/healthy-ranges';
+import { RANGE_LABEL_KEYS, styleSection } from '../../stats/healthy-ranges';
 import { sessionLeaks, type CategoryCount } from '../../stats/leaks';
 import type { StyleCounts } from '../../stats/style-stats';
 import { hintTile, rateTiles, reportView, type SessionReport } from '../../table/session-report';
 import { useHeadingFocus } from '../useHeadingFocus';
-
-const LABEL_KEYS: Readonly<Record<RangeLabel, string>> = {
-  'in range': 'in-range',
-  'too high': 'too-high',
-  'too low': 'too-low',
-  'not enough data': 'no-data',
-};
 
 /** The user's five style stats against the healthy ranges for the session's reference size (TASK-10.3). */
 function StyleSection({
@@ -29,7 +22,7 @@ function StyleSection({
             <span className="report-style-name">{name}</span>{' '}
             <span className="report-style-value">You {value}</span> ·{' '}
             <span className="report-style-range">healthy {range}</span> ·{' '}
-            <strong className="report-style-label" data-label={LABEL_KEYS[label]}>
+            <strong className="report-style-label" data-label={RANGE_LABEL_KEYS[label]}>
               {label}
             </strong>
           </li>

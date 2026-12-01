@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import type { PostflopRecommendation } from '../../src/advice/postflop';
 import { recommend, type Recommendation } from '../../src/advice/recommend';
 import type { Action, HandState } from '../../src/engine/hand';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
@@ -29,6 +28,7 @@ import {
   PREFLOP,
   PREFLOP_DECISION,
   RIVER,
+  userTurnAt,
 } from '../support/table-scenarios';
 
 const userView = (t: TableState): PlayerView => playerView(t.hand as HandState, t.config.userSeat);
@@ -43,7 +43,7 @@ const CARD: HintCardView = {
 };
 
 /** A postflop recommendation moving `move`, without running the engine. */
-function postflop(move: Action, equityPct: number): PostflopRecommendation {
+function postflop(move: Action, equityPct: number): Recommendation {
   return {
     basis: 'equity',
     street: 'flop',
@@ -66,6 +66,7 @@ function postflop(move: Action, equityPct: number): PostflopRecommendation {
       { seat: 2, observedHands: 45, text: 'based on 45 hands of this opponent' },
       { seat: 6, observedHands: null, text: 'typical player' },
     ],
+    approximateLabel: null,
     explanation: 'Your equity, 12.0%, beats   the price. Call.',
   };
 }
@@ -221,5 +222,32 @@ describe('hint', () => {
         { seat: 6, name: 'Eli', basis: 'typical player' },
       ],
     });
+  });
+
+  it('hint card carries the approximate label and short-stack note only when present', () => {
+    const view = userView(FLOP_BET);
+    const call = view.legalActions.find((a) => a.type === 'call') as Action;
+    const labelled = hintCard(
+      {
+        ...postflop(call, 12),
+        approximateLabel: 'approximate (based on 6-max)',
+        shortStackNote: 'Note.',
+      },
+      view,
+      FLOP_BET,
+    );
+    expect(labelled.approximateLabel).toBe('approximate (based on 6-max)');
+    expect(labelled.shortStackNote).toBe('Note.');
+
+    const plain = hintCard(postflop(call, 12), view, FLOP_BET);
+    expect('approximateLabel' in plain).toBe(false);
+    expect('shortStackNote' in plain).toBe(false);
+
+    const seven = userTurnAt(7);
+    const sevenView = userView(seven);
+    const chartCard = hintCard(recommend(sevenView), sevenView, seven);
+    expect(chartCard.chartBasis).not.toBeNull();
+    expect(chartCard.approximateLabel).toBe('approximate (based on 6-max)');
+    expect('shortStackNote' in chartCard).toBe(false);
   });
 });

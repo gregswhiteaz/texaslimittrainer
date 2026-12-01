@@ -70,7 +70,7 @@ describe('settings store', () => {
         db.transaction(SETTINGS_STORE, 'readonly').objectStore(SETTINGS_STORE).get(SETTINGS_KEY),
       ),
     }));
-    expect(version).toBe(5);
+    expect(version).toBe(6);
     expect(names).toContain('settings');
     expect(raw).toEqual(DEFAULTS);
     expect(await store.readSettings()).toEqual(DEFAULTS);
@@ -130,7 +130,7 @@ describe('settings store', () => {
       };
     });
     expect(stored).toEqual({
-      version: 5,
+      version: 6,
       names: ['hands', 'meta', 'reports', 'sessions', 'settings'],
       hands: [hand],
       sessions: [session],

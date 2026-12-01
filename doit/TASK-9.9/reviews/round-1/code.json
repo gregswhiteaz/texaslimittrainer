@@ -1,0 +1,27 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/ui/review-labels.acceptance.test.tsx:hint-agreement-cannot-see-input-mismatch", "severity": "MINOR",
+   "file": "tests/ui/review-labels.acceptance.test.tsx", "line": 128,
+   "issue": "SPEC-04 compares each entry with recommend(view) for the same view. It would catch a wrong function. It would not catch the wrong input, such as a label built from the configured table size or hand.seats.length instead of view.players.length, because in every fixture the dealt-in count equals the table size (A-3).",
+   "evidence": "In raiseThenFold(userTurnAt(n)) every seat is dealt in, so n === view.players.length === hand.seats.length at both decisions.",
+   "fix": "Optional, since the spec does not require it: add a unit case to tests/table/review-labels.test.ts that replaces one decision's view with a copy where players has 5 entries (or the user's stack differs) and checks that the entry follows that view, as SPEC-06 already does for the stack."},
+  {"fingerprint": "tests/table/review-labels.test.ts:known-text-check-vacuous-when-undefined", "severity": "NIT",
+   "file": "tests/table/review-labels.test.ts", "line": 49,
+   "issue": "The DoD#9 membership loop skips undefined values. If a regression stopped setting the fields, this loop alone would still pass. The earlier exact-value assertions in the same test catch that case, so there is no gap in practice.",
+   "evidence": "if (value !== undefined) expect(KNOWN_TEXT.has(value)).toBe(true);",
+   "fix": "None needed. Optionally, assert that at least one value was checked."}
+ ],
+ "summary": "The implementation matches the spec. storedReviewEntries calls approximateLabel(view.players.length) and shortStackNote(view) on the decision's own PlayerView, the same calls recommend() makes (src/advice/recommend.ts:95-97), so a review entry and the hint at that decision agree by construction. Each field is spread in only when it has a value. ReviewPanel renders the approximate part right after moves and the short-stack part right after the explanation and before the opponent list. The CSS matches D-2. There is no persisted-format change and nothing changed under src/advice, engine, bots or stats. The tests are strong. Exact-text parts() checks catch a missing label or note. The adjacency regexes (moves then approximate, explanation then short-stack) catch wrong order or nesting. The 'in' and not-contain checks catch a line shown when it should not be. The 10-big-bet case checks entry 1 has no note and entry 2 has one. The e2e scenes are deterministic: SCENARIO_CODE and a fixed deck, a scripted bot policy, and storedReviewEntries plus decisionRecord run in the page through openReview(table), so no cards are hard-coded. The new Vitest files pass locally (6 tests) and e2e/review-labels.spec.ts passes in Chromium and WebKit (4 tests). Lines are 453 against a budget of 430 (warn only). No BLOCKER or MAJOR findings."}

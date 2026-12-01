@@ -34,13 +34,13 @@
     "SPEC-20": 0
   },
   "locked_tests": {
-    "e2e/next-hand.spec.ts": "21567f8f4411cead8f0afccf613f9036ee44998ea684b59e2e7539af61b02971",
-    "tests/table/next-hand.acceptance.test.ts": "768869053a02a8dba7c899a945acecc52295f39c69ade420f05c2abf83919467",
-    "tests/ui/hand-result.acceptance.test.tsx": "8d5d869e2a8ab463632d5580193e635fd828fa54ec6dbf920cbe648a431e5037"
+    "e2e/next-hand.spec.ts": "298c0424cfb2d72ece9b5660c058bcc8ff7a442e176001ebede4bf3269ed86d1",
+    "tests/table/next-hand.acceptance.test.ts": "622380f914f04861427ad3a9b2473cfd060192e6fed15ed420b8236e8e72afea",
+    "tests/ui/hand-result.acceptance.test.tsx": "d4f4567455da055e45d078b16bf7a958ffc7a0c211e8f7ec78a3a3f0b6fcb6ac"
   },
   "test_snapshot": {
     "e2e/next-hand.spec.ts": {
-      "sha": "21567f8f4411cead8f0afccf613f9036ee44998ea684b59e2e7539af61b02971",
+      "sha": "298c0424cfb2d72ece9b5660c058bcc8ff7a442e176001ebede4bf3269ed86d1",
       "asserts": 40,
       "skips": 0
     },
@@ -50,8 +50,8 @@
       "skips": 0
     },
     "tests/table/next-hand.acceptance.test.ts": {
-      "sha": "768869053a02a8dba7c899a945acecc52295f39c69ade420f05c2abf83919467",
-      "asserts": 41,
+      "sha": "622380f914f04861427ad3a9b2473cfd060192e6fed15ed420b8236e8e72afea",
+      "asserts": 45,
       "skips": 0
     },
     "tests/table/next-hand.test.ts": {
@@ -60,7 +60,7 @@
       "skips": 0
     },
     "tests/ui/hand-result.acceptance.test.tsx": {
-      "sha": "8d5d869e2a8ab463632d5580193e635fd828fa54ec6dbf920cbe648a431e5037",
+      "sha": "d4f4567455da055e45d078b16bf7a958ffc7a0c211e8f7ec78a3a3f0b6fcb6ac",
       "asserts": 30,
       "skips": 0
     },
@@ -530,6 +530,12 @@
       "event": "unlock",
       "file": "tests/table/next-hand.acceptance.test.ts",
       "reason": "TASK-7.32 Q-1 (user-approved fix): bots on action ranges, turn price counts the river bet, 65% value-raise vs a bet; re-pin expected values one-for-one, keep check counts"
+    },
+    {
+      "t": "2026-11-29T04:05:38",
+      "event": "unlock",
+      "file": "e2e/next-hand.spec.ts",
+      "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.4",
@@ -547,16 +553,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/ui/hand-result.acceptance.test.tsx",
-    "e2e/next-hand.spec.ts",
-    "e2e/next-hand.spec.ts",
-    "tests/table/next-hand.acceptance.test.ts",
-    "e2e/next-hand.spec.ts",
-    "tests/table/next-hand.acceptance.test.ts",
-    "tests/table/next-hand.acceptance.test.ts",
-    "e2e/next-hand.spec.ts",
-    "e2e/next-hand.spec.ts",
-    "tests/table/next-hand.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

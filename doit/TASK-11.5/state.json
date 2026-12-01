@@ -30,7 +30,7 @@
   },
   "locked_tests": {
     "e2e/statistics-grouping.spec.ts": "0d36293bd0b25b782f282e27d8e40ce97bd1c71afcd748f5a958b8c1334f50fa",
-    "tests/stats/trend-grouping.acceptance.test.tsx": "e464282fd79156380c4d2ea57de5f02285fbbe8c69dfe8b1b53532cf79fd1c3e"
+    "tests/stats/trend-grouping.acceptance.test.tsx": "6345e0e2bd171fb11b7d4a2c5d0f8bdc91e65a23a130ac1a05bb157dd847f22a"
   },
   "test_snapshot": {
     "e2e/action-bar-limits.spec.ts": {
@@ -1204,7 +1204,7 @@
       "skips": 0
     },
     "tests/stats/trend-grouping.acceptance.test.tsx": {
-      "sha": "e464282fd79156380c4d2ea57de5f02285fbbe8c69dfe8b1b53532cf79fd1c3e",
+      "sha": "6345e0e2bd171fb11b7d4a2c5d0f8bdc91e65a23a130ac1a05bb157dd847f22a",
       "asserts": 50,
       "skips": 0
     },
@@ -1947,7 +1947,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-138",
-  "relock_pending": [
-    "tests/stats/trend-grouping.acceptance.test.tsx"
-  ]
+  "relock_pending": []
 }

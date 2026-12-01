@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "Test-only change to e2e/rapid-pace.spec.ts: adds a Rebuy-dialog locator, a branch in toNextHand that clicks Rebuy when the user is out of chips, and a rebuy count in the hands-per-hour annotation. The new RegExp is built from a loop integer (no untrusted input, no ReDoS). The annotation is JSON.stringify of numbers only. No production code, secrets, dependencies, file I/O, randomness or trust boundaries are touched. No findings."}

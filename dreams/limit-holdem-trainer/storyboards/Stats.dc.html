@@ -50,20 +50,26 @@ a{color:#FF6B70}a:hover{color:#FF9A9D}
             <polyline points="{{c.points}}" fill="none" stroke="#6EA8FF" stroke-width="3" stroke-linejoin="round"></polyline>
           </svg>
           <span style="font-size: 13px; color: #C9CED6">{{c.note}}</span>
+          <sc-if value="{{c.verdict}}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 0; font-size: 14px; font-weight: 600; color: #5fd38d">{{c.verdict}}</p>
+          </sc-if>
         </section>
       </sc-for>
     </div>
     <section style="background: #1A1D22; border: 1px solid #343A43; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px" aria-labelledby="st">
       <h2 id="st" style="margin: 0; font-size: 16px; font-weight: 600">Style stats in healthy range (goal: 4 of 5)</h2>
+      <h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #C9CED6">6-max · last 1,000 hands</h3>
       <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
         <sc-for list="{{styleNow}}" as="s" hint-placeholder-count="5">
           <div style="display: flex; flex-direction: column; gap: 4px; border: 1px solid #2A2F37; border-radius: 8px; padding: 10px">
             <span style="font-size: 13px; color: #A7AEB8">{{s.n}}</span>
             <span style="font-size: 20px; font-weight: 700">{{s.v}}</span>
+            <span style="font-size: 13px; color: #A7AEB8">healthy {{s.r}}</span>
             <span style="{{s.st}}">{{s.t}}</span>
           </div>
         </sc-for>
       </div>
+      <p style="margin: 0; font-size: 14px; color: #C9CED6">4 of 5 in range (goal: 4)</p>
     </section>
   </div>
 </div>
@@ -74,15 +80,15 @@ renderVals() {
 const ok = 'font-size: 12px; font-weight: 600; color: #6EA8FF', bad = 'font-size: 12px; font-weight: 600; color: #F0A030';
 return {
 charts: [
-{ title: 'Major errors per 100 hands', goal: 'Dashed line: half your first-1,000 rate (G-2)', targetY: 105, points: '0,40 50,48 100,44 150,62 200,70 250,78 300,86 350,95 400,98', note: 'Lower is better.' },
-{ title: 'Big bets won per 100 hands', goal: 'Dashed line: break-even (G-3)', targetY: 90, points: '0,130 50,118 100,124 150,104 200,100 250,92 300,84 350,88 400,76', note: 'Above the dashed line means you are winning against this line-up.' }
+{ title: 'Major errors per 100 hands', goal: 'Dashed line: half your first-1,000 rate (G-2)', targetY: 105, points: '0,40 50,48 100,44 150,62 200,70 250,78 300,86 350,95 400,98', note: 'Lower is better.', verdict: 'G-2 goal met: 3.1 Major errors per 100 hands in hands 4,001–5,000, at most half your first-1,000 rate of 6.2.' },
+{ title: 'Big bets won per 100 hands', goal: 'Dashed line: break-even (G-3)', targetY: 90, points: '0,130 50,118 100,124 150,104 200,100 250,92 300,84 350,88 400,76', note: 'Above the dashed line means you are winning against this line-up.', verdict: '' }
 ],
 styleNow: [
-{ n: 'VPIP', v: '31%', t: 'too high', st: bad },
-{ n: 'PFR', v: '18%', t: 'in range', st: ok },
-{ n: 'Aggression', v: '42%', t: 'in range', st: ok },
-{ n: 'Went to showdown', v: '30%', t: 'in range', st: ok },
-{ n: 'Won at showdown', v: '50%', t: 'in range', st: ok }
+{ n: 'VPIP', v: '31.0%', r: '20–28%', t: 'too high', st: bad },
+{ n: 'PFR', v: '18.0%', r: '14–22%', t: 'in range', st: ok },
+{ n: 'Aggression', v: '58.0%', r: '50–66%', t: 'in range', st: ok },
+{ n: 'WTSD', v: '35.0%', r: '30–42%', t: 'in range', st: ok },
+{ n: 'W$SD', v: '50.0%', r: '47–57%', t: 'in range', st: ok }
 ]
 };
 }

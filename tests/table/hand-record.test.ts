@@ -3,7 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { replayCodeFromWords } from '../../src/engine/deck';
 import type { HandState } from '../../src/engine/hand';
 import { DB_VERSION, openHandStore } from '../../src/storage/hand-store';
-import { handRecord, parseHandRecord, type HandRecord } from '../../src/table/hand-record';
+import {
+  handRecord,
+  legacyHandRecord,
+  parseHandRecord,
+  type HandRecord,
+} from '../../src/table/hand-record';
 import {
   DEFAULT_SESSION_CONFIG,
   applyUserAction,
@@ -17,6 +22,7 @@ import {
   userActions,
   type TableState,
 } from '../../src/table/session';
+import { forcedFoldRecord } from '../support/stat-records';
 import { AVA_UNCONTESTED, SHOWN_HANDS, withFinalStacks } from '../support/table-scenarios';
 
 const SESSION = 'abcdef0123456789abcdef0123456789';
@@ -243,5 +249,47 @@ describe('hand record', () => {
     const sngNext = nextHand(withFinalStacks(sngBusted, sng));
     expect(sngNext.botIds).toEqual(sng.botIds);
     expect(sngNext.nextBotId).toBe(sng.nextBotId);
+  });
+
+  it('unreviewable legacy records', () => {
+    // TASK-13.6 (SPEC-08): a hand stored before decisions were recorded is read as an unreviewable record.
+    const current = recordOf(SHOWN_HANDS);
+    expect(current.decisions.length).toBeGreaterThan(0);
+    expect(Object.hasOwn(current, 'unreviewable')).toBe(false);
+    const legacy = withField(current, 'decisions', undefined, true) as Record<string, unknown>;
+    const marked = { ...legacy, decisions: [], unreviewable: true };
+    expect(parseHandRecord(marked)).toBe(marked);
+    expect(legacyHandRecord(legacy)).toEqual(marked);
+    expect(legacy).not.toHaveProperty('decisions');
+
+    for (const bad of [false, 'yes', 1]) {
+      expect(() => parseHandRecord({ ...marked, unreviewable: bad }), String(bad)).toThrow(
+        new RangeError('Invalid hand record: unreviewable'),
+      );
+    }
+    expect(() => parseHandRecord({ ...marked, decisions: [current.decisions[0]] })).toThrow(
+      new RangeError('Invalid hand record: decisions'),
+    );
+    expect(() => parseHandRecord(legacy)).toThrow(new RangeError('Invalid hand record: decisions'));
+
+    // The forcedFold check still applies: the last made action must be a fold.
+    expect(() => parseHandRecord({ ...marked, forcedFold: true })).toThrow(
+      new RangeError('Invalid hand record: forcedFold'),
+    );
+    const folded = forcedFoldRecord(SESSION, 1, AT);
+    expect(folded.forcedFold).toBe(true);
+    const foldedLegacy = withField(folded, 'decisions', undefined, true);
+    expect(legacyHandRecord(foldedLegacy)).toEqual({
+      ...(foldedLegacy as object),
+      decisions: [],
+      unreviewable: true,
+    });
+
+    expect(legacyHandRecord(current)).toBeNull();
+    expect(legacyHandRecord({ ...legacy, decisions: undefined })).toBeNull();
+    expect(legacyHandRecord(null)).toBeNull();
+    expect(legacyHandRecord([legacy])).toBeNull();
+    expect(legacyHandRecord('record')).toBeNull();
+    expect(legacyHandRecord({ ...legacy, replayCode: 'bad' })).toBeNull();
   });
 });

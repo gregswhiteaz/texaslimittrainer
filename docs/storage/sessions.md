@@ -19,28 +19,29 @@ TASK-2.14) needs to deal the next hand. Home's Resume session entry (TASK-2.6) r
 
 | Item         | Value                                                                |
 | ------------ | -------------------------------------------------------------------- |
-| Database     | `tlh-trainer`, version `5` (the only version marker)                 |
+| Database     | `tlh-trainer`, version `6` (the only version marker)                 |
 | Object store | `sessions` (next to `hands`, see [hand-records.md](hand-records.md)) |
 | Key          | `keyPath: 'sessionId'`; one record per session, replaced (`put`)     |
 | Indexes      | none (`pausedSession` reads every record with `getAll`)              |
 
 ## Fields
 
-| Field         | Type                                   | Meaning                                                                                                                                                                    |
-| ------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sessionId`   | string, 32 lowercase hex               | The table mount's id, the same as its hand records' `sessionId`                                                                                                            |
-| `startedAt`   | string, ISO-8601 UTC                   | When the table started                                                                                                                                                     |
-| `updatedAt`   | string, ISO-8601 UTC                   | The last write: the start time, then each completed hand's `completedAt`                                                                                                   |
-| `config`      | `SessionConfig`                        | The starting configuration as played: game type, players, stake (cash), line-up, seat names and styles, speed, user seat, starting button                                  |
-| `handsPlayed` | integer 0..`MAX_SESSION_COUNT`         | Completed hands; 0 in the start record                                                                                                                                     |
-| `seats`       | seat entries (below), ascending seat   | The seats ready for the next hand                                                                                                                                          |
-| `button`      | seat 1..10                             | Dealer button of the next hand to be dealt                                                                                                                                 |
-| `rebuys`      | integer 0..`MAX_SESSION_COUNT`         | The user's rebuys, stored with the next completed hand (TASK-3.11 A-1); bot replacements are not rebuys                                                                    |
-| `level`       | integer ≥ 1 \| null                    | null for cash; the sit-and-go level (1 until TASK-5.4)                                                                                                                     |
-| `nextBotName` | integer 0..`MAX_SESSION_COUNT`         | Position of the next replacement bot name (`TableState.nextBotName`)                                                                                                       |
-| `nextBotId`   | integer 1..`MAX_SESSION_COUNT`         | The id the next replacement bot gets (`TableState.nextBotId`)                                                                                                              |
-| `endedAt`     | string, ISO-8601 UTC \| null, optional | When the session was ended. Absent or null = not ended (paused). Written only by `endSession` (Leave table) and `endPausedSessions` (Start game, [reports.md](reports.md)) |
-| `observed`    | observed entries (below), optional     | The seated bots' observed counts this session (TASK-8.6). Absent in start records and records saved before TASK-8.6 = nothing observed                                     |
+| Field               | Type                                   | Meaning                                                                                                                                                                     |
+| ------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessionId`         | string, 32 lowercase hex               | The table mount's id, the same as its hand records' `sessionId`                                                                                                             |
+| `startedAt`         | string, ISO-8601 UTC                   | When the table started                                                                                                                                                      |
+| `updatedAt`         | string, ISO-8601 UTC                   | The last write: the start time, then each completed hand's `completedAt`                                                                                                    |
+| `config`            | `SessionConfig`                        | The starting configuration as played: game type, players, stake (cash), line-up, seat names and styles, speed, user seat, starting button                                   |
+| `handsPlayed`       | integer 0..`MAX_SESSION_COUNT`         | Completed hands; 0 in the start record                                                                                                                                      |
+| `seats`             | seat entries (below), ascending seat   | The seats ready for the next hand                                                                                                                                           |
+| `button`            | seat 1..10                             | Dealer button of the next hand to be dealt                                                                                                                                  |
+| `rebuys`            | integer 0..`MAX_SESSION_COUNT`         | The user's rebuys, stored with the next completed hand (TASK-3.11 A-1); bot replacements are not rebuys                                                                     |
+| `level`             | integer ≥ 1 \| null                    | null for cash; the sit-and-go level (1 until TASK-5.4)                                                                                                                      |
+| `nextBotName`       | integer 0..`MAX_SESSION_COUNT`         | Position of the next replacement bot name (`TableState.nextBotName`)                                                                                                        |
+| `nextBotId`         | integer 1..`MAX_SESSION_COUNT`         | The id the next replacement bot gets (`TableState.nextBotId`)                                                                                                               |
+| `endedAt`           | string, ISO-8601 UTC \| null, optional | When the session was ended. Absent or null = not ended (paused). Written only by `endSession` (Leave table) and `endPausedSessions` (Start game, [reports.md](reports.md))  |
+| `observed`          | observed entries (below), optional     | The seated bots' observed counts this session (TASK-8.6). Absent in start records and records saved before TASK-8.6 = nothing observed                                      |
+| `finishingPosition` | integer, optional                      | Sit-and-go only: the user's finishing position out of `config.players` (TASK-10.12); absent until the sit-and-go ends for the user (written by E05). Copied into the report |
 
 Seat entry: `{ seat, kind: 'user' | 'bot', botId, name, style, stack }`. `botId` and `style` are null for the
 user; a bot's `botId` is unique and below `nextBotId`. `name` is 1–40 characters. `stack` is the seat's chips
@@ -81,7 +82,8 @@ keeps its seat on 0 and is rejected on read, so it is not resumable until TASK-5
 2. **After each hand.** When a hand ends, `handWrite(table, …)` returns the hand record and the session
    record, and `store.add(record, session)` writes both in **one** readwrite transaction over
    `['hands', 'sessions']` with `{ durability: 'strict' }`, after the start write has settled. The next hand
-   is dealt only once it completes (as for hand records), and a failed write deals nothing more.
+   is dealt only once it completes (as for hand records). A failed write deals nothing more and shows the
+   **Last hand not saved** dialog with Retry and Leave table ([hand-records.md](hand-records.md#write-failure)).
 
 Because the hand and its session update are one transaction, either both are stored or neither is: after any
 crash the session's `handsPlayed` equals the highest stored hand number of that session. If the hand key
@@ -113,6 +115,8 @@ building anything. In order it checks:
   (`Invalid session record: handsPlayed` / `nextBotId` / `nextBotName` / `rebuys`). Without the `nextBotName` cap a
   record could restore and then crash `nextHand` at a later bot bust; now it is rejected when read, so Home
   logs it and shows no Resume entry for it (TASK-2.14);
+- `finishingPosition`, if present (TASK-10.12): only on a sit-and-go and whole in 1..`config.players`, with
+  or without `endedAt` (`Invalid session record: finishingPosition`);
 - `seats`: dense, the same seat numbers and kinds as `config.seats`, valid `botId`s, styles and names;
 - `button` is one of the seats;
 - the engine's `assertChips` on the stakes and stacks: every stack a safe integer of at least 1 and the
@@ -147,7 +151,7 @@ Start game before TASK-2.7) are ignored here, and ended by the next confirmed St
 `console.error('Paused session could not be read', error)` and treated as no session. The menu `<nav>` has
 `data-paused="loading"` until the read settles, then `"none"` or `"shown"`. When shown, a second
 `Resume session` entry follows New game, with the subtitle from `resumeSummary(record)`, for example
-`Cash · 6 players · $4/$8 · 132 hands · paused` (`1 hand` for one; sit-and-go limits in plain chips).
+`Cash · 6 players · $4/$8 · 132 hands · paused` (`1 hand` for one). A sit-and-go shows the level of the next hand instead of the limits, e.g. `Sit-and-go · 6 players · Level 3 · 24 hands · paused` (`Level 10` from hand 91, no `(final)`).
 
 **Resume.** Choosing the entry runs `restoreSession(record)` (which parses again) before the Table mounts. If
 it throws, App logs `console.error('Session could not be resumed', error)`, stays on Home and hides the entry.
@@ -202,12 +206,11 @@ the same way; see [navigation.md](../ui/navigation.md). Leave table ends it inst
 ## Upgrades
 
 Version 1 created `hands`; version 2 adds `sessions`; version 3 adds `reports` ([reports.md](reports.md));
-version 4 adds `settings` ([settings.md](settings.md)); version 5 adds `meta` ([persistent-storage.md](persistent-storage.md)). `onupgradeneeded` runs each missing step
-(`if (oldVersion < 1)` … `if (oldVersion < 5)`) and never touches
-existing stores or records. The optional `observed` field (TASK-8.6), like `endedAt`, needed no new version:
+version 4 adds `settings` ([settings.md](settings.md)); version 5 adds `meta` ([persistent-storage.md](persistent-storage.md)). `onupgradeneeded` runs each missing step in order
+(registered in `src/storage/migrations.ts`, see [migrations.md](migrations.md)); version 6 marks hand records without
+`decisions` as unreviewable ([hand-records.md](hand-records.md)). The optional `observed` field (TASK-8.6), like `endedAt`, needed no new version:
 older records without it still load. A later version
-must append another `if (oldVersion < N)` step only. Formal migrations and per-store schema versions belong to
-E13 (REQ-054). A tab still open at version 1 closes its connection on `versionchange`; a database newer than
+must append another migration step only. A tab still open at version 1 closes its connection on `versionchange`; a database newer than
 the app makes every call reject with `VersionError` and dealing stops.
 
 ## Tests

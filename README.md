@@ -137,6 +137,20 @@ unexpected report, 2 usage error. The full run takes about 8 s on the reference 
 has no schedule. Start it with `gh workflow run million.yml --ref main` (GitHub only dispatches
 workflows whose file is on the default branch). A violation or failed shard fails the run.
 
+`npm run playtest:million -- --games` plays the same total split into cash and sit-and-go hands,
+half each (cash gets the odd hand), over line-ups `mixed`, `tough` and `soft` at table sizes 2 to 10:
+54 shards, one per game type, line-up and size (`--hands <54-1000000000>`). Cash shards use the
+`--lineups` seeds (1000000 + 100 × (1, 2 or 3) + size); sit-and-go shards run
+`npm run playtest -- … --game sng --lineup <preset>` at seeds 1000000 + 100 × (4, 5 or 6) + size.
+Every sit-and-go playtest prints a `Sit-and-gos:` line after `Invariant violations:` (sit-and-gos
+started, those that ended with one player holding all the chips, and structure problems): each
+sit-and-go must start every seat on 1,500 chips, deal each hand at the level for its hand number,
+never deal a busted seat in again and end with one seat holding every chip. A structure problem
+prints its hand and replay code and fails the shard (exit 1). The combined report adds hands by game
+type, hands per game type, line-up and size, and the summed `Sit-and-gos:` line.
+`.github/workflows/million-lineups.yml` runs `--games` for 1,000,000 hands on manual dispatch only:
+`gh workflow run million-lineups.yml --ref main`.
+
 ### TAG strength
 
 `npm run playtest -- --lineup` takes a line-up preset (`mixed`, `tough`, `soft`) or one style per
@@ -159,25 +173,28 @@ five-Maniac table, that table fails, so the run exits 1.
 ### Card visual baselines
 
 `.github/workflows/visual.yml` (the `Visual` check) runs on every push and pull request. It runs
-the card pixel snapshots (`e2e/cards.visual.spec.ts`) in Chromium and WebKit inside the official
+the card pixel snapshots (`e2e/cards.visual.spec.ts`) and the 6-max table snapshot
+(`e2e/table.visual.spec.ts`) in Chromium and WebKit inside the official
 `mcr.microsoft.com/playwright:v<version>-noble` Docker image, where `<version>` is the
 `@playwright/test` version in `package-lock.json`. It compares them with the committed
-`e2e/cards.visual.spec.ts-snapshots/*-linux.png` baselines. Locally, the visual spec runs only on
-macOS (against the `*-darwin.png` baselines); the main CI e2e step skips it. `Visual` is not a
+`e2e/cards.visual.spec.ts-snapshots/*-linux.png` and `e2e/table.visual.spec.ts-snapshots/*-linux.png`
+baselines. Locally, the visual specs run only on macOS (against the `*-darwin.png` baselines); the
+main CI e2e step skips them. `Visual` is not a
 required check for merging.
 
-When a baseline is missing, the run writes it and fails. When the run fails, the Linux baselines
-are attached as the `card-visual-baselines` artifact and the Playwright report as
+When a baseline is missing, the run writes it and fails. When the run fails, the Linux card and
+table baselines are attached as the `card-visual-baselines` artifact and the Playwright report as
 `card-visual-report` (both kept 7 days). To add or refresh the baselines:
 
 1. Once `visual.yml` is on `main`, regenerate them with
    `gh workflow run visual.yml --ref <branch> -f update=true`. Before that, use the failed run.
 2. Download them: `gh run download <run-id> -n card-visual-baselines -D <dir>`.
-3. Copy the `*-linux.png` files into `e2e/cards.visual.spec.ts-snapshots/` unchanged, then commit
+3. Copy each `*-linux.png` file unchanged into the snapshots folder it sits in inside the artifact
+   (`e2e/cards.visual.spec.ts-snapshots/` or `e2e/table.visual.spec.ts-snapshots/`), then commit
    and push. The next `Visual` run must pass.
 
 When a Dependabot pull request bumps `@playwright/test`, the `Visual` job uses the matching new
-Docker image. If the new browsers render the cards differently, `Visual` goes red on that pull
+Docker image. If the new browsers render the cards or the table differently, `Visual` goes red on that pull
 request. Regenerate the baselines on the Dependabot branch with
 `gh workflow run visual.yml --ref <branch> -f update=true`, then follow steps 2 and 3 and push the
 new `*-linux.png` files to that branch before merging.
@@ -308,6 +325,34 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
   run `npm run e2e:slow`. Every push still runs two deterministic guards: on a paused clock
   each bot action must appear within 100 ms of fake time (a 400 ms wait is caught), and a
   200-hand model counts the scheduled waits and charges the full 300 ms per bot action.
+
+- Bot decisions: each bot style (TAG, Calling station, Maniac, Rock) computes a decision in at
+  most 100 ms at the 95th percentile, over 200 decision points spanning preflop to river at 2,
+  6 and 10 players. The Playwright check (Chromium only) prints each style's p95 and is opt-in:
+  run `npm run e2e:slow`. Set `BOT_DECISION_LIMIT_MS` to try another limit (for example `0.01`
+  to see it fail).
+
+- Hint card: the hint card shows at most 1.0 s after clicking Hint at the 95th percentile, over
+  200 hints spanning preflop to river at 2, 6 and 10 players, timed from the click to the first
+  frame after the ready card appears. While a multiway river hint is computed, no main-thread
+  task runs longer than 100 ms. These Playwright checks (Chromium only) print the p95 overall
+  and per table size and are opt-in: run `npm run e2e:slow`. Set `HINT_CARD_LIMIT_MS` to try
+  another limit (for example `1` to see it fail).
+
+- Review panel: the Hand Review panel shows at most 1.0 s after the hand ends at the 95th
+  percentile, over 200 reviewed hands of 1 to 8 decisions at 2, 6 and 10 players, timed from
+  the hand's end to the first frame after the panel appears. At 10 seats every panel shows
+  within 1.0 s and no bot move waits more than 400 ms behind queued grade requests in the
+  shared advice worker. These Playwright checks (Chromium only) print the p95 overall and per
+  table size and are opt-in: run `npm run e2e:slow`. Set `REVIEW_PANEL_LIMIT_MS` to try another
+  limit (for example `1` to see it fail).
+
+- Statistics open: with 100,000 stored hands over 400 sessions, the Statistics screen shows
+  every chart, the style section, totals and the G-2 verdict within 2.0 s at the 95th
+  percentile over 200 opens, timed from the Statistics click. The Playwright check (Chromium
+  only) prints the first open, which builds the stored trend summaries, and the p95, and is
+  opt-in: run `npm run e2e:slow`. Set `STATS_OPEN_LIMIT_MS` to try another limit (for example
+  `1` to see it fail).
 
 - Realistic pace: at Realistic each bot waits a fresh random 800–2900 ms before its action
   shows (one CSPRNG word per bot action, apart from the replay code and bot seeds, never

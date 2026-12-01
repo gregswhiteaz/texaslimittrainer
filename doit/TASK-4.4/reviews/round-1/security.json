@@ -1,0 +1,8 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": "src/table/chips.ts:unbounded-array-before-slice", "severity": "NIT", "file": "src/table/chips.ts", "line": 15,
+   "issue": "chipStack builds Array(navy) and Array(red) at full size before slice(0, MAX_STACK), so its allocation grows with amount/bigBet. Non-finite stakes (NaN) also get past the <= 0 guard, and then Array(NaN) throws a RangeError.",
+   "evidence": "No untrusted path. streetContribution comes from the limit-betting engine, which caps it at a few bets per street. stakes come from fixed session config. Nothing in src reads localStorage, JSON.parse or URL params into TableState.",
+   "fix": "Optional: clamp the counts first, e.g. Math.min(navy, MAX_STACK), and use Number.isFinite in the guard. Not required."}
+ ],
+ "summary": "No reachable security issues. visual.yml keeps the top-level 'permissions: contents: read'. The only input is the boolean 'update', used only in 'if:' expressions, never put into a run script, so it cannot inject anything. The actions stay pinned to commit SHAs. The broadened artifact glob e2e/*.visual.spec.ts-snapshots/*-linux.png matches only the generated baseline PNGs, so it exposes no secrets. Chip and dealer-button art uses fixed constants: inline styles come from the CHIP_ART/BRAND constants, the SVG text is a literal 'D', and nothing uses dangerouslySetInnerHTML or user data. No new dependencies and no randomness. The test helpers (pixels.ts canvas decode, image-assets directory walk, build test spawnSync with fixed arguments and a mkdtemp directory that is cleaned up) run only inside tests over repo-controlled paths."}

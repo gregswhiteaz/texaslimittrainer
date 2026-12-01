@@ -19,7 +19,7 @@
     "SPEC-05": 0
   },
   "locked_tests": {
-    "tests/ci/ci-jobs.acceptance.test.ts": "6844d7ea692cae351445ef968a377f07e8db9764f19cc270ad48ee2f538d23f9"
+    "tests/ci/ci-jobs.acceptance.test.ts": "a4a8b3a052385db028341cd92db07fefbc1d8244f15f37485d7a1a6ed4ee7c20"
   },
   "test_snapshot": {
     "e2e/action-bar-limits.spec.ts": {
@@ -753,8 +753,8 @@
       "skips": 0
     },
     "tests/ci/ci-jobs.acceptance.test.ts": {
-      "sha": "6844d7ea692cae351445ef968a377f07e8db9764f19cc270ad48ee2f538d23f9",
-      "asserts": 39,
+      "sha": "a4a8b3a052385db028341cd92db07fefbc1d8244f15f37485d7a1a6ed4ee7c20",
+      "asserts": 40,
       "skips": 0
     },
     "tests/ci/dependabot.acceptance.test.ts": {
@@ -2135,7 +2135,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-160",
-  "relock_pending": [
-    "tests/ci/ci-jobs.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

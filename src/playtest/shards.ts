@@ -1,5 +1,6 @@
 // The 1,000,000-hand sharded playtest (TASK-1.17): one `npm run playtest` child per table size, combined.
 // With --lineups (TASK-6.9): one child per line-up preset and table size.
+// With --games (TASK-5.10): half cash, half sit-and-go, one child per game type, line-up preset and table size.
 // With --strength (TASK-6.12): TAG against five bots of each weaker style, pooled across shards.
 import type { StyleName } from '../bots/style';
 import { INVARIANTS } from '../engine/invariants';
@@ -13,6 +14,7 @@ const MAX_HANDS = 1_000_000_000;
 export type ShardLineUp = 'mixed' | 'tough' | 'soft';
 export const LINEUP_SHARD_PRESETS: readonly ShardLineUp[] = ['mixed', 'tough', 'soft'];
 const LINEUP_SHARDS = LINEUP_SHARD_PRESETS.length * SHARD_SIZES.length;
+export const GAME_SHARDS = 2 * LINEUP_SHARDS;
 export type StrengthLineUp =
   | 'tag,calling-station,calling-station,calling-station,calling-station,calling-station'
   | 'tag,maniac,maniac,maniac,maniac,maniac'
@@ -38,6 +40,8 @@ export interface Shard {
   readonly seed: number;
   /** Line-up and strength shards only: passed as `--lineup <name or per-seat list>`. */
   readonly lineUp?: ShardLineUp | StrengthLineUp;
+  /** --games sit-and-go shards only: passed as `--game sng`. Absent = cash. */
+  readonly game?: 'sng';
 }
 export interface ShardRun {
   /** null when the child was killed or never started. */
@@ -54,6 +58,13 @@ export interface ShardResult {
   readonly violations: number;
   readonly violationCounts: Readonly<Record<string, number>>;
   readonly problem: string | null;
+  /** Sit-and-go shards whose report matched only. */
+  readonly sitAndGos?: SitAndGoCounts;
+}
+export interface SitAndGoCounts {
+  readonly started: number;
+  readonly finished: number;
+  readonly problems: number;
 }
 export interface CombinedReport {
   readonly shards: number;
@@ -68,15 +79,18 @@ export type MillionArgs =
       readonly hands: number;
       readonly lineUps: boolean;
       readonly strength: boolean;
+      /** Present only when --games is given. */
+      readonly games?: true;
     }
   | { readonly kind: 'help' }
   | { readonly kind: 'error'; readonly message: string };
 
 export const MILLION_USAGE =
-  'Usage: npm run playtest:million -- [--hands <9-1000000000>] [--lineups | --strength]\n' +
+  'Usage: npm run playtest:million -- [--hands <9-1000000000>] [--lineups | --strength | --games]\n' +
   'Defaults: --hands 1000000; cash hands spread over table sizes 2 to 10, one shard per size with seed 1000000 + size\n' +
   '--lineups: cash hands spread over line-ups mixed, tough and soft at table sizes 2 to 10, one shard per line-up and size (27 or more hands)\n' +
-  "--strength: TAG against five Calling stations, five Maniacs and five Rocks at table size 6 (300000 hands by default, 6 or more), at most 100000 hands per shard, seeds 42 up within each line-up; fails unless TAG's pooled lower 95% bound is above 0 BB/100 at every table\n";
+  "--strength: TAG against five Calling stations, five Maniacs and five Rocks at table size 6 (300000 hands by default, 6 or more), at most 100000 hands per shard, seeds 42 up within each line-up; fails unless TAG's pooled lower 95% bound is above 0 BB/100 at every table\n" +
+  '--games: cash and sit-and-go hands, half each (cash gets the odd hand), over line-ups mixed, tough and soft at table sizes 2 to 10, one shard per game type, line-up and size (54 or more hands); each sit-and-go shard checks 1500 starting chips, the level for each hand number, no refilled seat and one player holding all the chips at the end\n';
 
 /** Leftover hands go one each to the smallest table sizes first (A-2). */
 export function planShards(totalHands: number): Shard[] {
@@ -115,6 +129,21 @@ export function planLineUpShards(totalHands: number): Shard[] {
   );
 }
 
+/** Cash gets ceil(T/2) hands and sit-and-go floor(T/2), each split as planLineUpShards (A-1); cash shards 1-27, then
+ *  sit-and-go shards 28-54 at seed 1000000 + 100 × (preset position + 4) + size (A-2). */
+export function planGameShards(totalHands: number): Shard[] {
+  if (!Number.isInteger(totalHands) || totalHands < GAME_SHARDS || totalHands > MAX_HANDS) {
+    throw new RangeError('Total hands must be a whole number from 54 to 1000000000');
+  }
+  const sng = planLineUpShards(Math.floor(totalHands / 2)).map((shard): Shard => ({
+    ...shard,
+    index: shard.index + LINEUP_SHARDS,
+    seed: shard.seed + 300,
+    game: 'sng',
+  }));
+  return [...planLineUpShards(Math.ceil(totalHands / 2)), ...sng];
+}
+
 /** A-6: floor(T/3) hands per line-up (leftovers to the earliest), each split into ceil(L/100000) shards (leftovers
  *  to the earliest) at seeds 42 up; shards numbered line-up-major. */
 export function planStrengthShards(totalHands: number): Shard[] {
@@ -148,6 +177,7 @@ export function shardArgs(shard: Shard): string[] {
     '--size',
     String(shard.size),
   ];
+  if (shard.game !== undefined) args.push('--game', shard.game);
   return shard.lineUp === undefined ? args : [...args, '--lineup', shard.lineUp];
 }
 
@@ -174,10 +204,13 @@ function parseCounts(text: string): Record<string, number> | undefined {
   return counts;
 }
 
+const SIT_AND_GOS =
+  /^Sit-and-gos: ([0-9]+) started, ([0-9]+) ended with one player holding all the chips, ([0-9]+) structure problems$/;
+
 function checkReport(
   shard: Shard,
   run: ShardRun,
-): { violations: number; counts: Record<string, number> } | string {
+): { violations: number; counts: Record<string, number>; sitAndGos?: SitAndGoCounts } | string {
   if (run.code === null) return 'stopped before finishing';
   if (run.code !== 0 && run.code !== 1) return `exit code ${run.code}`;
   const mismatch = 'report does not match the shard plan';
@@ -190,16 +223,35 @@ function checkReport(
     ?.slice('Invariant violations: '.length);
   if (violationsText === undefined || !/^[0-9]+$/.test(violationsText)) return mismatch;
   const violations = Number(violationsText);
-  if ((run.code === 0) !== (violations === 0)) return mismatch;
+  let sitAndGos: { sitAndGos?: SitAndGoCounts } = {};
+  if (shard.game === 'sng') {
+    const matches = lines.flatMap((line) => {
+      const match = SIT_AND_GOS.exec(line);
+      return match === null ? [] : [match];
+    });
+    const [match] = matches;
+    if (matches.length !== 1 || match === undefined) return mismatch;
+    const counts = {
+      started: Number(match[1]),
+      finished: Number(match[2]),
+      problems: Number(match[3]),
+    };
+    if ((run.code === 0) !== (violations === 0 && counts.problems === 0)) return mismatch;
+    sitAndGos = { sitAndGos: counts };
+  } else if ((run.code === 0) !== (violations === 0)) return mismatch;
   const countsText = lines
     .find((line) => line.startsWith('Violations by invariant: '))
     ?.slice('Violations by invariant: '.length);
   if (countsText === undefined) {
     if (violations > 0) return mismatch;
-    return { violations, counts: Object.fromEntries(INVARIANTS.map((id) => [id, 0])) };
+    return {
+      violations,
+      counts: Object.fromEntries(INVARIANTS.map((id) => [id, 0])),
+      ...sitAndGos,
+    };
   }
   const counts = parseCounts(countsText);
-  return counts === undefined ? mismatch : { violations, counts };
+  return counts === undefined ? mismatch : { violations, counts, ...sitAndGos };
 }
 
 export function readShard(shard: Shard, run: ShardRun): ShardResult {
@@ -218,11 +270,12 @@ export function readShard(shard: Shard, run: ShardRun): ShardResult {
   return {
     shard,
     run,
-    passed: checked.violations === 0,
+    passed: checked.violations === 0 && (checked.sitAndGos?.problems ?? 0) === 0,
     handsPlayed: shard.hands,
     violations: checked.violations,
     violationCounts: checked.counts,
     problem: null,
+    ...(checked.sitAndGos === undefined ? {} : { sitAndGos: checked.sitAndGos }),
   };
 }
 
@@ -324,6 +377,7 @@ const withNewline = (text: string) => (text === '' || text.endsWith('\n') ? text
 export function formatMillionReport(totalHands: number, results: readonly ShardResult[]): string {
   const total = results.length;
   const strength = results.some(({ shard }) => isStrengthLineUp(shard.lineUp));
+  const games = results.some(({ shard }) => shard.game === 'sng');
   const lineUps = !strength && results.some(({ shard }) => shard.lineUp !== undefined);
   const over = lineUps
     ? 'line-ups mixed, tough and soft at table sizes 2 to 10'
@@ -332,7 +386,9 @@ export function formatMillionReport(totalHands: number, results: readonly ShardR
     'TLH Trainer million-hand playtest\n' +
     (strength
       ? `Plan: ${totalHands} cash hands over TAG against five Calling stations, five Maniacs and five Rocks at table size 6 in ${total} shards, seeds 42 up within each line-up\n`
-      : `Plan: ${totalHands} cash hands over ${over} in ${total} shards, one seed per shard\n`);
+      : games
+        ? `Plan: ${totalHands} hands, ${Math.ceil(totalHands / 2)} cash and ${Math.floor(totalHands / 2)} sit-and-go, over ${over} in ${total} shards, one seed per shard\n`
+        : `Plan: ${totalHands} cash hands over ${over} in ${total} shards, one seed per shard\n`);
   for (const { shard, run, problem } of results) {
     text += `Shard ${shard.index} of ${total}: npm run playtest -- ${shardArgs(shard).join(' ')}\n`;
     text += withNewline(run.stdout);
@@ -352,7 +408,10 @@ export function formatMillionReport(totalHands: number, results: readonly ShardR
       'Combined report',
       `Shards passed: ${combined.passed} of ${combined.shards}`,
       `Hands played: ${combined.handsPlayed}`,
-      ...(lineUps ? LINEUP_SHARD_PRESETS.map((lineUp) => lineUpHands(lineUp, results)) : []),
+      ...(games ? gameLines(results) : []),
+      ...(lineUps && !games
+        ? LINEUP_SHARD_PRESETS.map((lineUp) => lineUpHands(lineUp, results))
+        : []),
       ...verdicts.lines,
       `Invariant violations: ${combined.violations}`,
       `Violations by invariant: ${counts}`,
@@ -363,11 +422,29 @@ export function formatMillionReport(totalHands: number, results: readonly ShardR
   );
 }
 
-function lineUpHands(lineUp: ShardLineUp, results: readonly ShardResult[]): string {
+/** `label` is the game prefix of a --games run (`cash ` or `sit-and-go `), '' otherwise. */
+function lineUpHands(lineUp: ShardLineUp, results: readonly ShardResult[], label = ''): string {
   const cells = results
     .filter(({ shard }) => shard.lineUp === lineUp)
     .map(({ shard, handsPlayed }) => `size ${shard.size} ${handsPlayed}`);
-  return `Hands for line-up ${lineUp}: ${cells.join(', ')}`;
+  return `Hands for ${label}line-up ${lineUp}: ${cells.join(', ')}`;
+}
+
+/** The --games lines before the invariant count: hands by game type, by game, line-up and size, and the summed
+ *  sit-and-go check. */
+function gameLines(results: readonly ShardResult[]): string[] {
+  const cash = results.filter(({ shard }) => shard.game === undefined);
+  const sng = results.filter(({ shard }) => shard.game === 'sng');
+  const hands = (list: readonly ShardResult[]) =>
+    list.reduce((sum, result) => sum + result.handsPlayed, 0);
+  const sum = (key: keyof SitAndGoCounts) =>
+    sng.reduce((total, result) => total + (result.sitAndGos?.[key] ?? 0), 0);
+  return [
+    `Hands by game type: cash ${hands(cash)}, sit-and-go ${hands(sng)}`,
+    ...LINEUP_SHARD_PRESETS.map((lineUp) => lineUpHands(lineUp, cash, 'cash ')),
+    ...LINEUP_SHARD_PRESETS.map((lineUp) => lineUpHands(lineUp, sng, 'sit-and-go ')),
+    `Sit-and-gos: ${sum('started')} started, ${sum('finished')} ended with one player holding all the chips, ${sum('problems')} structure problems`,
+  ];
 }
 
 /** Runs at most `concurrency` shards at a time, starting them in index order; results in shard order. */
@@ -398,10 +475,13 @@ export async function runShards(
   return results;
 }
 
+const wholeHands = (text: string): number => (/^[0-9]+$/.test(text) ? Number(text) : NaN);
+
 export function parseMillionArgs(argv: readonly string[]): MillionArgs {
   let help = false;
   let lineUps = false;
   let strength = false;
+  let games = false;
   let hands: string | undefined;
   for (let i = 0; i < argv.length; i++) {
     const name = argv[i];
@@ -420,6 +500,11 @@ export function parseMillionArgs(argv: readonly string[]): MillionArgs {
       strength = true;
       continue;
     }
+    if (name === '--games') {
+      if (games) return { kind: 'error', message: 'Error: --games given more than once.' };
+      games = true;
+      continue;
+    }
     if (name !== '--hands') return { kind: 'error', message: 'Error: unknown option.' };
     const value = argv[i + 1];
     if (value === undefined || value.startsWith('--')) {
@@ -432,17 +517,32 @@ export function parseMillionArgs(argv: readonly string[]): MillionArgs {
     i++;
   }
   if (help) {
-    return hands === undefined && !lineUps && !strength
+    return hands === undefined && !lineUps && !strength && !games
       ? { kind: 'help' }
       : { kind: 'error', message: 'Error: --help cannot be combined with other options.' };
   }
   if (strength && lineUps) {
     return { kind: 'error', message: 'Error: --strength cannot be combined with --lineups.' };
   }
+  if (games) {
+    if (lineUps) {
+      return { kind: 'error', message: 'Error: --games cannot be combined with --lineups.' };
+    }
+    if (strength) {
+      return { kind: 'error', message: 'Error: --games cannot be combined with --strength.' };
+    }
+    const value = hands === undefined ? MILLION_HANDS : wholeHands(hands);
+    return value >= GAME_SHARDS && value <= MAX_HANDS
+      ? { kind: 'run', hands: value, lineUps, strength, games }
+      : {
+          kind: 'error',
+          message: 'Error: --hands must be a whole number from 54 to 1000000000 with --games.',
+        };
+  }
   if (hands === undefined) {
     return { kind: 'run', hands: strength ? STRENGTH_HANDS : MILLION_HANDS, lineUps, strength };
   }
-  const value = /^[0-9]+$/.test(hands) ? Number(hands) : NaN;
+  const value = wholeHands(hands);
   const min = strength
     ? 2 * STRENGTH_LINE_UPS.length
     : lineUps
@@ -460,7 +560,7 @@ export function parseMillionArgs(argv: readonly string[]): MillionArgs {
 }
 
 /** Returns the exit code: 0 every shard passed (and with --strength every TAG verdict passed), 1 a violation,
- *  failed shard or failed verdict, 2 usage error. */
+ *  sit-and-go structure problem, failed shard or failed verdict, 2 usage error. */
 export async function millionMain(
   argv: readonly string[],
   io: CliIo,
@@ -476,11 +576,13 @@ export async function millionMain(
     io.out(MILLION_USAGE);
     return 0;
   }
-  const plan = parsed.strength
-    ? planStrengthShards(parsed.hands)
-    : parsed.lineUps
-      ? planLineUpShards(parsed.hands)
-      : planShards(parsed.hands);
+  const plan = parsed.games
+    ? planGameShards(parsed.hands)
+    : parsed.strength
+      ? planStrengthShards(parsed.hands)
+      : parsed.lineUps
+        ? planLineUpShards(parsed.hands)
+        : planShards(parsed.hands);
   const results = await runShards(plan, runShard, concurrency);
   io.out(formatMillionReport(parsed.hands, results));
   const verdicts = parsed.strength ? strengthLines(results).passed : true;

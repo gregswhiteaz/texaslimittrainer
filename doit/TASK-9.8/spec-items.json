@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/review-speed.spec.ts::the review panel shows within 1.0 s of the hand ending at the 95th percentile over 200 hands`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#2",
+    "verification": "acceptance `e2e/review-speed.spec.ts::at 10 seats every review panel shows within 1.0 s and no bot move waits over 400 ms behind grades`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, AC#2, DoD#2",
+    "verification": "acceptance `tests/support/review-speed.test.ts::slowReviews and lateReviews report a panel over the limit`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, DoD#2",
+    "verification": "acceptance `tests/support/review-speed.test.ts::delayedBots names bot moves held behind grades`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1",
+    "verification": "unit `tests/support/review-speed.test.ts::reviewLimitMs and reviewQuotas`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1",
+    "verification": "manual `TLH_SLOW_TESTS=1 REVIEW_PANEL_LIMIT_MS=1 npx playwright test e2e/review-speed.spec.ts --project=chromium -g \"95th percentile\"` (expect exit 1 and the line)",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#3, DoD#11",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test e2e/review-speed.spec.ts` (the last shows 4 skipped)",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#1, DoD#12",
+    "verification": "manual `TLH_SLOW_TESTS=1 npx playwright test e2e/review-speed.spec.ts --project=chromium` then compare the printed lines with the story notes",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8, DoD#9, DoD#10, DoD#13",
+    "verification": "command `npm test && git diff --name-only main... -- src | wc -l` (expect 0 src files)",
+    "status": "pass"
+  }
+]

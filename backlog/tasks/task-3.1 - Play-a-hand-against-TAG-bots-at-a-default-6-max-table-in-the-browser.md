@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T00:07:00Z'
+updated_date: '2026-11-30T02:32:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -103,6 +103,20 @@ Locked e2e/table.spec.ts unlocked for TASK-8.1 (BUTTON_NAME allow-list gains Hin
 Locked tests/table/session.acceptance.test.ts unlocked for TASK-6.22 Q-1 (expected bot action computed with the seeded decision).
 
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
+
+Locked tests tests/ui/table.acceptance.test.tsx and e2e/table.spec.ts amended by TASK-3.15 Q-2: allow the Table Speed radiogroup (2 radios); still assert no buy-in control, button counts unchanged; unlocked under TASK-3.1 with reasons logged.
+
+Locked test e2e/table.spec.ts amended by TASK-3.16 Q-5: duplicated helpers moved to e2e/support (no assertion, expected value or test name changed); unlocked under TASK-3.1 with reason logged.
+
+Locked test tests/ui/table.acceptance.test.tsx amended by TASK-3.17 Q-3 (bot seat stats buttons counted / names allowed; exact counts kept, no checks dropped); unlocked under TASK-3.1 with reason logged.
+
+Locked test e2e/table.spec.ts amended by TASK-3.17 Q-3 (bot seat stats buttons counted / names allowed; exact counts kept, no checks dropped); unlocked under TASK-3.1 with reason logged.
+
+Locked test tests/ui/table.acceptance.test.tsx amended by TASK-4.3 D-3 (action-log Collapse/Expand toggle counted / allowed; exact counts kept, no checks dropped); unlocked under TASK-3.1 with reason logged — relock after TASK-4.3 merges.
+
+Locked test e2e/table.spec.ts amended by TASK-4.3 D-3 (action-log Collapse/Expand toggle counted / allowed; exact counts kept, no checks dropped); unlocked under TASK-3.1 with reason logged — relock after TASK-4.3 merges.
+
+TASK-5.2 Q-4: locked test unlocked to replace the interim sit-and-go 'stopped' step with 'over' (expected values re-pinned, no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

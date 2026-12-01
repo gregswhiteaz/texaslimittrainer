@@ -6,21 +6,21 @@ other Settings controls come with later stories (TASK-12.4-12.9, TASK-2.11).
 
 - `src/table/settings.ts` (headless): the `Settings` type, `DEFAULT_SETTINGS`, the `parseSettings(…)` validator
   and the `SettingsReader` / `SettingsWriter` interfaces.
-- `src/storage/hand-store.ts` (browser): `SETTINGS_STORE`, `SETTINGS_KEY`, the version 4 upgrade step and
+- `src/storage/hand-store.ts` (browser): `SETTINGS_STORE`, `SETTINGS_KEY`, the version 4 migration step (registered in `migrations.ts`) and
   `readSettings()` / `writeSettings(…)` on `openHandStore` / `sharedHandStore`.
 
 ## Database
 
 | Item         | Value                                                                    |
 | ------------ | ------------------------------------------------------------------------ |
-| Database     | `tlh-trainer`, version `5` (version 4 adds `settings`, version 5 `meta`) |
+| Database     | `tlh-trainer`, version `6` (version 4 adds `settings`, version 5 `meta`) |
 | Object store | `settings` (next to `hands`, `sessions` and `reports`)                   |
 | Key          | out-of-line keys (no `keyPath`); the one record has the key `'settings'` |
 | Indexes      | none                                                                     |
 
-The `if (oldVersion < 4)` step of `onupgradeneeded` creates the store and puts a copy of `DEFAULT_SETTINGS`
+The migration step 3 → 4 (run in order by `onupgradeneeded`, see [migrations.md](migrations.md)) creates the store and puts a copy of `DEFAULT_SETTINGS`
 under `'settings'`. It runs on a first launch and when an existing version 1-3 database is upgraded; the
-`hands`, `sessions` and `reports` stores and their records are untouched. The later `if (oldVersion < 5)` step
+`hands`, `sessions` and `reports` stores and their records are untouched. The later step 4 → 5
 adds the `meta` store for the persistent-storage record (TASK-13.2, see `persistent-storage.md`); the
 `settings` store gains no other record.
 
@@ -77,8 +77,12 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
   record is unchanged. A failure of an older write while a newer one is pending is only logged. The message
   clears on the next change and when Settings is opened again; a save that fails after leaving Settings reverts
   the value without a message.
-- Consumers get values from this state: `SettingsScreen` receives `settings` and `onSettingsChange`, and the
-  Table receives `showOpponentStyles` (REQ-050.3: bot seats show no style label when it is `false`).
+- Consumers get values from this state: `SettingsScreen` receives `settings` and `onSettingsChange`, the
+  Table receives `showOpponentStyles` (REQ-050.3: bot seats show no style label when it is `false`), and Game
+  Config reads `defaultSpeed` each time it opens (TASK-2.11): App passes `gameConfigDefaults(settings)`, so the
+  Speed choice starts there and Game Config mounts only after the launch read settles. The Default speed
+  radios in the Settings Play section (Rapid, Realistic; TASK-12.5) write `defaultSpeed`. A running or paused
+  session keeps the speed in its own config.
 
 ## Tests
 
@@ -88,4 +92,11 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
 - `tests/storage/settings-write.test.ts`: `writeSettings` replaces, validates, strips extra fields and keeps the
   last of two back-to-back writes.
 - `e2e/opponent-styles.spec.ts`: the toggle's save, its reload, and the defaults shown for an invalid record.
-- `e2e/support/hand-records.ts` opens the database at version 5 and mirrors the version 4 and 5 steps.
+- `tests/storage/settings-default-speed.test.ts`: `defaultSpeed` is written, read at the next launch, and an
+  unknown speed is rejected.
+- `tests/ui/default-speed.acceptance.test.tsx`, `tests/ui/settings-events.acceptance.test.tsx` (happy-dom, real
+  click events): the Default speed radios, `withDefaultSpeed`, and both Settings controls calling the handler
+  with the merged record and never while the settings load.
+- `e2e/default-speed.spec.ts`: Default speed on a fresh install, after a relaunch, in the next Game Config, and
+  not applied to a paused session; keyboard and 1280x720 layout with wide fonts.
+- `e2e/support/hand-records.ts` opens the database at version 6 and mirrors the version 4 and 5 steps.

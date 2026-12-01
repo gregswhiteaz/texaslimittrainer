@@ -4,11 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { DEFAULT_SESSION_CONFIG, seatSession, type TableState } from '../src/table/session';
 import { sessionRecord, type SessionRecord } from '../src/table/session-record';
+import { SAVE_FAILED_HEADING } from '../src/ui/table/SaveFailedDialog';
 import { handOver, header, playToResult, seedStoredSessions } from './support/hand-records';
 import { runUntil, runUntilMyTurn } from './support/paused-clock';
 import { paymentFindings, realMoneyOffers } from './support/play-money';
 import { SCREEN_LIST, type ScreenId } from './support/screen-list';
 import { stubReplayWords } from './support/table-harness-bundle';
+import { armWriteFault, installWriteFaults } from './support/write-faults';
 
 // TASK-2.15: every listed screen and dialog shows only play money, and no payment code ships (REQ-006.3,
 // REQ-061.1). See docs/ui/play-money.md.
@@ -94,6 +96,7 @@ test('every listed screen and dialog shows only play money', async ({ page }) =>
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
   await page.addInitScript(stubReplayWords, WORDS);
+  await page.addInitScript(installWriteFaults);
 
   await page.goto('/');
   await expect(menu(page)).not.toHaveAttribute('data-paused', 'loading');
@@ -130,10 +133,16 @@ test('every listed screen and dialog shows only play money', async ({ page }) =>
   await resumeButton(page).click();
   await expect(header(page)).toHaveText(headerFor(13));
   await checkPlayMoney(page, 'table');
+  await armWriteFault(page, 'hands', 1);
 
   await runUntil(page, async () => (await handOver(page).count()) > 0, {
     label: 'hand 13 has no result',
   });
+  const saveFailedDialog = page.getByRole('dialog', { name: SAVE_FAILED_HEADING });
+  await expect(saveFailedDialog).toBeVisible();
+  await checkPlayMoney(page, 'save-failed-dialog');
+  await saveFailedDialog.getByRole('button', { name: 'Retry' }).click();
+
   const bustDialog = page.getByRole('dialog', { name: 'Out of chips' });
   await expect(bustDialog).toBeVisible();
   await checkPlayMoney(page, 'bust-dialog');

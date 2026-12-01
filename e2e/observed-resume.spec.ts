@@ -122,7 +122,16 @@ function expectedObserved(records: readonly Json[], session: Json): SessionRecor
       const c = botId === null ? undefined : counts.get(botId);
       return botId === null || c === undefined || c.handsDealt < 1
         ? []
-        : [{ botId, hands: c.handsDealt, vpipHands: c.voluntary, pfrHands: c.preflopRaised }];
+        : [
+            {
+              botId,
+              hands: c.handsDealt,
+              vpipHands: c.voluntary,
+              pfrHands: c.preflopRaised,
+              postflopAggressive: c.postflopAggressive,
+              postflopCalls: c.postflopCalls,
+            },
+          ];
     });
 }
 

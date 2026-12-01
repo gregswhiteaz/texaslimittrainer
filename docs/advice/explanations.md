@@ -89,7 +89,13 @@ shown in the app yet; the explanation's first sentence already describes the sit
 
 ## Not in the explanation
 
-Short-stack notes and approximate-advice labels (later stories) are kept out of the explanation; they are separate fields.
+Short-stack notes and approximate-advice labels are kept out of the explanation; they are separate fields.
+
+The short-stack note (`shortStackNote`, text `SHORT_STACK_NOTE`) is added only in a sit-and-go, when the user's chips
+behind at the decision are fewer than 10 big bets of the current level (`SHORT_STACK_BIG_BETS`). It is one sentence
+and does not change the recommendation:
+
+> Short stack: you have fewer than 10 big bets left, so you can make only a few more bets before you are all in.
 
 ## Originality
 

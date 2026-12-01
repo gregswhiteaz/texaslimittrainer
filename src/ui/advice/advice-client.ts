@@ -28,7 +28,8 @@ type Payload =
       readonly view: PlayerView;
       readonly userAction: ActionType;
       readonly observed?: readonly ObservedOpponent[];
-    };
+    }
+  | { readonly kind: 'ready' };
 
 interface Pending {
   readonly resolve: (value: AdviceValue) => void;
@@ -102,6 +103,11 @@ export class AdviceClient {
         ? { kind: 'grade', view, userAction }
         : { kind: 'grade', view, userAction, observed },
     ) as Promise<GradeResult<Recommendation>>;
+  }
+
+  /** Resolves once this worker has loaded the rules engine and strategy data and answered; rejects if it fails. */
+  ready(): Promise<void> {
+    return this.#request({ kind: 'ready' }).then(() => undefined);
   }
 
   /** Unless already failed: removes listeners, terminates the worker, rejects pending requests with Error('Advice client disposed'). */

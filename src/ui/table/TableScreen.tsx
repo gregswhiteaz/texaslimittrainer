@@ -10,6 +10,8 @@ export function TableScreen({
   onLeave,
   onHome,
   showOpponentStyles,
+  logCollapsed,
+  onLogCollapsedChange,
 }: {
   readonly config?: SessionConfig;
   readonly resume?: ResumedSession;
@@ -17,6 +19,9 @@ export function TableScreen({
   readonly onHome?: () => void;
   /** REQ-050.3: style labels on bot seats (default on). */
   readonly showOpponentStyles?: boolean;
+  /** The action log's collapsed state (TASK-4.3). */
+  readonly logCollapsed?: boolean;
+  readonly onLogCollapsedChange?: (collapsed: boolean) => void;
 }): React.JSX.Element {
   const heading = useHeadingFocus(true);
   return (
@@ -28,6 +33,8 @@ export function TableScreen({
         onLeave={onLeave}
         onHome={onHome}
         showOpponentStyles={showOpponentStyles}
+        logCollapsed={logCollapsed}
+        onLogCollapsedChange={onLogCollapsedChange}
       />
     </main>
   );

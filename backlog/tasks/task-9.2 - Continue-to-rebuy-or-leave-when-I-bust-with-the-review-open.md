@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-24T16:41:00Z'
+updated_date: '2026-11-30T02:49:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -91,6 +91,8 @@ Judge r1 PASS 9/9; live Chromium+WebKit bust/Continue/Rebuy/Leave/Resume; CI 453
 Follow-ups: none new. Already owned: Leave ends session (TASK-10.1), stopped sit-and-go results (TASK-5.8). By design: Continue closes the review (A-3). Not tracked: duplicated seed builder NIT (test-only).
 
 Locked e2e/bust-continue.spec.ts unlocked for TASK-10.1 D-4 (Leave table ends the session; expectation replaced, not loosened).
+
+TASK-5.2 Q-5: tests/ui/bust-continue.acceptance.test.tsx unlocked; sit-and-go case re-pinned to a bot-only bust (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

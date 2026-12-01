@@ -17,7 +17,7 @@
     "SPEC-03": 0
   },
   "locked_tests": {
-    "e2e/players-choice.spec.ts": "50440a18383acd68829a00f2dbf0cec12e951eac131c31b4404d4cb0fc5c1847"
+    "e2e/players-choice.spec.ts": "b5460aa7f823f8e9df749bf68709eae2298e329772a5cb39e9174862b76b8305"
   },
   "test_snapshot": {
     "e2e/action-bar-limits.spec.ts": {
@@ -176,7 +176,7 @@
       "skips": 0
     },
     "e2e/players-choice.spec.ts": {
-      "sha": "50440a18383acd68829a00f2dbf0cec12e951eac131c31b4404d4cb0fc5c1847",
+      "sha": "b5460aa7f823f8e9df749bf68709eae2298e329772a5cb39e9174862b76b8305",
       "asserts": 33,
       "skips": 0
     },
@@ -2256,7 +2256,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T01:22:02",
+      "event": "unlock",
+      "file": "e2e/players-choice.spec.ts",
+      "reason": "TASK-2.13 AC#4 (Q-3): You row text"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.57",
   "spec_sha256": "a185bb707242096bfe039f25a53ae7a83bc9d1ad922ee017a989f15366e523e1",
   "review_findings": {
@@ -2265,5 +2272,6 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-187"
+  "doc_id": "doc-187",
+  "relock_pending": []
 }

@@ -14,6 +14,8 @@ export interface SeatConfig {
   readonly seat: SeatNumber;
   readonly stack: number;
 }
+/** REQ-005.1: the game a hand is played in. */
+export type GameType = 'cash' | 'sit-and-go';
 export interface HandConfig {
   readonly stakes: Stakes;
   /** 2..10 dealt-in seats, any order. */
@@ -22,6 +24,10 @@ export interface HandConfig {
   readonly button: SeatNumber;
   /** 52 distinct cards, index 0 dealt first. */
   readonly deck: readonly Card[];
+  /** Default 'cash'. */
+  readonly gameType?: GameType;
+  /** Sit-and-go: the level, a safe integer >= 1 (required). Cash: absent or null. */
+  readonly level?: number | null;
 }
 export type Street = 'preflop' | 'flop' | 'turn' | 'river' | 'showdown';
 export interface PlayerState {
@@ -104,6 +110,9 @@ export interface HandState {
   readonly actions: readonly ActionRecord[];
   /** Non-null iff the hand is complete. */
   readonly result: HandResult | null;
+  readonly gameType: GameType;
+  /** null in cash; the sit-and-go level the hand is dealt at. */
+  readonly level: number | null;
 }
 /**
  * Why `applyAction` rejected an action (REQ-017.4):
@@ -238,7 +247,14 @@ function bettingOver(players: readonly PlayerState[]): boolean {
  */
 export function createHand(config: HandConfig): HandState {
   if (!isObject(config)) throw new RangeError('Invalid hand config');
-  const { stakes: rawStakes, seats: rawSeats, button: rawButton, deck: rawDeck } = config;
+  const {
+    stakes: rawStakes,
+    seats: rawSeats,
+    button: rawButton,
+    deck: rawDeck,
+    gameType: rawGameType,
+    level: rawLevel,
+  } = config;
   if (
     !isObject(rawStakes) ||
     !Array.isArray(rawSeats) ||
@@ -253,8 +269,18 @@ export function createHand(config: HandConfig): HandState {
     seats: rawSeats.map(({ seat, stack }) => ({ seat, stack })),
     button: rawButton,
     deck: [...rawDeck],
+    gameType: rawGameType,
+    level: rawLevel,
   };
   validate(snapshot);
+  const gameType = snapshot.gameType ?? 'cash';
+  if (gameType !== 'cash' && gameType !== 'sit-and-go') throw new RangeError('Invalid game type');
+  const level = snapshot.level ?? null;
+  if (
+    gameType === 'cash' ? level !== null : !(Number.isSafeInteger(level) && (level as number) >= 1)
+  ) {
+    throw new RangeError('Invalid level');
+  }
   const { stakes, button, deck } = snapshot;
   const sorted = [...snapshot.seats].sort((a, b) => a.seat - b.seat);
   const seats = sorted.map((s) => s.seat);
@@ -306,6 +332,8 @@ export function createHand(config: HandConfig): HandState {
       { street: 'preflop', seat: bb, type: 'big-blind', amount: stakes.bigBlind, added: bbPosted },
     ],
     result: null,
+    gameType,
+    level,
   };
   return bettingOver(players) ? endRound(dealt, players) : dealt;
 }

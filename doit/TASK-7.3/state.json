@@ -29,11 +29,11 @@
     "SPEC-15": 0
   },
   "locked_tests": {
-    "tests/advice/postflop.acceptance.test.ts": "c4d195af81a57843855e86cdf7431bc5e5633ad7ebc944beaa4f26c5b4809475"
+    "tests/advice/postflop.acceptance.test.ts": "72c561c45c6928bfc4bb9e4714e9563c4aa3d99ac5d9c9fa63d653f292c46156"
   },
   "test_snapshot": {
     "tests/advice/postflop.acceptance.test.ts": {
-      "sha": "c4d195af81a57843855e86cdf7431bc5e5633ad7ebc944beaa4f26c5b4809475",
+      "sha": "72c561c45c6928bfc4bb9e4714e9563c4aa3d99ac5d9c9fa63d653f292c46156",
       "asserts": 35,
       "skips": 0
     },
@@ -366,12 +366,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/advice/postflop.acceptance.test.ts",
-    "tests/advice/postflop.acceptance.test.ts",
-    "tests/advice/postflop.acceptance.test.ts",
-    "tests/advice/postflop.acceptance.test.ts",
-    "tests/advice/postflop.acceptance.test.ts",
-    "tests/advice/postflop.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

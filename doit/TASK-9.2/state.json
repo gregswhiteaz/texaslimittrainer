@@ -23,15 +23,15 @@
     "SPEC-09": 0
   },
   "locked_tests": {
-    "e2e/bust-continue.spec.ts": "8f630e22652c4345ab687826711c287d0da3dc02d608ede6871bc80ccfedc2b5",
+    "e2e/bust-continue.spec.ts": "39ce8c6ad0563140298fabf57efdf0178f531c818f64d7bf31b80c25d9b268d4",
     "tests/table/rebuy.acceptance.test.ts": "c9583f4772ef1862b2b79d5a6fb060ad113b44748072f5cd632ad4455bc9e28b",
     "tests/ui/bust-continue.acceptance.test.tsx": "06fc9039b1960f1e70086e272d4055e813aea080603c3ff79eac3806bdfb19de",
     "tests/ui/bust-dialog.acceptance.test.tsx": "6de8670e516b2072c9ddfbf1784e9531615691a74ea6d92f02452e03f145d8fc"
   },
   "test_snapshot": {
     "e2e/bust-continue.spec.ts": {
-      "sha": "8f630e22652c4345ab687826711c287d0da3dc02d608ede6871bc80ccfedc2b5",
-      "asserts": 35,
+      "sha": "39ce8c6ad0563140298fabf57efdf0178f531c818f64d7bf31b80c25d9b268d4",
+      "asserts": 40,
       "skips": 0
     },
     "tests/ui/bust-continue.acceptance.test.tsx": {
@@ -1551,6 +1551,12 @@
       "event": "unlock",
       "file": "e2e/bust-continue.spec.ts",
       "reason": "TASK-10.1 D-4: Leave table now ends the session and opens the Session Report (replace the interim pause expectation; nothing loosened)"
+    },
+    {
+      "t": "2026-11-29T19:49:35",
+      "event": "unlock",
+      "file": "tests/ui/bust-continue.acceptance.test.tsx",
+      "reason": "TASK-5.2 Q-5 (AC#7/SPEC-07): sit-and-go case re-pinned to a bot-only bust; the dead Deal next hand after a user bust is removed; no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-9.2",
@@ -1563,6 +1569,6 @@
   },
   "doc_id": "doc-116",
   "relock_pending": [
-    "e2e/bust-continue.spec.ts"
+    "tests/ui/bust-continue.acceptance.test.tsx"
   ]
 }

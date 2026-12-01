@@ -1,3 +1,13 @@
+import {
+  chunkOf,
+  parseTrendSummary,
+  rowHand,
+  summaryKey,
+  summaryRow,
+  withRows,
+  type TrendSummaryChunk,
+  type TrendSummaryRow,
+} from '../stats/trend-summary';
 import { trendHand, type TrendData, type TrendHand, type TrendReader } from '../stats/trends';
 import { findLatestReport, type LatestReportReader } from '../table/home-snapshot';
 import { parseHandRecord, type HandRecord, type HandStore } from '../table/hand-record';
@@ -11,6 +21,7 @@ import {
   findPausedSession,
   isEnded,
   parseSessionRecord,
+  withLeftFinishingPosition,
   type SessionRecord,
 } from '../table/session-record';
 import {
@@ -19,6 +30,12 @@ import {
   type SessionEnder,
   type SessionReport,
 } from '../table/session-report';
+import {
+  ACTION_LOG_KEY,
+  parseActionLogPreference,
+  type ActionLogPreferenceReader,
+  type ActionLogPreferenceWriter,
+} from './action-log-preference';
 import {
   parsePersistentStorage,
   type PersistentStorageReader,
@@ -30,23 +47,32 @@ import {
   type SettingsReader,
   type SettingsWriter,
 } from '../table/settings';
+import {
+  APP_SCHEMA,
+  HANDS_STORE,
+  META_STORE,
+  REPORTS_STORE,
+  SESSIONS_STORE,
+  SETTINGS_KEY,
+  SETTINGS_STORE,
+  checkSchema,
+  runMigrations,
+  schemaVersions,
+  type Schema,
+  type SchemaVersions,
+} from './migrations';
 
 export const DB_NAME = 'tlh-trainer';
-/** The only version marker until REQ-054 adds per-store schema versions. v2 added SESSIONS_STORE, v3
- *  REPORTS_STORE, v4 SETTINGS_STORE, v5 META_STORE. */
-export const DB_VERSION = 5;
-export const HANDS_STORE = 'hands';
-export const SESSIONS_STORE = 'sessions';
-export const REPORTS_STORE = 'reports';
-export const SETTINGS_STORE = 'settings';
-/** The out-of-line key of the one settings record in SETTINGS_STORE. */
-export const SETTINGS_KEY = 'settings';
-/** App metadata records under out-of-line keys (TASK-13.2). */
-export const META_STORE = 'meta';
+/** The schema version of every logical store (TASK-13.6 D-1). v2 added SESSIONS_STORE, v3 REPORTS_STORE,
+ *  v4 SETTINGS_STORE, v5 META_STORE, v6 marked legacy hands unreviewable (APP_SCHEMA). */
+export const DB_VERSION = APP_SCHEMA.version;
+export { HANDS_STORE, SESSIONS_STORE, REPORTS_STORE, SETTINGS_STORE, SETTINGS_KEY, META_STORE };
 /** The META_STORE key of the persistent-storage record, { granted: boolean }. */
 export const PERSISTENT_STORAGE_KEY = 'persistentStorage';
 /** The META_STORE key of the last-configuration record (TASK-2.10 D-1), validated by parseLastConfig. */
 export { LAST_CONFIG_KEY };
+/** The META_STORE key of the action-log preference record (TASK-4.3 D-1), { collapsed: boolean }. */
+export { ACTION_LOG_KEY };
 
 /** An open blocked by another connection that did not close on `versionchange` (e.g. an older app build). */
 export class UpgradeBlockedError extends Error {
@@ -63,17 +89,21 @@ const BLOCKED_GRACE_MS = 100;
  *  another tab's blocked upgrade gets none; first answers normally take ~1 ms, so 10 s only catches that case. */
 export const OPEN_TIMEOUT_MS = 10_000;
 
-/** Opens the database. If the open is blocked, or gets no answer within `timeoutMs`, it rejects with
- *  UpgradeBlockedError, and `onBlocked` gets a promise that resolves when that request finally settles (until
- *  then, a new open would queue behind it). */
+/** Opens the database at `schema.version`, running every due migration step (TASK-13.6). If the open is
+ *  blocked, or gets no answer within `timeoutMs`, it rejects with UpgradeBlockedError, and `onBlocked` gets a
+ *  promise that resolves when that request finally settles (until then, a new open would queue behind it). An
+ *  upgrade whose steps did not all finish rejects with Error('Migration did not finish: step N→N+1') (A-4). */
 function opened(
   factory: IDBFactory,
   name: string,
   onBlocked: (settled: Promise<void>) => void,
   timeoutMs: number,
+  schema: Schema,
 ): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = factory.open(name, DB_VERSION);
+    const request = factory.open(name, schema.version);
+    let unfinished: (() => number) | null = null;
+    let finished = false;
     let settle: (() => void) | null = null;
     const giveUp = (): void => {
       if (settle !== null) return;
@@ -87,21 +117,10 @@ function opened(
     };
     request.onupgradeneeded = (event) => {
       clearTimeout(timer);
-      if (event.oldVersion < 1) {
-        request.result.createObjectStore(HANDS_STORE, { keyPath: ['sessionId', 'handNumber'] });
-      }
-      // Each later version appends one `oldVersion < N` step; existing stores and records are never touched.
-      if (event.oldVersion < 2) {
-        request.result.createObjectStore(SESSIONS_STORE, { keyPath: 'sessionId' });
-      }
-      if (event.oldVersion < 3) {
-        request.result.createObjectStore(REPORTS_STORE, { keyPath: 'sessionId' });
-      }
-      if (event.oldVersion < 4) {
-        request.result.createObjectStore(SETTINGS_STORE).put({ ...DEFAULT_SETTINGS }, SETTINGS_KEY);
-      }
-      // No record: its absence means persistent storage has not been requested yet.
-      if (event.oldVersion < 5) request.result.createObjectStore(META_STORE);
+      const context = { db: request.result, transaction: request.transaction as IDBTransaction };
+      unfinished = runMigrations(context, schema, event.oldVersion, () => {
+        finished = true;
+      });
     };
     request.onsuccess = () => {
       clearTimeout(timer);
@@ -110,6 +129,12 @@ function opened(
       if (settle !== null) {
         db.close();
         settle();
+        return;
+      }
+      if (unfinished !== null && !finished) {
+        db.close();
+        const from = unfinished();
+        reject(new Error(`Migration did not finish: step ${from}→${from + 1}`));
         return;
       }
       db.onversionchange = () => db.close();
@@ -143,7 +168,8 @@ function completed(transaction: IDBTransaction, request: IDBRequest): Promise<vo
 /** Ends `sessionId` in `db` (SessionEnder.endSession): every step runs in request callbacks of one strict
  *  transaction, so a failure anywhere changes nothing. An already-ended session rejects with a
  *  'ConstraintError' DOMException and writes nothing (TASK-2.21 D-1). The report's style counts come from
- *  the session's stored hand records; a missing or invalid record is skipped (TASK-10.3 A-7). */
+ *  the session's stored hand records; a missing or invalid record is skipped (TASK-10.3 A-7). A sit-and-go
+ *  with no finishing position gets one from its stored stacks, in the record and the report (TASK-5.11 D-1). */
 function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<SessionReport | null> {
   return new Promise((resolve, reject) => {
     const transaction = db.transaction([SESSIONS_STORE, REPORTS_STORE, HANDS_STORE], 'readwrite', {
@@ -194,9 +220,10 @@ function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<Sessi
       }
     };
     const write = (value: object, session: SessionRecord, records: (HandRecord | null)[]) => {
+      const final = withLeftFinishingPosition(session);
       try {
         report = sessionReport(
-          session,
+          final,
           endedAt,
           records.filter((r) => r !== null),
         );
@@ -205,7 +232,11 @@ function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<Sessi
         transaction.abort();
         return;
       }
-      sessions.put({ ...value, endedAt: report.endedAt });
+      sessions.put({
+        ...value,
+        endedAt: report.endedAt,
+        ...(final === session ? {} : { finishingPosition: final.finishingPosition }),
+      });
       const add = transaction.objectStore(REPORTS_STORE).add(report);
       add.onerror = () => {
         failed = add;
@@ -221,32 +252,133 @@ function ended(db: IDBDatabase, sessionId: string, endedAt: Date): Promise<Sessi
   });
 }
 
-/** Every valid stored hand as a TrendHand and every valid session's startedAt, from one read-only transaction;
- *  invalid values are skipped (TASK-11.1 A-3). */
-async function trendData(db: IDBDatabase): Promise<TrendData> {
-  const transaction = db.transaction([HANDS_STORE, SESSIONS_STORE], 'readonly');
-  const [handValues, sessionValues] = await Promise.all([
-    requested<unknown[]>(transaction.objectStore(HANDS_STORE).getAll()),
-    requested<unknown[]>(transaction.objectStore(SESSIONS_STORE).getAll()),
-  ]);
-  const hands: TrendHand[] = [];
-  for (const value of handValues) {
+/** The chunk stored under `key`, or null when it is missing, invalid or not the chunk that key names. */
+const parsedChunk = (value: unknown, key: unknown): TrendSummaryChunk | null => {
+  try {
+    if (value === undefined) return null;
+    const chunk = parseTrendSummary(value);
+    const expected = summaryKey(chunk.sessionId, chunk.chunk);
+    const matches =
+      Array.isArray(key) &&
+      key.length === expected.length &&
+      expected.every((part, i) => key[i] === part);
+    return matches ? chunk : null;
+  } catch {
+    return null;
+  }
+};
+
+/** A failed summary request must not abort its transaction, which may also hold the hand write (D-3). */
+const contained = (request: IDBRequest): void => {
+  request.onerror = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+};
+
+/** In `transaction` (readwrite over META_STORE): merges `rows` into the stored chunk `n` of `sessionId`. */
+function putRows(
+  transaction: IDBTransaction,
+  sessionId: string,
+  n: number,
+  rows: readonly TrendSummaryRow[],
+): void {
+  const meta = transaction.objectStore(META_STORE);
+  const key = summaryKey(sessionId, n);
+  const read = meta.get(key);
+  contained(read);
+  read.onsuccess = () => {
     try {
-      hands.push(trendHand(parseHandRecord(value)));
+      contained(meta.put(withRows(parsedChunk(read.result, key), sessionId, n, rows), key));
     } catch {
-      // Skipped (A-3).
+      // A throw here would abort the transaction, and with it the hand write (D-3); the next read rebuilds it.
     }
+  };
+}
+
+/** Saves the backfilled rows in their own transaction; a failure is ignored and retried on the next read (A-6). */
+function saveSummaries(db: IDBDatabase, built: readonly TrendHand[]): void {
+  const chunks = new Map<string, Map<number, TrendSummaryRow[]>>();
+  for (const hand of built) {
+    const byChunk = chunks.get(hand.sessionId) ?? new Map<number, TrendSummaryRow[]>();
+    chunks.set(hand.sessionId, byChunk);
+    const n = chunkOf(hand.handNumber);
+    byChunk.set(n, [...(byChunk.get(n) ?? []), summaryRow(hand)]);
+  }
+  try {
+    const transaction = db.transaction(META_STORE, 'readwrite', { durability: 'strict' });
+    transaction.onerror = (event) => event.preventDefault();
+    for (const [sessionId, byChunk] of chunks) {
+      for (const [n, rows] of byChunk) putRows(transaction, sessionId, n, rows);
+    }
+  } catch {
+    // Retried on the next read (A-6).
+  }
+}
+
+/** Every valid stored hand as a TrendHand and every valid session's startedAt and finishingPosition (TASK-11.9),
+ *  from one read-only transaction; invalid values are skipped (TASK-11.1 A-3). A hand comes from its stored
+ *  trend summary (TASK-11.12 D-1); only hands without a valid one are read in full, and their summaries are then
+ *  saved. */
+async function trendData(db: IDBDatabase): Promise<TrendData> {
+  const transaction = db.transaction([HANDS_STORE, SESSIONS_STORE, META_STORE], 'readonly');
+  const handStore = transaction.objectStore(HANDS_STORE);
+  // Every META_STORE value: the few non-summary records fail parseTrendSummary and are ignored. Key ranges are
+  // not used, so the store works with any injected IDBFactory.
+  const metaStore = transaction.objectStore(META_STORE);
+  const [keys, sessionValues, metaKeys, metaValues] = await Promise.all([
+    requested(handStore.getAllKeys()),
+    requested<unknown[]>(transaction.objectStore(SESSIONS_STORE).getAll()),
+    requested(metaStore.getAllKeys()),
+    requested<unknown[]>(metaStore.getAll()),
+  ]);
+  const rows = new Map<unknown, Map<unknown, TrendSummaryRow>>();
+  for (const [i, value] of metaValues.entries()) {
+    const chunk = parsedChunk(value, metaKeys[i]);
+    if (chunk === null) continue;
+    const bySession = rows.get(chunk.sessionId) ?? new Map<unknown, TrendSummaryRow>();
+    rows.set(chunk.sessionId, bySession);
+    for (const row of chunk.hands) bySession.set(row.handNumber, row);
+  }
+  const handKeys = keys as unknown as [unknown, unknown][];
+  const rowOf = ([sessionId, handNumber]: [unknown, unknown]) =>
+    rows.get(sessionId)?.get(handNumber);
+  // Only hands with no valid summary are read in full (A-5: an invalid one is skipped and read again next time).
+  const built: TrendHand[] = [];
+  const builtByKey = new Map<[unknown, unknown], TrendHand>();
+  await Promise.all(
+    handKeys
+      .filter((key) => rowOf(key) === undefined)
+      .map(async (key) => {
+        const value: unknown = await requested(handStore.get(key as unknown as IDBValidKey));
+        try {
+          const hand = trendHand(parseHandRecord(value));
+          builtByKey.set(key, hand);
+          built.push(hand);
+        } catch {
+          // Skipped (A-3).
+        }
+      }),
+  );
+  const hands: TrendHand[] = [];
+  for (const key of handKeys) {
+    const row = rowOf(key);
+    const hand = row ? rowHand(key[0] as string, row) : builtByKey.get(key);
+    if (hand) hands.push(hand);
   }
   const sessionStarts = new Map<string, string>();
+  const finishes = new Map<string, number>();
   for (const value of sessionValues) {
     try {
-      const { sessionId, startedAt } = parseSessionRecord(value);
+      const { sessionId, startedAt, finishingPosition } = parseSessionRecord(value);
       sessionStarts.set(sessionId, startedAt);
+      if (finishingPosition !== undefined) finishes.set(sessionId, finishingPosition);
     } catch {
       // Skipped (A-3).
     }
   }
-  return { hands, sessionStarts };
+  if (built.length > 0) saveSummaries(db, built);
+  return { hands, sessionStarts, finishes };
 }
 
 type AppStore = HandStore &
@@ -258,7 +390,14 @@ type AppStore = HandStore &
   PersistentStorageReader &
   PersistentStorageWriter &
   LastConfigReader &
-  LastConfigWriter;
+  LastConfigWriter &
+  ActionLogPreferenceReader &
+  ActionLogPreferenceWriter & {
+    /** Resolves once the database is open with every due migration step done; rejects as any call does. */
+    ready(): Promise<void>;
+    /** The schema version of every logical store (D-1). */
+    schemaVersions(): Promise<SchemaVersions>;
+  };
 
 /**
  * An IndexedDB HandStore: add-only hand records, one replaceable record per session and one write-once report
@@ -266,13 +405,16 @@ type AppStore = HandStore &
  * error, except that a blocked open, or one that gets no answer within `openTimeoutMs`, rejects with
  * UpgradeBlockedError and is retried on the next call; while that request is still pending, calls reject with
  * UpgradeBlockedError after a short wait. Records are validated by parseHandRecord / parseSessionRecord /
- * parseSessionReport / parseSettings when read.
+ * parseSessionReport / parseSettings when read. The open upgrades to `schema` (tests pass a fixture schema);
+ * a malformed schema throws RangeError('Invalid schema: steps') here (TASK-13.6 A-5).
  */
 export function openHandStore(
   factory: IDBFactory = indexedDB,
   name = DB_NAME,
   openTimeoutMs = OPEN_TIMEOUT_MS,
+  schema: Schema = APP_SCHEMA,
 ): AppStore {
+  checkSchema(schema);
   let db: Promise<IDBDatabase> | null = null;
   // Settles when the last blocked (or timed-out) open request finishes; null until an open is blocked.
   let blockedOpen: Promise<void> | null = null;
@@ -296,6 +438,7 @@ export function openHandStore(
           blockedOpen = settled;
         },
         openTimeoutMs,
+        schema,
       );
       db = opening;
       opening.catch((error: unknown) => {
@@ -307,14 +450,31 @@ export function openHandStore(
   const readOnly = async (store: string): Promise<IDBObjectStore> =>
     (await database()).transaction(store, 'readonly').objectStore(store);
   return {
+    async ready() {
+      await database();
+    },
+    async schemaVersions() {
+      return schemaVersions(await database());
+    },
     async add(record, session) {
-      const transaction =
+      const transaction = (await database()).transaction(
         session === undefined
-          ? (await database()).transaction(HANDS_STORE, 'readwrite', { durability: 'strict' })
-          : (await database()).transaction([HANDS_STORE, SESSIONS_STORE], 'readwrite', {
-              durability: 'strict',
-            });
+          ? [HANDS_STORE, META_STORE]
+          : [HANDS_STORE, META_STORE, SESSIONS_STORE],
+        'readwrite',
+        { durability: 'strict' },
+      );
       const request = transaction.objectStore(HANDS_STORE).add(record);
+      // The summary is written only after the hand, in the same transaction; a failure to build it never stops
+      // the hand write (TASK-11.12 D-3).
+      request.onsuccess = () => {
+        try {
+          const { sessionId, handNumber } = record;
+          putRows(transaction, sessionId, chunkOf(handNumber), [summaryRow(trendHand(record))]);
+        } catch {
+          // The hand is saved without a summary; the next Statistics read builds it.
+        }
+      };
       if (session !== undefined) transaction.objectStore(SESSIONS_STORE).put(session);
       return completed(transaction, request);
     },
@@ -416,6 +576,19 @@ export function openHandStore(
       return completed(
         transaction,
         transaction.objectStore(META_STORE).put(record, LAST_CONFIG_KEY),
+      );
+    },
+    async readActionLogCollapsed() {
+      const value: unknown = await requested((await readOnly(META_STORE)).get(ACTION_LOG_KEY));
+      return parseActionLogPreference(value);
+    },
+    async writeActionLogCollapsed(collapsed) {
+      const transaction = (await database()).transaction(META_STORE, 'readwrite', {
+        durability: 'strict',
+      });
+      return completed(
+        transaction,
+        transaction.objectStore(META_STORE).put({ collapsed }, ACTION_LOG_KEY),
       );
     },
   };

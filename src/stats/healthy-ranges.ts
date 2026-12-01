@@ -142,6 +142,38 @@ function fraction(c: StyleCounts, key: StyleStatKey): [number, number] {
   }
 }
 
+/** The five rows in STYLE_STAT_KEYS order for `reference`'s ranges. */
+export function styleRows(
+  reference: ReferenceSize,
+  counts: StyleCounts,
+  ranges: HealthyRanges = HEALTHY_RANGES,
+): readonly StyleRow[] {
+  return STYLE_STAT_KEYS.map((key) => {
+    const range = ranges[reference][key];
+    const tenths = statTenths(...fraction(counts, key));
+    return {
+      key,
+      name: STYLE_STAT_NAMES[key],
+      value: tenths === null ? NO_STAT : `${(tenths / 10).toFixed(1)}%`,
+      range: `${range.low}–${range.high}%`,
+      label: rangeLabel(tenths, range),
+    };
+  });
+}
+
+/** Rows labelled 'in range' (0–5). */
+export function inRangeCount(rows: readonly StyleRow[]): number {
+  return rows.filter((row) => row.label === 'in range').length;
+}
+
+/** Each label's data-label value, which the label colours key on. */
+export const RANGE_LABEL_KEYS: Readonly<Record<RangeLabel, string>> = {
+  'in range': 'in-range',
+  'too high': 'too-high',
+  'too low': 'too-low',
+  'not enough data': 'no-data',
+};
+
 /** The report's style section for a session at `players` (2–10; RangeError otherwise). */
 export function styleSection(
   players: number,
@@ -155,16 +187,6 @@ export function styleSection(
     reference,
     approximate,
     title: `Your style vs healthy range (${approximate ? `${name}, approximate` : name})`,
-    rows: STYLE_STAT_KEYS.map((key) => {
-      const range = ranges[reference][key];
-      const tenths = statTenths(...fraction(counts, key));
-      return {
-        key,
-        name: STYLE_STAT_NAMES[key],
-        value: tenths === null ? NO_STAT : `${(tenths / 10).toFixed(1)}%`,
-        range: `${range.low}–${range.high}%`,
-        label: rangeLabel(tenths, range),
-      };
-    }),
+    rows: styleRows(reference, counts, ranges),
   };
 }

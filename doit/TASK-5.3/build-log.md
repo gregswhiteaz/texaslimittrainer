@@ -1,0 +1,15 @@
+## BUILD
+- Added the `unit` parameter to the review functions and wired `amountUnit(table.config)` through `Table` (`reviewHeader` directly, `onHandGraded` via a ref).
+- Added `flopBetTable` / `flopBetFinished` scenarios and the tests named in SPEC-01..08.
+- Sweep seed: replay code `[2, h, 0, 0]` for hand h (found with a scratchpad script; seeds 1-20 all reach 50 hands at ~100 ms without renders). User ends on 1,810.
+- Mutation check: dropping `'chips'` from the sweep's `storedReviewEntries` makes SPEC-05 fail.
+- e2e uses a local chip-aware check/call helper, because the shared `checkOrCall` matches `Call $n` only.
+- Commands:
+  - `npx vitest run tests/table/money.test.ts`: 4 passed.
+  - `npx vitest run tests/ui/sit-and-go-chips.acceptance.test.tsx`: 5 passed.
+  - `npx vitest run tests/ui/sit-and-go-no-dollar.acceptance.test.tsx`: 1 passed. The sweep test took 508 ms (file 0.68 s), well under the 20 s concern threshold (A-4).
+  - `npx playwright test e2e/sit-and-go-chips.spec.ts`: 2 passed (chromium, webkit).
+  - `npm run format`, `npm run lint`, `npm run typecheck`: clean.
+  - `npm test` (alone): 420 files passed, 11 skipped; 1754 tests passed, 66 skipped (3:04).
+  - `npx vitest run tests/golden`: 7 files, 300 tests passed. `npx playwright test`: 593 passed, 21 skipped (2.4 min).
+  - Gate run 1 failed on two timeouts in unrelated slow bot tests (`tests/bots/maniac.acceptance.test.ts`, `tests/playtest/check-styles.acceptance.test.ts`). The gate ran while my full Playwright run was still going, so it was CPU contention. Re-ran the gate on its own.

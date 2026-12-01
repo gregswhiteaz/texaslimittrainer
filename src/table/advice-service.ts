@@ -34,8 +34,10 @@ export type AdviceRequest =
       readonly view: PlayerView;
       readonly userAction: ActionType;
       readonly observed?: readonly ObservedOpponent[];
-    };
-export type AdviceValue = Action | Recommendation | GradeResult<Recommendation>;
+    }
+  /** Answered once the worker has loaded the rules engine and strategy data (TASK-2.12 D-2). */
+  | { readonly id: number; readonly kind: 'ready' };
+export type AdviceValue = Action | Recommendation | GradeResult<Recommendation> | 'ready';
 export type AdviceResponse =
   | { readonly id: number; readonly ok: true; readonly value: AdviceValue }
   | {
@@ -81,6 +83,8 @@ export function handleAdviceRequest(
           ok: true,
           value: gradeView(request.view, request.userAction, userAdviceOptions(request.observed)),
         };
+      case 'ready':
+        return { id, ok: true, value: 'ready' };
       default: {
         const kind = (request as { kind: unknown }).kind;
         throw new RangeError(`Unknown advice request kind: ${String(kind)}`);

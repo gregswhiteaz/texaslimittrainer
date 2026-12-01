@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-23T02:46:00Z'
+updated_date: '2026-11-29T08:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -80,6 +80,8 @@ Build: Randomise line-up button (uniform per seat, crypto 1-word draws on press)
 Review R1: 0 blocking; MINOR (9-player AC#1 test passes without a press — wiring covered by SPEC-04/05) not tracked; NIT.
 
 Judge R1 PASS 11/11 (12,000-draw chi-square per seat at 5 sizes; 0→8 one-word draws per press; 5/5 mutants). Follow-up: TASK-2.19 (Game Config sideways scroll at phone width, from TASK-2.8).
+
+Locked test e2e/randomise-lineup.spec.ts amended by TASK-2.13 Q-3 (one stubSeatingWords [0,0] init line pins today seating; no checks dropped); unlocked under TASK-2.9 with reason logged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

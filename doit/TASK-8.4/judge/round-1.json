@@ -1,0 +1,32 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 1827, "failed": 0,
+   "notes": "441 files passed / 11 skipped; 1827 tests passed / 68 skipped; exit 0. Coverage: statements 90.74%, branches 91.87%, lines 91.09%. npm run lint clean, npm run typecheck exit 0. Playwright e2e/hint-labels.spec.ts + e2e/hint.spec.ts + e2e/table.visual.spec.ts: 14 passed (Chromium + WebKit)."},
+ "end_to_end": {"command": "npm run build && npm run preview -- --port 4173; New game -> Players N (cash, and sit-and-go at 7) -> Start game -> first decision -> Hint",
+   "result": "PASS",
+   "expected": "7 seats: 'approximate (based on 6-max)' directly under 'Recommended: ...'; 8 seats: 'approximate (based on full ring)'; 6 seats: no label; no short-stack note at 1,500 starting chips",
+   "actual": "Real built app, random user seat, two runs per case in Chromium and WebKit (24 runs, all pass): cash 3 and 7 and sit-and-go 7 show exactly one 'approximate (based on 6-max)' line immediately after the Recommended line; cash 8 shows 'approximate (based on full ring)'; cash 6 and 9 show no label and no 'approximate' text; no case shows a short-stack note. Screenshots match D-2 (small muted line under the action). The short-stack note was checked in the browser through the deterministic short-stack scene (note in bold after the explanation, before the opponent list; computed styles 14px/600/#f2f3f5 and label 13px/#c9ced6). A seeded-resume short-stack real flow was not attempted; the note path is covered by the scene and by the real worker code path in Vitest at 360 / 399 / 400 chips."},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity exit 0 with no output. Diff vs 70109b53: no existing test lines removed (tests/table/hint.test.ts is additions only); no changes under src/engine, src/bots, src/advice, src/stats, package.json or lockfile. hintCard copies fields with conditional spreads; no input recognition or hard-coded expected values. The only injected value is the 6-max label on the short-stack-hint e2e scene, which spec section 5 sanctions for layout; the note in that scene is computed by recommend()."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS", "evidence": "Acceptance test passes; it asserts dealt-in count n, exactly one hint-approximate with exact text via the worker code path, and absence from the explanation for 3/4/5/7. Holdout: worker path at every size 2..10 gives the right label and key presence; real app at 3 and 7 seats (cash) and 7 (sit-and-go) shows the label right after Recommended in both browsers."},
+  {"spec": "SPEC-02", "result": "PASS", "evidence": "Acceptance test passes with exact text and dealt-in 8. Holdout: worker path at 8 and real app at 8 players both show 'approximate (based on full ring)' exactly once."},
+  {"spec": "SPEC-03", "result": "PASS", "evidence": "Acceptance test passes: no hint-approximate element and no 'approximate' text at 2/6/9/10, Recommended and explanation present. Holdout: key absent ('approximateLabel' in card is false) at 2/6/9/10 and on a postflop equity card at 6 seats; real app at 6 and 9 shows no label."},
+  {"spec": "SPEC-04", "result": "PASS", "evidence": "Acceptance test passes: at 9 big bets exactly one hint-short-stack equal to SHORT_STACK_NOTE, 'Short stack:' once, not inside the explanation; none at 10 big bets nor on cash CALL_ALL_IN. Holdout boundary: 399 chips -> note, 400 and 1,000 -> no note; 7-seat sit-and-go at 360 shows both label and note; 7-seat at 400 shows label only."},
+  {"spec": "SPEC-05", "result": "PASS", "evidence": "Unit test passes and uses 'in' checks, so a key set to undefined would fail. Holdout confirms key absence on real cards at 2/6/9/10 and on loading/error states (no lines rendered)."},
+  {"spec": "SPEC-06", "result": "PASS", "evidence": "e2e/hint-labels.spec.ts test 1 passes in Chromium and WebKit, covering (a)-(d), axe, and off-origin requests. Holdout scene check: short-stack scene part order is action, approximate, chart, explanation, short-stack, opponent list in both browsers."},
+  {"spec": "SPEC-07", "result": "PASS", "evidence": "Test 2 passes in both browsers at 1280x720 with default and wide fonts. 390x844 dropped per D-build-1; judged sound on substance: holdout measured the pre-existing ten-seat-hint scene (no new fields) at 390x844 and saw .table-main width 0 and card width 38px, identical to short-stack-hint, so the collapse predates this story; REQ-060.1 sets 1280x720 as the bar."},
+  {"spec": "SPEC-08", "result": "PASS", "evidence": "lint, typecheck, npm test and the three Playwright specs all pass (above). No changes to engine/bots/advice/stats, no new dependency, no existing test lines edited. Branch CI reported green on head 0994bacb."},
+  {"spec": "SPEC-09", "result": "PASS", "evidence": "Build-phase part met: no docs edits in the build. backlog doc list shows no TASK-8.4 doc yet; this is the docs-phase deliverable after the judge (same handling as TASK-5.6). Tracked as J-1-01 (LOW)."}
+ ],
+ "findings": [
+  {"id": "J-1-01", "severity": "LOW", "spec": "SPEC-09",
+   "expected_vs_actual": "Expected a published TASK-8.4 story doc covering placement (Q-1/D-2), the live dealt-in size rule (A-1) and the TASK-9.9 hand-off; actual: none yet (docs phase not run).",
+   "fix": "Publish the story doc in the docs phase."},
+  {"id": "J-1-02", "severity": "LOW", "spec": "SPEC-07",
+   "expected_vs_actual": "The spec's SPEC-07 text still lists 390x844 while the test (correctly, per D-build-1) checks 1280x720 only.",
+   "fix": "At docs time, record the D-build-1 narrowing against SPEC-07 so spec and test agree."},
+  {"id": "J-1-03", "severity": "LOW", "spec": "SPEC-06",
+   "expected_vs_actual": "The D-2 line order is correct in the product (label directly after Recommended; note after the explanation and before the opponent list, confirmed in Vitest render, harness scene and real app), but no product test asserts that order, so a reordering would go unnoticed.",
+   "fix": "Optional: assert the data-part order in the acceptance or e2e test."}
+ ],
+ "summary": "All 9 SPEC items PASS. Full suite, lint, typecheck and the targeted Playwright specs are green. Real-app end to end at 3/6/7/8/9 cash and 7-seat sit-and-go matches the spec in both browsers. Holdout checks confirm line order (label right after Recommended; note between explanation and opponent list), styles, and the 399/400-chip boundary. Recorded decisions Q-1(a), A-5, D-build-1 and D-build-2 are sound on substance. No blocking findings; three LOW."}

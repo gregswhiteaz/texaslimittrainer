@@ -1,0 +1,6 @@
+## Build (TASK-2.13)
+- Order per §10: `stubReplayWords` 2-word zero pin and `stubSeatingWords` in `e2e/support/table-harness-bundle.ts`; then `uniformIndex`, `drawSeating`, `configWithSeating` in `src/table/session.ts`, `seatingWords()` + rotated config in `App.startTable`, and the You row text; then the Q-3 amendments exactly as listed (You-row text in 4 files; one `addInitScript(stubSeatingWords, [0, 0])` line + import in lineup-choice, seat-style, randomise-lineup, review). No assertion removed or loosened.
+- Seed for the 1,000-start tabulations (A-1): `SEED = 1` (one `Xoshiro128(1)` stream per n in 2, 6, 10). Seeds 1, 2, 3, 5, 6 all met ±3 pp for user seat and button; 1 was chosen and is recorded in a comment in `tests/table/random-seat.acceptance.test.ts`.
+- Tests: `tests/table/random-seat.test.ts` (1), `tests/table/random-seat.acceptance.test.ts` (3), `tests/ui/game-config-random-seat.acceptance.test.tsx` (1), `e2e/random-seat.spec.ts` (2 x 2 engines).
+- `npm run format`, `npm run lint`: clean. `npm run typecheck`: 0 errors. `npm test`: exit 0, 386 files passed, 11 skipped; 1656 tests passed, 62 skipped; coverage 92.42% statements, thresholds held.
+- `npm run e2e` (full, Chromium + WebKit): 475 passed, 21 skipped, 0 failed.

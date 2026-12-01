@@ -1,0 +1,92 @@
+{
+  "task": "TASK-3.28",
+  "phase": "build",
+  "run": 1,
+  "result": "FAIL",
+  "changed_lines": 238,
+  "changed_files": [
+    "e2e/result-lines.spec.ts",
+    "e2e/side-pot-result.spec.ts",
+    "shot-new-default-shown-hands-chromium.png",
+    "shot-new-default-shown-hands-webkit.png",
+    "shot-new-default-side-pot-held-chromium.png",
+    "shot-new-default-side-pot-held-webkit.png",
+    "shot-new-dejavu-shown-hands-chromium.png",
+    "shot-new-dejavu-shown-hands-webkit.png",
+    "shot-new-dejavu-side-pot-held-chromium.png",
+    "shot-new-dejavu-side-pot-held-webkit.png",
+    "shot-old-default-shown-hands-chromium.png",
+    "shot-old-default-side-pot-held-chromium.png",
+    "shot-old-dejavu-shown-hands-chromium.png",
+    "shot-old-dejavu-shown-hands-webkit.png",
+    "shot-old-dejavu-side-pot-held-chromium.png",
+    "shot-old-dejavu-side-pot-held-webkit.png",
+    "src/ui/styles.css",
+    "w-side-default-shown-hands-chromium.png",
+    "w-side-default-shown-hands-webkit.png",
+    "w-side-default-side-pot-held-chromium.png",
+    "w-side-default-side-pot-held-webkit.png",
+    "w-side-mono-shown-hands-chromium.png",
+    "w-side-mono-shown-hands-webkit.png",
+    "w-side-mono-side-pot-held-chromium.png",
+    "w-side-mono-side-pot-held-webkit.png",
+    "w-side-wide-shown-hands-chromium.png",
+    "w-side-wide-shown-hands-webkit.png",
+    "w-side-wide-side-pot-held-chromium.png",
+    "w-side-wide-side-pot-held-webkit.png",
+    "w-stacked-default-shown-hands-chromium.png",
+    "w-stacked-default-shown-hands-webkit.png",
+    "w-stacked-default-side-pot-held-chromium.png",
+    "w-stacked-default-side-pot-held-webkit.png",
+    "w-stacked-mono-shown-hands-chromium.png",
+    "w-stacked-mono-shown-hands-webkit.png",
+    "w-stacked-mono-side-pot-held-chromium.png",
+    "w-stacked-mono-side-pot-held-webkit.png",
+    "w-stacked-wide-shown-hands-chromium.png",
+    "w-stacked-wide-shown-hands-webkit.png",
+    "w-stacked-wide-side-pot-held-chromium.png",
+    "w-stacked-wide-side-pot-held-webkit.png"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "fail",
+      "detail": "$ npm test\nexit 1\ns 0ms\n \u2713 tests/golden/postflop.acceptance.test.ts > postflop golden spots > AC#5 the advice engine agrees with golden spot fr-river-bb-fold-43s 0ms\n \u2713 tests/golden/postflop.acceptance.test.ts > postflop golden spots > AC#5 the advice engine agrees with golden spot fr-river-utg-call-aks 0ms\n \u2713 tests/golden/postflop.acceptance.test.ts > postflop golden spots > AC#5 the advice engine agrees with golden spot fr-river-utg-fold-jts 0ms\n \u2713 tests/golden/postflop.acceptance.test.ts > postflop golden spots > AC#5 a disagreement names the spot, the expected and the actual action 0ms\n \u2713 tests/golden/postflop.acceptance.test.ts > postflop golden spots > AC#4 every postflop explanation quotes the equity and required equity it returns 5ms\n \u2713 tests/golden/postflop.acceptance.test.ts > postflop golden spots > DoD#1 golden ids and justifications are distinct across files 0ms\n \u2713 tests/golden/postflop-lines.acceptance.test.ts > postflop golden spot preflop lines > AC#1 no postflop golden spot reaches its decision through a hero preflop action the chart grades as a Major error 12ms\n \u2713 tests/golden/postflop-lines.acceptance.test.ts > postflop golden spot preflop lines > AC#1 a spot whose hero preflop line is a Major error is rejected by the validator 1ms\n \u2713 tests/golden/postflop-lines.acceptance.test.ts > postflop golden spot preflop lines > AC#1 re-authored spots keep the documented coverage, are clear-cut and match the advice 0ms\n \u2713 tests/golden/postflop-lines.acceptance.test.ts > postflop golden spot preflop lines > AC#2 6max-turn-bb-raise-92o names kings full, not a set of kings 0ms\n \u2713 tests/golden/postflop-lines.acceptance.test.ts > postflop golden spot preflop lines > AC#3 a gradeDecision error in the clear-cut check is listed as a problem for that spot 0ms\n \u2713 tests/bots/maniac.acceptance.test.ts > Maniac from its style file > changing the file's raise probability changes the raise rate with no code change 47167ms\n \u2713 tests/bots/maniac.acceptance.test.ts > Maniac from its style file > on a capped street an aggressive Maniac calls and the action is legal 608ms\n \u2713 tests/bots/maniac.acceptance.test.ts > Maniac from its style file > a Maniac seat in the worker plays the Maniac decision 38680ms\n\n Test Files  1 failed | 395 passed | 11 skipped (407)\n      Tests  1 failed | 1677 passed | 62 skipped (1740)\n   Start at  07:33:45\n   Duration  241.47s (tests 95%, import 4%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/engine/bet-cap.acceptance.test.ts > bet cap acceptance > AC#4 100,000 random seeded hands with 2 to 10 players never put more than 4 bets on a street\nError: Test timed out in 60000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f tests/engine/bet-cap.acceptance.test.ts:165:3\n    163|   });\n    164|\n    165|   it('AC#4 100,000 random seeded hands with 2 to 10 players never put \u2026\n       |   ^\n    166|     let hands = 0;\n    167|     let reachedCap = 0;\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@0.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@0.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "238 changed lines vs budget 220 (fail above 440)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "warn",
+      "detail": "41 files vs budget 3"
+    },
+    {
+      "name": "files outside spec",
+      "status": "warn",
+      "detail": "shot-new-default-shown-hands-chromium.png, shot-new-default-shown-hands-webkit.png, shot-new-default-side-pot-held-chromium.png, shot-new-default-side-pot-held-webkit.png, shot-new-dejavu-shown-hands-chromium.png, shot-new-dejavu-shown-hands-webkit.png, shot-new-dejavu-side-pot-held-chromium.png, shot-new-dejavu-side-pot-held-webkit.png, shot-old-default-shown-hands-chromium.png, shot-old-default-side-pot-held-chromium.png, shot-old-dejavu-shown-hands-chromium.png, shot-old-dejavu-shown-hands-webkit.png, shot-old-dejavu-side-pot-held-chromium.png, shot-old-dejavu-side-pot-held-webkit.png, w-side-default-shown-hands-chromium.png, w-side-default-shown-hands-webkit.png, w-side-default-side-pot-held-chromium.png, w-side-default-side-pot-held-webkit.png, w-side-mono-shown-hands-chromium.png, w-side-mono-shown-hands-webkit.png, w-side-mono-side-pot-held-chromium.png, w-side-mono-side-pot-held-webkit.png, w-side-wide-shown-hands-chromium.png, w-side-wide-shown-hands-webkit.png, w-side-wide-side-pot-held-chromium.png, w-side-wide-side-pot-held-webkit.png, w-stacked-default-shown-hands-chromium.png, w-stacked-default-shown-hands-webkit.png, w-stacked-default-side-pot-held-chromium.png, w-stacked-default-side-pot-held-webkit.png, w-stacked-mono-shown-hands-chromium.png, w-stacked-mono-shown-hands-webkit.png, w-stacked-mono-side-pot-held-chromium.png, w-stacked-mono-side-pot-held-webkit.png, w-stacked-wide-shown-hands-chromium.png, w-stacked-wide-shown-hands-webkit.png, w-stacked-wide-side-pot-held-chromium.png, w-stacked-wide-side-pot-held-webkit.png"
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "fail",
+      "detail": "unlisted (scratch file? list it or delete it): shot-new-default-shown-hands-chromium.png, shot-new-default-shown-hands-webkit.png, shot-new-default-side-pot-held-chromium.png, shot-new-default-side-pot-held-webkit.png, shot-new-dejavu-shown-hands-chromium.png, shot-new-dejavu-shown-hands-webkit.png, shot-new-dejavu-side-pot-held-chromium.png, shot-new-dejavu-side-pot-held-webkit.png, shot-old-default-shown-hands-chromium.png, shot-old-default-side-pot-held-chromium.png, shot-old-dejavu-shown-hands-chromium.png, shot-old-dejavu-shown-hands-webkit.png, shot-old-dejavu-side-pot-held-chromium.png, shot-old-dejavu-side-pot-held-webkit.png, w-side-default-shown-hands-chromium.png, w-side-default-shown-hands-webkit.png, w-side-default-side-pot-held-chromium.png, w-side-default-side-pot-held-webkit.png, w-side-mono-shown-hands-chromium.png, w-side-mono-shown-hands-webkit.png, w-side-mono-side-pot-held-chromium.png, w-side-mono-side-pot-held-webkit.png, w-side-wide-shown-hands-chromium.png, w-side-wide-shown-hands-webkit.png, w-side-wide-side-pot-held-chromium.png, w-side-wide-side-pot-held-webkit.png, w-stacked-default-shown-hands-chromium.png, w-stacked-default-shown-hands-webkit.png, w-stacked-default-side-pot-held-chromium.png, w-stacked-default-side-pot-held-webkit.png, w-stacked-mono-shown-hands-chromium.png, w-stacked-mono-shown-hands-webkit.png, w-stacked-mono-side-pot-held-chromium.png, w-stacked-mono-side-pot-held-webkit.png, w-stacked-wide-shown-hands-chromium.png, w-stacked-wide-shown-hands-webkit.png, w-stacked-wide-side-pot-held-chromium.png, w-stacked-wide-side-pot-held-webkit.png"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-29T02:55:00Z'
+updated_date: '2026-12-01T01:36:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -90,6 +90,8 @@ Full spec: doit/TASK-2.16/spec.md
 Build: Home 'Last session' panel from latest stored report (home-snapshot.ts, latestReport()), Open session report reopens it; 1609 unit + 439 e2e pass; gate PASS
 
 Branch CI green: CI 46217333514 + Visual 46217333509 on ee5a386a. Follow-ups: none above the value bar (see doc-209 'Not tracked').
+
+Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

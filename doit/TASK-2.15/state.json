@@ -22,13 +22,13 @@
     "SPEC-08": 0
   },
   "locked_tests": {
-    "e2e/play-money.spec.ts": "6d30d4fd8dfa587db9eb81c35891712e1a50b9cc33da2bc39854400f7308ebdb",
-    "tests/ui/screen-list.acceptance.test.ts": "491f8fad0eaf46ca4071231d1d3d8320c0a3334e3895debe3ffad8a77038da5d"
+    "e2e/play-money.spec.ts": "045227c4834e5c55658efa7ca18bd51302d0dba6baff624b4e582dd2f49a2721",
+    "tests/ui/screen-list.acceptance.test.ts": "ae253d12e9a4ac90fcc30a1a84f7076c53e1d05ef1f52ef1d3d175f34b7ae361"
   },
   "test_snapshot": {
     "e2e/play-money.spec.ts": {
-      "sha": "6d30d4fd8dfa587db9eb81c35891712e1a50b9cc33da2bc39854400f7308ebdb",
-      "asserts": 18,
+      "sha": "045227c4834e5c55658efa7ca18bd51302d0dba6baff624b4e582dd2f49a2721",
+      "asserts": 23,
       "skips": 0
     },
     "tests/ui/play-money.test.ts": {
@@ -37,7 +37,7 @@
       "skips": 0
     },
     "tests/ui/screen-list.acceptance.test.ts": {
-      "sha": "491f8fad0eaf46ca4071231d1d3d8320c0a3334e3895debe3ffad8a77038da5d",
+      "sha": "ae253d12e9a4ac90fcc30a1a84f7076c53e1d05ef1f52ef1d3d175f34b7ae361",
       "asserts": 2,
       "skips": 0
     },
@@ -1701,6 +1701,18 @@
       "event": "unlock",
       "file": "e2e/play-money.spec.ts",
       "reason": "TASK-12.1 Q-5 (auto-accepted): Home menu and route list gain Settings, play-money walk visits it, e2e DB helpers open v4; update expected values, keep every check"
+    },
+    {
+      "t": "2026-11-30T16:20:05",
+      "event": "unlock",
+      "file": "tests/ui/screen-list.acceptance.test.ts",
+      "reason": "TASK-13.3 Q-5: SaveFailedDialog joins the dialog list"
+    },
+    {
+      "t": "2026-11-30T16:20:05",
+      "event": "unlock",
+      "file": "e2e/play-money.spec.ts",
+      "reason": "TASK-13.3 Q-5: the play-money walk visits the save-failed dialog"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.15",
@@ -1713,8 +1725,6 @@
   },
   "doc_id": "doc-124",
   "relock_pending": [
-    "tests/ui/screen-list.acceptance.test.ts",
-    "e2e/play-money.spec.ts",
     "tests/ui/screen-list.acceptance.test.ts",
     "e2e/play-money.spec.ts"
   ]

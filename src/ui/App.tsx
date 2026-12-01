@@ -12,10 +12,10 @@ import type { LineUpPreset } from '../bots/lineup';
 import { sharedHandStore } from '../storage/hand-store';
 import { homeSnapshot } from '../table/home-snapshot';
 import { lastConfigOf, type LastConfig } from '../table/last-config';
-import { DEFAULT_SESSION_CONFIG, type SessionConfig } from '../table/session';
+import { configWithSeating, drawSeating, type SessionConfig } from '../table/session';
 import { restoreObserved, restoreSession, type SessionRecord } from '../table/session-record';
 import type { SessionReport } from '../table/session-report';
-import { DEFAULT_SETTINGS, type Settings } from '../table/settings';
+import { DEFAULT_SETTINGS, gameConfigDefaults, type Settings } from '../table/settings';
 import { resumeSummary } from '../table/table-view';
 import { GameConfigScreen } from './config/GameConfigScreen';
 import { HomeScreen } from './home/HomeScreen';
@@ -72,6 +72,14 @@ type EndPromptState = {
 function newTableKey(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+/** TASK-2.13 D-2: a word source for drawSeating that refills from one 2-word CSPRNG request whenever empty. */
+function seatingWords(): () => number {
+  const buffer: number[] = [];
+  return () => {
+    if (buffer.length === 0) buffer.push(...globalThis.crypto.getRandomValues(new Uint32Array(2)));
+    return buffer.shift() as number;
+  };
 }
 /** The key of the Table entry this page load pushed last. Module-level so it survives AppRoot's remount of App
  *  (TASK-2.20 A-5). */
@@ -144,6 +152,35 @@ export default function App({
       cancelled = true;
     };
   }, []);
+
+  // TASK-4.3 D-2: the action log's collapsed state; a toggle before the launch read settles wins (A-5).
+  const [logCollapsed, setLogCollapsed] = useState(false);
+  const logTouched = useRef(false);
+  useEffect(() => {
+    let cancelled = false;
+    sharedHandStore()
+      .readActionLogCollapsed()
+      .then(
+        (stored) => {
+          if (!cancelled && stored !== null && !logTouched.current) setLogCollapsed(stored);
+        },
+        (error: unknown) => {
+          if (!cancelled) console.error('Action log preference could not be read', error);
+        },
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const changeLogCollapsed = (next: boolean): void => {
+    logTouched.current = true;
+    setLogCollapsed(next);
+    void sharedHandStore()
+      .writeActionLogCollapsed(next)
+      .catch((error: unknown) => {
+        console.error('Action log preference could not be saved', error);
+      });
+  };
 
   const onHome = screen.name === 'home';
   useEffect(() => {
@@ -322,15 +359,16 @@ export default function App({
     });
   };
 
-  /** Opens a new session's Table and saves its choices as the last configuration; a failed save only logs
-   *  (TASK-2.10 A-2, A-7). */
+  /** Opens a new session's Table at a freshly drawn seat and button (TASK-2.13) and saves its choices as the
+   *  last configuration; a failed save only logs (TASK-2.10 A-2, A-7). */
   const startTable = (config: SessionConfig, preset: LineUpPreset): void => {
+    const seated = configWithSeating(config, drawSeating(config, seatingWords()));
     const last = lastConfigOf(config, preset);
     setLastConfig(last);
     void sharedHandStore()
       .writeLastConfig(last)
       .catch((error: unknown) => console.error('Last configuration could not be saved', error));
-    openTable({ name: 'table', config });
+    openTable({ name: 'table', config: seated });
   };
 
   /** Start game: reads the paused session at click time (A-3). None → opens the Table; otherwise asks first. */
@@ -441,11 +479,13 @@ export default function App({
         />
       );
     case 'config':
-      // A-6: the screen reads its initial state once, so it mounts only after the launch read settles.
-      if (lastConfig === undefined) return <main className="screen" aria-busy="true"></main>;
+      // TASK-2.10 A-6, TASK-2.11 A-1: the screen reads its initial state once, so it mounts only after both
+      // launch reads settle.
+      if (lastConfig === undefined || settings === undefined)
+        return <main className="screen" aria-busy="true"></main>;
       return (
         <GameConfigScreen
-          config={DEFAULT_SESSION_CONFIG}
+          config={gameConfigDefaults(settings)}
           last={lastConfig}
           onCancel={() => {
             startRequest.current++;
@@ -471,6 +511,8 @@ export default function App({
           onLeave={leave}
           onHome={goHome}
           showOpponentStyles={(settings ?? DEFAULT_SETTINGS).showOpponentStyles}
+          logCollapsed={logCollapsed}
+          onLogCollapsedChange={changeLogCollapsed}
         />
       );
     case 'ending':

@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "Change is presentational: CSS rules scoped to .table-ring[data-crowded], a boolean data-crowded attribute and a conditional tabIndex={0} in src/ui/table/Table.tsx, plus test-only scenes and an e2e spec. No new untrusted input, no network, storage, HTML injection sinks (no dangerouslySetInnerHTML/innerHTML; React escapes text), no new dependencies, no randomness (fixed test decks). The scroll condition is derived from internal game state sizes, bounded by seat count. Test scenes register in the e2e harness only. No security findings."}

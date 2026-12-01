@@ -75,6 +75,8 @@ describe('Game Config stake acceptance', () => {
         true,
         true,
         true,
+        true,
+        true,
       ]);
     }
   });

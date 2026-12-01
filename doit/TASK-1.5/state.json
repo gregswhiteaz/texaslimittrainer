@@ -25,7 +25,7 @@
   },
   "locked_tests": {
     "tests/engine/player-view.acceptance.test.ts": "80607675608a1154ff89017d64adf5c57714aafc6c65974e458627e43e1289e8",
-    "tests/engine/player-view.property.test.ts": "7f288a9507a34923e728f41a8c21718483150ff1a278d6e09ebfa90caf691b0d"
+    "tests/engine/player-view.property.test.ts": "10e4a5d49c29963bd2d067b7392fc0e3502a46f6964500dab8d27ce4fad4b7e5"
   },
   "test_snapshot": {
     "tests/engine/player-view.acceptance.test.ts": {
@@ -34,7 +34,7 @@
       "skips": 0
     },
     "tests/engine/player-view.property.test.ts": {
-      "sha": "7f288a9507a34923e728f41a8c21718483150ff1a278d6e09ebfa90caf691b0d",
+      "sha": "10e4a5d49c29963bd2d067b7392fc0e3502a46f6964500dab8d27ce4fad4b7e5",
       "asserts": 6,
       "skips": 0
     },
@@ -230,6 +230,12 @@
       "event": "unlock",
       "file": "tests/engine/player-view.property.test.ts",
       "reason": "TASK-7.18 Q-3 (auto-accepted): global testTimeout removed; add one vi.setConfig({ testTimeout: 30_000 }) line only, no assertion touched"
+    },
+    {
+      "t": "2026-11-29T18:28:59",
+      "event": "unlock",
+      "file": "tests/engine/player-view.acceptance.test.ts",
+      "reason": "TASK-5.1 Q-2 (AC#6): PlayerView gains gameType and level; add the two keys and their cash values, no other assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.5",
@@ -242,6 +248,6 @@
     "1": "PASS"
   },
   "relock_pending": [
-    "tests/engine/player-view.property.test.ts"
+    "tests/engine/player-view.acceptance.test.ts"
   ]
 }

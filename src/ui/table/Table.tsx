@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Action } from '../../engine/hand';
+import type { Action, Stakes } from '../../engine/hand';
 import { userActionBar } from '../../table/action-bar';
+import { actionLog } from '../../table/action-log';
 import { handResultView, type HandResultView } from '../../table/hand-result';
 import {
   hintArrived,
@@ -14,6 +15,7 @@ import {
   type HintCardView,
 } from '../../table/hint';
 import type { HandRecordDecision } from '../../table/hand-record';
+import { opponentStats, type OpponentStatsView } from '../../table/opponent-stats';
 import {
   afterHandReview,
   reviewBadge as summaryBadge,
@@ -29,22 +31,35 @@ import {
   buyIn,
   completedHand,
   handInProgress,
+  sitAndGoOver,
+  SPEEDS,
   userBusted,
   type CompletedHand,
+  type ObservedCounts,
+  type Speed,
   type TableState,
 } from '../../table/session';
+import { amountText, amountUnit, type AmountUnit } from '../../table/money';
+import { chipStack } from '../../table/chips';
+import { motionFrame } from '../../table/motion';
 import { tableView, type SeatView } from '../../table/table-view';
 import { playerView } from '../../engine/player-view';
+import type { SeatNumber } from '../../engine/hand';
 import {
   sharedAdviceClient,
   createAdviceWorker as createProductionWorker,
 } from '../advice/advice-client';
 import { CardBack, PlayingCard } from '../cards/PlayingCard';
+import { SPEED_LABELS } from '../speed-labels';
 import { ActionBar } from './ActionBar';
+import { ActionLog } from './ActionLog';
 import { BustDialog } from './BustDialog';
 import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
+import { SaveFailedDialog } from './SaveFailedDialog';
 import { ReviewPanel } from './ReviewPanel';
+import { DealerButton, SeatChips } from './TableArt';
+import { useTableMotion } from './useTableMotion';
 import { useTableSession, type TableSessionOptions } from './useTableSession';
 
 export interface ReviewState {
@@ -73,9 +88,13 @@ export interface TableViewProps {
   readonly onLeave: () => void;
   /** Pauses to Home (REQ-004.9). The Home button is rendered only when given (A-6). */
   readonly onHome?: () => void;
+  /** Changes the session's speed (REQ-011.3). The Speed control is rendered only when given (D-2). */
+  readonly onSpeedChange?: (speed: Speed) => void;
   /** Non-null while a reviewed hand is held (A-3). Optional: earlier callers render as before. */
   readonly review?: ReviewState | null;
   readonly onDealNext?: () => void;
+  /** See results on a finished sit-and-go with a held review (TASK-5.8): ends the session. */
+  readonly onSeeResults?: () => void;
   readonly onCloseReview?: () => void;
   readonly dealNextRef?: React.Ref<HTMLButtonElement>;
   /** Rebuy in the bust dialog (REQ-007.2). */
@@ -90,41 +109,122 @@ export interface TableViewProps {
   readonly onOpenReview?: () => void;
   /** Non-null while the Leave-now dialog is open (TASK-10.2). */
   readonly leavePrompt?: { readonly onConfirm: () => void; readonly onCancel: () => void } | null;
-  /** A-4: header Home and Leave table disabled; no bust dialog, review panel, badge or Deal next. */
+  /** Non-null while the last hand's write has failed (TASK-13.3): the save-failed dialog, before the bust one. */
+  readonly saveFailed?: { readonly retrying: boolean; readonly onRetry: () => void } | null;
+  /** A-4: header Speed, Home and Leave table disabled; no bust dialog, review panel, badge or Deal next. */
   readonly leaving?: boolean;
   readonly leaveRef?: React.Ref<HTMLButtonElement>;
   /** REQ-050.3: style labels on bot seats (default on). */
   readonly showOpponentStyles?: boolean;
+  /** The session's observed counts by bot id, for the seat stats panels (TASK-3.14; default none). */
+  readonly observed?: ObservedCounts;
+  /** The action log shows only its heading row (TASK-4.3; default expanded). */
+  readonly logCollapsed?: boolean;
+  readonly onLogCollapsedChange?: (collapsed: boolean) => void;
 }
 
-function SeatMarkers({ seat }: { readonly seat: SeatView }): React.JSX.Element {
+/** The open seat stats panel: opened by hovering (closes on leave) or by a tap or click (pinned, A-3). */
+interface OpenStats {
+  readonly seat: SeatNumber;
+  readonly via: 'hover' | 'tap';
+}
+
+/** Pointer handlers of a bot seat's stats panel. Hover ignores touch, which fires pointerleave after a tap (A-4). */
+interface SeatStatsHandlers {
+  readonly onPointerEnter: (event: React.PointerEvent) => void;
+  readonly onPointerLeave: (event: React.PointerEvent) => void;
+  readonly onClick: () => void;
+  /** A-3: a pointer press on the seat doesn't move focus, so blur never closes a panel the click toggles. */
+  readonly onMouseDown: (event: React.MouseEvent) => void;
+}
+
+function SeatStats({ stats }: { readonly stats: OpponentStatsView }): React.JSX.Element {
+  return (
+    <div className="seat-stats" role="group" aria-label={`${stats.name}'s stats`} data-part="stats">
+      <span data-part="stats-vpip">{stats.vpip}</span>
+      <span data-part="stats-pfr">{stats.pfr}</span>
+      <span data-part="stats-aggression">{stats.aggression}</span>
+      <span data-part="stats-hands">{stats.handsText}</span>
+    </div>
+  );
+}
+
+function SeatMarkers({
+  seat,
+  unit,
+  won,
+  stakes,
+}: {
+  readonly seat: SeatView;
+  readonly unit: AmountUnit;
+  /** The seat's total award once the hand has a result; else 0. */
+  readonly won: number;
+  readonly stakes: Stakes;
+}): React.JSX.Element {
   return (
     <>
       {seat.streetAmount > 0 && (
-        <span data-part="street">{`This street $${seat.streetAmount}`}</span>
+        <>
+          {/* D-3: the amount shows beside the chips; the street line is for screen readers only. */}
+          <span className="visually-hidden">
+            <span data-part="street">{`This street ${amountText(seat.streetAmount, unit)}`}</span>
+          </span>
+          <SeatChips
+            kind="bet"
+            chips={seat.chips}
+            text={amountText(seat.streetAmount, unit)}
+            side={seat.betSide}
+          />
+        </>
+      )}
+      {won > 0 && (
+        <SeatChips
+          kind="won"
+          chips={chipStack(won, stakes.smallBet, stakes.bigBet)}
+          text={amountText(won, unit)}
+          side={seat.betSide}
+        />
       )}
       {seat.action !== null && <span data-part="action">{seat.action}</span>}
       {seat.toAct && <span data-part="to-act">To act</span>}
-      {seat.isButton && (
-        <span data-part="dealer" className="dealer-button">
-          <span aria-hidden="true">D</span>
-          <span className="visually-hidden">Dealer button</span>
-        </span>
-      )}
+      {seat.isButton && <DealerButton />}
     </>
   );
 }
 
 function Seat({
   seat,
+  unit,
+  won,
+  stakes,
   showStyle,
+  stats = null,
+  handlers,
+  onCloseStats,
+  ref,
 }: {
   readonly seat: SeatView;
+  readonly unit: AmountUnit;
+  readonly won: number;
+  readonly stakes: Stakes;
   readonly showStyle: boolean;
+  /** The open stats panel's content; null while closed. */
+  readonly stats?: OpponentStatsView | null;
+  readonly handlers?: SeatStatsHandlers;
+  /** Closes this seat's panel: Escape on, or focus leaving, its stats button (D-2). */
+  readonly onCloseStats?: () => void;
+  readonly ref?: React.Ref<HTMLLIElement>;
 }): React.JSX.Element {
   const className = `seat${seat.isUser ? ' seat-user' : ''}${seat.toAct ? ' seat-to-act' : ''}`;
   const style =
     seat.slot === null ? undefined : { left: `${seat.slot.left}%`, top: `${seat.slot.top}%` };
+  if (seat.empty === true) {
+    return (
+      <li data-seat={seat.seat} data-empty="" className="seat seat-empty" style={style}>
+        <span className="visually-hidden">Empty seat</span>
+      </li>
+    );
+  }
   if (seat.isUser) {
     return (
       <li data-seat={seat.seat} data-user="" className={className}>
@@ -132,9 +232,9 @@ function Seat({
         <span aria-hidden="true"> · </span>
         <span data-part="position">{seat.position}</span>
         <span className="seat-line">
-          Stack <span data-part="stack">{`$${seat.stack}`}</span>
+          Stack <span data-part="stack">{amountText(seat.stack, unit)}</span>
         </span>
-        <SeatMarkers seat={seat} />
+        <SeatMarkers seat={seat} unit={unit} won={won} stakes={stakes} />
         {seat.holeCards !== null && (
           <div role="group" aria-label="Your cards" className="table-cards">
             <PlayingCard card={seat.holeCards[0]} />
@@ -145,7 +245,21 @@ function Seat({
     );
   }
   return (
-    <li data-seat={seat.seat} className={className} style={style}>
+    <li ref={ref} data-seat={seat.seat} className={className} style={style} {...handlers}>
+      <button
+        type="button"
+        className="seat-stats-target"
+        aria-expanded={stats !== null}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            onCloseStats?.();
+          }
+        }}
+        onBlur={onCloseStats}
+      >
+        <span className="visually-hidden">{`${seat.name}'s stats`}</span>
+      </button>
       <span data-part="name">{seat.name}</span>
       <span className="seat-line">
         {showStyle && (
@@ -154,17 +268,24 @@ function Seat({
             {' · '}
           </>
         )}
-        <span data-part="stack">{`$${seat.stack}`}</span>
+        <span data-part="stack">{amountText(seat.stack, unit)}</span>
       </span>
-      <SeatMarkers seat={seat} />
+      <SeatMarkers seat={seat} unit={unit} won={won} stakes={stakes} />
       {seat.holdsCards && <CardBack size="small" />}
+      {stats !== null && <SeatStats stats={stats} />}
     </li>
   );
 }
 
-function HandResult({ result }: { readonly result: HandResultView }): React.JSX.Element {
+function HandResult({
+  result,
+  scrolls,
+}: {
+  readonly result: HandResultView;
+  readonly scrolls: boolean;
+}): React.JSX.Element {
   return (
-    <div role="status" className="hand-result">
+    <div role="status" className="hand-result" tabIndex={scrolls ? 0 : undefined}>
       <p className="hand-result-title">Hand over</p>
       {result.pots !== undefined && (
         <ul aria-label="Pot winners">
@@ -232,17 +353,25 @@ function reviewHeader(table: TableState): {
   const hand = completedHand(table);
   return hand === null
     ? { summary: null, shown: [] }
-    : { summary: reviewSummary(hand, table.handNumber), shown: shownOpponents(hand) };
+    : {
+        summary: reviewSummary(hand, table.handNumber, amountUnit(table.config)),
+        shown: shownOpponents(hand),
+      };
 }
 
-/** Presentational table (D-7): everything shown comes from tableView. */
+const NO_OBSERVED: ObservedCounts = {};
+
+/** Presentational table (D-7): everything shown comes from tableView, and the seat stats panels from
+ *  opponentStats (TASK-3.14). */
 export function TableView({
   table,
   onAct,
   onLeave,
   onHome,
+  onSpeedChange,
   review = null,
   onDealNext,
+  onSeeResults,
   onCloseReview,
   dealNextRef,
   onRebuy,
@@ -251,18 +380,74 @@ export function TableView({
   reviewBadge = null,
   onOpenReview,
   leavePrompt = null,
+  saveFailed = null,
   leaving = false,
   leaveRef,
   showOpponentStyles = true,
+  observed = NO_OBSERVED,
+  logCollapsed = false,
+  onLogCollapsedChange,
 }: TableViewProps): React.JSX.Element {
+  const [open, setOpen] = useState<OpenStats | null>(null);
+  const openSeat = useRef<HTMLLIElement>(null);
+  // A pinned panel closes on a pointerdown anywhere outside its seat.
+  useEffect(() => {
+    if (open?.via !== 'tap') return undefined;
+    const close = (event: PointerEvent): void => {
+      if (!(event.target instanceof Node && openSeat.current?.contains(event.target)))
+        setOpen(null);
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [open]);
+  const handlersFor = (seat: SeatNumber): SeatStatsHandlers => ({
+    onPointerEnter: (event) => {
+      if (event.pointerType !== 'touch') setOpen({ seat, via: 'hover' });
+    },
+    onPointerLeave: (event) => {
+      if (event.pointerType !== 'touch') {
+        setOpen((o) => (o?.seat === seat && o.via === 'hover' ? null : o));
+      }
+    },
+    onClick: () =>
+      setOpen((o) => (o?.seat === seat && o.via === 'tap' ? null : { seat, via: 'tap' })),
+    onMouseDown: (event) => event.preventDefault(),
+  });
+  const closeStats = (seat: SeatNumber) => (): void =>
+    setOpen((o) => (o?.seat === seat ? null : o));
   const model = tableView(table);
   const bar = userActionBar(table);
   const result = handResultView(table);
+  const won = new Map(result?.winners.map((w) => [w.seat, w.amount]));
+  const ring = useRef<HTMLDivElement>(null);
+  useTableMotion(ring, motionFrame(table, model, result), table.config.speed);
+  // TASK-3.29 D-2: 9–10 seats leave the felt little room, so the result becomes a fixed scrolling window.
+  const crowded = model.seats.length >= 9;
+  // D-2: the open review takes the right column; otherwise the action log does.
+  const showReview = !leaving && review?.open === true && review.entries !== null;
   return (
     <>
       <header className="table-header">
         <p className="table-header-line">{model.header}</p>
         <div className="table-header-actions">
+          {onSpeedChange && (
+            <div role="radiogroup" aria-labelledby="table-speed" className="table-speed">
+              <span id="table-speed">Speed</span>
+              {SPEEDS.map((value) => (
+                <label key={value}>
+                  <input
+                    type="radio"
+                    name="table-speed"
+                    value={value}
+                    checked={table.config.speed === value}
+                    disabled={leaving}
+                    onChange={() => onSpeedChange(value)}
+                  />
+                  {SPEED_LABELS[value]}
+                </label>
+              ))}
+            </div>
+          )}
           {onHome && (
             <button type="button" className="table-home" disabled={leaving} onClick={onHome}>
               Home
@@ -287,7 +472,7 @@ export function TableView({
             data-street={model.street ?? ''}
             data-action-count={model.actionCount}
           >
-            <div className="table-ring">
+            <div ref={ring} className="table-ring" data-crowded={crowded ? '' : undefined}>
               <div className="table-felt">
                 <div role="group" aria-label="Board" className="table-cards table-board">
                   {model.board.map((card) => (
@@ -298,7 +483,7 @@ export function TableView({
                   ))}
                 </div>
                 {model.pots.length === 0 ? (
-                  <p className="table-pot">{`Pot $${model.pot}`}</p>
+                  <p className="table-pot">{`Pot ${amountText(model.pot, model.unit)}`}</p>
                 ) : (
                   <ul aria-label="Pots" className="table-pots">
                     {model.pots.map((line) => (
@@ -308,11 +493,44 @@ export function TableView({
                     ))}
                   </ul>
                 )}
+                {result !== null && (
+                  <HandResult
+                    result={result}
+                    scrolls={
+                      crowded &&
+                      (result.pots?.length ?? 0) + result.winners.length + result.shown.length >= 4
+                    }
+                  />
+                )}
               </div>
               <ul aria-label="Seats" className="table-seats">
-                {model.seats.map((seat) => (
-                  <Seat key={seat.seat} seat={seat} showStyle={showOpponentStyles} />
-                ))}
+                {model.seats.map((seat) =>
+                  seat.isUser ? (
+                    <Seat
+                      key={seat.seat}
+                      seat={seat}
+                      unit={model.unit}
+                      won={won.get(seat.seat) ?? 0}
+                      stakes={table.stakes}
+                      showStyle={showOpponentStyles}
+                    />
+                  ) : (
+                    <Seat
+                      key={seat.seat}
+                      seat={seat}
+                      unit={model.unit}
+                      won={won.get(seat.seat) ?? 0}
+                      stakes={table.stakes}
+                      showStyle={showOpponentStyles}
+                      stats={
+                        open?.seat === seat.seat ? opponentStats(table, observed, seat.seat) : null
+                      }
+                      handlers={handlersFor(seat.seat)}
+                      onCloseStats={closeStats(seat.seat)}
+                      ref={open?.seat === seat.seat ? openSeat : undefined}
+                    />
+                  ),
+                )}
               </ul>
             </div>
             {hint !== null && <HintCard status={hint.status} card={hint.card} />}
@@ -331,11 +549,19 @@ export function TableView({
                 </button>
               </div>
             )}
-            {result !== null && <HandResult result={result} />}
           </section>
           {!leaving && review !== null && result !== null && (
-            <button type="button" className="deal-next" ref={dealNextRef} onClick={onDealNext}>
-              {userBusted(table) ? 'Continue' : 'Deal next hand'}
+            <button
+              type="button"
+              className="deal-next"
+              ref={dealNextRef}
+              onClick={sitAndGoOver(table) ? onSeeResults : onDealNext}
+            >
+              {sitAndGoOver(table)
+                ? 'See results'
+                : userBusted(table)
+                  ? 'Continue'
+                  : 'Deal next hand'}
             </button>
           )}
           {!leaving && reviewBadge !== null && review === null && result !== null && (
@@ -350,19 +576,36 @@ export function TableView({
             </button>
           )}
         </div>
-        {!leaving && review?.open === true && review.entries !== null && (
+        {showReview ? (
           <ReviewPanel
             handNumber={table.handNumber}
             entries={review.entries}
             onClose={onCloseReview}
             {...reviewHeader(table)}
           />
+        ) : (
+          <ActionLog
+            entries={actionLog(table)}
+            collapsed={logCollapsed}
+            onCollapsedChange={onLogCollapsedChange}
+          />
         )}
       </div>
       {/* Not over a held review (A-3); Continue clears it and the dialog opens (TASK-9.2). */}
-      {!leaving && table.config.gameType === 'cash' && userBusted(table) && review === null && (
-        <BustDialog amount={buyIn(table.config.stake)} onRebuy={onRebuy} onLeave={onLeave} />
+      {!leaving && saveFailed !== null && (
+        <SaveFailedDialog
+          retrying={saveFailed.retrying}
+          onRetry={saveFailed.onRetry}
+          onLeave={onLeave}
+        />
       )}
+      {!leaving &&
+        saveFailed === null &&
+        table.config.gameType === 'cash' &&
+        userBusted(table) &&
+        review === null && (
+          <BustDialog amount={buyIn(table.config.stake)} onRebuy={onRebuy} onLeave={onLeave} />
+        )}
       {leavePrompt !== null && (
         <LeaveDialog onConfirm={leavePrompt.onConfirm} onCancel={leavePrompt.onCancel} />
       )}
@@ -378,6 +621,9 @@ export type TableProps = TableSessionOptions & {
   readonly autoOpenReview?: boolean;
   /** REQ-050.3: style labels on bot seats (default on). */
   readonly showOpponentStyles?: boolean;
+  /** The action log's collapsed state, held by the caller (TASK-4.3 D-2; default expanded). */
+  readonly logCollapsed?: boolean;
+  readonly onLogCollapsedChange?: (collapsed: boolean) => void;
 };
 
 /** The badge's hand and its stored entries (null until graded). */
@@ -393,6 +639,8 @@ export function Table({
   holdNextHand = false,
   autoOpenReview = true,
   showOpponentStyles = true,
+  logCollapsed = false,
+  onLogCollapsedChange,
   ...options
 }: TableProps): React.JSX.Element {
   const [review, setReview] = useState<HeldReview | null>(null);
@@ -400,6 +648,8 @@ export function Table({
   // Read through refs so onHandComplete stays stable and never restarts the next-hand timer.
   const externalRef = useRef(external);
   const autoOpenRef = useRef(autoOpenReview);
+  // Set from table.config once useTableSession returns it, below.
+  const unitRef = useRef<AmountUnit>('dollars');
   useEffect(() => {
     externalRef.current = external;
     autoOpenRef.current = autoOpenReview;
@@ -412,22 +662,38 @@ export function Table({
   }, []);
   const onHandGraded = useCallback(
     (hand: CompletedHand, decisions: readonly HandRecordDecision[]) => {
-      const entries = storedReviewEntries(hand, decisions);
+      const entries = storedReviewEntries(hand, decisions, unitRef.current);
       setReview((r) => reviewGraded(r, hand, entries));
       setBadge((b) => (b?.hand === hand ? { ...b, entries } : b));
     },
     [],
   );
   const [prompting, setPrompting] = useState(false);
-  const { table, sessionId, observedCounts, act, dealNext, rebuy, leaving, leave } =
-    useTableSession({
-      ...options,
-      onHandComplete,
-      onHandGraded,
-      holdNextHand: holdNextHand || review !== null,
-      paused: prompting,
-      onLeft: () => onLeave(sessionId),
-    });
+  const {
+    table,
+    sessionId,
+    observedCounts,
+    observed,
+    act,
+    dealNext,
+    rebuy,
+    leaving,
+    leave,
+    setSpeed,
+    handSave,
+    retrySave,
+  } = useTableSession({
+    ...options,
+    onHandComplete,
+    onHandGraded,
+    holdNextHand: holdNextHand || review !== null,
+    paused: prompting,
+    onLeft: () => onLeave(sessionId),
+  });
+  const unit = amountUnit(table.config);
+  useEffect(() => {
+    unitRef.current = unit;
+  }, [unit]);
 
   const [hint, setHint] = useState(NO_HINT);
   const { createAdviceWorker = createProductionWorker } = options;
@@ -467,6 +733,8 @@ export function Table({
     setReview((r) => r && { ...r, open: false });
     dealNextButton.current?.focus();
   }, []);
+  // The review stays held, so the timed end never starts; App ends the session (TASK-5.8 A-1).
+  const seeResults = (): void => onLeave(sessionId);
   const onDealNext = useCallback(() => {
     setReview(null);
     setBadge(null);
@@ -511,8 +779,10 @@ export function Table({
       onAct={onAct}
       onLeave={onLeaveClick}
       onHome={onHome}
+      onSpeedChange={setSpeed}
       review={review}
       onDealNext={onDealNext}
+      onSeeResults={seeResults}
       onCloseReview={closeReview}
       dealNextRef={dealNextButton}
       onRebuy={rebuy}
@@ -521,9 +791,15 @@ export function Table({
       reviewBadge={badge?.entries ? summaryBadge(badge.entries.map((e) => e.grade)) : null}
       onOpenReview={openReview}
       leavePrompt={leavePrompt}
+      saveFailed={
+        handSave === 'saved' ? null : { retrying: handSave === 'retrying', onRetry: retrySave }
+      }
       leaving={leaving}
       leaveRef={leaveButton}
       showOpponentStyles={showOpponentStyles}
+      observed={observed}
+      logCollapsed={logCollapsed}
+      onLogCollapsedChange={onLogCollapsedChange}
     />
   );
 }

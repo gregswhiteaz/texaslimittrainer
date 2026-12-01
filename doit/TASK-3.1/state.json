@@ -35,18 +35,18 @@
     "SPEC-21": 0
   },
   "locked_tests": {
-    "e2e/table.spec.ts": "02a29c4b0b748f2422e29cc0d15505d9905c82dd28ebfe5a7eeaa6440e33d171",
-    "tests/table/session.acceptance.test.ts": "8749c7d2dfa5834f81c3388b68d65afbb7edef278617b7abd01a5922345c8787",
-    "tests/ui/table.acceptance.test.tsx": "1cc6cdf8ea58eb101966c457c95882fe2055c77d4f2290fa1f6aa7da55fc2599"
+    "e2e/table.spec.ts": "4f2a941e6a7d3a2ac4ff06c711a3b1a88803df8a7a8713baa2fe877add318d4c",
+    "tests/table/session.acceptance.test.ts": "b9d35153976070fe581e7d712dd5417c5f5316a4da6dd7bc1c75cfefae5c4524",
+    "tests/ui/table.acceptance.test.tsx": "bffbb7fbcbeb9d6e56510deb439dfa4b3c4e7bd524f784aa5ef977c637712b83"
   },
   "test_snapshot": {
     "e2e/table.spec.ts": {
-      "sha": "02a29c4b0b748f2422e29cc0d15505d9905c82dd28ebfe5a7eeaa6440e33d171",
-      "asserts": 52,
+      "sha": "4f2a941e6a7d3a2ac4ff06c711a3b1a88803df8a7a8713baa2fe877add318d4c",
+      "asserts": 56,
       "skips": 0
     },
     "tests/table/session.acceptance.test.ts": {
-      "sha": "8749c7d2dfa5834f81c3388b68d65afbb7edef278617b7abd01a5922345c8787",
+      "sha": "b9d35153976070fe581e7d712dd5417c5f5316a4da6dd7bc1c75cfefae5c4524",
       "asserts": 59,
       "skips": 0
     },
@@ -56,8 +56,8 @@
       "skips": 0
     },
     "tests/ui/table.acceptance.test.tsx": {
-      "sha": "1cc6cdf8ea58eb101966c457c95882fe2055c77d4f2290fa1f6aa7da55fc2599",
-      "asserts": 8,
+      "sha": "bffbb7fbcbeb9d6e56510deb439dfa4b3c4e7bd524f784aa5ef977c637712b83",
+      "asserts": 10,
       "skips": 0
     },
     "e2e/axe-helper.spec.ts": {
@@ -428,6 +428,54 @@
       "event": "unlock",
       "file": "tests/table/session.acceptance.test.ts",
       "reason": "TASK-7.18 Q-3 (auto-accepted): global testTimeout removed; add one vi.setConfig({ testTimeout: 30_000 }) line only, no assertion touched"
+    },
+    {
+      "t": "2026-11-29T03:05:35",
+      "event": "unlock",
+      "file": "tests/ui/table.acceptance.test.tsx",
+      "reason": "TASK-3.15 D-3/D-4: set aside the Speed radiogroup like Leave table; 1-button count kept"
+    },
+    {
+      "t": "2026-11-29T03:05:35",
+      "event": "unlock",
+      "file": "e2e/table.spec.ts",
+      "reason": "TASK-3.15 D-3/D-4: expectNoBuyInControl allows exactly the 2 Speed radios; select/textarea/a stay 0, BUTTON_NAME unchanged"
+    },
+    {
+      "t": "2026-11-29T04:05:38",
+      "event": "unlock",
+      "file": "e2e/table.spec.ts",
+      "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
+    },
+    {
+      "t": "2026-11-29T05:36:45",
+      "event": "unlock",
+      "file": "tests/ui/table.acceptance.test.tsx",
+      "reason": "TASK-3.17 D-3 (Q-3): count the 5 bot seat stats buttons"
+    },
+    {
+      "t": "2026-11-29T05:36:45",
+      "event": "unlock",
+      "file": "e2e/table.spec.ts",
+      "reason": "TASK-3.17 D-3 (Q-3): allow the bot seat stats button names"
+    },
+    {
+      "t": "2026-11-29T10:54:56",
+      "event": "unlock",
+      "file": "tests/ui/table.acceptance.test.tsx",
+      "reason": "TASK-4.3 D-3: count the action-log Collapse/Expand toggle (exact counts kept)"
+    },
+    {
+      "t": "2026-11-29T10:54:57",
+      "event": "unlock",
+      "file": "e2e/table.spec.ts",
+      "reason": "TASK-4.3 D-3: count the action-log Collapse/Expand toggle (exact counts kept)"
+    },
+    {
+      "t": "2026-11-29T19:32:09",
+      "event": "unlock",
+      "file": "tests/table/session.acceptance.test.ts",
+      "reason": "TASK-5.2 Q-4: local type 'stopped' -> 'over' (no assertion changed)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.1",
@@ -440,12 +488,6 @@
     "1": "PASS"
   },
   "relock_pending": [
-    "e2e/table.spec.ts",
-    "e2e/table.spec.ts",
-    "e2e/table.spec.ts",
-    "tests/table/session.acceptance.test.ts",
-    "e2e/table.spec.ts",
-    "tests/table/session.acceptance.test.ts",
     "tests/table/session.acceptance.test.ts"
   ]
 }

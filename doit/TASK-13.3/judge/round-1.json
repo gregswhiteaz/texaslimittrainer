@@ -1,0 +1,104 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 1875,
+  "failed": 0,
+  "notes": "458 files passed, 12 skipped; 69 tests skipped. Lint and typecheck clean."
+ },
+ "end_to_end": {
+  "command": "built preview (Playwright webServer: npm run build && npm run preview), write faults injected via the e2e init script, real clock",
+  "result": "PASS",
+  "expected": "A failed hand write shows the modal dialog and nothing deals. A failing Retry keeps the dialog. A succeeding Retry stores the hand once and play continues. Leave table ends the session with stored hands only. Bust and sit-and-go final hands go through the dialog first.",
+  "actual": "All observed in Chromium and WebKit. After 6 s real time: no deal and no bot action. Failing Retry keeps the dialog with Retry re-enabled. Succeeding Retry: one add, hands [1,2], hand 3 about 1.5 s later and then stored. Leave: report with handsPlayed 1 and no extra save. Bust: save dialog first, then Out of chips after Retry. Sit-and-go final hand: no report for 5 s, then the report '3rd of 6' after Retry, with hand 30 stored."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity printed no warnings or errors (exit 0). The diff has no special-casing of test inputs, no hard-coded values and no mocks of the unit under test. Fault injection lives only in e2e/support, and nothing in src imports it. The locked-test edits match spec section 5 (locator scoping, list entry and play-money visit). tests/ui/play-money.test.ts (not locked) changed outside section 5, and changes.md declares it: a fixture update forced by the new screen-list entry."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "e2e save-failed 'quota error saving hand 9' passed in Chromium and WebKit. The test checks the header at Hand #9, the dialog with the message and enabled Retry/Leave table, Retry focused, 1 fault fired, hands 1-8 stored, handsPlayed 8, no pageerror and axe. Holdout (real clock, hand 2): after 6 s of real time the header is still Hand #2, data-action-count is unchanged, the dialog is visible with Retry focused, only hand 1 is stored and handsPlayed is 1. Escape pressed twice leaves the dialog open."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "The e2e 'failed session-state write' test passed in both browsers. Holdout: with a sessions fault on hand 2, the dialog shows and the header stays at Hand #2. Only hand 1 is stored and the session's handsPlayed is 1, so the abort rolled back hand 2's record."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "The e2e Retry-recovers test passed in both browsers. Holdout (real clock): after a successful Retry the dialog hides, hands [1,2] are stored and handsPlayed is 2. Exactly one extra hands.add ran. Hand 3 was dealt 1484-1537 ms after the store. Hand 3 then plays to its result and is stored ([1,2,3]). Only the 2 failed attempts logged errors, and there was no pageerror."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "The e2e Retry-still-fails test passed in both browsers. Holdout (real clock): with a count-2 fault, Retry fired the 2nd fault. The dialog stayed open with Retry enabled again. After 3 s the header was still Hand #2, action-count unchanged and only hand 1 stored. The next Retry stored hand 2 and dealt hand 3. A real dblclick on Retry starts exactly one write (one add) in both browsers."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "The e2e Leave-table test passed in both browsers. Holdout (real clock, sessions fault): the dialog's Leave table opens the Session report and the table header is gone. The report has handsPlayed 1. The session has a string endedAt and handsPlayed 1. Hands are still [1] after 3 s. No extra hands.add ran on Leave (Q-4), and there was no pageerror."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "The e2e 60-second hold test passed in both browsers. The holdout's real-clock 6 s hold had an unchanged action count, no deal and the dialog visible."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "The e2e failed-grade Retry test passed in both browsers. It asserts that grade requests rise by exactly 1, decisions length, the review aside and Deal next hand reaching Hand #2. Holdout unit checks of retryFailedGrades pass: empty tracker, all ok, all rejected, late rejection, and a request that throws synchronously."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "tests/ui/save-failed-dialog.acceptance.test.tsx passed in npm test. It asserts the exact markup, disabled=\"\" while retrying, precedence over the bust dialog and absence when null or leaving. Holdout bust (real clock, seeded hand 13): the save dialog shows and Out of chips has count 0, still after 4 s. Retry hides it, Out of chips shows and hand 13 is stored."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "tests/table/decision-grades-retry.test.ts passed. It would fail if resolved grades were re-requested (asked length) or the new promise were not handled (unhandledRejection listener). Holdout: 5/5 boundary checks pass."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "The e2e 1280x720 wide-font test passed in Chromium and WebKit."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "npm run lint: exit 0, Prettier clean. npm run typecheck: clean. npm test: 458 files passed, 12 skipped; 1875 tests passed, 69 skipped; coverage 90.84% statements. Targeted e2e (save-failed, play-money, grade-failure, hand-records, sit-and-go-finish, rebuy, bust-continue, next-hand, leave-mid-hand): 72/72 passed in Chromium and WebKit. I did not run the full e2e suite myself. The caller reports branch CI runs 46540401145 and 46540401142 green on b4509a12."
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "docs/storage/hand-records.md 'Write failure' describes the dialog, Retry (failed grades only, same record) and Leave table (no extra save), and the 'arrive with TASK-13.3' sentence is gone. docs/storage/sessions.md per-hand write points to the dialog. backlog doc list has no TASK-13.3 entry yet. Earlier tasks (e.g. TASK-12.5) publish this at the docs+done step after the judge, so it is pending, not missing."
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "git diff --stat main -- src/engine src/bots src/advice src/stats prints nothing. grep serviceWorker src finds nothing."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-1-01",
+   "severity": "MEDIUM",
+   "spec": "SPEC-04",
+   "expected_vs_actual": "Expected: Retry starts at most one write per failed save. Actual: two Retry clicks in the same task, before React re-renders, both pass the guard. Two writes start, the first stores the hand and the second rejects with ConstraintError. handSave returns to 'failed', so the dialog stays although the hand is stored, and every later Retry fails with ConstraintError. The only way out is Leave table. Seen in both browsers. A real mouse double-click and keyboard input do NOT trigger it. Only two programmatic clicks within one task did (code-review MINOR b, confirmed).",
+   "fix": "Make the retry guard synchronous (a ref set at the top of retrySave), so a second call while retrying is a no-op."
+  },
+  {
+   "id": "J-1-02",
+   "severity": "LOW",
+   "spec": "SPEC-04",
+   "expected_vs_actual": "Expected (Q-2 spirit): focus on Retry when the dialog is ready again after a failed retry. Actual: in WebKit, after a failed mouse-click Retry, focus is on the dialog element, not Retry. Chromium keeps focus on Retry. After keyboard Enter both keep Retry focused. Focus stays inside the modal, so Tab reaches Retry (code-review MINOR a, partly confirmed).",
+   "fix": "Return focus to Retry when retrying goes from true to false."
+  }
+ ],
+ "summary": "All 13 SPEC items PASS. Unit suite, lint and typecheck are green, and 72 targeted e2e tests pass in both browsers. The real-clock end to end passes, covering hold, failing and succeeding Retry, Leave, bust-first and sit-and-go-first. Integrity is clean. Two non-blocking findings: the retry guard can be beaten by two clicks in the same task (MEDIUM; not by a real double-click), and WebKit does not put focus back on Retry after a failed retry (LOW)."
+}

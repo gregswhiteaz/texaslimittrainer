@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T00:07:00Z'
+updated_date: '2026-11-30T01:28:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -84,6 +84,8 @@ Build: src/engine/player-view.ts (PlayerView/PublicPlayer/ShownHand/EarlierShowd
 CI run 44253680537 (head 080f4ac): success first try. Judge round 1: PASS 10/10, no findings; 17 holdout mutants all caught; player-view.ts 100% line coverage; e2e bot-via-SeatPolicy scenario 50 hands, chips conserved.
 
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
+
+TASK-5.1 Q-2: tests/engine/player-view.acceptance.test.ts unlocked to add gameType/level keys (no assertion removed).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

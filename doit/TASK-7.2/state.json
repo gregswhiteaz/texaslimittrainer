@@ -31,7 +31,7 @@
     "SPEC-17": 0
   },
   "locked_tests": {
-    "tests/advice/preflop.acceptance.test.ts": "07170c0b7102979f01270909921b5774176859c1e8f772f12d23aa956f630e30"
+    "tests/advice/preflop.acceptance.test.ts": "e49944f110307856cdc55c016ee138449f0a8afbe13e4f54c3b22cfafb094bef"
   },
   "test_snapshot": {
     "tests/advice/hand-class.test.ts": {
@@ -45,7 +45,7 @@
       "skips": 0
     },
     "tests/advice/preflop.acceptance.test.ts": {
-      "sha": "07170c0b7102979f01270909921b5774176859c1e8f772f12d23aa956f630e30",
+      "sha": "e49944f110307856cdc55c016ee138449f0a8afbe13e4f54c3b22cfafb094bef",
       "asserts": 46,
       "skips": 0
     },
@@ -308,12 +308,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/advice/preflop.acceptance.test.ts",
-    "tests/advice/preflop.acceptance.test.ts",
-    "tests/advice/preflop.acceptance.test.ts",
-    "tests/advice/preflop.acceptance.test.ts",
-    "tests/advice/preflop.acceptance.test.ts",
-    "tests/advice/preflop.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   million-lineups:
-    name: 1,000,000 cash hands over line-ups mixed, tough and soft at table sizes 2 to 10
+    name: 1,000,000 cash and sit-and-go hands over line-ups mixed, tough and soft at table sizes 2 to 10
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -19,4 +19,4 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Million-hand line-up playtest
-        run: npm run playtest:million -- --lineups
+        run: npm run playtest:million -- --games

@@ -26,12 +26,12 @@
     "SPEC-12": 0
   },
   "locked_tests": {
-    "tests/ci/apt-lock.test.ts": "728ff5315b2ccf572a248f7ceac5e5424204b4ec8483451eebebb9b75d09ba58",
-    "tests/ci/workflow.test.ts": "a5d519d021afb4c596de607d797d4a5956c156db66dac819fc9aec3b24aa9b72"
+    "tests/ci/apt-lock.test.ts": "f12b68536058903c505126487b6db3cd392869eab041db496c5da97c35af8c3c",
+    "tests/ci/workflow.test.ts": "0a4982c7fb72fe0a7d048e39bb0f2611a2edf1439a251ccb5a0bc2bc564e275c"
   },
   "test_snapshot": {
     "tests/ci/apt-lock.test.ts": {
-      "sha": "728ff5315b2ccf572a248f7ceac5e5424204b4ec8483451eebebb9b75d09ba58",
+      "sha": "f12b68536058903c505126487b6db3cd392869eab041db496c5da97c35af8c3c",
       "asserts": 37,
       "skips": 0
     },
@@ -201,8 +201,8 @@
       "skips": 0
     },
     "tests/ci/workflow.test.ts": {
-      "sha": "a5d519d021afb4c596de607d797d4a5956c156db66dac819fc9aec3b24aa9b72",
-      "asserts": 40,
+      "sha": "0a4982c7fb72fe0a7d048e39bb0f2611a2edf1439a251ccb5a0bc2bc564e275c",
+      "asserts": 41,
       "skips": 0
     },
     "tests/engine/cards.test.ts": {
@@ -515,9 +515,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/ci/apt-lock.test.ts",
-    "tests/ci/workflow.test.ts",
-    "tests/ci/workflow.test.ts"
-  ]
+  "relock_pending": []
 }

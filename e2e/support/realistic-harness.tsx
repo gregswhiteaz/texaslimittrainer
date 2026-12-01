@@ -6,7 +6,7 @@ import { Table } from '../../src/ui/table/Table';
 import AdviceWorker from '../../src/ui/advice/advice.worker.ts?worker&inline';
 
 // Test-only Realistic page (TASK-3.18 D-6): never imported by the app, built by table-harness-bundle.ts.
-// No app UI can choose Realistic yet (TASK-2.11), so each scene seats a 'realistic' session directly.
+// Game Config can choose Realistic (TASK-2.11); the harness still seats each 'realistic' scene directly.
 
 /** A-7: heads-up $4/$8, Ava (seat 1, $4) posts the big blind all-in; only the user can act. */
 function headsUpAllIn(): TableState {

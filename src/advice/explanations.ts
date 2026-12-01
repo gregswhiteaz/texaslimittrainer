@@ -227,6 +227,10 @@ export const SITUATION_LABELS: Readonly<Record<Situation, string>> = {
   'blind-defence': 'defending the blind against a raise',
 };
 
+/** One sentence added to sit-and-go advice when the user's stack is under 10 big bets (REQ-041.2). */
+export const SHORT_STACK_NOTE =
+  'Short stack: you have fewer than 10 big bets left, so you can make only a few more bets before you are all in.';
+
 /** Keyed by RANK_CHARS character: singular and plural names. */
 export const RANK_NAMES: Readonly<Record<string, { readonly one: string; readonly many: string }>> =
   {

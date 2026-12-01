@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "The change only threads an AmountUnit ('dollars' | 'chips', taken from the engine-owned table.config) into the review text formatters (resultText, reviewSummary, storedReviewEntries) and Table.tsx via amountUnit() and a unitRef. Amounts are engine integers rendered as React text, so they are escaped and there is no injection sink. The change adds no new input, storage format, network call, randomness or dependency, and does not affect any trust boundary. This matches spec section 8. The new tests and e2e use seeded stubs and assert that every request is same-origin. No findings."}

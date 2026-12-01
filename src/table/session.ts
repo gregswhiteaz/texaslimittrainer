@@ -6,8 +6,10 @@ import {
   createHand,
   forceFold,
   legalActions,
+  nextButton,
   type Action,
   type ActionRecord,
+  type GameType,
   type HandResult,
   type HandState,
   type PlayerState,
@@ -22,6 +24,7 @@ import {
   type SeatPolicy,
 } from '../engine/player-view';
 import { botDecisionSeed, botRandom } from '../engine/bot-random';
+import { SIT_AND_GO_STARTING_CHIPS, sitAndGoLevel, sitAndGoStakes } from '../engine/sit-and-go';
 import type { ObservedOpponent } from '../advice/ranges';
 import {
   addStyleCounts,
@@ -84,7 +87,7 @@ export const DEFAULT_SEATS: readonly SessionSeat[] = ['Ava', 'Ben', 'Cal', 'Dee'
 );
 
 /** REQ-005.1: a cash game carries a stake; a sit-and-go has none (D-3). */
-export type GameType = 'cash' | 'sit-and-go';
+export type { GameType };
 /** REQ-009.1, REQ-009.6: the chosen preset's name, or Custom when any bot style differs from that preset's
  *  assignment (another preset's pattern is still Custom). */
 export type LineUpName = 'Mixed' | 'Tough' | 'Soft' | 'Custom';
@@ -127,11 +130,26 @@ export const DEFAULT_SESSION_CONFIG: CashSessionConfig = {
 };
 
 /** REQ-008.1: every sit-and-go seat starts with 1,500 chips. */
-export const SIT_AND_GO_STARTING_CHIPS = 1500;
-/** REQ-008.2 level 1 (blinds 10/20); fixed until TASK-5.4 adds the level schedule. */
-export const SIT_AND_GO_LEVEL_1: Stake = Object.freeze({ smallBet: 20, bigBet: 40 });
+export { SIT_AND_GO_STARTING_CHIPS };
+/** REQ-008.2 level-1 (starting) limits (blinds 10/20), read from the engine's level schedule. */
+export const SIT_AND_GO_LEVEL_1: Stake = Object.freeze({
+  smallBet: sitAndGoStakes(1).smallBet,
+  bigBet: sitAndGoStakes(1).bigBet,
+});
 
-/** The limits the table plays: the cash stake, or the sit-and-go level-1 limits. */
+/** The level hand `handNumber` is dealt at: null in cash; the sit-and-go level of that hand (REQ-008.3). */
+export function tableLevel(config: SessionConfig, handNumber = 1): number | null {
+  return config.gameType === 'cash' ? null : sitAndGoLevel(handNumber);
+}
+
+/** The stakes hand `handNumber` is dealt at: the cash stake, or that hand's sit-and-go level. */
+export function handStakes(config: SessionConfig, handNumber: number): Stakes {
+  return config.gameType === 'cash'
+    ? stakesFor(config.stake)
+    : sitAndGoStakes(sitAndGoLevel(handNumber));
+}
+
+/** The cash stake, or the sit-and-go level-1 (starting) limits. */
 export function tableStake(config: SessionConfig): Stake {
   return config.gameType === 'cash' ? config.stake : SIT_AND_GO_LEVEL_1;
 }
@@ -251,6 +269,58 @@ export function botsClockwise(config: SessionConfig): readonly SessionSeat[] {
   return config.seats
     .filter((s) => s.kind === 'bot')
     .sort((a, b) => distance(a.seat) - distance(b.seat));
+}
+
+/** REQ-010: a session's drawn user seat and starting button. */
+export interface Seating {
+  readonly userSeat: SeatNumber;
+  readonly button: SeatNumber;
+}
+
+/** An exactly uniform integer in 0..n-1 from `nextWord`: words at or above floor(2^32 / n) * n are rejected
+ *  and redrawn, else w % n. RangeError if `n` is not an integer in 1..2^32 or a word is not in 0..2^32-1. */
+export function uniformIndex(n: number, nextWord: () => number): number {
+  if (!Number.isInteger(n) || n < 1 || n > 4294967296) {
+    throw new RangeError('Index range must be a whole number from 1 to 2^32');
+  }
+  const limit = Math.floor(4294967296 / n) * n;
+  for (;;) {
+    const w = nextWord();
+    if (!Number.isInteger(w) || w < 0 || w > 0xffffffff) {
+      throw new RangeError(`Random word out of range: ${String(w)}`);
+    }
+    if (w < limit) return w % n;
+  }
+}
+
+/** REQ-010.1/010.2 (TASK-2.13 D-1): the user seat `a` places clockwise from config.userSeat and the button
+ *  `b` places clockwise from the seat after the user, a then b each from uniformIndex. Words 0, 0 keep
+ *  today's seating. */
+export function drawSeating(config: SessionConfig, nextWord: () => number): Seating {
+  const n = config.players;
+  const a = uniformIndex(n, nextWord);
+  const b = uniformIndex(n, nextWord);
+  const userSeat = ((config.userSeat - 1 + a) % n) + 1;
+  return { userSeat, button: ((userSeat + b) % n) + 1 };
+}
+
+/** `config` rotated so the user sits at seating.userSeat (TASK-2.13 D-3): every seat moves the same number of
+ *  places with its name, kind and style; the button is seating.button. RangeError unless the seats are 1..n
+ *  in order and both seating fields are seats. */
+export function configWithSeating(config: SessionConfig, seating: Seating): SessionConfig {
+  const n = config.players;
+  if (config.seats.length !== n || config.seats.some((s, i) => s.seat !== i + 1)) {
+    throw new RangeError('Seats must be numbered 1 to the table size in ascending order');
+  }
+  const isSeat = (seat: number): boolean => Number.isInteger(seat) && seat >= 1 && seat <= n;
+  if (!isSeat(seating.userSeat) || !isSeat(seating.button)) {
+    throw new RangeError('Seat must be a whole number from 1 to the table size');
+  }
+  const d = (seating.userSeat - config.userSeat + n) % n;
+  const seats = config.seats
+    .map((s): SessionSeat => ({ ...s, seat: ((s.seat - 1 + d) % n) + 1 }))
+    .sort((x, y) => x.seat - y.seat);
+  return { ...config, seats, userSeat: seating.userSeat, button: seating.button };
 }
 
 const MAX_NAME_LENGTH = 40;
@@ -397,8 +467,9 @@ export interface TableState {
   readonly rebuys: number;
 }
 /** 'rebuy': no hand is dealt and the user is busted, so nothing is dealt until the user rebuys (D-4).
- *  'stopped': a sit-and-go seat is on 0, so nothing more is dealt (TASK-3.21 D-1, until TASK-5.2/5.7). */
-export type NextStep = 'deal' | 'bot' | 'user' | 'done' | 'rebuy' | 'stopped';
+ *  'over': no hand is dealt and the sit-and-go is over (sitAndGoOver), so nothing more is dealt (TASK-5.2 D-2);
+ *  the session ends through sitAndGoEndDelay after the final hand (TASK-5.7 D-1). */
+export type NextStep = 'deal' | 'bot' | 'user' | 'done' | 'rebuy' | 'over';
 
 /** handsPlayed, nextBotId, nextBotName and rebuys are at most this, so hand numbers, bot ids, replacement-name
  *  positions and rebuy counts stay safe integers (A-3). */
@@ -448,13 +519,38 @@ export function userBusted(table: TableState): boolean {
   return hand.result !== null && hand.players.find((p) => p.seat === config.userSeat)?.stack === 0;
 }
 
-/** TASK-3.21 D-1: true iff the game is a sit-and-go and some seat has 0 chips between hands: the final stacks
- *  of a finished hand, or the stacks before the deal when no hand is dealt. Always false mid-hand (A-6). */
-export function sitAndGoStopped(table: TableState): boolean {
+/** TASK-5.2 A-1: true iff the game is a sit-and-go and `seat` is a bot seat whose bot has busted: not dealt
+ *  into the current hand, or on 0 when no hand is dealt. A seat that busts mid-hand is empty only after
+ *  nextHand. */
+export function sitAndGoEmptySeat(table: TableState, seat: SeatNumber): boolean {
   const { config, hand } = table;
   if (config.gameType !== 'sit-and-go') return false;
-  if (hand === null) return table.stacks.some((s) => s.stack === 0);
-  return hand.result !== null && hand.players.some((p) => p.stack === 0);
+  if (table.seats.find((s) => s.seat === seat)?.kind !== 'bot') return false;
+  if (hand !== null) return !hand.players.some((p) => p.seat === seat);
+  return table.stacks.find((s) => s.seat === seat)?.stack === 0;
+}
+
+/** TASK-5.2 D-2: true iff the game is a sit-and-go and, between hands, the user has 0 chips or fewer than 2
+ *  seats have chips: the final stacks of a finished hand, or the stacks before the deal when no hand is dealt.
+ *  Always false mid-hand. */
+export function sitAndGoOver(table: TableState): boolean {
+  const { config, hand } = table;
+  if (config.gameType !== 'sit-and-go') return false;
+  if (hand !== null && hand.result === null) return false;
+  const stacks = hand === null ? table.stacks : hand.players;
+  const userStack = stacks.find((s) => s.seat === config.userSeat)?.stack;
+  return userStack === 0 || stacks.filter((s) => s.stack > 0).length < 2;
+}
+
+/** TASK-5.7: the user's finishing position once the sit-and-go is over (sitAndGoOver), else null: 1 + the
+ *  other seats holding chips when the user is on 0 (a bot busting in the same hand is not counted), and 1 when
+ *  the user holds every chip. A whole number in 1..config.players. */
+export function sitAndGoFinishingPosition(table: TableState): number | null {
+  if (!sitAndGoOver(table)) return null;
+  const { config, hand } = table;
+  const stacks = hand === null ? table.stacks : hand.players;
+  if (stacks.find((s) => s.seat === config.userSeat)?.stack !== 0) return 1;
+  return 1 + stacks.filter((s) => s.seat !== config.userSeat && s.stack > 0).length;
 }
 
 /** REQ-007.2: the busted user's stack set to the buy-in and one more rebuy counted; nothing else changes.
@@ -482,7 +578,7 @@ export function nextStep(table: TableState): NextStep {
   const { hand } = table;
   if (hand === null) {
     if (userBusted(table)) return 'rebuy';
-    return sitAndGoStopped(table) ? 'stopped' : 'deal';
+    return sitAndGoOver(table) ? 'over' : 'deal';
   }
   if (hand.result !== null) return 'done';
   return hand.toAct === table.config.userSeat ? 'user' : 'bot';
@@ -506,16 +602,23 @@ export function foldUserToLeave(table: TableState): TableState {
 
 export function dealHand(table: TableState, code: ReplayCode): TableState {
   const step = nextStep(table);
-  if (step === 'stopped') throw new RangeError('The sit-and-go has stopped: a seat has no chips');
+  if (step === 'over') throw new RangeError('The sit-and-go is over');
   if (step === 'rebuy') throw new RangeError('The user has no chips: rebuy first');
   if (step !== 'deal') throw new RangeError('Not a deal step');
+  const stakes = handStakes(table.config, table.handNumber);
   const hand = createHand({
-    stakes: table.stakes,
-    seats: table.stacks,
+    stakes,
+    // TASK-5.2: a sit-and-go deals only the seats with chips; an empty seat sits out.
+    seats:
+      table.config.gameType === 'sit-and-go'
+        ? table.stacks.filter((s) => s.stack > 0)
+        : table.stacks,
     button: table.button,
     deck: shuffledDeck(code),
+    gameType: table.config.gameType,
+    level: tableLevel(table.config, table.handNumber),
   });
-  return { ...table, hand, replayCode: code };
+  return { ...table, stakes, hand, replayCode: code };
 }
 
 /** REQ-011.1: at Rapid a bot acts on the next scheduler tick; no artificial wait. */
@@ -556,17 +659,29 @@ export function botActionDelayMs(speed: Speed, nextWord: () => number = cryptoWo
 export const NEXT_HAND_DELAY_MS = 1500;
 
 /** ms until the next hand is dealt: NEXT_HAND_DELAY_MS when the hand is done, not held, did not bust the
- *  user and did not stop the sit-and-go; else null. */
+ *  user and did not end the sit-and-go; else null. */
 export function nextHandDelay(table: TableState, hold = false): number | null {
-  return nextStep(table) === 'done' && !hold && !userBusted(table) && !sitAndGoStopped(table)
+  return nextStep(table) === 'done' && !hold && !userBusted(table) && !sitAndGoOver(table)
     ? NEXT_HAND_DELAY_MS
     : null;
+}
+
+/** TASK-5.7: ms until the session ends after a done hand that ended the sit-and-go: NEXT_HAND_DELAY_MS
+ *  unless held; else null. Never non-null together with nextHandDelay (D-3). */
+export function sitAndGoEndDelay(table: TableState, hold = false): number | null {
+  return nextStep(table) === 'done' && sitAndGoOver(table) && !hold ? NEXT_HAND_DELAY_MS : null;
+}
+
+/** REQ-011.3: `table` with config.speed set to `speed`; `table` itself when it already plays at `speed`. */
+export function withSpeed(table: TableState, speed: Speed): TableState {
+  return table.config.speed === speed ? table : { ...table, config: { ...table.config, speed } };
 }
 
 /** The session ready for the next deal: final stacks carried, button one seat on, hand number + 1.
  *  Every seat keeps its chips (REQ-007.4). In cash a user on $0 waits at Rebuy (userBusted) and a bot on $0
  *  is replaced by a new bot of the same style (REQ-007.5): next unused replacement name, a fresh buy-in and the
- *  next bot id. A sit-and-go seat on 0 stops the sit-and-go (sitAndGoStopped). */
+ *  next bot id. In a sit-and-go a bot on 0 leaves its seat empty (sitAndGoEmptySeat) and the button moves to
+ *  the next seat with chips (nextButton); it stays put once fewer than 2 seats have chips (TASK-5.2 A-4). */
 export function nextHand(table: TableState): TableState {
   const { hand, config } = table;
   if (nextStep(table) !== 'done' || hand === null) throw new RangeError('Not a next-hand step');
@@ -574,7 +689,9 @@ export function nextHand(table: TableState): TableState {
   let nextBotName = table.nextBotName;
   let botIds = table.botIds;
   let nextBotId = table.nextBotId;
-  const stacks = hand.players.map(({ seat, stack }) => {
+  const stacks = table.stacks.map(({ seat, stack: before }) => {
+    // A seat not dealt in (a sit-and-go empty seat) keeps its 0.
+    const stack = hand.players.find((p) => p.seat === seat)?.stack ?? before;
     const current = seats.find((s) => s.seat === seat) as SessionSeat;
     if (config.gameType === 'cash' && current.kind === 'bot') {
       if (stack > 0) return { seat, stack };
@@ -590,13 +707,21 @@ export function nextHand(table: TableState): TableState {
       return { seat, stack: buyIn(config.stake) };
     }
     // Carried as is (REQ-007.4): a short seat plays its chips, a cash user on $0 waits at Rebuy / Leave table
-    // (REQ-007.2) and a sit-and-go seat on 0 stops the sit-and-go (D-1).
+    // (REQ-007.2) and a sit-and-go seat on 0 stays empty (TASK-5.2).
     return { seat, stack };
   });
-  const order = seats.map((s) => s.seat);
-  const button = order[(order.indexOf(hand.button) + 1) % order.length] as SeatNumber;
+  let button: SeatNumber;
+  if (config.gameType === 'sit-and-go') {
+    button =
+      stacks.filter((s) => s.stack > 0).length >= 2 ? nextButton(stacks, hand.button) : hand.button;
+  } else {
+    const order = seats.map((s) => s.seat);
+    button = order[(order.indexOf(hand.button) + 1) % order.length] as SeatNumber;
+  }
   return {
     ...table,
+    stakes:
+      config.gameType === 'sit-and-go' ? handStakes(config, table.handNumber + 1) : table.stakes,
     seats,
     stacks,
     button,
@@ -761,11 +886,13 @@ export function completedHand(table: TableState): CompletedHand | null {
     replayCode,
     stakes: hand.stakes,
     button: hand.button,
-    seats: table.seats.map((s) => ({
-      ...s,
-      startingStack: dealtIn(s.seat).startingStack,
-      botId: table.botIds[s.seat] ?? null,
-    })),
+    seats: table.seats
+      .filter((s) => hand.players.some((p) => p.seat === s.seat))
+      .map((s) => ({
+        ...s,
+        startingStack: dealtIn(s.seat).startingStack,
+        botId: table.botIds[s.seat] ?? null,
+      })),
     userSeat,
     userHoleCards: [user.holeCards[0], user.holeCards[1]],
     actions: hand.actions,

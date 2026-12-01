@@ -20,12 +20,12 @@
     "SPEC-06": 0
   },
   "locked_tests": {
-    "tests/advice/preflop-voided-raise.acceptance.test.ts": "d0db4e980252e7a7798357f938227af75e5ede311383a86ab8e48130ae091b35",
+    "tests/advice/preflop-voided-raise.acceptance.test.ts": "75aee6871b00324cc91f4277adaf4515979bf10f022ae6f1f182e8a3ce045aef",
     "tests/toolchain/advice-voided-bets-import.acceptance.test.ts": "b6c1fd076a7fbd41124c994118d9fc6aba8ac01f929c0b9055a27f8b63093a3b"
   },
   "test_snapshot": {
     "tests/advice/preflop-voided-raise.acceptance.test.ts": {
-      "sha": "d0db4e980252e7a7798357f938227af75e5ede311383a86ab8e48130ae091b35",
+      "sha": "75aee6871b00324cc91f4277adaf4515979bf10f022ae6f1f182e8a3ce045aef",
       "asserts": 11,
       "skips": 0
     },
@@ -2278,8 +2278,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-184",
-  "relock_pending": [
-    "tests/advice/preflop-voided-raise.acceptance.test.ts",
-    "tests/advice/preflop-voided-raise.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

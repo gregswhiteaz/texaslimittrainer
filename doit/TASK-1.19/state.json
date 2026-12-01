@@ -26,8 +26,8 @@
     "SPEC-12": 0
   },
   "locked_tests": {
-    "tests/ci/retry.test.ts": "1efc0df5635f586397c347a783f0aa3a441c2f6ffc8998f258e7e9fde00c5557",
-    "tests/ci/workflow.test.ts": "6490656a8bfe62919db42cd6bcd93d66624257171473b40021dcfd9aab0f242f"
+    "tests/ci/retry.test.ts": "b240857392da763f988140725a2b47bc0e4a0081cc994c0ffe7af7aa4bc68a9e",
+    "tests/ci/workflow.test.ts": "0a4982c7fb72fe0a7d048e39bb0f2611a2edf1439a251ccb5a0bc2bc564e275c"
   },
   "test_snapshot": {
     "tests/ci/fixtures/flaky-command.js": {
@@ -36,7 +36,7 @@
       "skips": 0
     },
     "tests/ci/retry.test.ts": {
-      "sha": "1efc0df5635f586397c347a783f0aa3a441c2f6ffc8998f258e7e9fde00c5557",
+      "sha": "b240857392da763f988140725a2b47bc0e4a0081cc994c0ffe7af7aa4bc68a9e",
       "asserts": 27,
       "skips": 0
     },
@@ -81,8 +81,8 @@
       "skips": 0
     },
     "tests/ci/workflow.test.ts": {
-      "sha": "6490656a8bfe62919db42cd6bcd93d66624257171473b40021dcfd9aab0f242f",
-      "asserts": 26,
+      "sha": "0a4982c7fb72fe0a7d048e39bb0f2611a2edf1439a251ccb5a0bc2bc564e275c",
+      "asserts": 41,
       "skips": 0
     },
     "tests/engine/cards.test.ts": {
@@ -221,9 +221,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/ci/retry.test.ts",
-    "tests/ci/workflow.test.ts",
-    "tests/ci/workflow.test.ts"
-  ]
+  "relock_pending": []
 }

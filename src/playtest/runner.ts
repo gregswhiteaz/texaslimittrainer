@@ -6,6 +6,7 @@ import {
   type Action,
   type ActionRecord,
   type ApplyResult,
+  type GameType as HandGameType,
   type HandConfig,
   type HandState,
   type SeatConfig,
@@ -21,6 +22,7 @@ import {
   type ActionStep,
   type Violation,
 } from '../engine/invariants';
+import { SIT_AND_GO_STARTING_CHIPS, sitAndGoLevel, sitAndGoStakes } from '../engine/sit-and-go';
 import {
   forgetSeats,
   playerView,
@@ -43,8 +45,6 @@ import { seatStylesPolicyFactory, seededTagPolicy } from './policy';
 export { MAX_BETS_PER_STREET };
 export const PLAYTEST_STAKES: Stakes = { smallBlind: 2, bigBlind: 4, smallBet: 4, bigBet: 8 };
 export const CASH_BUY_IN = 160; // 20 × bigBet (REQ-007.1)
-export const SNG_STAKES: Stakes = { smallBlind: 10, bigBlind: 20, smallBet: 20, bigBet: 40 }; // REQ-008.2 L1
-export const SNG_STARTING_CHIPS = 1500; // REQ-008.1
 /** runPlaytest keeps at most this many earlier showdowns per table (oldest dropped first). */
 export const EARLIER_SHOWDOWN_LIMIT = 1000;
 /** The playtest's user seat (seatLineUp(preset, size, 1)). */
@@ -58,10 +58,28 @@ export interface GameRules {
   readonly rebuy: boolean;
   /** Replay-code word 2. */
   readonly codeWord: number;
+  /** Passed to createHand. */
+  readonly gameType: HandGameType;
+  /** Passed to createHand: null in cash, the sit-and-go level otherwise. */
+  readonly level: number | null;
 }
 export const GAMES: Readonly<Record<GameType, GameRules>> = {
-  cash: { stakes: PLAYTEST_STAKES, startingStack: CASH_BUY_IN, rebuy: true, codeWord: 0 },
-  sng: { stakes: SNG_STAKES, startingStack: SNG_STARTING_CHIPS, rebuy: false, codeWord: 1 },
+  cash: {
+    stakes: PLAYTEST_STAKES,
+    startingStack: CASH_BUY_IN,
+    rebuy: true,
+    codeWord: 0,
+    gameType: 'cash',
+    level: null,
+  },
+  sng: {
+    stakes: sitAndGoStakes(1),
+    startingStack: SIT_AND_GO_STARTING_CHIPS,
+    rebuy: false,
+    codeWord: 1,
+    gameType: 'sit-and-go',
+    level: 1,
+  },
 };
 
 export interface PlaytestOptions {
@@ -83,6 +101,8 @@ export interface PlaytestOptions {
 export interface HandSetup {
   /** Default 'cash'. */
   readonly game?: GameType;
+  /** The sit-and-go level this hand is dealt at (REQ-008.2). Default 1; cash ignores it. */
+  readonly level?: number;
   /** One per seat 1..size; 0 = not dealt in. Default: every seat at GAMES[game].startingStack. */
   readonly stacks?: readonly number[];
   /** Previous hand's final {seat, stack} for each seat dealt into it, on the same table; enables the AC#9
@@ -138,6 +158,8 @@ export interface HandRecord {
   readonly game: GameType;
   /** Table size, counting seats not dealt in. */
   readonly size: number;
+  /** sng only: the sit-and-go level the hand was dealt at. */
+  readonly level?: number;
 }
 export interface PlayedHand {
   /** 1-based in the run. */
@@ -215,8 +237,9 @@ export function playHand(
   seams: PlaytestSeams = {},
   setup: HandSetup = {},
 ): PlayedHand {
-  const { game = 'cash', previous, earlierShowdowns = [], userPolicy } = setup;
-  const rules = GAMES[game];
+  const { game = 'cash', level = 1, previous, earlierShowdowns = [], userPolicy } = setup;
+  const rules =
+    game === 'sng' ? { ...GAMES.sng, level, stakes: sitAndGoStakes(level) } : GAMES[game];
   const stacks = setup.stacks ?? Array.from({ length: size }, () => rules.startingStack);
   if (stacks.length !== size) throw new RangeError('Stacks must list one stack per seat');
   const seats = stacks.flatMap((stack, i) => (stack > 0 ? [{ seat: i + 1, stack }] : []));
@@ -230,6 +253,8 @@ export function playHand(
     seats,
     button,
     deck: shuffledDeck(code),
+    gameType: rules.gameType,
+    level: rules.level,
   });
   const dealViolations = checkDeal(state, previous, rules.rebuy ? rules.startingStack : null);
   const policies = new Map(
@@ -269,7 +294,16 @@ export function playHand(
     .map(toAction);
   return {
     number,
-    record: { replayCode: code, stakes: rules.stakes, seats, button, actions, game, size },
+    record: {
+      replayCode: code,
+      stakes: rules.stakes,
+      seats,
+      button,
+      actions,
+      game,
+      size,
+      ...(game === 'sng' ? { level } : {}),
+    },
     final: state,
     violations: dealViolations.length + (violation?.violations.length ?? 0),
     violation,
@@ -368,6 +402,8 @@ export function runPlaytest(
         : undefined;
   function* play(): Generator<PlayedHand> {
     let setup: HandSetup = { game };
+    // Hand number within the current sit-and-go: 1 at a fresh table (start, after a finish or a violation).
+    let sngHand = 0;
     let button = 1;
     let seats = preset;
     let position = 0;
@@ -378,8 +414,10 @@ export function runPlaytest(
         seats === undefined || seams.makePolicy !== undefined
           ? seams
           : { ...seams, makePolicy: seatStylesPolicyFactory(seats) };
+      sngHand = setup.stacks === undefined ? 1 : sngHand + 1;
       const played = playHand(handReplayCode(seed, k, game), size, button, k, handSeams, {
         ...setup,
+        level: sitAndGoLevel(sngHand),
         userPolicy,
       });
       const hand = seats === undefined ? played : { ...played, lineUp: seats, replaced };
@@ -439,6 +477,8 @@ export function replayHand(record: HandRecord): HandState {
     seats: record.seats,
     button: record.button,
     deck: shuffledDeck(record.replayCode),
+    gameType: GAMES[record.game].gameType,
+    level: record.level ?? GAMES[record.game].level,
   });
   record.actions.forEach((action, i) => {
     const applied = applyAction(state, action);
@@ -468,6 +508,11 @@ export function replayWithBots(
     record.button,
     1,
     { makePolicy },
-    { game: record.game, stacks: recordStacks(record), userPolicy: () => userPolicy },
+    {
+      game: record.game,
+      level: record.level,
+      stacks: recordStacks(record),
+      userPolicy: () => userPolicy,
+    },
   );
 }

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/ui/seat-chips.acceptance.test.tsx::the amount in front of every seat equals its street contribution after every action`; acceptance `e2e/seat-chips.spec.ts::live hand: chips in front of each seat show its street amount at every decision`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/ui/seat-chips.acceptance.test.tsx::blinds show $2 and $4 chip stacks`; acceptance `e2e/seat-chips.spec.ts::the blinds' chips sit in front of their seats`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/ui/seat-chips.acceptance.test.tsx::when the flop is dealt no stack remains and the pot shows $26`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/ui/seat-chips.acceptance.test.tsx::a turn fold-out moves the pot to Ava with the amount won`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `tests/ui/seat-chips.acceptance.test.tsx::Ben's $122 pot moves to his seat and the pot area is empty`; acceptance `e2e/seat-chips.spec.ts::won chips show at each winner's seat`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `tests/ui/seat-chips.acceptance.test.tsx::a split $60 pot shows $30 at each winner`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `tests/ui/seat-chips.acceptance.test.tsx::main and side pots move to their own winners`; acceptance `e2e/seat-chips.spec.ts::won chips show at each winner's seat`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#8",
+    "verification": "acceptance `tests/ui/seat-chips.acceptance.test.tsx::the This street text follows the recorded decision`; acceptance `e2e/seat-chips.spec.ts::the street amount shows once, beside the chips`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, AC#5, DoD#7",
+    "verification": "acceptance `e2e/seat-chips.spec.ts::chips stay clear of seats, board, pot and result at 6 and 10 seats`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#1",
+    "verification": "unit `tests/table/bet-side.test.ts::betSide faces each seat's chips toward the felt`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#7, DoD#8",
+    "verification": "acceptance `e2e/seat-chips.spec.ts::the table with chips in front of seats is axe clean and makes no outside requests`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#9, DoD#10, DoD#11, DoD#12",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pass"
+  }
+]

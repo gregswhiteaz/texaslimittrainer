@@ -22,12 +22,12 @@
     "SPEC-08": 0
   },
   "locked_tests": {
-    "e2e/back-focus.spec.ts": "b75ed50245def6a931e766b6c20a2797e1b250e8aa3d423b9bf2a09332e78db5",
-    "e2e/settings.spec.ts": "2ec07eccef7457aa91970574a41201aa701acdad9dbe1942d077c7909e640b2d"
+    "e2e/back-focus.spec.ts": "65e92eec83fd6f94addc79e0c5639ade69107a5e32db1af700136704ad837a2d",
+    "e2e/settings.spec.ts": "ab9e6109275d911fc0dc8e25ad44efea217140219139b12d47e7be2c2f60e1fb"
   },
   "test_snapshot": {
     "e2e/back-focus.spec.ts": {
-      "sha": "b75ed50245def6a931e766b6c20a2797e1b250e8aa3d423b9bf2a09332e78db5",
+      "sha": "65e92eec83fd6f94addc79e0c5639ade69107a5e32db1af700136704ad837a2d",
       "asserts": 8,
       "skips": 0
     },
@@ -317,7 +317,7 @@
       "skips": 0
     },
     "e2e/settings.spec.ts": {
-      "sha": "2ec07eccef7457aa91970574a41201aa701acdad9dbe1942d077c7909e640b2d",
+      "sha": "ab9e6109275d911fc0dc8e25ad44efea217140219139b12d47e7be2c2f60e1fb",
       "asserts": 22,
       "skips": 0
     },
@@ -2284,6 +2284,12 @@
       "event": "unlock",
       "file": "e2e/settings.spec.ts",
       "reason": "TASK-11.15 (user Q-2): replace the hard-coded WebKit Alt+Tab with the buttonTabKey helper and fix the comment; no assertion changed"
+    },
+    {
+      "t": "2026-11-30T15:29:08",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-12.5 Q-4: Default speed radios join the Settings control list and Tab walk; size/native/keyboard checks unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.10",
@@ -2303,7 +2309,6 @@
   },
   "doc_id": "doc-188",
   "relock_pending": [
-    "e2e/back-focus.spec.ts",
     "e2e/settings.spec.ts"
   ]
 }

@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { tagPolicy } from '../../src/bots/tag';
 import { applyAction, createHand, type SeatConfig } from '../../src/engine/hand';
+import { sitAndGoLevel, sitAndGoStakes } from '../../src/engine/sit-and-go';
 import { main } from '../../src/playtest/cli';
 import {
   handReplayCode,
@@ -93,14 +94,16 @@ describe('cash and sit-and-go playtest games', () => {
       `AC#6 sit-and-go playtest restarts at 1,500 chips, never refills busted seats and skips them${sngSuffix}`,
       () => {
         // The pre-TASK-6.2 default: pure TAG at 6 dealt-in seats, random-move otherwise (TASK-6.2 Q-4).
-        // Seed 7's first sit-and-go ends at hand 5,732, so this cheap mostly-random run stays at
-        // 10,000 hands in both versions (run once, shared); only the TAG CLI run below scales with `hands`.
-        // (Seed 42 until TASK-7.32: since TAG folds more after the flop, its first sit-and-go no longer ends
-        // inside 10,000 hands.)
+        // This cheap mostly-random run stays at 10,000 hands in both versions (run once, shared); only the
+        // TAG CLI run below scales with `hands`. Since TASK-5.4 the limits rise every 10 hands within each
+        // sit-and-go, so seed 7's first sit-and-go ends at hand 81 and 116 complete in 10,000 hands.
+        // (Seed 42 until TASK-7.32: since TAG folds more after the flop, its first sit-and-go no longer ended
+        // inside 10,000 hands at fixed level-1 limits.)
         const { played, summary } = sngInProcess();
         expect(played).toHaveLength(10_000);
         const chips = new Map<number, number>();
         let fresh = true;
+        let sngHand = 0;
         let previousButton = 0;
         let completed = 0;
         let firstCompletion = 0;
@@ -109,7 +112,8 @@ describe('cash and sit-and-go playtest games', () => {
         let skipped = 0;
         for (const hand of played) {
           const { record, final } = hand;
-          expect(record.stakes).toEqual({ smallBlind: 10, bigBlind: 20, smallBet: 20, bigBet: 40 });
+          sngHand = fresh ? 1 : sngHand + 1;
+          expect(record.stakes).toEqual(sitAndGoStakes(sitAndGoLevel(sngHand)));
           const sb = final.actions.filter((a) => a.type === 'small-blind');
           const bb = final.actions.filter((a) => a.type === 'big-blind');
           expect(sb).toHaveLength(1);

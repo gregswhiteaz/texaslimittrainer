@@ -5,6 +5,7 @@ import {
   type Action,
   type ActionRecord,
   type ApplyResult,
+  type GameType,
   type HandState,
   type Pot,
   type SeatNumber,
@@ -56,6 +57,10 @@ export interface PlayerView {
   /** Oldest first, as supplied (not copied). Bot decisions must not depend on it (REQ-029.3), so one hand's
    *  record replays every bot action (REQ-028.2); the user's advice and the grader may use it. */
   readonly earlierShowdowns: readonly EarlierShowdown[];
+  /** The hand's game type. */
+  readonly gameType: GameType;
+  /** null in cash; the level's big bet is `stakes.bigBet`. */
+  readonly level: number | null;
 }
 /** Any deciding code: bots, playtest seat policies. Accepts only a PlayerView. */
 export type SeatPolicy = (view: PlayerView) => Action;
@@ -104,6 +109,8 @@ export function playerView(
     })),
     legalActions: seat === state.toAct ? legalActions(state).map((a) => ({ ...a })) : [],
     earlierShowdowns,
+    gameType: state.gameType,
+    level: state.level,
   };
 }
 

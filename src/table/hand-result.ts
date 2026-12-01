@@ -1,6 +1,7 @@
 import { cardRank, type Card, type Rank } from '../engine/cards';
 import { evaluate, handCategory } from '../engine/hand-evaluator';
 import type { SeatNumber } from '../engine/hand';
+import { amountText, amountUnit } from './money';
 import type { TableState } from './session';
 import { potLabel } from './table-view';
 
@@ -115,8 +116,11 @@ export function handResultView(table: TableState): HandResultView | null {
     if (sessionSeat === undefined) throw new RangeError(`Seat ${seat} is not at the table`);
     return sessionSeat.name;
   };
+  const unit = amountUnit(table.config);
   const winText = (seat: SeatNumber, amount: number): string =>
-    seat === table.config.userSeat ? `You win $${amount}` : `${nameOf(seat)} wins $${amount}`;
+    seat === table.config.userSeat
+      ? `You win ${amountText(amount, unit)}`
+      : `${nameOf(seat)} wins ${amountText(amount, unit)}`;
   const amounts = new Map<SeatNumber, number>();
   for (const award of result.awards) {
     for (const { seat, amount } of award.winners) {
@@ -160,7 +164,7 @@ export function handResultView(table: TableState): HandResultView | null {
       isUser: seat === table.config.userSeat,
       text: winText(seat, amount),
     }));
-    const potText = `${label} $${award.amount}`;
+    const potText = `${label} ${amountText(award.amount, unit)}`;
     const winnersText = potWinners.map((w) => w.text).join(', ');
     return {
       pot: award.pot,

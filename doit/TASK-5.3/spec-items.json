@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#3",
+    "verification": "acceptance `tests/ui/sit-and-go-chips.acceptance.test.tsx::AC#1 AC#3 a sit-and-go flop shows Ben 1,460, bet 40, Bet 40 and a plain pot`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/ui/sit-and-go-chips.acceptance.test.tsx::AC#2 the sit-and-go action log reads posts small blind 10 and bets 40 with no $`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/ui/sit-and-go-chips.acceptance.test.tsx::AC#4 the sit-and-go hint card, pot-odds wording included, has no $`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/ui/sit-and-go-chips.acceptance.test.tsx::AC#4 the sit-and-go Hand Review shows Call 40 and You lost 80 with no $`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `tests/ui/sit-and-go-no-dollar.acceptance.test.tsx::AC#5 a seeded 50-hand sit-and-go shows no $ on the table, hint card, review panel or Session Report`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `tests/ui/sit-and-go-chips.acceptance.test.tsx::AC#6 a $4/$8 cash game keeps $146, Bet $4 and You lost $8`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#4, AC#6",
+    "verification": "unit `tests/table/money.test.ts::review text uses the given unit and defaults to dollars`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#4, AC#5, DoD#7, DoD#8",
+    "verification": "acceptance `e2e/sit-and-go-chips.spec.ts::a sit-and-go hand review reads plain chips with no $, axe clean`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#1, DoD#2, DoD#4, DoD#5",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#3, DoD#7",
+    "verification": "command `npx vitest run tests/golden && npx playwright test`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#6, DoD#9, DoD#10, DoD#11, DoD#12",
+    "verification": "manual `gh run list --branch doit/TASK-5.3 --limit 1` shows success, `backlog doc list --plain` lists the TASK-5.3 doc, and the Judge confirms the diff touches no `src/engine/**`, `src/bots/**`, `src/advice/**` or `tests/golden/*.json`",
+    "status": "pass"
+  }
+]

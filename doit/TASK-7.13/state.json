@@ -28,11 +28,11 @@
     "SPEC-14": 0
   },
   "locked_tests": {
-    "tests/advice/observed-ranges.acceptance.test.ts": "4355616d19b31c872cc31714adf2ace9736d4afae614075ab853bf2d0b8e31e7"
+    "tests/advice/observed-ranges.acceptance.test.ts": "4c905b36063cd5c56a3547efdd47d1bb329c1844e26273d3fcd1157a993b717e"
   },
   "test_snapshot": {
     "tests/advice/observed-ranges.acceptance.test.ts": {
-      "sha": "4355616d19b31c872cc31714adf2ace9736d4afae614075ab853bf2d0b8e31e7",
+      "sha": "4c905b36063cd5c56a3547efdd47d1bb329c1844e26273d3fcd1157a993b717e",
       "asserts": 38,
       "skips": 0
     },
@@ -1353,10 +1353,7 @@
     "1": 2,
     "2": 0
   },
-  "relock_pending": [
-    "tests/advice/observed-ranges.acceptance.test.ts",
-    "tests/advice/observed-ranges.acceptance.test.ts"
-  ],
+  "relock_pending": [],
   "brief_history": {
     "tests/advice/observed-ranges.acceptance.test.ts:range-width-pct-never-checked-against-a-value": [
       "review r1"

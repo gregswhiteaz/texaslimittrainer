@@ -53,7 +53,7 @@ describe('next hand', () => {
     }
   });
 
-  it('completedHand throws for a seat that was not dealt in', () => {
+  it('completedHand lists only dealt-in seats and throws when the user was not dealt in', () => {
     const extra = {
       ...KINGS_SHOWDOWN,
       seats: [
@@ -61,7 +61,7 @@ describe('next hand', () => {
         { seat: 7, name: 'Fay', kind: 'bot', style: 'TAG' } as const,
       ],
     };
-    expect(() => completedHand(extra)).toThrow(new RangeError('Seat 7 is not dealt in'));
+    expect(completedHand(extra)?.seats.map((s) => s.seat)).toEqual([1, 2, 3, 4, 5, 6]);
 
     const hand = KINGS_SHOWDOWN.hand as HandState;
     const noUser = {

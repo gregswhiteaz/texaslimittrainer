@@ -344,6 +344,69 @@ h1[tabindex='-1']:focus {
   font-weight: 600;
 }
 
+.splash-screen {
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.splash-logo {
+  width: 440px;
+  max-width: 90%;
+  height: auto;
+}
+
+.splash-screen p {
+  margin: 0;
+}
+
+.splash-progress {
+  position: relative;
+  width: 320px;
+  max-width: 90%;
+  height: 6px;
+  overflow: hidden;
+  background: #3a3f46;
+  border-radius: 3px;
+}
+
+.splash-progress::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: #d7262e;
+  border-radius: 3px;
+  animation: splash-progress 1.2s ease-in-out infinite;
+}
+
+@keyframes splash-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-progress::before {
+    animation: none;
+  }
+}
+
+.screen .splash-retry {
+  padding: 0 24px;
+  background: #d7262e;
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .config-header {
   display: flex;
   align-items: center;
@@ -558,15 +621,20 @@ h1[tabindex='-1']:focus {
 
 .table-screen {
   box-sizing: border-box;
-  max-width: 1040px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 8px 16px 16px;
+  padding: 8px 8px 16px;
 }
 
-.table-screen h1 {
-  margin: 0 0 8px;
-  font-size: 20px;
-  font-weight: 700;
+/* TASK-3.16 D-3: the heading stays in the markup (and takes focus) but the header bar is the top line. */
+.table-screen > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .table-header {
@@ -589,14 +657,49 @@ h1[tabindex='-1']:focus {
 
 .table-header-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.table-speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.table-speed label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #4a515c;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.table-speed label:has(input:checked) {
+  padding: 0 11px;
+  border: 2px solid #d7262e;
+}
+
+.table-speed label:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.table-speed input {
+  margin: 0;
+  accent-color: #d7262e;
 }
 
 .table-home,
 .table-leave {
   min-height: 44px;
   padding: 0 14px;
-  background: none;
+  background: #1f3a6e;
   color: #f2f3f5;
   border: 1px solid #4a515c;
   border-radius: 8px;
@@ -613,19 +716,24 @@ h1[tabindex='-1']:focus {
 
 .table-ring {
   position: relative;
-  margin-bottom: 12px;
-  padding: 68px 96px 72px;
+  margin-bottom: 8px;
+  padding: 56px 96px 76px;
 }
 
 .table-felt {
   box-sizing: border-box;
-  height: 340px;
+  height: 372px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  background: #2f6b4f;
+  gap: 8px;
+  padding: 0 24px 28px;
+  /* TASK-4.4 A-2: a subtle crosshatch over the brand felt colour, drawn in CSS. */
+  background-color: #2f6b4f;
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 5px);
   border: 14px solid #24543e;
   border-radius: 200px;
   color: #ffffff;
@@ -673,36 +781,71 @@ h1[tabindex='-1']:focus {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   min-width: 132px;
+  /* TASK-3.16: width and line heights are capped so seat boxes don't depend on font metrics; slotPosition in
+     src/table/table-view.ts keeps seats this size clear of each other at 10 players. */
+  max-width: 190px;
   min-height: 58px;
-  padding: 8px 12px;
+  padding: 6px 10px;
   background: #1a1d22;
   border: 1px solid #343a43;
   border-radius: 10px;
   color: #f2f3f5;
   font-size: 12px;
+  line-height: 15px;
   white-space: nowrap;
 }
 
+/* TASK-5.2 D-4: a busted sit-and-go bot's seat keeps its slot and size as a faint outline. */
+.seat-empty {
+  background: transparent;
+  border: 1px dashed rgb(201 206 214 / 35%);
+}
+
+.seat > [data-part='name'],
+.seat > [data-part='position'],
+.seat > .seat-line,
+.seat > [data-part='action'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .seat:has(svg[data-card='back']) {
-  padding-right: 50px;
+  padding-right: 46px;
 }
 
 .seat > svg[data-card='back'] {
   position: absolute;
   top: 50%;
-  right: 10px;
+  right: 8px;
   transform: translateY(-50%);
 }
 
 .seat [data-part='name'] {
   font-size: 14px;
   font-weight: 600;
+  line-height: 17px;
 }
 
 .seat-line {
-  color: #a7aeb8;
+  color: #c9ced6;
+}
+
+/* The style gives way before the stack does. */
+.seat:not(.seat-user) .seat-line {
+  display: flex;
+  white-space: pre;
+}
+
+.seat-line [data-part='style'] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seat-line [data-part='stack'] {
+  flex-shrink: 0;
 }
 
 .seat [data-part='action'] {
@@ -715,6 +858,7 @@ h1[tabindex='-1']:focus {
   bottom: 0;
   transform: translateX(-50%);
   display: block;
+  max-width: 312px;
   padding: 8px 14px;
   border-radius: 12px;
 }
@@ -723,16 +867,20 @@ h1[tabindex='-1']:focus {
   display: block;
 }
 
-.seat-user > [data-part='name'],
-.seat-user > [aria-hidden='true'],
+/* Name and position on their own lines keep the seat narrow enough for its 10-player neighbours. */
+.seat-user > [aria-hidden='true'] {
+  display: none;
+}
+
 .seat-user > [data-part='position'] {
-  display: inline;
   font-size: 14px;
   font-weight: 600;
+  line-height: 17px;
 }
 
 .seat-user .seat-line {
   font-size: 13px;
+  line-height: 16px;
 }
 
 .seat-user:has(.table-cards) {
@@ -769,16 +917,168 @@ h1[tabindex='-1']:focus {
   position: absolute;
   top: -10px;
   right: -10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 22px;
   height: 22px;
-  background: #fafaf7;
-  color: #111111;
-  border-radius: 50%;
+}
+
+.dealer-button > svg {
+  display: block;
+}
+
+/* TASK-4.5 A-1, A-2, A-6: a seat's bet sits just outside the seat box on the side facing the felt; its won
+   chips sit in a pill on the seat's top-left corner (A-3). */
+.seat > .seat-chips {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.seat-chips > [data-part='chip-amount'] {
+  color: #ffffff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.seat > .seat-chips[data-part='bet'][data-side='right'] {
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.seat > .seat-chips[data-part='bet'][data-side='left'] {
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.seat > .seat-chips[data-part='bet'][data-side='below'] {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Clear of the "To act" badge, which sticks 11px out of the seat's top edge. */
+.seat > .seat-chips[data-part='bet'][data-side='above'] {
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.seat > .seat-chips[data-part='won'] {
+  top: -11px;
+  left: -10px;
+  padding: 1px 6px;
+  background: rgba(14, 15, 18, 0.75);
+  border-radius: 8px;
+}
+
+/* The top seat's corner would reach the header and the user's the result band, so their pills sit just left
+   of the seat instead. */
+.seat > .seat-chips[data-part='won']:is([data-side='below'], [data-side='above']) {
+  top: 50%;
+  left: auto;
+  right: calc(100% + 6px);
+  transform: translateY(-50%);
+}
+
+/* D-3: the street line is read out but not drawn; a 1 x 1 px box, as .visually-hidden itself. */
+.visually-hidden > [data-part='street'] {
+  display: block;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.chip-stack {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.chip {
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px dashed;
+  border-radius: 50%;
+}
+
+.chip + .chip {
+  margin-left: -7px;
+}
+
+/* TASK-4.6 A-5: a bet's chips in flight to the pot, drawn over the table and removed when the flight ends. */
+.motion-chips {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.motion-chip {
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px dashed;
+  border-radius: 50%;
+}
+
+.motion-chip + .motion-chip {
+  margin-left: -7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-chips {
+    display: none;
+  }
+}
+
+/* TASK-3.14 A-6: the open stats panel sits just below its seat, above the felt and the other seats. */
+.seat:has(.seat-stats) {
+  z-index: 2;
+}
+
+/* TASK-3.17 D-1: each bot seat's stats button covers the whole seat box, border included, so its target is the
+   seat's size (at least 132 x 58 px) whatever the font. */
+.seat-stats-target {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.seat-stats-target:focus-visible {
+  outline: 3px solid #f2f3f5;
+  outline-offset: 2px;
+}
+
+.seat-stats {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: #1a1d22;
+  border: 1px solid #4a515c;
+  border-radius: 8px;
+  color: #f2f3f5;
+  font-size: 13px;
 }
 
 .action-bar {
@@ -881,15 +1181,29 @@ h1[tabindex='-1']:focus {
   padding-left: 18px;
 }
 
-.hand-result {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 12px;
-  padding: 6px 16px;
-  background: #1a1d22;
+/* TASK-8.4 D-2: the approximate label under the action, the short-stack note after the explanation. */
+.hint-card [data-part='hint-approximate'] {
+  color: #c9ced6;
+  font-size: 13px;
+}
+
+.hint-card [data-part='hint-short-stack'] {
   color: #f2f3f5;
-  border: 1px solid #343a43;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* TASK-3.16 D-4: the result sits on the felt under the board and pot, clear of the side seats. */
+.hand-result {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  max-width: 412px;
+  padding: 6px 16px;
+  background: rgba(14, 15, 18, 0.55);
+  color: #f2f3f5;
   border-radius: 10px;
 }
 
@@ -899,14 +1213,8 @@ h1[tabindex='-1']:focus {
   color: #a7aeb8;
   font-size: 14px;
   font-weight: 600;
+  line-height: 16px;
   white-space: nowrap;
-}
-
-/* With side pots (TASK-3.26, A-1) the title and each list take their own full-width row. */
-.hand-result:has(> ul[aria-label='Pot winners']) {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
 }
 
 .hand-result ul {
@@ -921,8 +1229,8 @@ h1[tabindex='-1']:focus {
 .hand-result li {
   display: flex;
   align-items: center;
-  min-height: 42px;
-  font-size: 16px;
+  min-height: 32px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -940,16 +1248,75 @@ h1[tabindex='-1']:focus {
   margin-left: 12px;
 }
 
+/* TASK-3.28 D-1: each winner or shown hand is a row of two unwrapped lines (win/show line over the hand
+   name) with its cards beside them. */
+.hand-result :is(ul[aria-label='Winners'], ul[aria-label='Shown hands']) {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.hand-result :is(ul[aria-label='Winners'], ul[aria-label='Shown hands']) > li {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 32px;
+  line-height: 16px;
+}
+
+.hand-result :is(ul[aria-label='Winners'], ul[aria-label='Shown hands']) > li > [data-part] {
+  grid-column: 1;
+  white-space: nowrap;
+}
+
+.hand-result
+  :is(ul[aria-label='Winners'], ul[aria-label='Shown hands'])
+  > li
+  > [aria-hidden='true'] {
+  display: none;
+}
+
+.hand-result :is(ul[aria-label='Winners'], ul[aria-label='Shown hands']) > li > .table-cards {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin-left: 0;
+}
+
 .hand-result svg[data-card] {
-  width: 30px;
-  height: 42px;
+  width: 22px;
+  height: 31px;
 }
 
-/* Hand Review (TASK-9.1, A-4): the table column and the review panel side by side. */
-.table-screen:has(.review-panel) {
-  max-width: 1280px;
+/* TASK-3.29 D-1: at 9–10 seats the board stays pinned clear of the top seats and the result is a 330 x 136
+   window ("Hand over" plus 3 rows) between the lower side seats; extra rows scroll behind an always-visible
+   scrollbar. scrollbar-width / scrollbar-color are left unset so Chromium honours ::-webkit-scrollbar. */
+.table-ring[data-crowded] > .table-felt:has(> .hand-result) {
+  justify-content: flex-start;
+  gap: 6px;
+  padding-top: 64px;
 }
 
+.table-ring[data-crowded] .hand-result {
+  flex-shrink: 0;
+  max-width: 330px;
+  max-height: 136px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.table-ring[data-crowded] .hand-result::-webkit-scrollbar {
+  width: 6px;
+}
+
+.table-ring[data-crowded] .hand-result::-webkit-scrollbar-thumb {
+  background: #a7aeb8;
+  border-radius: 3px;
+}
+
+/* Hand Review (TASK-9.1, A-4; TASK-3.16 D-2): the table column keeps one width at the left, and the review
+   panel takes the right column when it opens. */
 .table-layout {
   display: flex;
   gap: 16px;
@@ -957,14 +1324,14 @@ h1[tabindex='-1']:focus {
 }
 
 .table-main {
-  flex: 1 1 0;
+  flex: 0 1 832px;
   min-width: 0;
 }
 
 .deal-next {
   display: block;
   min-height: 52px;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
   padding: 0 28px;
   background: #d7262e;
   color: #ffffff;
@@ -980,7 +1347,7 @@ h1[tabindex='-1']:focus {
 .review-badge {
   display: block;
   min-height: 44px;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
   padding: 0 20px;
   color: #ffffff;
   border: 0;
@@ -1011,6 +1378,9 @@ h1[tabindex='-1']:focus {
 .review-panel {
   flex: 0 0 400px;
   box-sizing: border-box;
+  /* TASK-3.16 D-5: the panel scrolls inside itself, ending at least 24 px above the window's bottom. */
+  max-height: calc(100vh - 106px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1019,6 +1389,76 @@ h1[tabindex='-1']:focus {
   background: #1a1d22;
   border: 1px solid #343a43;
   border-radius: 10px;
+}
+
+/* Action log (TASK-4.1 D-2): the review panel's right-column box when no review is open; the entries scroll
+   inside it. */
+.action-log {
+  flex: 0 0 400px;
+  box-sizing: border-box;
+  max-height: calc(100vh - 106px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 16px;
+  background: #1a1d22;
+  border: 1px solid #343a43;
+  border-radius: 10px;
+}
+
+.action-log h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* TASK-4.3: the heading and its Collapse / Expand toggle on one row. */
+.action-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-log-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: none;
+  color: #f2f3f5;
+  border: 1px solid #4a515c;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-log-toggle:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.action-log-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.action-log-entries li {
+  padding: 4px 0;
+  border-bottom: 1px solid #2a2f37;
+  color: #c9ced6;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.action-log-entries:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .review-head {
@@ -1230,11 +1670,27 @@ h1[tabindex='-1']:focus {
   padding-left: 18px;
 }
 
+/* TASK-9.9 (D-2): the hint card's approximate label and short-stack note, in each review entry. */
+.review-entry [data-part='approximate'] {
+  margin: 0;
+  color: #c9ced6;
+  font-size: 13px;
+}
+
+.review-entry [data-part='short-stack'] {
+  margin: 0;
+  color: #f2f3f5;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 /* Bust dialog (TASK-3.11, A-4): Rebuy / Leave table when the user's cash stack is $0. The end-session
-   dialog (TASK-2.7) and the Leave-now dialog (TASK-10.2) share its rules. */
+   dialog (TASK-2.7), the Leave-now dialog (TASK-10.2) and the save-failed dialog (TASK-13.3) share its rules. */
 .bust-dialog,
 .end-session-dialog,
-.leave-dialog {
+.leave-dialog,
+.save-failed-dialog {
   box-sizing: border-box;
   max-width: min(420px, calc(100vw - 32px));
   padding: 24px;
@@ -1246,27 +1702,31 @@ h1[tabindex='-1']:focus {
 
 .bust-dialog::backdrop,
 .end-session-dialog::backdrop,
-.leave-dialog::backdrop {
+.leave-dialog::backdrop,
+.save-failed-dialog::backdrop {
   background: rgb(0 0 0 / 60%);
 }
 
 .bust-dialog h2,
 .end-session-dialog h2,
-.leave-dialog h2 {
+.leave-dialog h2,
+.save-failed-dialog h2 {
   margin: 0 0 8px;
   font-size: 20px;
   font-weight: 700;
 }
 
 .bust-dialog p,
-.end-session-dialog p {
+.end-session-dialog p,
+.save-failed-dialog p {
   margin: 0 0 20px;
   font-size: 15px;
 }
 
 .bust-actions,
 .end-session-actions,
-.leave-actions {
+.leave-actions,
+.save-failed-actions {
   display: flex;
   gap: 12px;
   justify-content: flex-end;
@@ -1274,7 +1734,8 @@ h1[tabindex='-1']:focus {
 
 .bust-rebuy,
 .end-session-confirm,
-.leave-confirm {
+.leave-confirm,
+.save-failed-retry {
   min-height: 52px;
   padding: 0 28px;
   background: #d7262e;
@@ -1289,7 +1750,8 @@ h1[tabindex='-1']:focus {
 
 .bust-leave,
 .end-session-cancel,
-.leave-cancel {
+.leave-cancel,
+.save-failed-leave {
   min-height: 44px;
   padding: 0 14px;
   background: none;
@@ -1309,7 +1771,8 @@ h1[tabindex='-1']:focus {
   font-weight: 600;
 }
 
-.end-session-actions button:disabled {
+.end-session-actions button:disabled,
+.save-failed-actions button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -1382,6 +1845,42 @@ h1[tabindex='-1']:focus {
   color: #f0a030;
 }
 
+.stats-g2-verdict {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.stats-g2-verdict[data-met='true'] {
+  color: #5fd38d;
+}
+
+.stats-g2-verdict[data-met='false'] {
+  color: #ffb44c;
+}
+
+.stats-table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 4px 12px 4px 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.stats-table thead th {
+  font-weight: 600;
+  color: #c9ced6;
+}
+
+.stats-table td {
+  font-variant-numeric: tabular-nums;
+}
+
 .stats-trend {
   width: 100%;
   height: 180px;
@@ -1407,6 +1906,92 @@ h1[tabindex='-1']:focus {
 .stats-target {
   stroke: #f0a030;
   stroke-width: 1.5;
+}
+
+.stats-style-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stats-style-block + .stats-style-block {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid #2a2f37;
+}
+
+.stats-style-basis {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c9ced6;
+}
+
+.stats-style-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 759px) {
+  .stats-style-tiles {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+.stats-style-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #2a2f37;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.stats-style-name {
+  font-size: 13px;
+}
+
+.stats-style-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stats-style-range {
+  font-size: 13px;
+  color: #a7aeb8;
+}
+
+.stats-style-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stats-style-label[data-label='in-range'] {
+  color: #5fd38d;
+}
+
+.stats-style-label[data-label='too-high'],
+.stats-style-label[data-label='too-low'] {
+  color: #ffb44c;
+}
+
+.stats-style-label[data-label='no-data'] {
+  color: #a7aeb8;
+  font-weight: 400;
+}
+
+.stats-style-note,
+.stats-style-count {
+  margin: 0;
+  font-size: 14px;
+  color: #c9ced6;
 }
 
 .settings-screen {
@@ -1460,6 +2045,40 @@ h1[tabindex='-1']:focus {
 }
 
 .settings-toggle input {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  flex: none;
+  accent-color: #d7262e;
+}
+
+.settings-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-choice legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settings-choice label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.settings-choice input {
   width: 44px;
   height: 44px;
   margin: 0;

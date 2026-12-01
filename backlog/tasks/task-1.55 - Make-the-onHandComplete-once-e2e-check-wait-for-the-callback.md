@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-23T15:30:00Z'
-updated_date: '2026-11-24T08:55:00Z'
+updated_date: '2026-11-30T23:20:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -47,6 +47,8 @@ Build: 4 immediate onHandComplete count reads → expect.poll with the same exac
 Judge R1 PASS 2/2 (200 ms delay mutant: base fails 10/10, branch passes 20/20; duplicate-call mutant still fails 6/6; 60/60 repeats).
 
 Locked e2e/hand-records.spec.ts unlocked for TASK-3.12 Q-4 (oldRecord fixture gains decisions; no assertion change).
+
+TASK-13.3 Q-5: locked test(s) re-pinned for the save-failed dialog (no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

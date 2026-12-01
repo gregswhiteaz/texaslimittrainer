@@ -1,8 +1,21 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoSeriousAxeViolations } from './support/axe';
-import { runUntil, runUntilMyTurn } from './support/paused-clock';
+import {
+  axeWithPausedClock,
+  installPausedClock,
+  runUntil,
+  runUntilMyTurn,
+} from './support/paused-clock';
 import { stubReplayWords } from './support/table-harness-bundle';
-import { expectToAct } from './support/table-locators';
+import {
+  actionCount,
+  checkOrCall,
+  clickAction,
+  expectToAct,
+  handOver,
+  nextTurn,
+  tableSection,
+  yourActions,
+} from './support/table-locators';
 
 const ORIGIN = 'http://localhost:4173';
 /** Pinned replay code words: 9e3779b9 00000001 00000002 000000b8. With Game Config's Mixed bots (TASK-2.5
@@ -17,92 +30,10 @@ async function openApp(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Start game' }).click();
 }
 
-/** Fake timers that only advance through clock.runFor. */
-async function installPausedClock(page: Page): Promise<void> {
-  await page.clock.install({ time: 0 });
-  await page.clock.pauseAt(1000);
-}
-
-interface TimerWindow {
-  __pausedTimers?: [typeof setTimeout, typeof clearTimeout];
-}
-
-/**
- * Runs in the page: swaps the fake setTimeout/clearTimeout for real ones backed by a Web Worker, which
- * the fake clock does not touch, so axe can run while the app's own pending timers stay paused.
- */
-function useWorkerTimers(): void {
-  const source =
-    'const t = new Map(); onmessage = ({ data: [id, ms] }) => { if (ms === null) { clearTimeout(t.get(id)); t.delete(id); } else t.set(id, setTimeout(() => { t.delete(id); postMessage(id); }, ms)); };';
-  const worker = new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })));
-  const callbacks = new Map<number, () => void>();
-  let next = 1;
-  worker.onmessage = ({ data }: MessageEvent<number>) => {
-    const callback = callbacks.get(data);
-    callbacks.delete(data);
-    callback?.();
-  };
-  (window as TimerWindow).__pausedTimers = [window.setTimeout, window.clearTimeout];
-  window.setTimeout = ((callback: (...args: unknown[]) => void, ms = 0, ...args: unknown[]) => {
-    const id = next++;
-    callbacks.set(id, () => callback(...args));
-    worker.postMessage([id, Number(ms) || 0]);
-    return id;
-  }) as typeof setTimeout;
-  window.clearTimeout = ((id: number) => {
-    callbacks.delete(id);
-    worker.postMessage([id, null]);
-  }) as typeof clearTimeout;
-}
-
-function restorePausedTimers(): void {
-  const timers = (window as TimerWindow).__pausedTimers;
-  if (timers) [window.setTimeout, window.clearTimeout] = timers;
-}
-
-/** axe needs running timers; under the paused clock it gets worker timers for the duration of the scan. */
-async function axeWithPausedClock(page: Page): Promise<void> {
-  await page.evaluate(useWorkerTimers);
-  try {
-    await expectNoSeriousAxeViolations(page);
-  } finally {
-    await page.evaluate(restorePausedTimers);
-  }
-}
-
-const tableSection = (page: Page) => page.getByRole('region', { name: 'Table' });
-const yourActions = (page: Page) => page.getByRole('group', { name: 'Your actions' });
 const actionButtons = (page: Page) => yourActions(page).getByRole('button');
-const handOver = (page: Page) => page.getByRole('status').filter({ hasText: 'Hand over' });
-
-async function actionCount(page: Page): Promise<number> {
-  return Number(await tableSection(page).getAttribute('data-action-count'));
-}
 
 async function buttonTexts(page: Page): Promise<string[]> {
   return actionButtons(page).allTextContents();
-}
-
-/** Waits for the user's turn (enabled buttons) or the end of the hand. */
-async function nextTurn(page: Page): Promise<'user' | 'done'> {
-  await page
-    .locator('[aria-label="Your actions"] button:not(:disabled), [role="status"]')
-    .first()
-    .waitFor();
-  return (await handOver(page).count()) > 0 ? 'done' : 'user';
-}
-
-async function clickAction(page: Page, name: string | RegExp): Promise<void> {
-  const before = await actionCount(page);
-  await yourActions(page)
-    .getByRole('button', { name, exact: typeof name === 'string' })
-    .click();
-  await expect.poll(() => actionCount(page)).toBeGreaterThan(before);
-}
-
-async function checkOrCall(page: Page): Promise<void> {
-  const texts = await buttonTexts(page);
-  await clickAction(page, texts.includes('Check') ? 'Check' : /^Call \$\d+$/);
 }
 
 async function expectAll(page: Page, state: 'enabled' | 'disabled'): Promise<void> {

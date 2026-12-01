@@ -21,7 +21,14 @@ all match.
 - **Equity.** The hero's share of the pot if the hand were played out to the river against all live
   opponents at once: wins count in full, ties count as an equal split.
 - **Pot.** Every chip already in the middle before the hero acts: all pots from earlier streets
-  plus every player's bets on the current street, including the bet the hero is facing.
+  plus every player's bets on the current street, including the bet the hero is facing. On a
+  short all-in call (the hero's whole stack is less than what is owed) the pot counts only the
+  chips the hero can win: the hero's own chips in the hand plus, from every other player (folded
+  or not), their chips in the hand up to the hero's total after the call. The rest goes to a side
+  pot the hero can't win. Example: at 10/20/20/40, the hero has 20 in and 25 behind and faces a
+  flop raise to 40, so the call is 25 and the hero's total becomes 45. The others have 40 and 60
+  in, so the pot is 20 + 40 + 45 = 105, not 120, and the required equity is 25 ÷ 130 = 19.2%.
+  A full call uses the pot as described first, even when side pots exist.
 - **Call amount.** The chips the hero must add to call. It is 0 when nothing is owed.
 - **Required equity.** The share of the final pot the hero is paying for:
   call amount ÷ (pot + call amount). It is 0 when nothing is owed. On the turn it also counts the

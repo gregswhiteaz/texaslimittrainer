@@ -7,6 +7,7 @@ import {
   BB100_NOTE,
   CHART_NOTE,
   G2_CAPTION,
+  G2_VERDICT_HANDS,
   GAME_TYPE_OPTIONS,
   LINE_UP_OPTIONS,
   TABLE_SIZE_OPTIONS,
@@ -24,6 +25,8 @@ import {
   filterTrendData,
   filteredStatisticsView,
   g2Target,
+  g2Verdict,
+  g2VerdictText,
   moreHandsMessage,
   orderHands,
   pointLabel,
@@ -37,11 +40,20 @@ import {
   type TrendGrouping,
   type TrendHand,
 } from '../../src/stats/trends';
+import { styleRows, styleSection } from '../../src/stats/healthy-ranges';
+import { EMPTY_STYLE_COUNTS, handStyleCounts } from '../../src/stats/style-stats';
+import {
+  STYLE_NO_HANDS,
+  STYLE_TITLE,
+  styleBlocks,
+  styleSummary,
+  windowBlock,
+} from '../../src/stats/style-summary';
 import { netResult } from '../../src/table/review';
 import { bbPer100 } from '../../src/table/session-report';
 import { CASH_STAKES } from '../../src/table/session';
 import { StatisticsScreen } from '../../src/ui/stats/StatisticsScreen';
-import { cashPool, sitAndGoPool } from '../support/stat-records';
+import { cashPool, forcedFoldRecord, sitAndGoPool } from '../support/stat-records';
 import { pinTimeZone } from '../support/time-zone';
 
 pinTimeZone('Pacific/Kiritimati');
@@ -240,7 +252,7 @@ describe('trends', () => {
         { firstHand: 501, lastHand: 1000, bb100: -1.3 },
       ]),
     ).toBe('Big bets won per 100 hands, one point per 500 cash hands: +2.7, -1.3');
-    expect(BB100_GOAL).toBe('Dashed line: break-even');
+    expect(BB100_GOAL).toBe('Dashed line: break-even (G-3)');
     expect(BB100_NOTE).toBe(
       'Each point is 500 cash hands. Above the dashed line means you are winning.',
     );
@@ -774,7 +786,9 @@ describe('TASK-11.13 hardening', () => {
         const filter = { tableSize, gameType, lineUp: 'all' as const };
         for (const grouping of ['hands', 'session', 'day'] as const satisfies TrendGrouping[]) {
           const view = filteredStatisticsView(data, filter, grouping);
-          expect(view).toEqual(statisticsView(filterTrendData(data, filter), data, grouping));
+          const { style, ...rest } = view;
+          expect(style).toBeDefined();
+          expect(rest).toEqual(statisticsView(filterTrendData(data, filter), data, grouping));
           expect(view.g2Target).toBe(target);
         }
         if (tableSize !== 'all' || gameType !== 'all') {
@@ -792,5 +806,268 @@ describe('TASK-11.13 hardening', () => {
     }
     expect(filterOption(GAME_TYPE_OPTIONS, 'cash')).toBe('cash');
     expect(filterOption(TABLE_SIZE_OPTIONS, '')).toBe('all');
+  });
+
+  it('style counts ride on trend hands and the style summary follows the filter', () => {
+    const stake = CASH_STAKES[2] as (typeof CASH_STAKES)[number];
+    const [cashRecord] = cashPool(stake, 1);
+    const [sngRecord] = sitAndGoPool(1);
+    const records = [
+      cashRecord as NonNullable<typeof cashRecord>,
+      sngRecord as NonNullable<typeof sngRecord>,
+      forcedFoldRecord(A, 1, new Date('2026-11-01T00:00:00.000Z')),
+    ];
+    for (const record of records) {
+      expect(trendHand(record).style).toEqual(handStyleCounts(record, record.userSeat));
+    }
+    const minimal = trendHand({
+      sessionId: A,
+      handNumber: 1,
+      completedAt: '2026-11-01T00:00:00.000Z',
+      decisions: [],
+    });
+    expect('style' in minimal).toBe(false);
+
+    const counts = {
+      handsDealt: 100,
+      voluntary: 25,
+      preflopRaised: 18,
+      postflopAggressive: 6,
+      postflopCalls: 4,
+      sawFlop: 40,
+      showdowns: 14,
+      showdownsWon: 4,
+    };
+    for (const players of [2, 6, 10]) {
+      const section = styleSection(players, counts);
+      expect(styleRows(section.reference, counts)).toEqual(section.rows);
+    }
+
+    // Six 6-max hands with style counts, then one without: it takes a place in the window but adds nothing.
+    const one = { ...EMPTY_STYLE_COUNTS, handsDealt: 1, voluntary: 1 };
+    const hands: TrendHand[] = [
+      ...Array.from({ length: 6 }, (_, i): TrendHand => ({
+        ...hand(A, i + 1, '2026-11-01T00:00:00.000Z'),
+        dealtIn: 6,
+        style: one,
+      })),
+      { ...hand(A, 7, '2026-11-01T00:00:00.000Z'), dealtIn: 6 },
+    ];
+    const data: TrendData = { hands, sessionStarts: new Map() };
+    const sixMax = {
+      tableSize: '6-max' as const,
+      gameType: 'all' as const,
+      lineUp: 'all' as const,
+    };
+    const summary = styleSummary(orderHands(data), '6-max');
+    const sixBlock = windowBlock(orderHands(data), '6-max');
+    expect(summary).toEqual({ kind: 'block', block: sixBlock });
+    expect(summary.kind === 'block' && summary.block.hands).toBe(7);
+    expect(summary.kind === 'block' && summary.block.rows[0]?.value).toBe('100.0%');
+    for (const grouping of ['hands', 'session', 'day'] as const satisfies TrendGrouping[]) {
+      expect(filteredStatisticsView(data, ALL_TRENDS, grouping).style).toEqual({
+        kind: 'blocks',
+        blocks: [sixBlock],
+      });
+      expect(filteredStatisticsView(data, sixMax, grouping).style).toEqual(summary);
+    }
+    expect('style' in statisticsView(data)).toBe(false);
+
+    const render = (view: StatisticsView): string =>
+      renderToString(createElement(StatisticsScreen, { view, onHome: () => undefined })).replace(
+        /<!-- -->/g,
+        '',
+      );
+    expect(render(statisticsView(data))).not.toContain('stats-style-title');
+    const sectionOf = (html: string): string =>
+      html.slice(html.indexOf('aria-labelledby="stats-style-title"'));
+    const allSection = sectionOf(render(filteredStatisticsView(data, ALL_TRENDS, 'hands')));
+    expect(allSection).toContain(`<h2 id="stats-style-title">${STYLE_TITLE}</h2>`);
+    expect(allSection.match(/class="stats-style-block"/g)).toHaveLength(1);
+    expect(allSection).toContain('<div class="stats-style-block" data-reference="6-max">');
+    expect(allSection).not.toContain('stats-style-note');
+
+    // styleBlocks: STYLE_SIZE_ORDER whatever the input order, sizes with no hands left out.
+    const ordered = orderHands(data);
+    expect(styleBlocks([])).toEqual({ kind: 'blocks', blocks: [] });
+    expect(
+      styleBlocks([
+        ['full-ring', ordered.slice(0, 2)],
+        ['6-max', []],
+        ['heads-up', ordered],
+      ]),
+    ).toEqual({
+      kind: 'blocks',
+      blocks: [windowBlock(ordered, 'heads-up'), windowBlock(ordered.slice(0, 2), 'full-ring')],
+    });
+
+    // Under All, Game type and Line-up narrow the blocks; a hand with no dealtIn is in no block (A-3).
+    const cash = { net: 0, bigBet: 2 };
+    const mixed: TrendData = {
+      hands: [
+        {
+          ...hand(A, 1, '2026-11-01T00:00:00.000Z'),
+          dealtIn: 6,
+          lineUp: 'Tough',
+          cash,
+          style: one,
+        },
+        {
+          ...hand(B, 1, '2026-11-01T01:00:00.000Z'),
+          dealtIn: 10,
+          lineUp: 'Mixed',
+          cash,
+          style: one,
+        },
+        { ...hand(C, 1, '2026-11-01T02:00:00.000Z'), style: one },
+      ],
+      sessionStarts: new Map(),
+    };
+    const sizesOf = (filter: typeof ALL_TRENDS): readonly string[] => {
+      const style = filteredStatisticsView(mixed, filter, 'hands').style;
+      return style?.kind === 'blocks' ? style.blocks.map((b) => `${b.reference}:${b.hands}`) : [];
+    };
+    expect(sizesOf(ALL_TRENDS)).toEqual(['6-max:1', 'full-ring:1']);
+    expect(sizesOf({ tableSize: 'all', gameType: 'cash', lineUp: 'Tough' })).toEqual(['6-max:1']);
+    expect(sizesOf({ tableSize: 'all', gameType: 'sit-and-go', lineUp: 'all' })).toEqual([]);
+
+    // No size has a hand: the heading and the note, with no block, tile or count line (Q-2, D-4).
+    const empty = filteredStatisticsView(
+      { hands: [], sessionStarts: new Map() },
+      ALL_TRENDS,
+      'hands',
+    );
+    expect(empty.style).toEqual({ kind: 'blocks', blocks: [] });
+    const emptySection = sectionOf(render(empty));
+    expect(emptySection).toContain(`<h2 id="stats-style-title">${STYLE_TITLE}</h2>`);
+    expect(emptySection).toContain(`<p class="stats-style-note">${STYLE_NO_HANDS}</p>`);
+    expect(emptySection).not.toContain('stats-style-block');
+    expect(emptySection).not.toContain('stats-style-tile');
+    expect(emptySection).not.toContain('stats-style-count');
+    const blockHtml = render(filteredStatisticsView(data, sixMax, 'hands'));
+    expect(blockHtml).toContain('<h3 class="stats-style-basis">6-max · last 7 hands</h3>');
+    expect(blockHtml).not.toContain('stats-style-note');
+  });
+});
+
+describe('g2 verdict after 5,000 stored hands', () => {
+  /** `n` hands in session A with one unhinted Major on each hand listed per window: hands `base` of 1–1,000 and
+   *  `later` of 4,001–5,000, plus `extra` 1-based hand numbers. */
+  const verdictHands = (
+    n: number,
+    base: number,
+    later: number,
+    extra: number[] = [],
+  ): TrendHand[] =>
+    handsOf(n, [
+      ...Array.from({ length: base }, (_, i) => i + 1),
+      ...Array.from({ length: later }, (_, i) => 4001 + i),
+      ...extra,
+    ]);
+  const dataOf = (hands: TrendHand[]): TrendData => ({ hands, sessionStarts: new Map() });
+
+  const MET =
+    'G-2 goal met: 3.1 Major errors per 100 hands in hands 4,001–5,000, at most half your first-1,000 rate of 6.2.';
+  const NOT_MET =
+    'G-2 goal not met: 3.2 Major errors per 100 hands in hands 4,001–5,000, more than half your first-1,000 rate of 6.2.';
+
+  it('computes the verdict over the fixed windows with the exact comparison', () => {
+    expect(G2_VERDICT_HANDS).toBe(5000);
+    expect(g2Verdict(verdictHands(4999, 62, 0))).toBeNull();
+    expect(g2Verdict(verdictHands(5000, 62, 31))).not.toBeNull();
+    expect(g2Verdict(verdictHands(5000, 0, 0))).toEqual({ baseline: 0, later: 0, met: true });
+    expect(g2Verdict(verdictHands(5000, 0, 1))).toEqual({ baseline: 0, later: 0.1, met: false });
+    expect(g2Verdict(verdictHands(5000, 62, 31))).toEqual({ baseline: 6.2, later: 3.1, met: true });
+    expect(g2Verdict(verdictHands(5000, 62, 32))).toEqual({
+      baseline: 6.2,
+      later: 3.2,
+      met: false,
+    });
+    expect(g2Verdict(verdictHands(5000, 63, 31))).toEqual({ baseline: 6.3, later: 3.1, met: true });
+    expect(g2Verdict(verdictHands(5000, 61, 31))).toEqual({
+      baseline: 6.1,
+      later: 3.1,
+      met: false,
+    });
+    // Hands 5,001–5,200 never move the verdict (A-1).
+    const extra = Array.from({ length: 200 }, (_, i) => 5001 + i);
+    expect(g2Verdict(verdictHands(5200, 62, 31, extra))).toEqual(
+      g2Verdict(verdictHands(5000, 62, 31)),
+    );
+    // Window edges: hands 1,001 and 4,000 are outside; 1,000 and 4,001 are inside.
+    expect(g2Verdict(handsOf(5000, [1001, 4000]))).toEqual({ baseline: 0, later: 0, met: true });
+    expect(g2Verdict(handsOf(5000, [1000, 4001]))).toEqual({
+      baseline: 0.1,
+      later: 0.1,
+      met: false,
+    });
+    expect(g2VerdictText({ baseline: 6.2, later: 3.1, met: true })).toBe(MET);
+    expect(g2VerdictText({ baseline: 6.2, later: 3.2, met: false })).toBe(NOT_MET);
+    expect(g2VerdictText({ baseline: 0, later: 0, met: true })).toContain('0.0 Major errors');
+  });
+
+  it('carries the verdict of every stored hand on the view', () => {
+    const data = dataOf(verdictHands(5000, 62, 31));
+    const verdict = { baseline: 6.2, later: 3.1, met: true };
+    expect(statisticsView(data).g2Verdict).toEqual(verdict);
+    expect('g2Verdict' in statisticsView(dataOf(verdictHands(4999, 62, 31)))).toBe(false);
+    const few = dataOf(handsOf(500));
+    expect(statisticsView(few, data).g2Verdict).toEqual(verdict);
+    expect('g2Verdict' in statisticsView(data, few)).toBe(false);
+    // Without sitAndGo (all cash) and with it (non-cash hands with Major points).
+    const [cashRecord] = cashPool(CASH_STAKES[2] as (typeof CASH_STAKES)[number], 1);
+    const cash = trendHand(cashRecord as NonNullable<typeof cashRecord>).cash;
+    const cashData = dataOf(verdictHands(5000, 62, 31).map((h) => ({ ...h, cash })));
+    const cashView = statisticsView(cashData);
+    expect(cashView.sitAndGo).toBeUndefined();
+    expect(cashView.g2Verdict).toEqual(verdict);
+    const sngView = statisticsView(data);
+    expect(sngView.sitAndGo).toBeDefined();
+    expect(sngView.g2Verdict).toEqual(verdict);
+    expect(
+      filteredStatisticsView(data, { ...ALL_TRENDS, tableSize: 'heads-up' }, 'day').g2Verdict,
+    ).toEqual(verdict);
+  });
+
+  it('renders the verdict once inside the Major card, and never while loading or after a failed read', () => {
+    const render = (view: StatisticsView | undefined | null): string =>
+      renderToString(createElement(StatisticsScreen, { view, onHome: () => undefined })).replace(
+        /<!-- -->/g,
+        '',
+      );
+    const majorCard = (html: string): string =>
+      html.slice(
+        html.indexOf('aria-labelledby="stats-major-title"'),
+        html.indexOf('aria-labelledby="stats-bb100-title"'),
+      );
+    const base: StatisticsView = {
+      hands: 0,
+      sessions: 0,
+      totals: '',
+      chart: { kind: 'no-hands' },
+      bb100: { kind: 'no-cash' },
+      g2Target: null,
+    };
+    const charts: StatisticsView['chart'][] = [
+      { kind: 'no-hands' },
+      { kind: 'more-hands', needed: 10 },
+      { kind: 'points', points: [{ firstHand: 1, lastHand: 500, majorPer100: 6 }] },
+    ];
+    for (const chart of charts) {
+      const met = render({ ...base, chart, g2Verdict: { baseline: 6.2, later: 3.1, met: true } });
+      expect(met.split('stats-g2-verdict').length - 1).toBe(1);
+      expect(majorCard(met)).toContain(`<p class="stats-g2-verdict" data-met="true">${MET}</p>`);
+      const notMet = render({
+        ...base,
+        chart,
+        g2Verdict: { baseline: 6.2, later: 3.2, met: false },
+      });
+      expect(majorCard(notMet)).toContain(
+        `<p class="stats-g2-verdict" data-met="false">${NOT_MET}</p>`,
+      );
+      expect(render({ ...base, chart })).not.toContain('stats-g2-verdict');
+    }
+    expect(render(undefined)).not.toContain('stats-g2-verdict');
+    expect(render(null)).not.toContain('stats-g2-verdict');
   });
 });

@@ -1,0 +1,12 @@
+## BUILD (2026-11-29)
+- Unlocked file edited first: `tests/engine/player-view.acceptance.test.ts` gains `gameType`/`level` in `VIEW_KEYS` and `gameType: 'cash', level: null` in the expected view; nothing else changed.
+- Added `src/engine/sit-and-go.ts`; game type and level on `HandConfig`/`HandState`/`PlayerView`; session and playtest read the engine definition; `SNG_*` removed.
+- New tests: `tests/engine/sit-and-go.test.ts` (3), `tests/table/sit-and-go-start.acceptance.test.ts` (3), `tests/playtest/sit-and-go-playtest.acceptance.test.ts` (4 every push + 2 slow), `e2e/sit-and-go-start.spec.ts` (1 x chromium/webkit). Playtest acceptance file added to `test:slow`.
+- `npm run format`, `npm run lint`: clean. `npm run typecheck`: clean.
+- `npm test`: 411 files passed, 11 skipped; 1726 tests passed, 64 skipped; coverage All files 90.53% stmts / 90.88% lines.
+- `TLH_SLOW_TESTS=1 npx vitest run tests/playtest/sit-and-go-playtest.acceptance.test.ts`: 6/6 passed (10,000-hand cases 32.6 s and 13.9 s).
+- `npx vitest run tests/golden`: 300/300 passed.
+- `npm run -s playtest -- --game sng --size 6 --hands 10000 --seed 42 | shasum -a 256`: 7277c217ed9c4c9d917e5af46d6e4fbba97e451fe2146a179c79e30e19374e88 (matches base, run twice). Cash 10,000 hands: `Invariant violations: 0`, exit 0.
+- `npx playwright test`: 585 passed, 21 skipped.
+- Timing: the 1,000-hand in-process tests take ~2.7 s alone without coverage. Under the full `npm test` with coverage they took 9 s (6-max + CLI) and 14 s (heads-up) and went past the 5 s default, so they now have a 120 s timeout, as in `games.acceptance.test.ts`. Acceptance files are not in the coverage `test:unit` CI job.
+- Gate run `gates/build-1.json` failed: the existing `tests/engine/bet-cap.acceptance.test.ts` AC#4 (100,000 hands) hit its 60 s timeout. That gate ran at the same time as my full Playwright run. Run alone, that test passes in 6.1 s, and the full `npm test` before it passed (exit 0). The cause was machine load, not this change.

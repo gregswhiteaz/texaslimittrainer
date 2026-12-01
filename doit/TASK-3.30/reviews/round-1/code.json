@@ -1,0 +1,19 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "e2e/rapid-pace.spec.ts:rebuy-guard-undocumented", "severity": "MINOR", "file": "e2e/rapid-pace.spec.ts", "line": 189,
+   "issue": "The doc comment for toNextHand does not explain the `!(await next.isVisible())` guard. A reader cannot tell why Rebuy is skipped while the dialog is open, namely that hand n+1 was auto-dealt and has already busted, so the next call handles it. Someone could 'simplify' the guard away and bring back the race in fix-brief.md.",
+   "evidence": "Comment: 'if the review holds the hand or the user is out of chips, waits holdMs and clicks Deal next hand or Rebuy. Returns true if it rebought.' The guard at line 200 is not mentioned.",
+   "fix": "Add a short clause to the doc comment, for example: 'If hand n + 1 is already showing (it was auto-dealt and busted at once), its Rebuy is left to the next call.' Mind the 30-line budget (29 used), so extend an existing comment line rather than adding lines if needed."}
+ ],
+ "summary": "The one-file, test-only change matches the spec, including the recorded deviation from rule 3. The race logic holds. Auto-deal is suppressed while the user is busted (useTableSession.ts:86-89), so the n+1 header cannot appear without a Rebuy click. A Rebuy dialog seen while #n+1 is not visible must therefore belong to hand n, and clicking it gives #n+1. A dialog seen while #n+1 is visible belongs to hand n+1 (the header changes at the deal, before any bust). Skipping it there is correct, because the next loop's nextTurn returns 'done' on the Hand over status and toNextHand(n+1) clicks Rebuy to get #n+2. There is no double rebuy and no skipped hand. A bust at hand 200 (directly or through the race) is handled, and so is a bust at hand 201. The only remaining stall window is the auto-deal of n+2 firing between waitFor and next.isVisible(). That needs more than 1.5 s to pass in a few CDP round trips, and it existed before this change, so it is not a finding. The expect count is 27 (checked). No assertion, constant or timeout changed. The 6 in-test expects are intact. Lint and typecheck pass in gate fix-4. Changed lines: 29 of a 30-line budget. A stalled Rebuy path fails the test through the 10 s next.waitFor, so the test can fail. One MINOR clarity note on the undocumented guard."}

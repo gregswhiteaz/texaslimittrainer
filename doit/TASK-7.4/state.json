@@ -31,11 +31,11 @@
     "SPEC-17": 0
   },
   "locked_tests": {
-    "tests/advice/grade.acceptance.test.ts": "65f295b973c86812c1dd7ccf96bc9142962a83001aacfa8cf835d6fa206f5a5a"
+    "tests/advice/grade.acceptance.test.ts": "e0443ae9c4a47d5f874e1fc2fb9ee1e7cc14257a94a452f0168206cb242f9624"
   },
   "test_snapshot": {
     "tests/advice/grade.acceptance.test.ts": {
-      "sha": "65f295b973c86812c1dd7ccf96bc9142962a83001aacfa8cf835d6fa206f5a5a",
+      "sha": "e0443ae9c4a47d5f874e1fc2fb9ee1e7cc14257a94a452f0168206cb242f9624",
       "asserts": 38,
       "skips": 0
     },
@@ -369,9 +369,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/advice/grade.acceptance.test.ts",
-    "tests/advice/grade.acceptance.test.ts",
-    "tests/advice/grade.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

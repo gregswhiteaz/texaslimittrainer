@@ -47,6 +47,8 @@ export interface SessionReport {
   readonly handsPlayed: number;
   /** null iff sit-and-go (A-3). */
   readonly cash: CashResult | null;
+  /** Sit-and-go only: copied from the session record; absent on reports whose record had none. */
+  readonly finishingPosition?: number;
   /** The user's style counts over the session's stored hands. Absent on reports without stored hands
    *  (TASK-10.3 A-4). */
   readonly style?: StyleCounts;
@@ -113,7 +115,7 @@ export interface SessionEnder {
 }
 
 export interface ReportTile {
-  readonly key: 'result' | 'bb100' | 'rebuys';
+  readonly key: 'result' | 'bb100' | 'rebuys' | 'finish';
   readonly label: string;
   readonly value: string;
 }
@@ -133,7 +135,7 @@ export interface HintTile {
 export interface ReportView {
   /** "Cash · 6 players · $4/$8 · 214 hands" */
   readonly header: string;
-  /** Result, BB/100, Rebuys for cash; none for a sit-and-go. */
+  /** Result, BB/100, Rebuys for cash; the finishing position for a sit-and-go that has one; else none. */
   readonly tiles: readonly ReportTile[];
 }
 
@@ -185,6 +187,9 @@ export function sessionReport(
     stake: { smallBet, bigBet },
     handsPlayed,
     cash,
+    ...(config.gameType === 'sit-and-go' && session.finishingPosition !== undefined
+      ? { finishingPosition: session.finishingPosition }
+      : {}),
   };
   if (hands.length === 0) return report;
   const style = hands
@@ -303,6 +308,10 @@ export function parseSessionReport(value: unknown): SessionReport {
     if (cash.result !== result) throw invalid('cash.result');
     if (cash.bbPer100 !== bbPer100(result, bigBet, hands)) throw invalid('cash.bbPer100');
   }
+  if (report.finishingPosition !== undefined) {
+    if (report.gameType === 'cash') throw invalid('finishingPosition');
+    whole(report.finishingPosition, 'finishingPosition', 1, report.players as number);
+  }
   if (report.style !== undefined) parseStyle(report.style, hands);
   if (report.errors !== undefined) parseErrors(report.errors);
   if (report.leakCounts !== undefined) parseLeakCounts(report.leakCounts);
@@ -325,9 +334,21 @@ export function signedTenths(value: number): string {
   return `${value > 0 ? '+' : '-'}${Math.abs(value).toFixed(1)}`;
 }
 
+/** "1st", "2nd", "3rd", "4th", "11th", "21st" for a whole n ≥ 1. */
+export function ordinal(n: number): string {
+  const tens = n % 100;
+  const suffix = tens >= 11 && tens <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
+  return `${n}${suffix}`;
+}
+
+/** "3rd of 6". */
+export function finishingPositionText(position: number, players: number): string {
+  return `${ordinal(position)} of ${players}`;
+}
+
 /** The report screen's header line and KPI tiles (A-2, A-8). */
 export function reportView(report: SessionReport): ReportView {
-  const { gameType, players, stake, handsPlayed, cash } = report;
+  const { gameType, players, stake, handsPlayed, cash, finishingPosition } = report;
   const limits =
     gameType === 'cash'
       ? `$${stake.smallBet}/$${stake.bigBet}`
@@ -336,13 +357,21 @@ export function reportView(report: SessionReport): ReportView {
   return {
     header: `${GAME_LABEL[gameType]} · ${players} players · ${limits} · ${hands}`,
     tiles:
-      cash === null
-        ? []
-        : [
+      cash !== null
+        ? [
             { key: 'result', label: 'Result', value: signedDollars(cash.result) },
             { key: 'bb100', label: 'BB/100', value: signedTenths(cash.bbPer100) },
             { key: 'rebuys', label: 'Rebuys', value: String(cash.rebuys) },
-          ],
+          ]
+        : finishingPosition !== undefined
+          ? [
+              {
+                key: 'finish',
+                label: 'Result',
+                value: finishingPositionText(finishingPosition, players),
+              },
+            ]
+          : [],
   };
 }
 

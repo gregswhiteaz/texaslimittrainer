@@ -27,17 +27,17 @@
     "SPEC-13": 0
   },
   "locked_tests": {
-    "tests/bots/tag-playtest.acceptance.test.ts": "00037ea8f745994cbc27832696a26eedf368adc3c83b97435abcd9bb2dad2778",
-    "tests/bots/tag.acceptance.test.ts": "44ae6e415e289b05311fee149b307a7e4df3a17e1247050dd673ca355dc71f26"
+    "tests/bots/tag-playtest.acceptance.test.ts": "b06ba616a8689dd4a7d15a0afe10442e05bf24cf9c43473a6d8aeb0aae1b022e",
+    "tests/bots/tag.acceptance.test.ts": "66263a64bda704354b7c8a93ee4c15db226a879a2c298903a243305c3723f0d8"
   },
   "test_snapshot": {
     "tests/bots/tag-playtest.acceptance.test.ts": {
-      "sha": "00037ea8f745994cbc27832696a26eedf368adc3c83b97435abcd9bb2dad2778",
+      "sha": "b06ba616a8689dd4a7d15a0afe10442e05bf24cf9c43473a6d8aeb0aae1b022e",
       "asserts": 15,
       "skips": 0
     },
     "tests/bots/tag.acceptance.test.ts": {
-      "sha": "44ae6e415e289b05311fee149b307a7e4df3a17e1247050dd673ca355dc71f26",
+      "sha": "66263a64bda704354b7c8a93ee4c15db226a879a2c298903a243305c3723f0d8",
       "asserts": 34,
       "skips": 0
     },
@@ -380,13 +380,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "tests/bots/tag-playtest.acceptance.test.ts",
-    "tests/bots/tag.acceptance.test.ts",
-    "tests/bots/tag-playtest.acceptance.test.ts",
-    "tests/bots/tag.acceptance.test.ts",
-    "tests/bots/tag-playtest.acceptance.test.ts",
-    "tests/bots/tag.acceptance.test.ts",
-    "tests/bots/tag.acceptance.test.ts"
-  ]
+  "relock_pending": []
 }

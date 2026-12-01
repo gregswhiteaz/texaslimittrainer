@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "The only untrusted input is the stored IndexedDB value. It is validated before use: parseSessionRecord (src/table/session-record.ts:232) rejects finishingPosition on cash records or outside whole 1..config.players. parseSessionReport (src/table/session-report.ts:311) rejects it on cash reports, and checks it with whole() against report.players, which is itself checked as whole 2..10 first. ordinal/finishingPositionText only ever get whole numbers in range, so they always return short strings. The tile value is rendered as React text, and src has no dangerouslySetInnerHTML or innerHTML, so injection is not possible. The change adds no dependencies, network calls, secrets or randomness. No findings."}

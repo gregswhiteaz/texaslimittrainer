@@ -7,6 +7,7 @@ import { CASH_STAKES, type Stake } from '../../src/table/session';
 import {
   cashPool,
   cloneRecords,
+  cloneSitAndGo,
   forcedFoldRecord,
   mixedGrades,
   sitAndGoPool,
@@ -38,7 +39,11 @@ async function putRaw(factory: IDBFactory, store: string, values: unknown[]): Pr
 it('trendData reads valid hands and sessions and skips invalid values', async () => {
   const factory = new IDBFactory();
   const store = openHandStore(factory, DB);
-  expect(await store.trendData()).toEqual({ hands: [], sessionStarts: new Map() });
+  expect(await store.trendData()).toEqual({
+    hands: [],
+    sessionStarts: new Map(),
+    finishes: new Map(),
+  });
 
   const layout = ['1', '2', '3'].map((id, i) => ({
     sessionId: id.repeat(32),
@@ -96,4 +101,28 @@ it("trendData carries each cash hand's net and big bet", async () => {
   const sngHand = hands.find((h) => h.sessionId === '5'.repeat(32));
   expect(sngHand).toBeDefined();
   expect('cash' in (sngHand as object)).toBe(false);
+});
+
+it('trendData reads each sit-and-go finishing position', async () => {
+  const factory = new IDBFactory();
+  const store = openHandStore(factory, DB);
+  const at = (i: number) => new Date(Date.UTC(2026, 10, 22, i));
+  const session = (id: string, i: number, ended: boolean) => ({
+    sessionId: id.repeat(32),
+    startedAt: at(i),
+    hands: 2,
+    ended,
+  });
+  const pool = sitAndGoPool(2);
+  const ended = cloneSitAndGo(pool, session('6', 0, true), 4).session;
+  const paused = cloneSitAndGo(pool, session('7', 1, false)).session;
+  const cash = cloneRecords(cashPool(CASH_STAKES[4] as Stake, 2), session('8', 2, true)).session;
+  for (const record of [ended, paused, cash]) await store.putSession(record);
+  const tampered = { ...ended, sessionId: '9'.repeat(32), finishingPosition: 0 };
+  await putRaw(factory, SESSIONS_STORE, [tampered]);
+
+  const data = await store.trendData();
+  expect(data.finishes).toEqual(new Map([[ended.sessionId, 4]]));
+  expect(data.sessionStarts.has(tampered.sessionId)).toBe(false);
+  expect(data.sessionStarts.size).toBe(3);
 });

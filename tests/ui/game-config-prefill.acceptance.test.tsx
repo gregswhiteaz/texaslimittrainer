@@ -49,7 +49,7 @@ const botRows = (html: string): string[] =>
 const rowName = (row: string): string =>
   /<span class="seat-name">(.*?)<\/span>/.exec(row)?.[1] ?? '';
 const speedValue = (html: string): string | undefined =>
-  /<dt>Speed<\/dt><dd>(.*?)<\/dd>/.exec(html)?.[1];
+  /<input[^>]*name="speed"[^>]*checked=""[^>]*>([^<]*)<\/label>/.exec(html)?.[1];
 const buyInValue = (html: string): string | undefined =>
   /<dt>Buy-in<\/dt><dd>(.*?)<\/dd>/.exec(html)?.[1];
 

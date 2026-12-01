@@ -29,17 +29,17 @@
     "SPEC-15": 0
   },
   "locked_tests": {
-    "e2e/leave-mid-hand.spec.ts": "c8c9680b4de4b4d3fc3bf14df0bc25174145b8639abdd72de165b271570d5ee3",
-    "e2e/play-money.spec.ts": "fe70fab2481553a6b7f00f1d4d36d3add0e0d3f3175a177f428a74a73df43fe3",
-    "e2e/table-display.spec.ts": "3c6df390418912b804ae80ff6c906f795eb9bba6bce6a014f162e3ce1af35ee5",
+    "e2e/leave-mid-hand.spec.ts": "9f32f298dae4e700329e201aa7eaf2e5fd99241fec51564712afd113c8c3f631",
+    "e2e/play-money.spec.ts": "045227c4834e5c55658efa7ca18bd51302d0dba6baff624b4e582dd2f49a2721",
+    "e2e/table-display.spec.ts": "96158e46a67b21066574faabab80e1d550a3f72390ccdcab79a9b2daf91f1c4c",
     "tests/engine/force-fold.acceptance.test.ts": "273070c533e15e30332d756bbb0f6fff35c00c915b19619dc948f39a402768b0",
     "tests/table/leave-mid-hand.acceptance.test.ts": "0923b2b9c0726c51b3ec27781a64ab26c86074ad776d828e352e493beafd592d",
     "tests/ui/leave-dialog.acceptance.test.tsx": "b60cf1a51ad87802cab24e319e52a4474523d9d5e168f3cb1b3b2e6607aec46d"
   },
   "test_snapshot": {
     "e2e/leave-mid-hand.spec.ts": {
-      "sha": "c8c9680b4de4b4d3fc3bf14df0bc25174145b8639abdd72de165b271570d5ee3",
-      "asserts": 51,
+      "sha": "9f32f298dae4e700329e201aa7eaf2e5fd99241fec51564712afd113c8c3f631",
+      "asserts": 52,
       "skips": 0
     },
     "tests/engine/force-fold.acceptance.test.ts": {
@@ -158,8 +158,8 @@
       "skips": 0
     },
     "e2e/play-money.spec.ts": {
-      "sha": "fe70fab2481553a6b7f00f1d4d36d3add0e0d3f3175a177f428a74a73df43fe3",
-      "asserts": 20,
+      "sha": "045227c4834e5c55658efa7ca18bd51302d0dba6baff624b4e582dd2f49a2721",
+      "asserts": 23,
       "skips": 0
     },
     "e2e/players-choice.spec.ts": {
@@ -283,8 +283,8 @@
       "skips": 0
     },
     "e2e/table-display.spec.ts": {
-      "sha": "3c6df390418912b804ae80ff6c906f795eb9bba6bce6a014f162e3ce1af35ee5",
-      "asserts": 53,
+      "sha": "96158e46a67b21066574faabab80e1d550a3f72390ccdcab79a9b2daf91f1c4c",
+      "asserts": 47,
       "skips": 0
     },
     "e2e/table.spec.ts": {
@@ -1726,6 +1726,18 @@
       "event": "unlock",
       "file": "e2e/leave-mid-hand.spec.ts",
       "reason": "TASK-10.13 Q-4: user approved adding an in-flight worker-reply wait and second clock advance (AC#4); no assertion loosened"
+    },
+    {
+      "t": "2026-11-29T04:05:38",
+      "event": "unlock",
+      "file": "e2e/table-display.spec.ts",
+      "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
+    },
+    {
+      "t": "2026-11-30T16:20:05",
+      "event": "unlock",
+      "file": "e2e/play-money.spec.ts",
+      "reason": "TASK-13.3 Q-5: the play-money walk visits the save-failed dialog"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-10.2",
@@ -1738,8 +1750,6 @@
   },
   "doc_id": "doc-125",
   "relock_pending": [
-    "e2e/play-money.spec.ts",
-    "e2e/play-money.spec.ts",
-    "e2e/leave-mid-hand.spec.ts"
+    "e2e/play-money.spec.ts"
   ]
 }

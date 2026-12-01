@@ -1,0 +1,28 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/bots/fixed-styles.acceptance.test.ts:ac1-only-sees-shared-constant",
+   "severity": "NIT", "file": "tests/bots/fixed-styles.acceptance.test.ts", "line": 106,
+   "issue": "AC#1 snapshots the shared *_STYLE constants. Once parseStyle deep-freezes them, AC#1 can only fail if the freeze is removed and something writes to them. A bot that adapts through its own module-level state (not the constant) would get past AC#1. AC#2's re-evaluation of the decision points catches that case, so the pair of tests covers it. AC#1 follows the spec's A-3 reading.",
+   "evidence": "params(STYLE_DATA[style]) reads the constant only. AC#2 (lines 192-216) re-evaluates hand 1-3 points through both decision paths after a 500/5,000-hand always-raise run, so cross-hand module state that changed a decision would fail toEqual(baseline).",
+   "fix": "None needed. Optionally add a one-line comment on line 106 saying that adaptation outside the style constant is covered by the AC#2 re-evaluation."}
+ ],
+ "summary": "The parseStyle deep freeze matches the design. Plain objects and arrays are frozen bottom-up, and the Map and Sets get non-enumerable throwing set/add/delete/clear own properties and are then frozen. Null startingRange and postflopValue are skipped. A grep of src/ and tests/ for set/add/delete/clear/push/splice/sort/reverse/etc. on mixedSpots, deviations, startingRange, hands and postflopValue finds no writes outside parseStyle's own pre-freeze construction. No structuredClone or Object.assign runs on style data, the worker request carries only the style name, and the existing spreads ({...ROCK_STYLE, ...}) create new objects. The gate's full npm test passed with the freeze in place. Both new test files pass locally (3.5 s). Test strength: SPEC-04 calls every mutator and checks the exact message, so removing a guard or a freeze fails it, including on empty maps, where an unguarded delete returns false instead of throwing. AC#1 compares 1,500 per-hand snapshots with a fresh disk parse and across opposite user strategies. AC#2 first checks that each recorded play action equals both the playtest policy and handleAdviceRequest. It then re-evaluates the same points after the always-raise run, so a bot that adapted through any cross-hand state would change at least some of them. Deviation 1 (storing step.action and not using toAction) is correct: step.action is already an engine Action with a seat, and toAction takes an ActionRecord. The spec text there was wrong. Deviation 2 (384 vs 320 lines): the overrun is in the acceptance test (232 vs about 190 estimated). That is not scope creep, because it adds no files or behaviour outside the spec. No BLOCKER or MAJOR findings."}

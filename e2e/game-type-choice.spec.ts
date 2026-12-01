@@ -92,7 +92,7 @@ test('starting a sit-and-go opens the table with chip labels on the action bar',
 
   await expect(page.locator('.table-header-line')).toHaveText(/^Sit-and-go · 6 players · /);
   for (let seat = 1; seat <= 6; seat += 1) {
-    await expect(page.locator(`li[data-seat="${seat}"] [data-part="stack"]`)).toContainText('1500');
+    await expect(page.locator(`li[data-seat="${seat}"] [data-part="stack"]`)).toHaveText('1,500');
   }
 
   await runUntilMyTurn(page);

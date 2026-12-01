@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/ui/action-log-toggle.acceptance.test.tsx::collapsed and expanded log markup` and acceptance `e2e/action-log-toggle.spec.ts::collapse hides the entries and expand shows them in order`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/ui/action-log-toggle.acceptance.test.tsx::the toggle is the one new table button and an open review hides it`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2, DoD#1, DoD#7",
+    "verification": "acceptance `e2e/action-log-toggle.spec.ts::collapsed during hand 20 stays collapsed in hand 21`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3, AC#4, DoD#1, DoD#7",
+    "verification": "acceptance `e2e/action-log-toggle.spec.ts::collapsed carries into a new session and expanded survives a relaunch`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#7, DoD#8",
+    "verification": "acceptance `e2e/action-log-toggle.spec.ts::the toggle is a 44 px native button operated with Tab, Enter and Space`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3, AC#4",
+    "verification": "unit `tests/storage/action-log-preference.test.ts::parseActionLogPreference accepts only a boolean collapsed`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3, AC#4, DoD#2, DoD#4",
+    "verification": "unit `tests/storage/action-log-preference.test.ts::the meta store keeps the collapsed flag across store instances`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#4",
+    "verification": "acceptance `e2e/action-log-toggle.spec.ts::an invalid stored preference shows the log expanded`",
+    "status": "pass"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#9, DoD#10, DoD#11, DoD#12",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pass"
+  }
+]

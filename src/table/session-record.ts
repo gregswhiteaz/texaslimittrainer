@@ -6,10 +6,13 @@ import {
   MAX_SESSION_COUNT,
   assertSessionConfig,
   completedHand,
+  handStakes,
   isSeatName,
   nextHand,
   nextStep,
+  sitAndGoFinishingPosition,
   stakesFor,
+  tableLevel,
   tableStake,
   type BotStyle,
   type ObservedCounts,
@@ -28,7 +31,8 @@ export interface SessionRecordSeat {
   /** null iff kind === 'user'. */
   readonly style: BotStyle | null;
   /** Chips before the next hand: a safe integer of at least 1, except 0 for the user seat of a cash session
-   *  waiting at Rebuy / Leave table (D-1). */
+   *  waiting at Rebuy / Leave table (D-1) and for any sit-and-go seat (an empty seat or a busted user,
+   *  TASK-5.2 D-3). */
   readonly stack: number;
 }
 
@@ -42,6 +46,10 @@ export interface SessionRecordObserved {
   readonly vpipHands: number;
   /** Of those, hands with a preflop raise (PFR numerator): whole 0..vpipHands. */
   readonly pfrHands: number;
+  /** Postflop bets and raises (aggression numerator): whole ≥ 0; always written, 0 when absent (TASK-3.14 D-4). */
+  readonly postflopAggressive?: number;
+  /** Postflop calls: whole ≥ 0; always written, 0 when absent (TASK-3.14 D-4). */
+  readonly postflopCalls?: number;
 }
 
 /** A session as stored in IndexedDB (REQ-052.3): the state ready for the next hand (D-3). Never holds a hand
@@ -53,7 +61,7 @@ export interface SessionRecord {
   readonly startedAt: string;
   /** ISO-8601 UTC: the last write (the completion time of the last hand). */
   readonly updatedAt: string;
-  /** The starting configuration as played. */
+  /** The configuration as played; speed is the one the session is playing at (TASK-3.15 A-5). */
   readonly config: SessionConfig;
   /** Completed hands; 0 in the start record. */
   readonly handsPlayed: number;
@@ -63,7 +71,7 @@ export interface SessionRecord {
   readonly button: SeatNumber;
   /** The user's rebuys; 0..MAX_SESSION_COUNT, stored with the next completed hand (A-1). */
   readonly rebuys: number;
-  /** null for cash; the sit-and-go level (1 until TASK-5.4). */
+  /** null for cash; the sit-and-go level of the next hand to be dealt (handsPlayed + 1). */
   readonly level: number | null;
   /** Position of the next replacement name; 0..MAX_SESSION_COUNT (AC#7). */
   readonly nextBotName: number;
@@ -72,6 +80,10 @@ export interface SessionRecord {
   readonly endedAt?: string | null;
   /** Observed counts of the seated bots with at least 1 hand, ascending seat; absent means none (TASK-8.6). */
   readonly observed?: readonly SessionRecordObserved[];
+  /** Sit-and-go only: the user's finishing position, whole 1..config.players; absent until the sit-and-go ends
+   *  for the user (E05): written with the hand that ends it (TASK-5.7), or when the session is ended while the
+   *  user still holds chips (withLeftFinishingPosition, TASK-5.11). */
+  readonly finishingPosition?: number;
 }
 
 export { MAX_SESSION_COUNT };
@@ -112,13 +124,16 @@ function observedEntries(table: TableState, counts: ObservedCounts): SessionReco
       hands: c.handsDealt,
       vpipHands: c.voluntary,
       pfrHands: c.preflopRaised,
+      postflopAggressive: c.postflopAggressive,
+      postflopCalls: c.postflopCalls,
     });
   }
   return entries;
 }
 
 /** Plain-data record of `table`, which must be ready to deal (no hand). handsPlayed = handNumber - 1.
- *  `observed` is written only when `counts` is given (D-3).
+ *  `observed` is written only when `counts` is given (D-3); `finishingPosition` only when the sit-and-go is
+ *  over (sitAndGoFinishingPosition, TASK-5.7 A-2).
  *  RangeError('Invalid session record: <field>') on a dealt table, a bad session id or an invalid Date. */
 export function sessionRecord(
   table: TableState,
@@ -128,6 +143,7 @@ export function sessionRecord(
   if (table.hand !== null) throw invalid('hand');
   if (!SESSION_ID.test(meta.sessionId)) throw invalid('sessionId');
   const { config } = table;
+  const finishingPosition = sitAndGoFinishingPosition(table);
   return {
     sessionId: meta.sessionId,
     startedAt: isoDate(meta.startedAt, 'startedAt'),
@@ -146,11 +162,21 @@ export function sessionRecord(
       })),
     button: table.button,
     rebuys: table.rebuys,
-    level: config.gameType === 'sit-and-go' ? 1 : null,
+    level: tableLevel(config, table.handNumber),
     nextBotName: table.nextBotName,
     nextBotId: table.nextBotId,
     ...(counts === undefined ? {} : { observed: observedEntries(table, counts) }),
+    ...(finishingPosition === null ? {} : { finishingPosition }),
   };
+}
+
+/** `session` with the finishing position of a user leaving a sit-and-go that has none yet: 1 + the bot seats
+ *  holding chips in the record (TASK-5.11 A-2). Any other record is returned as is (the same object). */
+export function withLeftFinishingPosition(session: SessionRecord): SessionRecord {
+  if (session.config.gameType !== 'sit-and-go' || session.finishingPosition !== undefined)
+    return session;
+  const others = session.seats.filter((s) => s.kind === 'bot' && s.stack > 0).length;
+  return { ...session, finishingPosition: 1 + others };
 }
 
 /** The finished hand's record and the session ready for the next hand (nextHand), written together (D-2).
@@ -226,6 +252,12 @@ export function parseSessionRecord(value: unknown): SessionRecord {
   if (config.gameType === 'cash' ? record.level !== null : !isWhole(record.level, 1)) {
     throw invalid('level');
   }
+  if (
+    Object.hasOwn(record, 'finishingPosition') &&
+    (config.gameType === 'cash' || !isWhole(record.finishingPosition, 1, config.players))
+  ) {
+    throw invalid('finishingPosition');
+  }
   const { seats } = record;
   if (!Array.isArray(seats) || seats.length !== config.players) throw invalid('seats');
   const botIds = new Set<unknown>();
@@ -249,8 +281,9 @@ export function parseSessionRecord(value: unknown): SessionRecord {
     }
     if (!isSeatName(seat.name)) throw invalid(`${field}.name`);
     // The stack rules are createHand's (assertChips below), with its messages. A cash user on 0 is busted,
-    // waiting at Rebuy / Leave table (D-1), and is the one seat left out.
-    if (config.gameType === 'cash' && seat.kind === 'user' && seat.stack === 0) continue;
+    // waiting at Rebuy / Leave table (D-1), and a sit-and-go seat on 0 is empty or busted (TASK-5.2 D-3); both
+    // are left out.
+    if (seat.stack === 0 && (config.gameType === 'sit-and-go' || seat.kind === 'user')) continue;
     chips.push({ seat: expected.seat, stack: seat.stack as number });
   }
   if (!config.seats.some(({ seat }) => seat === record.button)) throw invalid('button');
@@ -273,19 +306,25 @@ function observedField(observed: unknown, botIds: ReadonlySet<unknown>, handsPla
     whole(entry.hands, `${field}.hands`, 1, handsPlayed);
     whole(entry.vpipHands, `${field}.vpipHands`, 0, entry.hands as number);
     whole(entry.pfrHands, `${field}.pfrHands`, 0, entry.vpipHands as number);
+    for (const key of ['postflopAggressive', 'postflopCalls'] as const) {
+      if (Object.hasOwn(entry, key)) whole(entry[key], `${field}.${key}`, 0);
+    }
   }
 }
 
 /** parseSessionRecord, then its observed counts by bot id ({} when `observed` is absent). Only handsDealt,
- *  voluntary and preflopRaised are stored; the other counts are 0 (A-5). */
+ *  voluntary, preflopRaised and the two postflop counts (0 when absent, TASK-3.14 D-4) are stored; the other
+ *  counts are 0 (A-5). */
 export function restoreObserved(value: unknown): ObservedCounts {
   const counts: Record<number, StyleCounts> = {};
-  for (const { botId, hands, vpipHands, pfrHands } of parseSessionRecord(value).observed ?? []) {
-    counts[botId] = {
+  for (const entry of parseSessionRecord(value).observed ?? []) {
+    counts[entry.botId] = {
       ...EMPTY_STYLE_COUNTS,
-      handsDealt: hands,
-      voluntary: vpipHands,
-      preflopRaised: pfrHands,
+      handsDealt: entry.hands,
+      voluntary: entry.vpipHands,
+      preflopRaised: entry.pfrHands,
+      postflopAggressive: entry.postflopAggressive ?? 0,
+      postflopCalls: entry.postflopCalls ?? 0,
     };
   }
   return counts;
@@ -301,7 +340,7 @@ export function restoreSession(value: unknown): TableState {
   }
   return {
     config: record.config,
-    stakes: stakesFor(tableStake(record.config)),
+    stakes: handStakes(record.config, record.handsPlayed + 1),
     seats: record.seats.map(({ seat, name, kind, style }) => ({ seat, name, kind, style })),
     stacks: record.seats.map(({ seat, stack }) => ({ seat, stack })),
     hand: null,
@@ -328,8 +367,9 @@ function isLater(a: SessionRecord, b: SessionRecord): boolean {
   return a.sessionId > b.sessionId;
 }
 
-/** Parses each stored value; invalid ones are collected in `rejected` and ended ones dropped. The paused
- *  session is the latest of the rest (A-1). Never throws. */
+/** Parses each stored value; invalid ones are collected in `rejected`, and ended ones and finished
+ *  sit-and-gos (with a finishingPosition, TASK-5.7 A-3) dropped. The paused session is the latest of the rest
+ *  (A-1). Never throws. */
 export function findPausedSession(values: readonly unknown[]): PausedSession {
   let session: SessionRecord | null = null;
   const rejected: Error[] = [];
@@ -341,7 +381,8 @@ export function findPausedSession(values: readonly unknown[]): PausedSession {
       rejected.push(error instanceof Error ? error : new Error(String(error)));
       continue;
     }
-    if (!isEnded(record) && (session === null || isLater(record, session))) session = record;
+    if (isEnded(record) || record.finishingPosition !== undefined) continue;
+    if (session === null || isLater(record, session)) session = record;
   }
   return { session, rejected };
 }

@@ -26,19 +26,19 @@
     "SPEC-12": 0
   },
   "locked_tests": {
-    "e2e/history.spec.ts": "d6778fef31c52fe5cd61f9328bd4f09746fa907766770f670074a6209d7f0702",
-    "e2e/home-control.spec.ts": "aa41a74a0595e439be7b275ae306439a5bc1d543e932b8240549ab7879fd69cd",
+    "e2e/history.spec.ts": "8143cdce8e440e451d11f427b6e3c3d4b5e0f4bd4031188bc7824e4439a61202",
+    "e2e/home-control.spec.ts": "20bdd58a88d143f8a87161410192b6e885320f5e40f8b28b693b7f56b7a56649",
     "tests/table/session-cap.acceptance.test.ts": "0134bd3515c7d60648aefcf1e2582b61c927473491ca1e2644a9491854001e3a",
-    "tests/ui/table-home.acceptance.test.tsx": "c2281818ee4ee0853480c48c64745cb9613869e897a63ca6ccf4328435dd23d8"
+    "tests/ui/table-home.acceptance.test.tsx": "ae6ff3664339b7aa00a2629455a5b9d92201d2aca681991e87c10ce999e7be57"
   },
   "test_snapshot": {
     "e2e/history.spec.ts": {
-      "sha": "d6778fef31c52fe5cd61f9328bd4f09746fa907766770f670074a6209d7f0702",
+      "sha": "8143cdce8e440e451d11f427b6e3c3d4b5e0f4bd4031188bc7824e4439a61202",
       "asserts": 35,
       "skips": 0
     },
     "e2e/home-control.spec.ts": {
-      "sha": "aa41a74a0595e439be7b275ae306439a5bc1d543e932b8240549ab7879fd69cd",
+      "sha": "20bdd58a88d143f8a87161410192b6e885320f5e40f8b28b693b7f56b7a56649",
       "asserts": 38,
       "skips": 0
     },
@@ -48,7 +48,7 @@
       "skips": 0
     },
     "tests/ui/table-home.acceptance.test.tsx": {
-      "sha": "c2281818ee4ee0853480c48c64745cb9613869e897a63ca6ccf4328435dd23d8",
+      "sha": "ae6ff3664339b7aa00a2629455a5b9d92201d2aca681991e87c10ce999e7be57",
       "asserts": 9,
       "skips": 0
     },
@@ -1427,6 +1427,18 @@
       "event": "unlock",
       "file": "e2e/history.spec.ts",
       "reason": "TASK-2.20 AC#2 (auto-accepted): case (5) runs under the paused clock (drop pausedClock:false and its timeOrigin comment); no assertion removed"
+    },
+    {
+      "t": "2026-11-29T05:36:45",
+      "event": "unlock",
+      "file": "tests/ui/table-home.acceptance.test.tsx",
+      "reason": "TASK-3.17 D-3 (Q-3): count the 5 bot seat stats buttons"
+    },
+    {
+      "t": "2026-11-29T10:54:56",
+      "event": "unlock",
+      "file": "tests/ui/table-home.acceptance.test.tsx",
+      "reason": "TASK-4.3 D-3: count the action-log Collapse/Expand toggle (exact counts kept)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.14",
@@ -1438,10 +1450,5 @@
     "1": "PASS"
   },
   "doc_id": "doc-108",
-  "relock_pending": [
-    "e2e/home-control.spec.ts",
-    "e2e/home-control.spec.ts",
-    "e2e/home-control.spec.ts",
-    "e2e/history.spec.ts"
-  ]
+  "relock_pending": []
 }

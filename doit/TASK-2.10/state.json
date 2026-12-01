@@ -28,12 +28,12 @@
     "SPEC-14": 0
   },
   "locked_tests": {
-    "e2e/last-config.spec.ts": "c06a578571726cf37bd6dca8e001d4107f94921dc730c49671689aec0a882feb",
-    "tests/ui/game-config-prefill.acceptance.test.tsx": "e6cd9e0280c62896be0b08b7e87c7aa4c1202fed76a3cf86e1dbe105ff4428b3"
+    "e2e/last-config.spec.ts": "eca862b7fb03c47d6d35f14c0376d75e721ec12dbed577702d684692aef32789",
+    "tests/ui/game-config-prefill.acceptance.test.tsx": "1ceafa4797cee64bc05b4825a8e471446853b18ead8feb162b992df34fbd2e21"
   },
   "test_snapshot": {
     "e2e/last-config.spec.ts": {
-      "sha": "c06a578571726cf37bd6dca8e001d4107f94921dc730c49671689aec0a882feb",
+      "sha": "eca862b7fb03c47d6d35f14c0376d75e721ec12dbed577702d684692aef32789",
       "asserts": 58,
       "skips": 0
     },
@@ -48,7 +48,7 @@
       "skips": 0
     },
     "tests/ui/game-config-prefill.acceptance.test.tsx": {
-      "sha": "e6cd9e0280c62896be0b08b7e87c7aa4c1202fed76a3cf86e1dbe105ff4428b3",
+      "sha": "1ceafa4797cee64bc05b4825a8e471446853b18ead8feb162b992df34fbd2e21",
       "asserts": 27,
       "skips": 0
     },
@@ -2388,7 +2388,26 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-29T00:00:43",
+      "event": "unlock",
+      "file": "tests/ui/game-config-prefill.acceptance.test.tsx",
+      "reason": "TASK-2.11 Q-2: speed is a radio group"
+    },
+    {
+      "t": "2026-11-29T00:00:43",
+      "event": "unlock",
+      "file": "e2e/last-config.spec.ts",
+      "reason": "TASK-2.11 Q-2: speed is a radio group"
+    },
+    {
+      "t": "2026-11-30T18:36:58",
+      "event": "unlock",
+      "file": "e2e/last-config.spec.ts",
+      "reason": "TASK-13.6 Q-4: DB_VERSION 5 -> 6"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.10",
   "spec_sha256": "410f9dbb03874e88cb1a4adf85ecf549573b24efa4761a2c616d664b27c670a5",
   "review_findings": {
@@ -2403,5 +2422,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-208"
+  "doc_id": "doc-208",
+  "relock_pending": [
+    "e2e/last-config.spec.ts"
+  ]
 }

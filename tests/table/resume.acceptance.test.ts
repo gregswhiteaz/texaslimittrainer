@@ -102,11 +102,11 @@ describe('resume acceptance', () => {
       'Cash · 9 players · $10/$20 · 25 hands · paused',
     );
     expect(resumeSummary(startRecord({ gameType: 'sit-and-go' }, 3))).toBe(
-      'Sit-and-go · 6 players · 20/40 · 3 hands · paused',
+      'Sit-and-go · 6 players · Level 1 · 3 hands · paused',
     );
     expect(headerText(DEFAULT_SESSION_CONFIG, 11)).toBe('Cash · 6 players · $4/$8 · Hand #11');
     expect(headerText(seatSession({ gameType: 'sit-and-go' }).config, 1)).toBe(
-      'Sit-and-go · 6 players · 20/40 · Hand #1',
+      'Sit-and-go · 6 players · Level 1 · 20/40 · 10 hands to next level · Hand #1',
     );
     expect(headerText(ninePlayerCustom(1), 26)).toBe('Cash · 9 players · $10/$20 · Hand #26');
   });

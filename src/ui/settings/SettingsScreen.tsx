@@ -1,5 +1,7 @@
-import { DEFAULT_SETTINGS, type Settings } from '../../table/settings';
+import { SPEEDS } from '../../table/session';
+import { DEFAULT_SETTINGS, type DefaultSpeed, type Settings } from '../../table/settings';
 import { APP_VERSION, versionText } from '../app-version';
+import { SPEED_LABELS } from '../speed-labels';
 import { useHeadingFocus } from '../useHeadingFocus';
 
 // TASK-12.1: the Settings screen. Later stories add the controls (TASK-12.2, 12.4-12.9).
@@ -22,6 +24,14 @@ export function withOpponentStyles(
   showOpponentStyles: boolean,
 ): Settings | undefined {
   return settings && { ...settings, showOpponentStyles };
+}
+
+/** The record after Default speed changes; undefined (no change) while settings are still loading. */
+export function withDefaultSpeed(
+  settings: Settings | undefined,
+  defaultSpeed: DefaultSpeed,
+): Settings | undefined {
+  return settings && { ...settings, defaultSpeed };
 }
 
 export function SettingsScreen({
@@ -47,6 +57,25 @@ export function SettingsScreen({
       )}
       <section className="settings-section" aria-labelledby="settings-play">
         <h2 id="settings-play">Play</h2>
+        <fieldset className="settings-choice">
+          <legend>Default speed</legend>
+          {SPEEDS.map((value) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="default-speed"
+                value={value}
+                checked={(settings ?? DEFAULT_SETTINGS).defaultSpeed === value}
+                disabled={settings === undefined || onSettingsChange === undefined}
+                onChange={() => {
+                  const next = withDefaultSpeed(settings, value);
+                  if (next !== undefined) onSettingsChange?.(next);
+                }}
+              />
+              {SPEED_LABELS[value]}
+            </label>
+          ))}
+        </fieldset>
       </section>
       <section className="settings-section" aria-labelledby="settings-display">
         <h2 id="settings-display">Display</h2>

@@ -25,17 +25,17 @@
     "SPEC-11": 0
   },
   "locked_tests": {
-    "e2e/short-stack.spec.ts": "73dc6080e7e292830b67cc8bb99cb66e726259a8fd737b5e9734a57f2afff841",
-    "tests/table/short-stack.acceptance.test.ts": "714abbf1a5c384f8e1448982b67cff98965bdaf97aff4cf153495670432770fd"
+    "e2e/short-stack.spec.ts": "aa29cc693b4f91d0d4b58e1b1f6b6ed1554e02f5377418d719aad6e47433922d",
+    "tests/table/short-stack.acceptance.test.ts": "fd3678c72724f3ced22090e1e1e87a7237f8e08d65b45b2e85abd21a8ae473f5"
   },
   "test_snapshot": {
     "e2e/short-stack.spec.ts": {
-      "sha": "73dc6080e7e292830b67cc8bb99cb66e726259a8fd737b5e9734a57f2afff841",
+      "sha": "aa29cc693b4f91d0d4b58e1b1f6b6ed1554e02f5377418d719aad6e47433922d",
       "asserts": 14,
       "skips": 0
     },
     "tests/table/short-stack.acceptance.test.ts": {
-      "sha": "714abbf1a5c384f8e1448982b67cff98965bdaf97aff4cf153495670432770fd",
+      "sha": "fd3678c72724f3ced22090e1e1e87a7237f8e08d65b45b2e85abd21a8ae473f5",
       "asserts": 59,
       "skips": 0
     },
@@ -1442,6 +1442,12 @@
       "event": "unlock",
       "file": "e2e/short-stack.spec.ts",
       "reason": "TASK-7.32 Q-1 (user-approved fix): bots on action ranges, turn price counts the river bet, 65% value-raise vs a bet; re-pin expected values one-for-one, keep check counts"
+    },
+    {
+      "t": "2026-11-29T19:32:09",
+      "event": "unlock",
+      "file": "tests/table/short-stack.acceptance.test.ts",
+      "reason": "TASK-5.2 Q-4 (AC#7): the interim sit-and-go stop is removed; a bot on 0 plays on, only the user on 0 or one player left stops dealing ('over'); expected values re-pinned, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.21",
@@ -1454,7 +1460,6 @@
   },
   "doc_id": "doc-110",
   "relock_pending": [
-    "tests/table/short-stack.acceptance.test.ts",
-    "e2e/short-stack.spec.ts"
+    "tests/table/short-stack.acceptance.test.ts"
   ]
 }

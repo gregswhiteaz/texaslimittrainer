@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-19T01:10:00Z'
-updated_date: '2026-11-25T00:07:00Z'
+updated_date: '2026-11-30T02:32:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -77,6 +77,8 @@ Judge r1 PASS 11/11; CI 45328577616 green on b865507; playtest 10k seed 42 byte-
 Follow-ups: TASK-5.2 AC added (replace interim 'stopped' step; resumable record; no dead Deal next hand). Not tracked: unbounded settled() loop in e2e/short-stack.spec.ts (test harness, no failure), docs long lines (cosmetic).
 
 Locked test(s) unlocked for TASK-7.32 Q-1 (user-approved advice/bot fix; expected values re-pinned one-for-one).
+
+TASK-5.2 Q-4: locked test unlocked to replace the interim sit-and-go 'stopped' step with 'over' (expected values re-pinned, no assertion dropped).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -26,8 +26,8 @@
     "SPEC-12": 0
   },
   "locked_tests": {
-    "e2e/opponent-styles.spec.ts": "e9acd9242a574dded21dc8ee684355e4a5fa4b752bef8992ea7fe24dfe439ca7",
-    "e2e/settings.spec.ts": "cbebc5729a4906357f6ccd0cfe3750031d17a13de60b1ddd34c1354176d4a1cf",
+    "e2e/opponent-styles.spec.ts": "e97329ca6657bc7bd27a0497c49d5bc4f5381c868b03f8bf12f79057deb0f8df",
+    "e2e/settings.spec.ts": "ab9e6109275d911fc0dc8e25ad44efea217140219139b12d47e7be2c2f60e1fb",
     "tests/ui/opponent-styles.acceptance.test.tsx": "e1530a250e4c8b175e146430a091990047e862a9dbab5aaf13165f6c66a06120"
   },
   "test_snapshot": {
@@ -137,7 +137,7 @@
       "skips": 0
     },
     "e2e/opponent-styles.spec.ts": {
-      "sha": "e9acd9242a574dded21dc8ee684355e4a5fa4b752bef8992ea7fe24dfe439ca7",
+      "sha": "e97329ca6657bc7bd27a0497c49d5bc4f5381c868b03f8bf12f79057deb0f8df",
       "asserts": 34,
       "skips": 0
     },
@@ -267,7 +267,7 @@
       "skips": 0
     },
     "e2e/settings.spec.ts": {
-      "sha": "cbebc5729a4906357f6ccd0cfe3750031d17a13de60b1ddd34c1354176d4a1cf",
+      "sha": "ab9e6109275d911fc0dc8e25ad44efea217140219139b12d47e7be2c2f60e1fb",
       "asserts": 22,
       "skips": 0
     },
@@ -2005,6 +2005,24 @@
       "event": "unlock",
       "file": "e2e/settings.spec.ts",
       "reason": "TASK-11.15 (user Q-2): replace the hard-coded WebKit Alt+Tab with the buttonTabKey helper and fix the comment; no assertion changed"
+    },
+    {
+      "t": "2026-11-30T15:29:08",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-12.5 Q-4: Default speed radios join the Settings control list and Tab walk; size/native/keyboard checks unchanged"
+    },
+    {
+      "t": "2026-11-30T15:29:08",
+      "event": "unlock",
+      "file": "tests/ui/opponent-styles.acceptance.test.tsx",
+      "reason": "TASK-12.5 Q-4: count checkbox inputs only; Settings now also has two radios"
+    },
+    {
+      "t": "2026-11-30T18:36:59",
+      "event": "unlock",
+      "file": "e2e/opponent-styles.spec.ts",
+      "reason": "TASK-13.6 Q-4: DB_VERSION 5 -> 6"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.2",
@@ -2014,8 +2032,9 @@
     "2": 0
   },
   "relock_pending": [
-    "e2e/opponent-styles.spec.ts",
-    "e2e/settings.spec.ts"
+    "e2e/settings.spec.ts",
+    "tests/ui/opponent-styles.acceptance.test.tsx",
+    "e2e/opponent-styles.spec.ts"
   ],
   "brief_history": {
     "tests/ui/opponent-styles.acceptance.test.tsx:disabled-until-loaded-guard-untested": [

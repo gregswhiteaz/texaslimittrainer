@@ -78,7 +78,15 @@ describe('Game Config game type acceptance', () => {
 
       expect(strip(html)).not.toMatch(REAL_MONEY);
       const inputs = html.match(/<input[^>]*>/g) ?? [];
-      expect(inputs.map((i) => /type="radio"/.test(i))).toEqual([true, true, true, true, true]);
+      expect(inputs.map((i) => /type="radio"/.test(i))).toEqual([
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+      ]);
       expect(html).not.toMatch(/<(a|form|textarea)[\s>]/);
     }
   });

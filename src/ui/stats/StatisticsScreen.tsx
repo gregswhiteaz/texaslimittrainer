@@ -1,3 +1,12 @@
+import { RANGE_LABEL_KEYS } from '../../stats/healthy-ranges';
+import {
+  STYLE_NO_HANDS,
+  STYLE_TITLE,
+  styleBasisText,
+  styleCountText,
+  type StyleBlock,
+  type StyleSummary,
+} from '../../stats/style-summary';
 import {
   ALL_TRENDS,
   BB100_GOAL,
@@ -14,14 +23,24 @@ import {
   LOAD_FAILED_MESSAGE,
   NO_CASH_MESSAGE,
   NO_HANDS_MESSAGE,
+  SNG_AVERAGE_HEADER,
+  SNG_COUNT_HEADER,
+  SNG_GROUP_HEADER,
+  SNG_NOTE,
+  SNG_TITLE,
   TABLE_SIZE_LABEL,
   TABLE_SIZE_OPTIONS,
   bb100ChartLabel,
   bb100Note,
   bb100PointLabel,
+  bb100Scale,
   chartLabel,
   chartNote,
+  countText,
   filterOption,
+  g2VerdictText,
+  groupLabel,
+  majorScaleMax,
   moreCashHandsMessage,
   moreHandsMessage,
   pointLabel,
@@ -62,7 +81,7 @@ function MajorErrorTrend({
   readonly target: number | null;
   readonly grouping: TrendGrouping;
 }) {
-  const yMax = Math.max(1, ...points.map((p) => p.majorPer100), target ?? 0);
+  const yMax = majorScaleMax(points, target);
   const xy = points.map((p, i) => ({
     point: p,
     x: xOf(i, points.length),
@@ -103,8 +122,7 @@ function Bb100Trend({
   readonly points: readonly Bb100Point[];
   readonly grouping: TrendGrouping;
 }) {
-  const hi = Math.max(1, ...points.map((p) => p.bb100));
-  const lo = Math.min(-1, ...points.map((p) => p.bb100));
+  const { hi, lo } = bb100Scale(points);
   const yOf = (v: number): number => round(150 - ((v - lo) / (hi - lo)) * 140);
   const xy = points.map((p, i) => ({ point: p, x: xOf(i, points.length), y: yOf(p.bb100) }));
   const zero = yOf(0);
@@ -141,6 +159,44 @@ function Bb100Trend({
       </svg>
       <p className="stats-note">{bb100Note(grouping)}</p>
     </>
+  );
+}
+
+/** One size's caption, five tiles and count line (TASK-11.8 markup, wrapped per size by TASK-11.10). */
+function StyleBlockView({ block }: { readonly block: StyleBlock }) {
+  return (
+    <div className="stats-style-block" data-reference={block.reference}>
+      <h3 className="stats-style-basis">{styleBasisText(block)}</h3>
+      <ul className="stats-style-tiles">
+        {block.rows.map(({ key, name, value, range, label }) => (
+          <li key={key} className="stats-style-tile" data-stat={key}>
+            <span className="stats-style-name">{name}</span>
+            <span className="stats-style-value">{value}</span>
+            <span className="stats-style-range">healthy {range}</span>
+            <strong className="stats-style-label" data-label={RANGE_LABEL_KEYS[label]}>
+              {label}
+            </strong>
+          </li>
+        ))}
+      </ul>
+      <p className="stats-style-count">{styleCountText(block.inRange)}</p>
+    </div>
+  );
+}
+
+/** The style stats against the healthy ranges: one block for a single table size (TASK-11.8), or one per size
+ *  played under All, or the no-hands note when none has a hand (TASK-11.10). */
+function StyleStats({ style }: { readonly style: StyleSummary }) {
+  const blocks = style.kind === 'block' ? [style.block] : style.blocks;
+  return (
+    <section className="panel stats-chart stats-style" aria-labelledby="stats-style-title">
+      <h2 id="stats-style-title">{STYLE_TITLE}</h2>
+      {blocks.length === 0 ? (
+        <p className="stats-style-note">{STYLE_NO_HANDS}</p>
+      ) : (
+        blocks.map((block) => <StyleBlockView key={block.reference} block={block} />)
+      )}
+    </section>
   );
 }
 
@@ -257,6 +313,11 @@ export function StatisticsScreen({
             grouping={grouping}
           />
         )}
+        {view?.g2Verdict && (
+          <p className="stats-g2-verdict" data-met={view.g2Verdict.met}>
+            {g2VerdictText(view.g2Verdict)}
+          </p>
+        )}
       </section>
       <section
         className="panel stats-chart"
@@ -270,6 +331,31 @@ export function StatisticsScreen({
         )}
         {bb100?.kind === 'points' && <Bb100Trend points={bb100.points} grouping={grouping} />}
       </section>
+      {view?.sitAndGo && (
+        <section className="panel stats-chart" aria-labelledby="stats-sng-title">
+          <h2 id="stats-sng-title">{SNG_TITLE}</h2>
+          <table className="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">{SNG_GROUP_HEADER}</th>
+                <th scope="col">{SNG_AVERAGE_HEADER}</th>
+                <th scope="col">{SNG_COUNT_HEADER}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {view.sitAndGo.map((row) => (
+                <tr key={row.firstHand}>
+                  <th scope="row">{groupLabel(row)}</th>
+                  <td>{row.average === null ? '—' : row.average.toFixed(1)}</td>
+                  <td>{countText(row.count)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="stats-note">{SNG_NOTE}</p>
+        </section>
+      )}
+      {view?.style && <StyleStats style={view.style} />}
     </main>
   );
 }

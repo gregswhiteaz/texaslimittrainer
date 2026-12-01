@@ -1,0 +1,27 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/ui/styles.css:duplicate-li-min-height", "severity": "NIT", "file": "src/ui/styles.css", "line": 1134,
+   "issue": "The new Winners/Shown li rule repeats min-height: 32px, which the existing `.hand-result li` rule already sets for every li.",
+   "evidence": "`.hand-result li { ... min-height: 32px; ... }` at styles.css:1098-1104 and again at 1134. The spec lists the value, so this follows the spec.",
+   "fix": "Optional: drop the repeated min-height from the new li rule."},
+  {"fingerprint": "e2e/result-lines.spec.ts:part-count-not-pinned", "severity": "NIT", "file": "e2e/result-lines.spec.ts", "line": 99,
+   "issue": "expectOneLineEach only checks that there is at least one part. It does not pin how many spans each scene should have, so a selector that silently matched fewer spans (e.g. Shown hands missing) would still pass.",
+   "evidence": "`expect(result.parts.length).toBeGreaterThan(0)`. The exact Winners text in shown-hands and the Shown hands count in SPEC-03 cover most of this.",
+   "fix": "Optional: assert the expected part count per scene (e.g. shown-hands = 6)."}
+ ],
+ "summary": "The CSS matches section 5 exactly. The band always stacks, Winners and Shown items use a two-column grid with nowrap text and cards spanning both rows, the separator is display:none, the :has rule is removed, and Pot winners is unchanged. I checked the tests by mutation: with main's styles.css in a scratch copy, SPEC-01 and SPEC-02 fail in both browsers ('Ben wins $16' lines: expected 1, received 3; same for 'Quin wins $15,000'), and SPEC-04 fails (365.5 > 332). A probe confirmed the forced fonts reach the measured spans (computed font-family is Verdana / Courier New), giving worst-case band widths 292 / 327 / 340 px, which matches A-2. Band height is 136 px in every font, and textContent still reads 'Ben wins $16 · ...'. Accessible text is the two spans with the aria-hidden separator excluded, so it reads sensibly. The SPEC-05 locked files are byte-identical to main (git diff --quiet passes). In side-pot-result.spec.ts only the test title and its assertion changed. None of the 38 scratch PNGs remain in the repo root or the index, and nothing references them. The full e2e suite passes (519 passed, 21 skipped), including branded-table's seat, board and pot clearance checks. No BLOCKER or MAJOR findings."}

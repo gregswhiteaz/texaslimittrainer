@@ -39,10 +39,26 @@ describe('observed record', () => {
       hands: counts[id]?.handsDealt,
       vpipHands: counts[id]?.voluntary,
       pfrHands: counts[id]?.preflopRaised,
+      postflopAggressive: counts[id]?.postflopAggressive,
+      postflopCalls: counts[id]?.postflopCalls,
     });
     expect(session.observed).toEqual([entry(1), entry(2), entry(3), entry(5)]);
-    expect(session.observed?.[0]).toEqual({ botId: 1, hands: 5, vpipHands: 2, pfrHands: 1 });
-    expect(session.observed?.[1]).toEqual({ botId: 2, hands: 1, vpipHands: 1, pfrHands: 1 });
+    expect(session.observed?.[0]).toEqual({
+      botId: 1,
+      hands: 5,
+      vpipHands: 2,
+      pfrHands: 1,
+      postflopAggressive: counts[1]?.postflopAggressive,
+      postflopCalls: counts[1]?.postflopCalls,
+    });
+    expect(session.observed?.[1]).toEqual({
+      botId: 2,
+      hands: 1,
+      vpipHands: 1,
+      pfrHands: 1,
+      postflopAggressive: counts[2]?.postflopAggressive,
+      postflopCalls: counts[2]?.postflopCalls,
+    });
     expect(session.observed?.map((o) => o.botId)).not.toContain(4);
 
     const plain = handWrite(DEE_BUSTED, META).session;
