@@ -167,6 +167,10 @@ const REVIEW_LABEL_SCENES: Partial<Record<string, () => TableState>> = {
 const BANTER_SCENES: Partial<Record<string, () => TableState>> = Object.fromEntries(
   [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => [`banter-${n}`, () => userTurnAt(n)]),
 );
+/** TASK-4.7: the user's turn at 2-10 seats with no bubbles, built only when shown. */
+const PLAYER_SCENES: Partial<Record<string, () => TableState>> = Object.fromEntries(
+  [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => [`players-${n}`, () => userTurnAt(n)]),
+);
 /** The longest approved banter line. */
 const LONGEST_LINE = Object.values(BANTER_LINES)
   .flatMap((groups) => Object.values(groups).flat())
@@ -187,6 +191,7 @@ const table =
   labelTable ??
   reviewLabelTable ??
   banterTable ??
+  PLAYER_SCENES[root?.dataset.scene ?? '']?.() ??
   (motion ? MOTION_HISTORY[0] : undefined);
 const hint =
   HINTS[root?.dataset.scene ?? ''] ??

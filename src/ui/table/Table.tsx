@@ -53,6 +53,7 @@ import { CardBack, PlayingCard } from '../cards/PlayingCard';
 import { SPEED_LABELS } from '../speed-labels';
 import { ActionBar } from './ActionBar';
 import { ActionLog } from './ActionLog';
+import { AvatarBadge } from './AvatarBadge';
 import { BustDialog } from './BustDialog';
 import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
@@ -263,7 +264,10 @@ function Seat({
       >
         <span className="visually-hidden">{`${seat.name}'s stats`}</span>
       </button>
-      <span data-part="name">{seat.name}</span>
+      <span className="seat-name-row">
+        <AvatarBadge seat={seat.seat} name={seat.name} />
+        <span data-part="name">{seat.name}</span>
+      </span>
       <span className="seat-line">
         {showStyle && (
           <>

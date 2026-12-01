@@ -492,7 +492,16 @@ export type TableScene =
   | 'banter-7'
   | 'banter-8'
   | 'banter-9'
-  | 'banter-10';
+  | 'banter-10'
+  | 'players-2'
+  | 'players-3'
+  | 'players-4'
+  | 'players-5'
+  | 'players-6'
+  | 'players-7'
+  | 'players-8'
+  | 'players-9'
+  | 'players-10';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */
 export async function openTableScene(page: Page, bundle: string, scene: TableScene): Promise<void> {

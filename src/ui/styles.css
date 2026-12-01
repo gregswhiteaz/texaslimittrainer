@@ -824,6 +824,33 @@ h1[tabindex='-1']:focus {
   text-overflow: ellipsis;
 }
 
+/* TASK-4.7 D-1: a bot's initials badge before its name, on the 17 px name line. */
+.seat-name-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.seat-name-row > [data-part='name'] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seat-avatar {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
 .seat:has(svg[data-card='back']) {
   padding-right: 46px;
 }
