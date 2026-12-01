@@ -1,0 +1,11 @@
+{
+  "format": "tlh-banter",
+  "version": 1,
+  "style": "Maniac",
+  "lines": {
+    "sat-down": ["Let's make some noise!", "Who's ready for action?", "Let's liven this table up!"],
+    "raised": ["Oh, it's on now!", "Bring it!", "Now we're talking!"],
+    "won": ["Boom! Stack them up!", "Fortune favours the bold!", "Who wants more?"],
+    "lost": ["Worth it!", "Easy come, easy go!", "Shake it off. Again!"]
+  }
+}

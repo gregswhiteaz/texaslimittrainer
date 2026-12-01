@@ -1051,6 +1051,59 @@ h1[tabindex='-1']:focus {
   }
 }
 
+/* TASK-4.2 A-8/A-9: bot speech bubbles in their own layer, anchored at the seat's slot centre: above the seat box
+   (and its To act badge), or below a top seat (and its bet chips). Never takes a click or a hover. */
+.banter-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.banter-bubble {
+  position: absolute;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 160px;
+  margin: 0;
+  padding: 6px 10px;
+  background: #f2f3f5;
+  color: #14171c;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 16px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.banter-bubble[data-place='above'] {
+  transform: translate(-50%, calc(-100% - 44px));
+}
+
+.banter-bubble[data-place='below'] {
+  transform: translate(-50%, 56px);
+}
+
+.banter-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+}
+
+.banter-bubble[data-place='above']::after {
+  top: 100%;
+  border-top-color: #f2f3f5;
+}
+
+.banter-bubble[data-place='below']::after {
+  bottom: 100%;
+  border-bottom-color: #f2f3f5;
+}
+
 /* TASK-3.14 A-6: the open stats panel sits just below its seat, above the felt and the other seats. */
 .seat:has(.seat-stats) {
   z-index: 2;

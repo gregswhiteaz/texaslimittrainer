@@ -483,7 +483,16 @@ export type TableScene =
   | 'six-seat-review'
   | 'eight-seat-review'
   | 'short-stack-review'
-  | 'motion';
+  | 'motion'
+  | 'banter-2'
+  | 'banter-3'
+  | 'banter-4'
+  | 'banter-5'
+  | 'banter-6'
+  | 'banter-7'
+  | 'banter-8'
+  | 'banter-9'
+  | 'banter-10';
 
 /** Renders the scripted `scene` (see table-scenes.tsx) into a blank page. */
 export async function openTableScene(page: Page, bundle: string, scene: TableScene): Promise<void> {

@@ -59,6 +59,7 @@ import { LeaveDialog } from './LeaveDialog';
 import { SaveFailedDialog } from './SaveFailedDialog';
 import { ReviewPanel } from './ReviewPanel';
 import { DealerButton, SeatChips } from './TableArt';
+import { useBanter, type SeatBubble } from './useBanter';
 import { useTableMotion } from './useTableMotion';
 import { useTableSession, type TableSessionOptions } from './useTableSession';
 
@@ -121,6 +122,8 @@ export interface TableViewProps {
   /** The action log shows only its heading row (TASK-4.3; default expanded). */
   readonly logCollapsed?: boolean;
   readonly onLogCollapsedChange?: (collapsed: boolean) => void;
+  /** Bot speech bubbles to show now (TASK-4.2; default none). */
+  readonly bubbles?: readonly SeatBubble[];
 }
 
 /** The open seat stats panel: opened by hovering (closes on leave) or by a tap or click (pinned, A-3). */
@@ -360,6 +363,39 @@ function reviewHeader(table: TableState): {
 }
 
 const NO_OBSERVED: ObservedCounts = {};
+const NO_BUBBLES: readonly SeatBubble[] = [];
+
+/** TASK-4.2 A-8: bubbles in their own layer at their bot seat's slot, above it (below it for a top seat). */
+function BanterLayer({
+  bubbles,
+  seats,
+}: {
+  readonly bubbles: readonly SeatBubble[];
+  readonly seats: readonly SeatView[];
+}): React.JSX.Element | null {
+  const placed = bubbles.flatMap((bubble) => {
+    const seat = seats.find((s) => s.seat === bubble.seat);
+    return seat === undefined || seat.isUser || seat.empty === true || seat.slot === null
+      ? []
+      : [{ bubble, slot: seat.slot }];
+  });
+  if (placed.length === 0) return null;
+  return (
+    <div className="banter-layer">
+      {placed.map(({ bubble, slot }) => (
+        <p
+          key={bubble.key}
+          className="banter-bubble"
+          data-banter-seat={bubble.seat}
+          data-place={slot.top >= 25 ? 'above' : 'below'}
+          style={{ left: `${slot.left}%`, top: `${slot.top}%` }}
+        >
+          {bubble.text}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 /** Presentational table (D-7): everything shown comes from tableView, and the seat stats panels from
  *  opponentStats (TASK-3.14). */
@@ -387,6 +423,7 @@ export function TableView({
   observed = NO_OBSERVED,
   logCollapsed = false,
   onLogCollapsedChange,
+  bubbles = NO_BUBBLES,
 }: TableViewProps): React.JSX.Element {
   const [open, setOpen] = useState<OpenStats | null>(null);
   const openSeat = useRef<HTMLLIElement>(null);
@@ -532,6 +569,7 @@ export function TableView({
                   ),
                 )}
               </ul>
+              <BanterLayer bubbles={bubbles} seats={model.seats} />
             </div>
             {hint !== null && <HintCard status={hint.status} card={hint.card} />}
             {bar !== null && (
@@ -690,6 +728,7 @@ export function Table({
     paused: prompting,
     onLeft: () => onLeave(sessionId),
   });
+  const bubbles = useBanter(table);
   const unit = amountUnit(table.config);
   useEffect(() => {
     unitRef.current = unit;
@@ -800,6 +839,7 @@ export function Table({
       observed={observed}
       logCollapsed={logCollapsed}
       onLogCollapsedChange={onLogCollapsedChange}
+      bubbles={bubbles}
     />
   );
 }

@@ -1,0 +1,11 @@
+{
+  "format": "tlh-banter",
+  "version": 1,
+  "style": "TAG",
+  "lines": {
+    "sat-down": ["Evening, everyone.", "Good luck, all.", "Ready when you are."],
+    "raised": ["Interesting.", "Noted.", "Alright then."],
+    "won": ["That one went my way.", "Patience paid off.", "Steady does it."],
+    "lost": ["Well played.", "Fair result. Next one.", "Can't take them all."]
+  }
+}

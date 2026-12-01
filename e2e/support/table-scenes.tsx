@@ -6,6 +6,7 @@ import { replayCodeFromWords } from '../../src/engine/deck';
 import type { HandState } from '../../src/engine/hand';
 import { playerView } from '../../src/engine/player-view';
 import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
+import { BANTER_LINES } from '../../src/table/banter';
 import { decisionRecord } from '../../src/table/hand-record';
 import { hintCard, type HintCardView } from '../../src/table/hint';
 import { storedReviewEntries } from '../../src/table/review';
@@ -22,6 +23,7 @@ import {
 } from '../../src/table/session';
 import css from '../../src/ui/styles.css?inline';
 import { TableView, type ReviewState } from '../../src/ui/table/Table';
+import type { SeatBubble } from '../../src/ui/table/useBanter';
 import {
   BET_ALL_IN,
   BIG_BLIND_999,
@@ -161,7 +163,19 @@ const REVIEW_LABEL_SCENES: Partial<Record<string, () => TableState>> = {
   'eight-seat-review': () => raiseThenFold(userTurnAt(8)),
   'short-stack-review': () => raiseThenFold(sitAndGoUserAt(10)),
 };
+/** TASK-4.2: the user's turn at 2-10 seats, built only when shown, with a bubble at every bot seat. */
+const BANTER_SCENES: Partial<Record<string, () => TableState>> = Object.fromEntries(
+  [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => [`banter-${n}`, () => userTurnAt(n)]),
+);
+/** The longest approved banter line. */
+const LONGEST_LINE = Object.values(BANTER_LINES)
+  .flatMap((groups) => Object.values(groups).flat())
+  .reduce((a, b) => (b.length > a.length ? b : a));
 const root = document.getElementById('root');
+const banterTable = BANTER_SCENES[root?.dataset.scene ?? '']?.();
+const bubbles: readonly SeatBubble[] | undefined = banterTable?.seats
+  .filter((s) => s.kind === 'bot')
+  .map((s) => ({ key: String(s.seat), seat: s.seat, text: LONGEST_LINE }));
 const stats = STATS_SCENES[root?.dataset.scene ?? '']?.();
 const labelTable = LABEL_SCENES[root?.dataset.scene ?? '']?.();
 const reviewLabelTable = REVIEW_LABEL_SCENES[root?.dataset.scene ?? '']?.();
@@ -172,6 +186,7 @@ const table =
   stats?.table ??
   labelTable ??
   reviewLabelTable ??
+  banterTable ??
   (motion ? MOTION_HISTORY[0] : undefined);
 const hint =
   HINTS[root?.dataset.scene ?? ''] ??
@@ -215,6 +230,7 @@ function Scene({ table }: { readonly table: TableState }): React.JSX.Element {
       observed={stats?.observed}
       logCollapsed={logCollapsed}
       onLogCollapsedChange={setLogCollapsed}
+      bubbles={bubbles}
     />
   );
 }

@@ -1,0 +1,11 @@
+{
+  "format": "tlh-banter",
+  "version": 1,
+  "style": "Rock",
+  "lines": {
+    "sat-down": ["Evening.", "Hello.", "Quiet table, I hope."],
+    "raised": ["Hmm.", "I see.", "Careful now."],
+    "won": ["Finally.", "Worth the wait.", "Slow and steady."],
+    "lost": ["So it goes.", "Back to waiting.", "Hm. Next."]
+  }
+}
