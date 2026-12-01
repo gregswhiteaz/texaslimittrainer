@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T01:37:00Z'
+updated_date: '2026-12-01T01:59:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -89,4 +89,6 @@ Full spec: doit/TASK-13.6/spec.md
 AC added from TASK-3.12 follow-up (doc-113, Q-4: such records are rejected on read until migrated).
 
 doit autopilot STOPPED at spec (2026-11-30): AC#6 requires a real migration of stored hand records and a DB version bump 5->6 (one-way: older builds can't open a v6 DB). Irreversible-operation stop rule. Draft spec with Q-1..Q-4 in doit/TASK-13.6/spec.md; awaiting the user's decision on Q-1.
+
+Build: migration runner (migrations.ts, APP_SCHEMA v6), 5->6 step marks legacy hands unreviewable, splash waits for DB open; 13 version re-pins; gate PASS
 <!-- SECTION:NOTES:END -->
