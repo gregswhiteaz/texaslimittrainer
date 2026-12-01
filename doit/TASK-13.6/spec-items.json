@@ -3,96 +3,96 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `tests/storage/schema-migration.acceptance.test.ts::a fresh install records the current schema version for every store`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `tests/storage/schema-migration.acceptance.test.ts::version 1 data migrates through 1\u21922 then 2\u21923, each exactly once`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `tests/storage/schema-migration.acceptance.test.ts::migrated fixture keeps record counts and recomputed statistics`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `tests/storage/schema-migration.acceptance.test.ts::stores at the current version run no migration and launch completes`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `tests/ui/launch.acceptance.test.ts::launch waits for every migration step before Home`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#5, DoD#7, DoD#8",
     "verification": "acceptance `e2e/schema-migration.spec.ts::home appears only after the database upgrade has finished`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#6",
     "verification": "acceptance `tests/storage/schema-migration.acceptance.test.ts::a hand stored without decisions becomes an unreviewable record and stays in history`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#6",
     "verification": "unit `tests/table/hand-record.test.ts::unreviewable legacy records`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#2",
     "verification": "unit `tests/storage/migrations.test.ts::a failing step aborts the whole upgrade`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#2",
     "verification": "unit `tests/storage/migrations.test.ts::schema checks and step chaining`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#1, DoD#7",
     "verification": "acceptance `e2e/schema-migration.spec.ts::a fresh install opens home at schema version 6`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#6, DoD#7",
     "verification": "acceptance `e2e/schema-migration.spec.ts::a hand stored before decisions survives the upgrade`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "AC#5",
     "verification": "acceptance `tests/ui/launch.acceptance.test.ts::launch continues to Home when storage fails`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#5",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#6",
     "verification": "command `npm run -s playtest -- --hands 10000 --seed 42`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#9, DoD#10, DoD#11, DoD#12",
     "verification": "manual `gh run list --branch doit/TASK-13.6 --limit 1` shows success; `docs/storage/migrations.md` exists and covers adding a step",
-    "status": "pending"
+    "status": "pass"
   }
 ]
