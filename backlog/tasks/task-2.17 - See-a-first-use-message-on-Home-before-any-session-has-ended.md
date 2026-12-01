@@ -1,10 +1,11 @@
 ---
 id: TASK-2.17
 title: See a first-use message on Home before any session has ended
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T23:04:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-01T06:07:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -62,3 +63,15 @@ Plan key: E02-S17 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. isFirstUse(latest) in home-snapshot.ts
+2. HomeScreen firstUse prop renders the REQ-003.3 card in the Last-session slot
+3. App passes firstUse from the Home read (empty store only)
+4. CSS card; docs/ui/home-snapshot.md
+5. Unit, render and e2e tests (axe, 1280x720 default+wide fonts)
+
+Full spec: doit/TASK-2.17/spec.md
+<!-- SECTION:PLAN:END -->
