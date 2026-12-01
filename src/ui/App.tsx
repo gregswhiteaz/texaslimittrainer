@@ -219,7 +219,18 @@ export default function App({
   useEffect(() => {
     if (home === null) return undefined;
     let cancelled = false;
+    // TASK-5.12: a sit-and-go left before its report opened is ended first, so its report is read here.
     tableWritesSettled()
+      .then(() =>
+        sharedHandStore()
+          .endFinishedSessions()
+          .then(
+            ({ rejected }) => {
+              for (const error of rejected) console.error('Session could not be ended', error);
+            },
+            (error: unknown) => console.error('Finished sessions could not be ended', error),
+          ),
+      )
       .then(() => sharedHandStore().latestReport())
       .then(
         (latest) => {
@@ -285,8 +296,21 @@ export default function App({
             report === null ? { name: 'home', returned: true } : { name: 'report', report },
           ),
         (error: unknown) => {
-          console.error('Session could not be ended', error);
-          setScreen({ name: 'home', returned: true });
+          const failed = (): void => {
+            console.error('Session could not be ended', error);
+            setScreen({ name: 'home', returned: true });
+          };
+          if (!(error instanceof DOMException && error.name === 'ConstraintError')) {
+            failed();
+            return;
+          }
+          // Another tab's Home may have ended it first (TASK-5.12 A-3): show that stored report.
+          sharedHandStore()
+            .getReport(ending.sessionId)
+            .then(
+              (report) => (report === null ? failed() : setScreen({ name: 'report', report })),
+              failed,
+            );
         },
       );
   }, [ending]);

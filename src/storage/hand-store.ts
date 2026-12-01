@@ -537,6 +537,44 @@ export function openHandStore(
       }
       return { report, rejected };
     },
+    async endFinishedSessions() {
+      const values: unknown[] = await requested((await readOnly(SESSIONS_STORE)).getAll());
+      const finished: SessionRecord[] = [];
+      for (const value of values) {
+        let record: SessionRecord;
+        try {
+          record = parseSessionRecord(value);
+        } catch {
+          continue; // Logged by pausedSession on the same Home load (A-5).
+        }
+        // handsPlayed ≥ 1 keeps ended's 0-hand delete path out of reach (D-4).
+        if (!isEnded(record) && record.finishingPosition !== undefined && record.handsPlayed >= 1) {
+          finished.push(record);
+        }
+      }
+      finished.sort(
+        (a, b) =>
+          Date.parse(a.updatedAt) - Date.parse(b.updatedAt) ||
+          (a.sessionId < b.sessionId ? -1 : a.sessionId > b.sessionId ? 1 : 0),
+      );
+      const reports: SessionReport[] = [];
+      const rejected: Error[] = [];
+      for (const record of finished) {
+        try {
+          const report = await ended(
+            await database(),
+            record.sessionId,
+            new Date(record.updatedAt),
+          );
+          if (report !== null) reports.push(report);
+        } catch (error) {
+          // Already ended by another tab or an overlapping Home load (A-2).
+          if (error instanceof DOMException && error.name === 'ConstraintError') continue;
+          rejected.push(error instanceof Error ? error : new Error(String(error)));
+        }
+      }
+      return { reports, rejected };
+    },
     async getReport(sessionId) {
       const value: unknown = await requested((await readOnly(REPORTS_STORE)).get(sessionId));
       return value === undefined ? null : parseSessionReport(value);

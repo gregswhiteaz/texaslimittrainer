@@ -99,6 +99,14 @@ export interface PausedSessionsEnd {
   readonly rejected: readonly Error[];
 }
 
+/** The result of SessionEnder.endFinishedSessions. */
+export interface FinishedSessionsEnd {
+  /** One report per session ended by this call, ascending updatedAt. */
+  readonly reports: readonly SessionReport[];
+  /** One error per session that could not be ended (left unchanged); already-ended ones are not errors. */
+  readonly rejected: readonly Error[];
+}
+
 export interface SessionEnder {
   /** Ends the stored session in one strict transaction over `sessions` and `reports`. Absent → resolves null,
    *  writes nothing. handsPlayed 0 → deletes the session record, resolves null. Otherwise puts the stored
@@ -110,6 +118,12 @@ export interface SessionEnder {
    *  updatedAt, each in its own transaction. Rejects (nothing changed) only if ending `sessionId` fails;
    *  failures ending the others are returned in `rejected`. Invalid stored values are skipped. */
   endPausedSessions(sessionId: string, endedAt: Date): Promise<PausedSessionsEnd>;
+  /** Ends every valid stored session that is not ended, has a finishingPosition and at least one hand (a
+   *  sit-and-go whose final hand was written but whose end never ran, TASK-5.12), each at its own updatedAt,
+   *  as endSession, one transaction each, in ascending updatedAt. Invalid values are skipped. A
+   *  ConstraintError (already ended meanwhile) is skipped; any other failure is returned in `rejected` and the
+   *  rest still run. */
+  endFinishedSessions(): Promise<FinishedSessionsEnd>;
   /** parseSessionReport of the stored value, or null if absent. */
   getReport(sessionId: string): Promise<SessionReport | null>;
 }

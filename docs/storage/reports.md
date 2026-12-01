@@ -3,13 +3,16 @@
 Leave table ends the session (TASK-10.1, REQ-004.5). The app waits for any hand write still running, then one
 IndexedDB transaction writes `endedAt` on the [session record](sessions.md) and adds a Session Report record.
 The report is written once and never changed. The Session Report screen shows it. A confirmed Start game with a
-paused session (TASK-2.7) also ends sessions, through `endPausedSessions`, without opening the screen.
+paused session (TASK-2.7) also ends sessions, through `endPausedSessions`, without opening the screen, and so
+does each Home load for a sit-and-go that finished but was left before its report opened (TASK-5.12,
+`endFinishedSessions`).
 
 - `src/table/session-report.ts` (headless): the `SessionReport` and `CashResult` types, `sessionReport(…)`,
   `bbPer100(…)`, `parseSessionReport(…)`, `signedDollars(…)`, `signedTenths(…)`, `reportView(…)`, `rateTiles(…)`, `hintTile(…)` and the
   `SessionEnder` interface.
 - `src/storage/hand-store.ts` (browser): the `reports` store, `endSession(sessionId, endedAt)`,
-  `endPausedSessions(sessionId, endedAt)`, `getReport(sessionId)` and `latestReport()` (TASK-2.16).
+  `endPausedSessions(sessionId, endedAt)`, `endFinishedSessions()` (TASK-5.12), `getReport(sessionId)` and
+  `latestReport()` (TASK-2.16).
 - `src/ui/report/ReportScreen.tsx`: the Session Report screen. `src/ui/App.tsx`: Leave table (`leave`).
 
 ## Database
@@ -136,6 +139,21 @@ players`: 1st, 2nd, 3rd, 4th…, 11th–13th; no $ result, BB/100 or rebuys, REQ
   sessions leaves it unchanged, is returned in `rejected` (App logs `Session could not be ended`) and does not
   stop the others or the new game. It resolves `{ report, rejected }`, where `report` is the confirmed
   session's report (null for 0 hands or an absent id).
+- **Ending a finished sit-and-go on Home (`endFinishedSessions`, TASK-5.12).** A sit-and-go's final hand
+  stores its `finishingPosition`; the session is ended 1.5 s later or on See results. If the user presses Home
+  or closes the tab first, that end never runs. So every Home load, after pending table writes settle and
+  before `latestReport()`, App calls `endFinishedSessions()`. It reads every value in `sessions` (one
+  read-only `getAll`), skips invalid ones silently (`pausedSession()` logs them on the same load), and keeps
+  records that are not ended, have a `finishingPosition` and have `handsPlayed ≥ 1` (so the 0-hand delete is
+  never taken). In ascending `updatedAt` (then `sessionId`), it ends each one exactly as `endSession`, in its
+  own transaction, at its own `updatedAt` (when its final hand was written). A `ConstraintError` (already
+  ended by another tab or an overlapping Home load) is skipped; any other failure is returned in `rejected`
+  (App logs `Session could not be ended`) and does not stop the rest. A rejection of the whole call is logged
+  as `Finished sessions could not be ended`. Either way Home still reads the latest report. It resolves
+  `{ reports, rejected }`; a second call writes nothing. No new field, store or DB version.
+- **Ended by another tab first (TASK-5.12 A-3).** If Leave table, the 1.5 s timed end or See results gets a
+  `ConstraintError` from `endSession` and a report for that session is stored, App shows that report (no
+  log) instead of logging `Session could not be ended` and opening Home.
 - **Write-once.** A report is only ever added. A second `endSession` for the same id is rejected, and the
   stored report and session stay as they were.
 - **Reading (`getReport`).** Stored values are untrusted: `parseSessionReport` checks every field, including
@@ -167,6 +185,10 @@ players`: 1st, 2nd, 3rd, 4th…, 11th–13th; no $ result, BB/100 or rebuys, REQ
   sessions, an invalid stored value and a relaunch.
 - `tests/storage/end-paused.acceptance.test.ts` (`fake-indexeddb`): `endPausedSessions` with older, 0-hand,
   ended and invalid sessions, and its failures.
+- `tests/storage/end-finished.acceptance.test.ts`, `tests/storage/end-finished.test.ts` (`fake-indexeddb`) and
+  `e2e/sit-and-go-left-finish.spec.ts`: `endFinishedSessions` with cash, running, ended, invalid and 0-hand
+  records, concurrent ends, the end at `updatedAt`, Home after the Home control or a closed tab, and another
+  tab ending it first.
 - `tests/ui/report-screen.acceptance.test.tsx`: the Session Report markup.
 - `tests/table/session-report-finish.acceptance.test.ts`, `tests/table/session-report-finish.test.ts`,
   `tests/ui/report-finish.acceptance.test.tsx` and `e2e/report-finish.spec.ts`: the sit-and-go

@@ -10,7 +10,8 @@ TASK-2.14) needs to deal the next hand. Home's Resume session entry (TASK-2.6) r
 - `src/table/session.ts`: `assertSessionConfig(…)`, the config rules shared by records and
   `resolveSessionConfig`.
 - `src/storage/hand-store.ts` (browser): the `sessions` store and `HandStore.add(record, session)`,
-  `putSession`, `getSession`, `pausedSession`, and `endPausedSessions` ([reports.md](reports.md)).
+  `putSession`, `getSession`, `pausedSession`, `endPausedSessions` and `endFinishedSessions`
+  ([reports.md](reports.md)).
 - `src/ui/config/EndSessionDialog.tsx`: the confirmation shown by Start game when a session is paused.
 - `src/ui/table/useTableSession.ts`: the start write and the per-hand write, and the `resume` option.
 - `src/ui/App.tsx` and `src/ui/home/HomeScreen.tsx`: the Resume session entry.
@@ -26,22 +27,22 @@ TASK-2.14) needs to deal the next hand. Home's Resume session entry (TASK-2.6) r
 
 ## Fields
 
-| Field               | Type                                   | Meaning                                                                                                                                                                     |
-| ------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sessionId`         | string, 32 lowercase hex               | The table mount's id, the same as its hand records' `sessionId`                                                                                                             |
-| `startedAt`         | string, ISO-8601 UTC                   | When the table started                                                                                                                                                      |
-| `updatedAt`         | string, ISO-8601 UTC                   | The last write: the start time, then each completed hand's `completedAt`                                                                                                    |
-| `config`            | `SessionConfig`                        | The starting configuration as played: game type, players, stake (cash), line-up, seat names and styles, speed, user seat, starting button                                   |
-| `handsPlayed`       | integer 0..`MAX_SESSION_COUNT`         | Completed hands; 0 in the start record                                                                                                                                      |
-| `seats`             | seat entries (below), ascending seat   | The seats ready for the next hand                                                                                                                                           |
-| `button`            | seat 1..10                             | Dealer button of the next hand to be dealt                                                                                                                                  |
-| `rebuys`            | integer 0..`MAX_SESSION_COUNT`         | The user's rebuys, stored with the next completed hand (TASK-3.11 A-1); bot replacements are not rebuys                                                                     |
-| `level`             | integer ≥ 1 \| null                    | null for cash; the sit-and-go level (1 until TASK-5.4)                                                                                                                      |
-| `nextBotName`       | integer 0..`MAX_SESSION_COUNT`         | Position of the next replacement bot name (`TableState.nextBotName`)                                                                                                        |
-| `nextBotId`         | integer 1..`MAX_SESSION_COUNT`         | The id the next replacement bot gets (`TableState.nextBotId`)                                                                                                               |
-| `endedAt`           | string, ISO-8601 UTC \| null, optional | When the session was ended. Absent or null = not ended (paused). Written only by `endSession` (Leave table) and `endPausedSessions` (Start game, [reports.md](reports.md))  |
-| `observed`          | observed entries (below), optional     | The seated bots' observed counts this session (TASK-8.6). Absent in start records and records saved before TASK-8.6 = nothing observed                                      |
-| `finishingPosition` | integer, optional                      | Sit-and-go only: the user's finishing position out of `config.players` (TASK-10.12); absent until the sit-and-go ends for the user (written by E05). Copied into the report |
+| Field               | Type                                   | Meaning                                                                                                                                                                                                                                                    |
+| ------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessionId`         | string, 32 lowercase hex               | The table mount's id, the same as its hand records' `sessionId`                                                                                                                                                                                            |
+| `startedAt`         | string, ISO-8601 UTC                   | When the table started                                                                                                                                                                                                                                     |
+| `updatedAt`         | string, ISO-8601 UTC                   | The last write: the start time, then each completed hand's `completedAt`                                                                                                                                                                                   |
+| `config`            | `SessionConfig`                        | The starting configuration as played: game type, players, stake (cash), line-up, seat names and styles, speed, user seat, starting button                                                                                                                  |
+| `handsPlayed`       | integer 0..`MAX_SESSION_COUNT`         | Completed hands; 0 in the start record                                                                                                                                                                                                                     |
+| `seats`             | seat entries (below), ascending seat   | The seats ready for the next hand                                                                                                                                                                                                                          |
+| `button`            | seat 1..10                             | Dealer button of the next hand to be dealt                                                                                                                                                                                                                 |
+| `rebuys`            | integer 0..`MAX_SESSION_COUNT`         | The user's rebuys, stored with the next completed hand (TASK-3.11 A-1); bot replacements are not rebuys                                                                                                                                                    |
+| `level`             | integer ≥ 1 \| null                    | null for cash; the sit-and-go level (1 until TASK-5.4)                                                                                                                                                                                                     |
+| `nextBotName`       | integer 0..`MAX_SESSION_COUNT`         | Position of the next replacement bot name (`TableState.nextBotName`)                                                                                                                                                                                       |
+| `nextBotId`         | integer 1..`MAX_SESSION_COUNT`         | The id the next replacement bot gets (`TableState.nextBotId`)                                                                                                                                                                                              |
+| `endedAt`           | string, ISO-8601 UTC \| null, optional | When the session was ended. Absent or null = not ended (paused). Written only by `endSession` (Leave table), `endPausedSessions` (Start game) and `endFinishedSessions` (Home, TASK-5.12; [reports.md](reports.md))                                        |
+| `observed`          | observed entries (below), optional     | The seated bots' observed counts this session (TASK-8.6). Absent in start records and records saved before TASK-8.6 = nothing observed                                                                                                                     |
+| `finishingPosition` | integer, optional                      | Sit-and-go only: the user's finishing position out of `config.players` (TASK-10.12); absent until the sit-and-go ends for the user (written by E05). Copied into the report. A record with one and no `endedAt` is ended on the next Home load (TASK-5.12) |
 
 Seat entry: `{ seat, kind: 'user' | 'bot', botId, name, style, stack }`. `botId` and `style` are null for the
 user; a bot's `botId` is unique and below `nextBotId`. `name` is 1–40 characters. `stack` is the seat's chips
@@ -143,7 +144,9 @@ and passes them to `findPausedSession(values)`, which parses each one on its own
 `rejected` (its RangeError) and is skipped, so one corrupt record cannot hide a valid session or break Home.
 Ended records (`endedAt` a string) are dropped. Of the rest, the paused session is the one with the latest
 `updatedAt`, then the latest `startedAt`, then the greatest `sessionId`. Older not-ended sessions (left by
-Start game before TASK-2.7) are ignored here, and ended by the next confirmed Start game (below).
+Start game before TASK-2.7) are ignored here, and ended by the next confirmed Start game (below). A finished
+sit-and-go (with a `finishingPosition`) is never resumable; if it was left before its end ran, the same Home
+load ends it at its `updatedAt` (`endFinishedSessions`, TASK-5.12, [reports.md](reports.md)).
 `pausedSession()` rejects only if the database cannot be read, for example `VersionError`.
 
 **Home.** While Home is shown, `App` runs `pausedSession()`. Each rejected value is logged as
