@@ -19,7 +19,7 @@ TASK-2.14) needs to deal the next hand. Home's Resume session entry (TASK-2.6) r
 
 | Item         | Value                                                                |
 | ------------ | -------------------------------------------------------------------- |
-| Database     | `tlh-trainer`, version `5` (the only version marker)                 |
+| Database     | `tlh-trainer`, version `6` (the only version marker)                 |
 | Object store | `sessions` (next to `hands`, see [hand-records.md](hand-records.md)) |
 | Key          | `keyPath: 'sessionId'`; one record per session, replaced (`put`)     |
 | Indexes      | none (`pausedSession` reads every record with `getAll`)              |
@@ -206,12 +206,11 @@ the same way; see [navigation.md](../ui/navigation.md). Leave table ends it inst
 ## Upgrades
 
 Version 1 created `hands`; version 2 adds `sessions`; version 3 adds `reports` ([reports.md](reports.md));
-version 4 adds `settings` ([settings.md](settings.md)); version 5 adds `meta` ([persistent-storage.md](persistent-storage.md)). `onupgradeneeded` runs each missing step
-(`if (oldVersion < 1)` … `if (oldVersion < 5)`) and never touches
-existing stores or records. The optional `observed` field (TASK-8.6), like `endedAt`, needed no new version:
+version 4 adds `settings` ([settings.md](settings.md)); version 5 adds `meta` ([persistent-storage.md](persistent-storage.md)). `onupgradeneeded` runs each missing step in order
+(registered in `src/storage/migrations.ts`, see [migrations.md](migrations.md)); version 6 marks hand records without
+`decisions` as unreviewable ([hand-records.md](hand-records.md)). The optional `observed` field (TASK-8.6), like `endedAt`, needed no new version:
 older records without it still load. A later version
-must append another `if (oldVersion < N)` step only. Formal migrations and per-store schema versions belong to
-E13 (REQ-054). A tab still open at version 1 closes its connection on `versionchange`; a database newer than
+must append another migration step only. A tab still open at version 1 closes its connection on `versionchange`; a database newer than
 the app makes every call reject with `VersionError` and dealing stops.
 
 ## Tests

@@ -6,7 +6,7 @@ Settings warning. Nothing on screen changes in TASK-13.2.
 
 - `src/storage/persistent-storage.ts`: the `PersistentStorageReader` / `PersistentStorageWriter` interfaces,
   `parsePersistentStorage(…)`, `browserPersist(navigator)` and `requestPersistenceOnce(store, persist)`.
-- `src/storage/hand-store.ts`: `META_STORE`, `PERSISTENT_STORAGE_KEY`, the version 5 upgrade step and
+- `src/storage/hand-store.ts`: `META_STORE`, `PERSISTENT_STORAGE_KEY`, the version 5 migration step (registered in `migrations.ts`) and
   `readPersistentStorage()` / `writePersistentStorage(…)` on `openHandStore` / `sharedHandStore`.
 - `src/main.tsx`: starts `requestPersistenceOnce(sharedHandStore(), browserPersist(navigator))` after the first
   render. It is not awaited, so it never delays Home.
@@ -15,13 +15,13 @@ Settings warning. Nothing on screen changes in TASK-13.2.
 
 | Item         | Value                                                                                                                                                                                                                               |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Database     | `tlh-trainer`, version `5` (version 5 adds `meta`)                                                                                                                                                                                  |
+| Database     | `tlh-trainer`, version `6` (version 5 adds `meta`)                                                                                                                                                                                  |
 | Object store | `meta` (next to `hands`, `sessions`, `reports` and `settings`)                                                                                                                                                                      |
 | Key          | out-of-line keys (no `keyPath`); the record has the key `'persistentStorage'`                                                                                                                                                       |
 | Other keys   | `'lastConfig'`: the last started Game Config choices (see `last-config.md`); `'actionLog'`: `{ collapsed: boolean }`, the action log's collapsed state (TASK-4.3; none until the first toggle, an invalid record reads as expanded) |
 | Value        | `{ granted: true }` or `{ granted: false }`                                                                                                                                                                                         |
 
-The `if (oldVersion < 5)` step creates the empty store. It runs on a first launch and when an existing version
+The migration step 4 → 5 creates the empty store (see [migrations.md](migrations.md)). It runs on a first launch and when an existing version
 1-4 database is upgraded; every other store and record is untouched. No record means "not asked yet".
 
 ## The launch rule
@@ -63,7 +63,7 @@ Reset all data (E12) must clear the `meta` store too. With no record, the next l
 ## Tests
 
 - `tests/storage/persistent-storage.test.ts` (Vitest with `fake-indexeddb`): the launch rule for every answer,
-  read and write failures, `browserPersist`, and the version 5 upgrade of a version 4 database with data.
+  read and write failures, `browserPersist`, and the upgrade of a version 4 database with data.
 - `e2e/persistent-storage.spec.ts` (Chromium and WebKit): the real answer in Chromium, a refused, missing or
   rejecting API, and a relaunch that does not ask again. `persist` is replaced from Playwright init scripts only;
   there is no test hook in `src/`.

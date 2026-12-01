@@ -1,11 +1,11 @@
 ---
 id: TASK-13.6
 title: Migrate my stored data in order when a new version changes the schema
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T02:09:00Z'
+updated_date: '2026-12-01T02:10:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -21,6 +21,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-255
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -91,4 +92,12 @@ AC added from TASK-3.12 follow-up (doc-113, Q-4: such records are rejected on re
 doit autopilot STOPPED at spec (2026-11-30): AC#6 requires a real migration of stored hand records and a DB version bump 5->6 (one-way: older builds can't open a v6 DB). Irreversible-operation stop rule. Draft spec with Q-1..Q-4 in doit/TASK-13.6/spec.md; awaiting the user's decision on Q-1.
 
 Build: migration runner (migrations.ts, APP_SCHEMA v6), 5->6 step marks legacy hands unreviewable, splash waits for DB open; 13 version re-pins; gate PASS
+
+Follow-ups: TASK-13.7 AC added (log/surface failing migration step). doc-255.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Stored data now migrates in order: src/storage/migrations.ts holds ordered steps (0->1 ... 5->6) run in one versionchange transaction, so a failure rolls back; the splash waits for migrations; schemaVersions() reports every store. Database is now version 6; step 5->6 marks pre-TASK-3.12 hands (no decisions) unreviewable (user chose option A). Verified: judge PASS round 1 (16/16), 1885 unit tests, 665 e2e, playtest 0 violations; storage docs updated to v6 (J-1-01). Review assumptions Q-2..Q-4 and A-1..A-7 in the story doc. Risks: v6 is one-way for older builds; step errors are swallowed until TASK-13.7 adds an error screen.
+<!-- SECTION:FINAL_SUMMARY:END -->

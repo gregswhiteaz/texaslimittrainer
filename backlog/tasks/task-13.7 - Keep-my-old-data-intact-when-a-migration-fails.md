@@ -4,7 +4,7 @@ title: Keep my old data intact when a migration fails
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-01T02:10:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -42,6 +42,7 @@ Plan key: E13-S05 · Dream: limit-holdem-trainer
 - [ ] #2 Given that failed launch, When the stored data is read, Then every store is byte-identical to the version 1 data before the launch and records version 1 [REQ-054.3]
 - [ ] #3 Given that failed launch, When the same data is opened by a test build with a working step 2→3, Then migration completes to version 3 and Home opens [REQ-054.3]
 - [ ] #4 Given the migration error screen, When it is checked, Then it offers no control that starts a session or writes data [REQ-054.3]
+- [ ] #5 Given a migration step throws or a record rewrite fails during the upgrade, When the upgrade aborts, Then the failing step (from->to) and its error are logged and available to the error screen (not swallowed as a generic AbortError)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -59,3 +60,9 @@ Plan key: E13-S05 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-13.6 follow-up (migrations.ts:75/:103 swallow step errors)
+<!-- SECTION:NOTES:END -->
