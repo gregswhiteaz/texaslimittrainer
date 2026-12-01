@@ -1,11 +1,11 @@
 ---
 id: TASK-13.3
 title: Stop dealing when the last hand could not be saved
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T00:08:00Z'
+updated_date: '2026-12-01T00:09:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-254
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -86,4 +87,12 @@ Full spec: doit/TASK-13.3/spec.md
 AC added from TASK-9.10 follow-up (doc-157)
 
 Build: failed hand write shows modal 'Last hand not saved' (Retry / Leave table), no deal until saved; retry re-requests only failed grades; bust and sit-and-go end wait for the save; 4 locked re-pins (Q-5) + unlocked play-money.test.ts dialog list; full e2e 659 passed; gate PASS
+
+Follow-ups: TASK-13.14 (Retry hardening: single write, ConstraintError-as-saved, WebKit focus), TASK-13.15 (failed report write on Leave table, Q-3).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+A failed hand write now shows a modal 'Last hand not saved' dialog (Retry / Leave table) and nothing is dealt until it is resolved. Retry repeats the same write (re-requesting only failed grades); success stores the hand once and the next hand follows after 1.5 s; failure keeps the dialog. Bust shows the save dialog before Out of chips; the sit-and-go final hand reports only after a successful Retry. Verified: 1875 unit tests, full e2e 659 passed (Chromium + WebKit), judge round 1 PASS 13/13 with real-clock fault-injected runs. Review assumptions: Q-4 (Leave table makes no extra save attempt; report covers stored hands only, flagged), Q-5 (four locked-test re-pins plus tests/ui/play-money.test.ts), A-1 to A-6. Follow-ups: TASK-13.14 (Retry double-activation guard, WebKit focus after failed Retry), TASK-13.15 (report write failure on Leave table).
+<!-- SECTION:FINAL_SUMMARY:END -->
