@@ -12,6 +12,7 @@ export function TableScreen({
   onHome,
   autoOpenReview,
   showOpponentStyles,
+  botBanter,
   logCollapsed,
   onLogCollapsedChange,
   settingsOverlay,
@@ -24,6 +25,8 @@ export function TableScreen({
   readonly autoOpenReview?: boolean;
   /** REQ-050.3: style labels on bot seats (default on). */
   readonly showOpponentStyles?: boolean;
+  /** REQ-071.5: bot speech bubbles (default on). */
+  readonly botBanter?: boolean;
   /** The action log's collapsed state (TASK-4.3). */
   readonly logCollapsed?: boolean;
   readonly onLogCollapsedChange?: (collapsed: boolean) => void;
@@ -41,6 +44,7 @@ export function TableScreen({
         onHome={onHome}
         autoOpenReview={autoOpenReview}
         showOpponentStyles={showOpponentStyles}
+        botBanter={botBanter}
         logCollapsed={logCollapsed}
         onLogCollapsedChange={onLogCollapsedChange}
         settingsOverlay={settingsOverlay}

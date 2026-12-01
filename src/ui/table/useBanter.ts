@@ -57,11 +57,13 @@ const bubbleKey = (hand: string, { seat, event }: BanterBubble): string =>
   `${hand}/${seat}/${event.kind}/${event.kind === 'raised' ? event.action : ''}`;
 
 /** The bubbles to show now for `table` (A-6, A-7). words: test seam, default banterWords. resumed: every bot is
- *  quiet for the first BANTER_QUIET_HANDS hands of this mount (TASK-4.8 D-2). */
+ *  quiet for the first BANTER_QUIET_HANDS hands of this mount (TASK-4.8 D-2). enabled: false shows no bubble and
+ *  logs none; events seen while off never show later (TASK-12.8 A-2, A-3). */
 export function useBanter(
   table: TableState,
   words: (code: ReplayCode) => BanterWords = banterWords,
   resumed = false,
+  enabled = true,
 ): readonly SeatBubble[] {
   const [state, setState] = useState(START);
   // State changes happen while rendering (as Table's badge hand) or in the timers below.
@@ -85,10 +87,10 @@ export function useBanter(
       : tableBanter(table, next.seated, words, next.handLog)
           .map((bubble) => ({ bubble, key: bubbleKey(hand, bubble) }))
           .filter(({ key }) => !next.seen.includes(key));
-  const kept = next.shown.filter((b) => table.botIds[b.seat] === b.botId);
+  const kept = enabled ? next.shown.filter((b) => table.botIds[b.seat] === b.botId) : [];
   if (next !== state || fresh.length > 0 || kept.length !== next.shown.length) {
     let shown = kept;
-    for (const { bubble, key } of fresh) {
+    for (const { bubble, key } of enabled ? fresh : []) {
       shown = [
         ...shown.filter((b) => b.seat !== bubble.seat),
         {
@@ -104,11 +106,13 @@ export function useBanter(
       ...next,
       seen: [...next.seen, ...fresh.map((f) => f.key)],
       shown,
-      log: logBanter(
-        next.log,
-        table,
-        fresh.map((f) => f.bubble),
-      ),
+      log: enabled
+        ? logBanter(
+            next.log,
+            table,
+            fresh.map((f) => f.bubble),
+          )
+        : next.log,
     };
     setState(next);
   }

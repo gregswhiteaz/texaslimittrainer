@@ -556,6 +556,7 @@ export default function App({
             onHome={goHome}
             autoOpenReview={(settings ?? DEFAULT_SETTINGS).autoOpenReview}
             showOpponentStyles={(settings ?? DEFAULT_SETTINGS).showOpponentStyles}
+            botBanter={(settings ?? DEFAULT_SETTINGS).botBanter}
             logCollapsed={logCollapsed}
             onLogCollapsedChange={changeLogCollapsed}
             settingsOverlay={{

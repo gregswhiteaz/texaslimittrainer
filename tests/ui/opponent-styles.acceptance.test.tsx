@@ -84,7 +84,7 @@ describe('Show opponent styles at the table', () => {
         on.slice(on.indexOf(DISPLAY), on.indexOf('<h2 id="settings-data">')),
         '<input type="checkbox"',
       ),
-    ).toBe(1);
+    ).toBe(2);
     expect(on.indexOf(toggleOn)).toBeGreaterThan(on.indexOf(DISPLAY));
     expect(on.indexOf(toggleOn)).toBeLessThan(on.indexOf('<h2 id="settings-data">'));
 

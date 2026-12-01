@@ -66,6 +66,15 @@ A change made on the Settings screen applies the next time a Table is shown (New
 passes the value to the Table on every render, so a change made in the Settings overlay over the Table applies
 at once, on the same hand (see [Settings over the table](#settings-over-the-table-task-123)).
 
+**Display: Bot banter (TASK-12.8).** The last control of the Display section, after `Show opponent styles at the
+table`, is one native checkbox, `Bot banter`, checked by default. It is disabled until App has read the settings
+at launch, and each change is saved at once as `botBanter` (see [settings.md](../storage/settings.md)); a failed
+save reverts it as above. App passes the value to the Table on every render. Turning it off removes any speech
+bubble on screen at once and shows no bubble until it is turned back on; nothing is added to the 10-hand banter
+cap while it is off. Turned back on, it applies from the next table event: events that already happened in the
+hand never show. Banter words come from their own per-seat generator, so the setting never changes a bot's
+decision. The same checkbox is in the Settings overlay over the Table.
+
 **Last session (TASK-2.16).** When a Session Report is stored, Home shows a `Last session` panel after the Main
 menu; its `Open session report` button opens that stored report on the Session report screen, with its heading
 focused and no history entry. Back to Home and View statistics then work as after Leave table. See

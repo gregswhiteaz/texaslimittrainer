@@ -36,6 +36,14 @@ export function withOpponentStyles(
   return settings && { ...settings, showOpponentStyles };
 }
 
+/** The record after the Bot banter toggle changes; undefined (no change) while settings are still loading. */
+export function withBotBanter(
+  settings: Settings | undefined,
+  botBanter: boolean,
+): Settings | undefined {
+  return settings && { ...settings, botBanter };
+}
+
 /** The record after the auto-open toggle changes; undefined (no change) while settings are still loading. */
 export function withAutoOpenReview(
   settings: Settings | undefined,
@@ -159,6 +167,18 @@ export function SettingsContent({
             }}
           />
           Show opponent styles at the table
+        </label>
+        <label className="settings-toggle">
+          <input
+            type="checkbox"
+            checked={(settings ?? DEFAULT_SETTINGS).botBanter}
+            disabled={settings === undefined || onSettingsChange === undefined}
+            onChange={(e) => {
+              const next = withBotBanter(settings, e.currentTarget.checked);
+              if (next !== undefined) onSettingsChange?.(next);
+            }}
+          />
+          Bot banter
         </label>
       </section>
       <section className="settings-section" aria-labelledby="settings-data">

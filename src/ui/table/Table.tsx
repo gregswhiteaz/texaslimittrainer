@@ -726,6 +726,8 @@ export type TableProps = TableSessionOptions & {
   readonly autoOpenReview?: boolean;
   /** REQ-050.3: style labels on bot seats (default on). */
   readonly showOpponentStyles?: boolean;
+  /** REQ-071.5: bot speech bubbles (default on). */
+  readonly botBanter?: boolean;
   /** The action log's collapsed state, held by the caller (TASK-4.3 D-2; default expanded). */
   readonly logCollapsed?: boolean;
   readonly onLogCollapsedChange?: (collapsed: boolean) => void;
@@ -770,6 +772,7 @@ export function Table({
   holdNextHand = false,
   autoOpenReview = true,
   showOpponentStyles = true,
+  botBanter = true,
   logCollapsed = false,
   onLogCollapsedChange,
   settingsOverlay,
@@ -825,7 +828,7 @@ export function Table({
     frozen: settingsOpen,
     onLeft: () => onLeave(sessionId),
   });
-  const bubbles = useBanter(table, banterWords, options.resume !== undefined);
+  const bubbles = useBanter(table, banterWords, options.resume !== undefined, botBanter);
   const unit = amountUnit(table.config);
   useEffect(() => {
     unitRef.current = unit;
