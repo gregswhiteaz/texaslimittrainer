@@ -1,0 +1,21 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "locked TASK-6.12 test edit (D-3)", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [],
+ "summary": "Diff from e2f90d0f matches the spec. src/playtest/shards.ts adds REPORT_ONLY_LINE_UPS and in strengthLines it keeps report-only line-ups out of `passed` and gives them the verdict 'REPORTED (REQ-030.2: no pass bar)', including the n/a case. A crashed shard still fails the run through the shard-failure count. MILLION_USAGE, README (still contains tag-strength.yml, the command and TASK-6.32) and requirements.md (statement, D-4 REQ-030.2, fit criterion, changelog 1.20 citing User (TASK-6.32 Q-1)) all use the spec text. The new acceptance test would fail for each plausible break: Maniac still counted toward Result (Result: PASS / exit 0 asserted), Maniac shown as PASS when its bound is above 0 (the high case asserts REPORTED and no PASS), report-only also hiding Stations or Rocks failures (both FAIL cases asserted), and shard failures ignored (crash case asserts Result: FAIL and exit 1). The locked million-strength edit only re-pins the three D-3 values and the it-title; every assertion is kept, and the [true,false,true] PASS-mask check and the not.toContain Pooled check remain. The diff of src/advice, src/bots and tests/golden is empty. SPEC-03 (the story doc part) and SPEC-05 are docs-stage or slow manual items and were not checked here, as instructed. Targeted run: 4 files, 14 tests passed. The gate passes; lines are over budget (191 vs 170, warn only), mostly from the new 137-line acceptance test, which is acceptable. The other changes from base (doit/TASK-6.12/state.json unlock record, backlog files) are workflow records, not code."}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T04:20:00Z'
-updated_date: '2026-12-01T02:27:00Z'
+updated_date: '2026-12-01T02:58:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -54,4 +54,6 @@ Full spec: doit/TASK-6.32/spec.md
 doit: parked — needs the user's requirements decision (AC#5): no advice-rule change both beats 5 Maniacs and keeps golden spots/REQ-035.5/REQ-046 WTSD green (v1 passes 100k +2.75, CI +1.30..+4.20, bands OK, but flips 13 golden spots and WTSD 63.5%); Maniac-only retunes break the TAG aggression band. Recommended: option B, reword REQ-030.2 to report-only (no pass bar). Alternatives A (adopt v1 + re-author golden spots + WTSD fix), B2 (lowered bar), C (Maniac retune, measured not viable). See doit/TASK-6.32/spec.md and probe table.
 
 Q-1 (AC#5): user chose option B (2026-11-30) — keep advice; REQ-030.2 becomes measured and reported, no pass bar. Resuming from park.
+
+Build: --strength reports the five-Maniac table with no pass bar (crashed shard still fails); REQ-030.2 revised (changelog 1.20, Q-1); TASK-6.12 locked test re-pinned; gate base moved to e2f90d0f after main merge; gate PASS. Seed-42 100k: CS +10.93 (9.76..12.09), Rocks +5.54 (5.03..6.04), Maniacs -3.85 (-5.08..-2.61).
 <!-- SECTION:NOTES:END -->

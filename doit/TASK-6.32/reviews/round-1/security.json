@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "The change is to verdict logic in the offline playtest CLI: src/playtest/shards.ts adds REPORT_ONLY_LINE_UPS, and the Maniac strength line is now reported without being judged. The rest is tests and docs. It adds no new input, trust boundary, dependency, secret or randomness, which matches spec section 8. The change still fails closed: a judged line-up whose TAG row is missing (lower === null) still fails and still sets a non-zero exit. The report-only set is a hard-coded constant that no CLI argument or shard output can change, so shard output cannot widen which line-ups count as report-only. A scan of the diff found no secrets. No findings."}
