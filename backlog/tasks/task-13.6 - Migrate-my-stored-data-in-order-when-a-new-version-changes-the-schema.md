@@ -1,10 +1,11 @@
 ---
 id: TASK-13.6
 title: Migrate my stored data in order when a new version changes the schema
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-24T09:39:00Z'
+updated_date: '2026-12-01T00:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -74,4 +75,6 @@ Plan key: E13-S04 · Dream: limit-holdem-trainer
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-3.12 follow-up (doc-113, Q-4: such records are rejected on read until migrated).
+
+doit autopilot STOPPED at spec (2026-11-30): AC#6 requires a real migration of stored hand records and a DB version bump 5->6 (one-way: older builds can't open a v6 DB). Irreversible-operation stop rule. Draft spec with Q-1..Q-4 in doit/TASK-13.6/spec.md; awaiting the user's decision on Q-1.
 <!-- SECTION:NOTES:END -->
