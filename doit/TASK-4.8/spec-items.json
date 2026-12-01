@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/table/banter-cap.acceptance.test.ts::in a 1,000-hand seeded 6-max session no bot shows more than one bubble in any 10 consecutive hands`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/table/banter-cap.acceptance.test.ts::a bot that spoke in hand 40 shows no bubble after a trigger in hand 45`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2, AC#1",
+    "verification": "acceptance `tests/ui/banter-cap.acceptance.test.tsx::the table keeps a bot quiet for 10 hands after it speaks`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/table/banter-cap.acceptance.test.ts::a line naming a card, a hand or what the bot holds or will do fails the content check naming the line`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/table/banter-cap.acceptance.test.ts::banter is the same when only the bots' hidden hole cards differ`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2",
+    "verification": "unit `tests/table/banter-cap.test.ts::the banter log quiets a bot for 10 hands by bot id and removes only its bubbles`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3",
+    "verification": "unit `tests/table/banter-cap.test.ts::the content rules flag cards, hands and plans by whole word`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#8, DoD#9, DoD#10, DoD#11, DoD#12",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test e2e/banter.spec.ts && git diff --quiet main -- src/engine src/bots src/advice src/stats src/playtest src/storage src/table/session.ts src/table/hand-record.ts src/table/session-record.ts src/table/banter tests/table/banter.acceptance.test.ts tests/table/banter.test.ts tests/ui/banter.acceptance.test.tsx e2e/banter.spec.ts`",
+    "status": "pending"
+  }
+]

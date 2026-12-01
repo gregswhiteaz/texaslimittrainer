@@ -1,10 +1,11 @@
 ---
 id: TASK-4.8
 title: Keep bot banter rare and free of hidden information
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-01T08:55:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -62,3 +63,14 @@ Plan key: E04-S08 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. BanterLog + quietSeats/logBanter/resumedLog; tableBanter optional log
+2. useBanter keeps the log across hands; resumed flag mutes all bots 10 hands (Q-1)
+3. banterLineProblem content check (card/hand/strategy) at load
+4. Tests: 1,000-hand cap run, hidden-info independence (AC#4), content check
+
+Full spec: doit/TASK-4.8/spec.md
+<!-- SECTION:PLAN:END -->
