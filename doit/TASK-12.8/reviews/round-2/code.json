@@ -1,0 +1,21 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [],
+ "summary": "All three round-1 findings are fixed. (1) MAJOR wiring-only-covered-by-opt-in-slow-test: the TLH_SLOW_TESTS skip is gone and e2e/bot-banter-replay.spec.ts is out of the e2e:slow script, so the App -> TableScreen -> Table -> useBanter(enabled) chain is now checked on every push by run B's per-step zero-bubble assertion. The timeouts were cut to 60 s for the test and 25 s for runUntil. Q-2 in qa.md records this as a deviation from A-6. (2) MINOR replay-stops-at-first-bubble-hand: both runs now play to H+5, so the action comparison covers hands where the banter log and cap state differ between runs. (3) MINOR duplicates-headerHand-helper: the shared headerHand from e2e/support/hand-records is imported, and the null case is guarded with expect(first).not.toBeNull() before the <=30 check. No stale slow-test references remain in docs, src, e2e or tests. I ran the spec without the slow flag and it passed in chromium (5.8 s) and webkit (5.9 s). The fix-2 gates pass; the line budget is only a warn, as in round 1. Nothing else changed since round 1, and I found no new issues."}

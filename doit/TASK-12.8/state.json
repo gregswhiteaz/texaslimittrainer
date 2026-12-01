@@ -4,7 +4,7 @@
   "branch": "doit/TASK-12.8",
   "base_commit": "f53926bad7777c1e62971744072a81e2466dd9c1",
   "started": "2026-12-01T15:37:10",
-  "review_round": 1,
+  "review_round": 2,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 2,
@@ -3385,7 +3385,8 @@
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.8",
   "spec_sha256": "f3ba22592b0205302bcbe1ad90d78f2fd1b9d0a35cf229a41ca49cac6ba98991",
   "review_findings": {
-    "1": 1
+    "1": 1,
+    "2": 0
   },
   "relock_pending": [],
   "brief_history": {
