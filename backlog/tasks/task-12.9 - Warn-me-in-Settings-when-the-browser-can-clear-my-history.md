@@ -1,10 +1,11 @@
 ---
 id: TASK-12.9
 title: Warn me in Settings when the browser can clear my history
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-25T18:06:00Z'
+updated_date: '2026-12-01T19:12:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -64,6 +65,18 @@ Plan key: E12-S09 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure showsStorageWarning(recorded) helper: warn for false or null
+2. App reads readPersistentStorage() each time Settings opens (screen and overlay)
+3. Optional storageWarning prop through SettingsScreen/SettingsContent/SettingsDialog/Table
+4. One-line amber warning in Your data (Q-1 text)
+5. Unit + e2e tests incl. one-line layout at 1280x720 with wide font; docs
+
+Full spec: doit/TASK-12.9/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

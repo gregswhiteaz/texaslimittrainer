@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1, DoD#2, DoD#8, DoD#9",
+    "verification": "acceptance `e2e/storage-warning.spec.ts::Settings warns in Your data when persistent storage is not granted`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#2",
+    "verification": "acceptance `e2e/storage-warning.spec.ts::Settings shows no storage warning when persistent storage is granted`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1, DoD#2, DoD#8",
+    "verification": "acceptance `e2e/storage-warning.spec.ts::the Settings overlay over the table shows the same one-line warning`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#2",
+    "verification": "acceptance `e2e/storage-warning.spec.ts::the storage warning is one line at 1280x720 with default and wide fonts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#2, AC#3, DoD#2",
+    "verification": "acceptance `tests/ui/storage-warning.acceptance.test.tsx::the storage warning renders in Your data only when storageWarning is set, on the screen and in the overlay`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2, DoD#2",
+    "verification": "unit `tests/ui/storage-warning.test.ts::shows the warning for false and null, not for true or before the read`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#3, DoD#1, DoD#8",
+    "verification": "command `npx playwright test e2e/settings.spec.ts e2e/settings-overlay.spec.ts e2e/default-speed.spec.ts e2e/deck-colours.spec.ts e2e/auto-open-review.spec.ts e2e/opponent-styles.spec.ts e2e/settings-save-failed.spec.ts e2e/persistent-storage.spec.ts && npx vitest run tests/ui/settings.acceptance.test.tsx tests/ui/settings-overlay.acceptance.test.tsx tests/ui/settings-save-failed.acceptance.test.tsx tests/ui/deck-colours.acceptance.test.tsx tests/ui/opponent-styles.acceptance.test.tsx tests/ui/default-speed.acceptance.test.tsx tests/ui/auto-open-review.acceptance.test.tsx tests/ui/settings-events.acceptance.test.tsx tests/ui/screen-list.acceptance.test.ts tests/ui/english-copy.acceptance.test.tsx`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#10, DoD#11, DoD#13",
+    "verification": "command `npm run lint && npm run typecheck && npm test && git diff --quiet main -- src/engine src/bots src/advice src/stats src/playtest src/storage src/table src/main.tsx e2e/settings.spec.ts e2e/settings-overlay.spec.ts tests/ui/settings.acceptance.test.tsx tests/ui/settings-overlay.acceptance.test.tsx tests/ui/settings-save-failed.acceptance.test.tsx e2e/support/screen-list.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#12",
+    "verification": "manual `grep -n \"settings-storage-warning\\|can clear your history\" docs/ui/navigation.md docs/storage/persistent-storage.md` finds both updates; `backlog doc list --plain` shows the TASK-12.9 doc.",
+    "status": "pending"
+  }
+]
