@@ -44,6 +44,7 @@ import { amountText, amountUnit, type AmountUnit } from '../../table/money';
 import { chipStack } from '../../table/chips';
 import { motionFrame } from '../../table/motion';
 import { tableView, type SeatView } from '../../table/table-view';
+import { handsCompleted } from '../../table/session-clock';
 import { playerView } from '../../engine/player-view';
 import type { SeatNumber } from '../../engine/hand';
 import {
@@ -59,6 +60,7 @@ import { BustDialog } from './BustDialog';
 import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
 import { SaveFailedDialog } from './SaveFailedDialog';
+import { SessionClock } from './SessionClock';
 import { ReviewPanel } from './ReviewPanel';
 import { DealerButton, SeatChips } from './TableArt';
 import { useBanter, type SeatBubble } from './useBanter';
@@ -126,6 +128,8 @@ export interface TableViewProps {
   readonly onLogCollapsedChange?: (collapsed: boolean) => void;
   /** Bot speech bubbles to show now (TASK-4.2; default none). */
   readonly bubbles?: readonly SeatBubble[];
+  /** The session clock line under the header line (TASK-4.9 D-2); absent: the header line alone, as before. */
+  readonly clock?: React.ReactNode;
 }
 
 /** The open seat stats panel: opened by hovering (closes on leave) or by a tap or click (pinned, A-3). */
@@ -429,6 +433,7 @@ export function TableView({
   logCollapsed = false,
   onLogCollapsedChange,
   bubbles = NO_BUBBLES,
+  clock,
 }: TableViewProps): React.JSX.Element {
   const [open, setOpen] = useState<OpenStats | null>(null);
   const openSeat = useRef<HTMLLIElement>(null);
@@ -470,7 +475,14 @@ export function TableView({
   return (
     <>
       <header className="table-header">
-        <p className="table-header-line">{model.header}</p>
+        {clock === undefined ? (
+          <p className="table-header-line">{model.header}</p>
+        ) : (
+          <div className="table-header-info">
+            <p className="table-header-line">{model.header}</p>
+            {clock}
+          </div>
+        )}
         <div className="table-header-actions">
           {onSpeedChange && (
             <div role="radiogroup" aria-labelledby="table-speed" className="table-speed">
@@ -725,6 +737,7 @@ export function Table({
     setSpeed,
     handSave,
     retrySave,
+    elapsedMs,
   } = useTableSession({
     ...options,
     onHandComplete,
@@ -845,6 +858,7 @@ export function Table({
       logCollapsed={logCollapsed}
       onLogCollapsedChange={onLogCollapsedChange}
       bubbles={bubbles}
+      clock={<SessionClock elapsedMs={elapsedMs} hands={handsCompleted(table)} />}
     />
   );
 }

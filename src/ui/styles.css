@@ -668,6 +668,21 @@ h1[tabindex='-1']:focus {
   font-weight: 600;
 }
 
+/* TASK-4.9 D-2: the header line with the session clock under it, no taller than the header controls. */
+.table-header-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.table-clock {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #a7aeb8;
+  font-variant-numeric: tabular-nums;
+}
+
 .table-header-actions {
   display: flex;
   flex-wrap: wrap;

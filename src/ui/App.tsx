@@ -358,6 +358,7 @@ export default function App({
         sessionId: record.sessionId,
         startedAt: new Date(record.startedAt),
         observed,
+        playingMs: record.playingMs ?? 0,
       },
     });
   };

@@ -14,6 +14,8 @@ export const TABLE_COPY = {
     'Sit-and-go · {int} players · Level {int} · {amount}/{amount} · 1 hand to next level · Hand #{int}',
     'Sit-and-go · {int} players · Level {int} (final) · {amount}/{amount} · Hand #{int}',
   ],
+  // TASK-4.9: the session clock line; shown by `<Table>` only, so only the seated scene (a TableScreen) has it.
+  clock: ['Played {clock}', 'Played {clock} · {int} hands/hr'],
   speed: ['Speed'],
   rapid: ['Rapid'],
   realistic: ['Realistic'],
@@ -196,6 +198,7 @@ function placeholders(ctx: CopyContext): Record<string, string> {
     amount,
     dollars: `\\$${GROUPED}`,
     int: '\\d+',
+    clock: '(\\d+:[0-5]\\d:[0-5]\\d|\\d+:[0-5]\\d)',
     name,
     initials: `(${ctx.names.map((n) => escape(Array.from(n).slice(0, 2).join(''))).join('|')})`,
     game: '(Cash|Sit-and-go)',
@@ -280,7 +283,7 @@ const HAND_OVER: readonly CopyId[] = [
 
 /** The ids each scene must show. */
 export const SCENE_COPY: Record<Scene, readonly CopyId[]> = {
-  seated: [...BASE, 'heading'],
+  seated: [...BASE, 'heading', 'clock'],
   preflop: [...BASE, ...DECISION, 'street', 'chip-amount'],
   flop: [...BASE, ...DECISION, 'street', 'chip-amount'],
   turn: [...BASE, ...DECISION],

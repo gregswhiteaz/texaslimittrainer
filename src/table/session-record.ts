@@ -78,6 +78,9 @@ export interface SessionRecord {
   readonly nextBotId: number;
   /** ISO-8601 UTC: when the session was ended; absent or null while not ended. Written only by E10 (D-1). */
   readonly endedAt?: string | null;
+  /** Whole ms of playing time when this record was written (REQ-072.1, TASK-4.9); absent in records stored
+   *  before TASK-4.9, read as 0. */
+  readonly playingMs?: number;
   /** Observed counts of the seated bots with at least 1 hand, ascending seat; absent means none (TASK-8.6). */
   readonly observed?: readonly SessionRecordObserved[];
   /** Sit-and-go only: the user's finishing position, whole 1..config.players; absent until the sit-and-go ends
@@ -99,6 +102,8 @@ export interface SessionMeta {
   readonly sessionId: string;
   readonly startedAt: Date;
   readonly updatedAt: Date;
+  /** Written as `playingMs` when given: whole ms ≥ 0 (TASK-4.9 D-3). */
+  readonly playingMs?: number;
 }
 
 const SESSION_ID = /^[0-9a-f]{32}$/;
@@ -133,8 +138,9 @@ function observedEntries(table: TableState, counts: ObservedCounts): SessionReco
 
 /** Plain-data record of `table`, which must be ready to deal (no hand). handsPlayed = handNumber - 1.
  *  `observed` is written only when `counts` is given (D-3); `finishingPosition` only when the sit-and-go is
- *  over (sitAndGoFinishingPosition, TASK-5.7 A-2).
- *  RangeError('Invalid session record: <field>') on a dealt table, a bad session id or an invalid Date. */
+ *  over (sitAndGoFinishingPosition, TASK-5.7 A-2); `playingMs` only when `meta.playingMs` is given (TASK-4.9).
+ *  RangeError('Invalid session record: <field>') on a dealt table, a bad session id, an invalid Date or a
+ *  playingMs that is not a whole number ≥ 0. */
 export function sessionRecord(
   table: TableState,
   meta: SessionMeta,
@@ -142,6 +148,8 @@ export function sessionRecord(
 ): SessionRecord {
   if (table.hand !== null) throw invalid('hand');
   if (!SESSION_ID.test(meta.sessionId)) throw invalid('sessionId');
+  const { playingMs } = meta;
+  if (playingMs !== undefined) whole(playingMs, 'playingMs', 0);
   const { config } = table;
   const finishingPosition = sitAndGoFinishingPosition(table);
   return {
@@ -165,6 +173,7 @@ export function sessionRecord(
     level: tableLevel(config, table.handNumber),
     nextBotName: table.nextBotName,
     nextBotId: table.nextBotId,
+    ...(playingMs === undefined ? {} : { playingMs }),
     ...(counts === undefined ? {} : { observed: observedEntries(table, counts) }),
     ...(finishingPosition === null ? {} : { finishingPosition }),
   };
@@ -184,13 +193,19 @@ export function withLeftFinishingPosition(session: SessionRecord): SessionRecord
  *  are written for the bots seated after nextHand. RangeError if the hand is not done. */
 export function handWrite(
   table: TableState,
-  meta: { readonly sessionId: string; readonly startedAt: Date; readonly completedAt: Date },
+  meta: {
+    readonly sessionId: string;
+    readonly startedAt: Date;
+    readonly completedAt: Date;
+    /** The session's playing time when the hand finished (TASK-4.9 A-5); written only when given. */
+    readonly playingMs?: number;
+  },
   decisions?: readonly HandRecordDecision[],
   counts?: ObservedCounts,
 ): { record: HandRecord; session: SessionRecord } {
   const done = nextStep(table) === 'done' ? completedHand(table) : null;
   if (done === null) throw new RangeError('Not a completed hand');
-  const { sessionId, startedAt, completedAt } = meta;
+  const { sessionId, startedAt, completedAt, playingMs } = meta;
   return {
     record: handRecord(
       done,
@@ -199,7 +214,12 @@ export function handWrite(
     ),
     session: sessionRecord(
       nextHand(table),
-      { sessionId, startedAt, updatedAt: completedAt },
+      {
+        sessionId,
+        startedAt,
+        updatedAt: completedAt,
+        ...(playingMs === undefined ? {} : { playingMs }),
+      },
       counts,
     ),
   };
@@ -242,6 +262,7 @@ export function parseSessionRecord(value: unknown): SessionRecord {
   if (Object.hasOwn(record, 'endedAt') && record.endedAt !== null) {
     isoString(record.endedAt, 'endedAt');
   }
+  if (Object.hasOwn(record, 'playingMs')) whole(record.playingMs, 'playingMs', 0);
   const { config } = record;
   assertSessionConfig(config);
   whole(record.handsPlayed, 'handsPlayed', 0, MAX_SESSION_COUNT);

@@ -40,6 +40,7 @@ import {
 import { decisionEntry, type HandRecordDecision, type HandStore } from '../../table/hand-record';
 import { handWrite, sessionRecord } from '../../table/session-record';
 import { sharedHandStore } from '../../storage/hand-store';
+import { useSessionClock } from './useSessionClock';
 import {
   sharedAdviceClient,
   createAdviceWorker as createProductionWorker,
@@ -69,6 +70,8 @@ export interface TableSessionOptions {
   /** Called once: after leave() once the hand is done and its write has settled, or 1.5 s after a hand that
    *  ended the sit-and-go and once its write has succeeded (TASK-5.7 A-5, TASK-13.3 Q-3). */
   readonly onLeft?: () => void;
+  /** The monotonic time source of the session clock (TASK-4.9 A-8). Default: performance.now(). */
+  readonly clockNow?: () => number;
 }
 
 /** A restored table ready to deal, with the stored session's id and start time (D-4). */
@@ -78,6 +81,8 @@ export interface ResumedSession {
   readonly startedAt: Date;
   /** Restored observed counts (restoreObserved); {} when absent. */
   readonly observed?: ObservedCounts;
+  /** The stored playing time to continue from (TASK-4.9); 0 when absent. */
+  readonly playingMs?: number;
 }
 
 /** The done hand's write inputs, kept so a retry writes exactly what the first attempt would have (A-4). */
@@ -85,6 +90,8 @@ interface HandToWrite {
   readonly table: TableState;
   readonly done: CompletedHand;
   readonly completedAt: Date;
+  /** The session's playing time when the hand finished (TASK-4.9 A-5). */
+  readonly playingMs: number;
   readonly counts: ObservedCounts;
   readonly store: HandStore;
 }
@@ -186,6 +193,7 @@ export function useTableSession({
   resume,
   paused = false,
   onLeft,
+  clockNow,
 }: TableSessionOptions): {
   table: TableState;
   /** The stored session's id (32 lowercase hex). */
@@ -207,6 +215,8 @@ export function useTableSession({
   /** Repeats the failed write (A-4) after asking again for failed grades (A-3); a no-op unless 'failed' and
    *  not leaving. */
   retrySave: () => void;
+  /** The session's playing time so far, in whole ms (TASK-4.9). */
+  elapsedMs: () => number;
 } {
   const [table, setTable] = useState(() => resume?.table ?? seatSession(config));
   const reported = useRef<number | null>(null);
@@ -215,6 +225,7 @@ export function useTableSession({
   const observed = useRef(shownObserved);
   const [sessionId] = useState(() => resume?.sessionId ?? newSessionId());
   const [startedAt] = useState(() => resume?.startedAt ?? new Date());
+  const elapsedMs = useSessionClock(resume?.playingMs ?? 0, clockNow);
   // The start record (A-3): written once per mount from the seated table; each hand's write waits for it.
   // A failure is logged and does not stop dealing, as every hand's write puts the full session record.
   // A resumed session is already stored ready for this hand, so nothing is written (A-6).
@@ -223,7 +234,9 @@ export function useTableSession({
   useEffect(() => {
     if (started.current !== null) return;
     started.current = (handStore ?? sharedHandStore())
-      .putSession(sessionRecord(initialTable, { sessionId, startedAt, updatedAt: startedAt }))
+      .putSession(
+        sessionRecord(initialTable, { sessionId, startedAt, updatedAt: startedAt, playingMs: 0 }),
+      )
       .catch((error: unknown) => {
         console.error('Session could not be saved', error);
       });
@@ -253,7 +266,12 @@ export function useTableSession({
         gradedCallback.current?.(hand.done, decisions);
         const { record, session } = handWrite(
           hand.table,
-          { sessionId, startedAt, completedAt: hand.completedAt },
+          {
+            sessionId,
+            startedAt,
+            completedAt: hand.completedAt,
+            playingMs: hand.playingMs,
+          },
           decisions,
           hand.counts,
         );
@@ -315,6 +333,7 @@ export function useTableSession({
           table,
           done,
           completedAt: new Date(),
+          playingMs: elapsedMs(),
           counts,
           store: handStore ?? sharedHandStore(),
         };
@@ -376,6 +395,7 @@ export function useTableSession({
     leaving,
     handSave,
     writeHand,
+    elapsedMs,
   ]);
 
   const act = useCallback((action: Action, hinted?: boolean) => {
@@ -448,5 +468,6 @@ export function useTableSession({
     setSpeed,
     handSave,
     retrySave,
+    elapsedMs,
   };
 }
