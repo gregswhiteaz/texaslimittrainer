@@ -1,7 +1,7 @@
 ---
 id: TASK-4.9
 title: See my session's playing time and hands-per-hour pace in the header
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-263
 parent_task_id: TASK-4
 priority: low
 type: feature
@@ -84,4 +85,12 @@ Full spec: doit/TASK-4.9/spec.md
 Build: header clock 'Played m:ss · N hands/hr'; optional playingMs saved with start record and each hand (no DB bump); stops while hidden; gate PASS
 
 Judge r1 FAIL (3 locked realistic-speed e2e + SPEC-07 CI timeout). Fix: SessionClock interval only runs while no bot action is scheduled (recorded deviation: during bot turns the clock text updates when each bot action lands, up to ~3 s steps at Realistic); SPEC-07 explicit 30 s timeout.
+
+Follow-ups: TASK-12.3 AC added (pin SessionClock ticking/pause). Not tracked: playingMs upper bound (hand-edited DB only), clockNow seam unused, long clock text. doc-263.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a session clock line to the Table header (Played m:ss, plus hands/hr from 10 hands). playingMs is stored optionally on the session record with each completed hand, and resume continues from it. Verified: judge r2 PASS 10/10 after fixing r1 (clock interval broke three locked realistic-speed e2e; SPEC-07 timeout). Review: 0 blocking. Assumptions to review: Q-2 persisted-data change (optional playingMs, no migration), Q-3 saves only per hand, not on Home (departs from task note), Q-1, Q-4, A-1..A-8. Risk: the refresh pauses during bot actions, so the header lags up to 3 s at Realistic speed; no test pins the ticking prop.
+<!-- SECTION:FINAL_SUMMARY:END -->

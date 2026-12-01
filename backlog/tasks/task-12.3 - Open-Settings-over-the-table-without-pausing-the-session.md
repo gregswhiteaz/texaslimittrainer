@@ -4,7 +4,7 @@ title: Open Settings over the table without pausing the session
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T22:29:00Z'
+updated_date: '2026-12-01T10:49:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -52,6 +52,7 @@ Plan key: E12-S03 · Dream: limit-holdem-trainer
 - [ ] #7 Given a hand ended with the Hand Review panel closed and 0.5 s of the 1.5 s auto-deal delay elapsed, When the user opens the overlay for 10 s and then closes it, Then no hand is dealt while it is open and the next hand is dealt 1.0 s after closing [REQ-050.8]
 - [ ] #8 Given the header session clock shows 12:00 of playing time, When the overlay is open for 60 s and then closed, Then the clock still shows 12:00 on closing and the stored elapsed playing time excludes those 60 s [REQ-050.8]
 - [ ] #9 Given a session at Rapid, When the user changes Default speed to Realistic in the Settings overlay opened from the table, Then the current session stays at Rapid (header and stored session) and the next New game's Game Config shows Realistic [REQ-012.3; from TASK-12.5 AC#4]
+- [ ] #10 Given the SessionClock with ticking=false (a bot action scheduled) or the Settings overlay open, When time passes, Then no refresh timer runs and the shown time does not advance until ticking resumes; a unit test pins both the stop and the resume
 <!-- AC:END -->
 
 ## Definition of Done
@@ -75,4 +76,6 @@ Plan key: E12-S03 · Dream: limit-holdem-trainer
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-12.5 Q-3 (overlay path of TASK-12.5 AC#4).
+
+AC added from TASK-4.9 follow-up (doc-263: SessionClock ticking prop has no unit test; REQ-050.8 clock pause will touch the same component)
 <!-- SECTION:NOTES:END -->
