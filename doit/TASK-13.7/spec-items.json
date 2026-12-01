@@ -3,72 +3,72 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#7",
     "verification": "acceptance `tests/ui/migration-error.acceptance.test.tsx::a failing step shows the migration error naming the step instead of Home`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `tests/storage/migration-failure.acceptance.test.ts::a failed migration leaves every store byte-identical at version 1`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `tests/storage/migration-failure.acceptance.test.ts::a working build migrates the same data after a failed launch`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "acceptance `tests/ui/migration-error.acceptance.test.tsx::a working build opens Home over the same data`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `tests/storage/migration-failure.acceptance.test.ts::the failing step and its error are logged and not swallowed`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#4",
     "verification": "acceptance `tests/ui/migration-error.acceptance.test.tsx::the migration error screen has no control that starts a session or writes`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#5",
     "verification": "unit `tests/storage/migrations.test.ts::migration failures carry their step and cause`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, AC#2, AC#3, AC#4, DoD#7, DoD#8",
     "verification": "acceptance `e2e/migration-failure.spec.ts::a failed upgrade shows the step and keeps the data until a working build migrates it`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#7",
     "verification": "acceptance `e2e/migration-failure.spec.ts::the migration error fits 1280x720 with wide fonts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#5",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#6",
     "verification": "command `npm run -s playtest -- --hands 10000 --seed 42`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#9, DoD#10, DoD#11, DoD#12",
     "verification": "manual `gh run list --branch doit/TASK-13.7 --limit 1` shows success; `docs/storage/migrations.md` has the failure section",
-    "status": "pending"
+    "status": "pass"
   }
 ]
