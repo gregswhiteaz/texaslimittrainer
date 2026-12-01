@@ -1,6 +1,6 @@
 # Spec: TASK-13.6 — Migrate my stored data in order when a new version changes the schema
 
-Status: DRAFT
+Status: READY (approved 2026-11-30)
 Task: TASK-13.6 · Parent/epic: TASK-13 · Requirements: REQ-054 (REQ-054.1, REQ-054.2) · Dream: limit-holdem-trainer
 
 ## 1. Summary
@@ -9,8 +9,8 @@ registered migration steps. Each step upgrades exactly one version (N → N+1). 
 after another, inside the single versionchange transaction, so a failure rolls everything back. `openHandStore`
 accepts a schema (version + steps), which lets tests build a "test build" at fixture versions 1→2→3. The app's own
 schema becomes version 6. Its one new step (5 → 6) makes hand records stored before TASK-3.12 (no `decisions`)
-readable again by marking them unreviewable (AC#6, approach pending Q-1). The launch splash now stays up until the
-database open, and so every due migration, has finished. Only then does Home show.
+readable again by marking them unreviewable (AC#6, option A approved by the user, Q-1). The launch splash now
+stays up until the database open, and so every due migration, has finished. Only then does Home show.
 
 ## 2. Scope
 - In scope:
@@ -20,7 +20,7 @@ database open, and so every due migration, has finished. Only then does Home sho
     `DB_VERSION = APP_SCHEMA.version` (6). `openHandStore(factory, name, openTimeoutMs, schema = APP_SCHEMA)`.
     There are two new store methods: `ready()` and `schemaVersions()`.
   - `src/table/hand-record.ts`: the optional `unreviewable: true` marker, its `parseHandRecord` rule and
-    `legacyHandRecord(value)`. These apply if Q-1 is answered with option A.
+    `legacyHandRecord(value)` (Q-1 option A).
   - `src/ui/splash/launch.ts` (new) `launchReady(...)`. `src/ui/AppRoot.tsx#load` awaits it in place of
     `loadStrategy()`.
   - Version 5 → 6 edits in the tests and e2e helpers that pin the version (§5, Q-4).
@@ -98,10 +98,10 @@ database open, and so every due migration, has finished. Only then does Home sho
 ## 4. Decisions
 | ID | Decision | Alternatives considered | Rationale | Material? | Approved by |
 |---|---|---|---|---|---|
-| D-1 | One database-wide schema version, the IndexedDB `db.version`, is the recorded schema version of every logical store. `schemaVersions()` reports it for each of the seven stores in AC#1. Nothing new is persisted. | A `schemaVersions` record in `meta` | Pending Q-2 | yes (persisted format) | [NEEDS CLARIFICATION: Q-2] |
-| D-2 | AC#6: step 5→6 adds `decisions: []` and `unreviewable: true` to each stored hand record that has no `decisions` key and that `parseHandRecord` then accepts. Nothing else in the record changes. | B regrade, C read-side only, D delete | Pending Q-1 | yes (transforms stored user data) | [NEEDS CLARIFICATION: Q-1] |
-| D-3 | Unreviewable hands count in the hand counts, style stats, BB/100 and sit-and-go results, and they count as hands with 0 major errors in the major-error chart | Exclude them from the error chart | Pending Q-3 | yes (user-visible stats) | [NEEDS CLARIFICATION: Q-3] |
-| D-4 | Version 5 → 6 edits to the tests that pin the version, 6 of them locked (§5 "Locked test edits") | Avoid the bump (only possible with Q-1 option C) | Pending Q-4 | yes (locked-test edits) | [NEEDS CLARIFICATION: Q-4] |
+| D-1 | One database-wide schema version, the IndexedDB `db.version`, is the recorded schema version of every logical store. `schemaVersions()` reports it for each of the seven stores in AC#1. Nothing new is persisted. | A `schemaVersions` record in `meta` | Recommended option chosen (qa.md Q-2): nothing new persisted; cannot drift because every step runs in one transaction; leaves the pinned `meta` contents unchanged | yes (persisted format) | Q-2 (qa.md, recommended option auto-accepted, listed for user review) |
+| D-2 | AC#6 (option A): step 5→6 adds `decisions: []` and `unreviewable: true` to each stored hand record that has no `decisions` key and that `parseHandRecord` then accepts. Nothing else in the record changes. The database moves to version 6. | B regrade, C read-side only, D delete | Option A chosen by the user (qa.md Q-1): reversible field change, no data loss, atomic; the one-way bump to v6 was accepted | yes (transforms stored user data) | Q-1 (qa.md, user's choice A, 2026-11-30) |
+| D-3 | Unreviewable hands count in the hand counts, style stats, BB/100 and sit-and-go results, and they count as hands with 0 major errors in the major-error chart | Exclude them from the error chart | Recommended option chosen (qa.md Q-3): no stats code change and no trend-summary format change (`TREND_SUMMARY_VERSION` stays 1) | yes (user-visible stats) | Q-3 (qa.md, recommended option auto-accepted, listed for user review) |
+| D-4 | Version 5 → 6 edits to the 13 files that pin the version: 7 locked (owners TASK-10.1, 12.12, 2.10, 2.16, 12.2, 2.11, 11.12) and 6 unlocked (§5). Each edit only re-pins the version and keeps every check. | Avoid the bump (only possible with Q-1 option C, not chosen) | Follows from Q-1 = A; recommended option chosen (qa.md Q-4) | yes (locked-test edits) | Q-4 (qa.md, recommended option auto-accepted, listed for user review) |
 | D-5 | Migrations run in the existing lazy open. Launch forces that open early through `store.ready()` and waits for it. | A separate migration pass before the store opens | One open path. IndexedDB already makes every other request wait for the upgrade. | no | n/a |
 | D-6 | The steps run inside the one versionchange transaction, chained by callbacks (A-1) | One transaction per step | The task Note and TASK-13.7: a failure must roll back everything | no | n/a |
 
@@ -126,8 +126,14 @@ database open, and so every due migration, has finished. Only then does Home sho
   the version history.
 - `docs/storage/hand-records.md` — database version 6, `unreviewable`, and a change to the sentence "Records are
   only ever added" (`:3-5`) so that it names the single migration exception.
-- Version 5 → 6 edits (Q-4). These are mechanical: each re-pins the version and keeps every check.
-  - `tests/storage/hand-store.test.ts:46-52` — `5` → `6` in the pinned tuple. Not locked.
+- Version 5 → 6 edits (D-4, approved by Q-4). These are mechanical: each re-pins the version and keeps every check.
+  The list was re-verified against `main` at 2f42eb6c by grepping `tests/` and `e2e/` for `DB_VERSION`, `, 5)`,
+  `toBe(5)`, `version: 5` and `'tlh-trainer'`, and by reading `locked_tests` in every `doit/*/state.json`. No other
+  file pins version 5. Tests that open at `DB_VERSION` or `DB_VERSION + 1` (for example
+  `tests/storage/resume.acceptance.test.ts:239`, `tests/table/hand-record.test.ts:164`) or at an older literal
+  version (`hand-store.test.ts:94`, `session-end.acceptance.test.ts:149`, `persistent-storage.test.ts:147,231`,
+  `settings-store.test.ts:93`) need no edit.
+  - `tests/storage/hand-store.test.ts:48` — `5` → `6` in the pinned tuple (`:46-52`). Not locked.
   - `tests/storage/latest-report-store.test.ts:55` — `toBe(5)` → `toBe(6)`. Not locked.
   - `tests/storage/last-config-store.test.ts:67` — `toBe(5)` → `toBe(6)`. Not locked.
   - `tests/storage/persistent-storage.test.ts:200,275` — `version: 5` → `6`. Not locked.
@@ -150,7 +156,7 @@ database open, and so every due migration, has finished. Only then does Home sho
   `e2e/end-session-hardening.spec.ts` open without a version. `tests/storage/hand-records.acceptance.test.ts`
   (TASK-3.9) and `tests/table/decision-record.acceptance.test.ts` (TASK-3.12) never store a record without
   `decisions`.
-- Unlock commands (run by the orchestrator after Q-4 is approved, one file per command):
+- Unlock commands (Q-4 approved; run by the orchestrator before the build, one file per command):
   ```
   python3 /Users/gregwhite/.claude/skills/doit/scripts/doit.py unlock TASK-10.1 tests/storage/session-end.acceptance.test.ts --reason "TASK-13.6 Q-4: DB_VERSION 5 -> 6"
   python3 /Users/gregwhite/.claude/skills/doit/scripts/doit.py unlock TASK-12.12 tests/storage/upgrade-blocked.test.ts --reason "TASK-13.6 Q-4: DB_VERSION 5 -> 6"
@@ -196,7 +202,7 @@ export const APP_SCHEMA: Schema; // version 6
 ```
 - `APP_SCHEMA.steps`: from 0 creates `hands`. From 1 creates `sessions`. From 2 creates `reports`. From 3 creates
   `settings` and puts `DEFAULT_SETTINGS`. From 4 creates `meta`. Each of these is moved verbatim from
-  `hand-store.ts:109-123` and calls `done()` synchronously. From 5 (Q-1 option A) runs
+  `hand-store.ts:109-123` and calls `done()` synchronously. From 5 (D-2) runs
   `rewriteRecords(transaction.objectStore('hands'), legacyHandRecord-or-undefined, done)`.
 - `hand-store.ts`: `opened(factory, name, onBlocked, timeoutMs, schema)` calls `factory.open(name, schema.version)`.
   In `onupgradeneeded` it calls
@@ -408,8 +414,9 @@ export const APP_SCHEMA: Schema; // version 6
 
 ## 9. Non-functional
 - Migration time: `rewriteRecords` over 1,000 hand records in fake-indexeddb finishes within the default Vitest
-  timeout. SPEC-02's 1,000-record fixture runs in the normal `npm test`, so it must stay under 5 s locally. No speed
-  test is added (slow tests are opt-in).
+  timeout. SPEC-02's 1,000-record fixture is a correctness check and runs in the normal `npm test` with no timing
+  assertion. No speed or scale test is added; any such check would belong only in the opt-in slow group
+  (`TLH_SLOW_TESTS=1`), never in every push.
 - No change to the launch time when no upgrade is due: one extra `await` of an open that `App` would make anyway.
 
 ## 10. Test plan
@@ -433,10 +440,11 @@ export const APP_SCHEMA: Schema; // version 6
      3 hands.
 
 ## 11. Open questions
-- [NEEDS CLARIFICATION: Q-1 — AC#6: how should stored hand records without `decisions` (written before TASK-3.12) be migrated? Recommended A: step 5→6 adds `decisions: []` and `unreviewable: true` to each such record that then parses; nothing else changes. This transforms real stored data, but it is reversible (removing the two fields restores the original exactly), it loses no data, and it is atomic (any failure rolls back). It bumps the database to version 6, which older builds cannot open (VersionError; no data lost). Alternatives: C, accept such records on read with no stored change and no version bump (AC#6 wording "when the migration runs" not met literally); B, regrade with the advice engine (heavy, and not what the user was shown); D, delete them (loses data; rejected).]
-- [NEEDS CLARIFICATION: Q-2 — AC#1 "each store records a schema version": is the single IndexedDB database version, reported per store by `schemaVersions()`, acceptable? Recommended: yes. Nothing new is persisted, and it cannot drift because every step runs in one transaction. Alternative: a `schemaVersions` record in `meta`, which changes the meta contents pinned by `tests/storage/persistent-storage.test.ts:202,281` and the locked `tests/storage/trend-summary.acceptance.test.ts:271-274` (TASK-11.12).]
-- [NEEDS CLARIFICATION: Q-3 — should unreviewable legacy hands count in the "Major errors per 100 hands" chart as hands with 0 errors? Recommended: yes. No stats code change, and the hands also count in hand totals, style stats and BB/100. This slightly lowers the shown error rate for the few pre-TASK-3.12 hands. Alternative: exclude them from the error chart only. That needs a flag in the stored trend-summary rows (a format change, `TREND_SUMMARY_VERSION` 2).]
-- [NEEDS CLARIFICATION: Q-4 — approve the version 5 → 6 edits to 7 locked tests (owners TASK-10.1, TASK-12.12, TASK-2.10, TASK-2.16, TASK-12.2, TASK-2.11, TASK-11.12) and 6 unlocked ones, as listed in §5? Each edit only re-pins the version number and keeps every check. Recommended: approve. These edits are needed only if Q-1 is answered A or B.]
+None. All four were answered on 2026-11-30 (`doit/TASK-13.6/qa.md`):
+- Q-1 (AC#6 legacy hand migration): option A, chosen by the user → D-2.
+- Q-2 (per-store schema version): recommended, the single database version reported per store → D-1.
+- Q-3 (unreviewable hands in the major-error chart): recommended, they count as 0 major errors → D-3.
+- Q-4 (version 5 → 6 re-pins in 7 locked and 6 unlocked tests): recommended, approved → D-4, §5.
 
 ## 12. Clarifications log
 See `doit/TASK-13.6/qa.md`.

@@ -2289,7 +2289,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-11-30T18:36:58",
+      "event": "unlock",
+      "file": "tests/storage/upgrade-blocked.test.ts",
+      "reason": "TASK-13.6 Q-4: DB_VERSION 5 -> 6"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.12",
   "spec_sha256": "8bb0427374155c12908c237e9d841bb70d6f62d311650111b117edeeacb7d75a",
   "review_findings": {
@@ -2298,5 +2305,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-191"
+  "doc_id": "doc-191",
+  "relock_pending": [
+    "tests/storage/upgrade-blocked.test.ts"
+  ]
 }

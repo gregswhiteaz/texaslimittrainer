@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T07:29:00Z'
+updated_date: '2026-12-01T01:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -91,6 +91,8 @@ Q-2: unlocked 5 cross-story locked tests (TASK-2.1, 2.3, 2.4, 2.10 x2) per spec 
 Build: Speed radio group on Game Config from Settings defaultSpeed, chosen speed reaches the session; App waits for settings + lastConfig reads; 1645 unit + 461 e2e pass; 5 locked tests amended per Q-2 (plus one locator helper line in e2e/last-config.spec.ts); gate PASS
 
 Follow-ups: none (Settings control for defaultSpeed owned by TASK-12.5; doc-214).
+
+Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

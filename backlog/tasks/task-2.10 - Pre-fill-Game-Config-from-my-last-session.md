@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T07:00:00Z'
+updated_date: '2026-12-01T01:36:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -89,6 +89,8 @@ Build: last-config record in meta store ('lastConfig'), src/table/last-config.ts
 Follow-ups: none above the value bar (see doc-208 'Not tracked').
 
 Locked test tests/ui/game-config-prefill.acceptance.test.tsx and e2e/last-config.spec.ts amended by TASK-2.11 Q-2 (Game Config Speed is now a Rapid/Realistic radio group; expected values updated, no checks dropped); unlocked under TASK-2.10 with reason logged.
+
+Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

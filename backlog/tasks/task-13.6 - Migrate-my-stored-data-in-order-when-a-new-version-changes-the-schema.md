@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T00:25:00Z'
+updated_date: '2026-12-01T01:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -70,6 +70,18 @@ Plan key: E13-S04 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. migrations.ts: MigrationStep/Schema/runMigrations/rewriteRecords/APP_SCHEMA (steps 0->6)
+2. hand-store opened() uses runMigrations; DB_VERSION 6; ready()/schemaVersions()
+3. hand-record: unreviewable marker + legacyHandRecord (step 5->6, Q-1 A)
+4. launchReady: splash waits for DB open/migrations
+5. Version 5->6 re-pins (Q-4); tests, e2e, docs
+
+Full spec: doit/TASK-13.6/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

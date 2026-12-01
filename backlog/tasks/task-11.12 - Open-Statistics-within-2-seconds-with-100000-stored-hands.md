@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-11-30T22:16:00Z'
+updated_date: '2026-12-01T01:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -96,6 +96,8 @@ From TASK-11.10: All (the default Statistics view) now builds one style block pe
 Build: trend summary chunks in meta (Q-1/Q-2), loop scale helpers. Measured on Apple M4 Pro, Playwright Chromium 159.0.8154.6, 100k hands / 400 sessions: Statistics open p95 233.8 ms over 200 opens (limit 2000 ms; was 3,586 ms); first open building summaries 2,686 ms. STATS_OPEN_LIMIT_MS=1 run fails. gate PASS
 
 Build median 227.2 ms (min 223.4, max 246.9). Judge run: p95 235.2 ms, median 228.2 ms, first open 2,640 ms.
+
+Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
