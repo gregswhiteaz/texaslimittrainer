@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-10",
+  "reason": "A fourth locked test, tests/ui/settings-overlay.acceptance.test.tsx (owner TASK-12.3), breaks with the new Play-section checkbox. The spec lists it as unaffected (§3 table) and SPEC-10's `git diff --quiet main -- ... tests/ui/settings-overlay.acceptance.test.tsx` requires it unchanged, but it is not among the D-5 unlocked files, so the build may not edit it.",
+  "evidence": "tests/ui/settings-overlay.acceptance.test.tsx:162-164 renders SettingsDialog with settings undefined and asserts `expect(inputs).toHaveLength(3)` for `/<input [^>]*>/g` (2 radios + styles checkbox). With the spec's D-1 checkbox the overlay has 4 inputs: `npx vitest run tests/ui/settings-overlay.acceptance.test.tsx` -> 'expected [ …(4) ] to have a length of 3 but got 4' at :163. The other assertions (every input disabled, Close button) pass. All other targeted vitest files pass, including the three D-5 edits and the two new acceptance files.",
+  "options": [
+    "Approve a D-5 (4) edit: line 163 `expect(inputs).toHaveLength(3);` becomes `expect(inputs).toHaveLength(4);` (2 radios + auto-open + styles checkbox); the `disabled` loop and Close assertion stay. Drop the file from SPEC-10's git diff list.",
+    "Alternatively scope the count: `expect(inputs).toHaveLength(4)` replaced by counting inputs outside the Play checkbox (weaker; not recommended).",
+    "Place the toggle elsewhere (contradicts D-1, storyboard and still changes the overlay's input count) — not viable."
+  ]
+}

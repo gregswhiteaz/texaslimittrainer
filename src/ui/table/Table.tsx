@@ -739,9 +739,28 @@ export function clockTicking(step: NextStep, prompting: boolean, settingsOpen: b
 }
 
 /** The badge's hand and its stored entries (null until graded). */
-interface BadgeState {
+export interface BadgeState {
   readonly hand: CompletedHand;
   readonly entries: readonly StoredReviewEntry[] | null;
+}
+
+/** What Table holds for the hand it shows: `handNumber` is the hand number last rendered. */
+export interface HandScoped {
+  readonly handNumber: number;
+  readonly review: HeldReview | null;
+  readonly badge: BadgeState | null;
+}
+
+/** TASK-12.6 AC#5: the state once the table shows hand `handNumber`. Same hand: `state` itself. Another hand:
+ *  nothing held, so a review or badge of an earlier hand is never kept (both are only created at the end of the
+ *  hand being shown). */
+export function scopeToHand(state: HandScoped, handNumber: number): HandScoped {
+  return state.handNumber === handNumber ? state : { handNumber, review: null, badge: null };
+}
+
+/** The held review a badge click opens; null when there is no badge or it is not graded yet. */
+export function reviewFromBadge(badge: BadgeState | null): HeldReview | null {
+  return badge?.entries ? { hand: badge.hand, entries: badge.entries, open: true } : null;
 }
 
 export function Table({
@@ -857,15 +876,19 @@ export function Table({
     setBadge(null);
     dealNext();
   }, [dealNext]);
-  // The badge never outlives its hand (A-6): cleared while rendering the next hand number.
-  const [badgeHandNumber, setBadgeHandNumber] = useState(table.handNumber);
-  if (badgeHandNumber !== table.handNumber) {
-    setBadgeHandNumber(table.handNumber);
-    setBadge(null);
+  // Neither the badge (A-6) nor a held review outlives its hand: both are dropped while rendering the next hand
+  // number, so a badge click racing the deal can't hold the next hand (TASK-12.6 AC#5).
+  const [shownHandNumber, setShownHandNumber] = useState(table.handNumber);
+  if (shownHandNumber !== table.handNumber) {
+    const next = scopeToHand({ handNumber: shownHandNumber, review, badge }, table.handNumber);
+    setShownHandNumber(next.handNumber);
+    setBadge(next.badge);
+    setReview(next.review);
   }
   const openReview = useCallback(() => {
-    if (badge === null || badge.entries === null) return;
-    setReview({ hand: badge.hand, entries: badge.entries, open: true });
+    const r = reviewFromBadge(badge);
+    if (r === null) return;
+    setReview(r);
     setBadge(null);
   }, [badge]);
 

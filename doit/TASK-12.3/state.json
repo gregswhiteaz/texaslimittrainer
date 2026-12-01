@@ -3267,7 +3267,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-01T05:10:36",
+      "event": "unlock",
+      "file": "tests/ui/settings-overlay.acceptance.test.tsx",
+      "reason": "TASK-12.6 blocked-1 (SPEC-10): loading overlay now has 4 inputs (new Play checkbox); re-pin toHaveLength(3)->4, all other checks kept"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.3",
   "spec_sha256": "860807545af903d6cbdc80ee88a2f8711782974b883ad6120f478519707bb20c",
   "review_findings": {
@@ -3276,5 +3283,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-264"
+  "doc_id": "doc-264",
+  "relock_pending": [
+    "tests/ui/settings-overlay.acceptance.test.tsx"
+  ]
 }

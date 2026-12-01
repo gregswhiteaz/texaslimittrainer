@@ -55,13 +55,18 @@ it('Settings controls call the handler with the merged record and not while sett
   act(() => input(loaded, 'input[type="radio"][value="realistic"]').click());
   expect(spy).toHaveBeenCalledTimes(1);
   expect(spy).toHaveBeenLastCalledWith({ ...S, defaultSpeed: 'realistic' });
-  act(() => input(loaded, 'input[type="checkbox"]').click());
+  act(() =>
+    input(loaded, 'section[aria-labelledby="settings-display"] input[type="checkbox"]').click(),
+  );
   expect(spy).toHaveBeenCalledTimes(2);
   expect(spy).toHaveBeenLastCalledWith({ ...S, showOpponentStyles: true });
 
   const spy2 = vi.fn<(s: Settings) => void>();
   const loading = mount(undefined, spy2);
-  for (const selector of ['input[type="radio"][value="realistic"]', 'input[type="checkbox"]']) {
+  for (const selector of [
+    'input[type="radio"][value="realistic"]',
+    'section[aria-labelledby="settings-display"] input[type="checkbox"]',
+  ]) {
     const el = input(loading, selector);
     act(() => el.click());
     act(() => {

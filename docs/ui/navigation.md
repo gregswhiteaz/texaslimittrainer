@@ -36,6 +36,12 @@ until App has read the settings at launch, and each change is saved at once. The
 Game Config shown (its Speed starts at the default, never at the last session's speed); a running or paused
 session keeps its own speed. A native radio group is one Tab stop; the arrow keys change the choice.
 
+**Play: Open the hand review panel after every hand (TASK-12.6).** After the Default speed group the Play section
+has a native checkbox, `Open the hand review panel after every hand`, checked by default. It is disabled until
+App has read the settings at launch, and a change is saved at once as `autoOpenReview`. The Table reads it when
+each hand ends, so a change applies from the next hand end: off, a reviewed hand shows the grade summary badge
+instead of the panel (see [review.md](review.md)).
+
 **Display: Show opponent styles at the table (TASK-12.2).** The Display section has one native checkbox, `Show
 opponent styles at the table`, checked by default. It is disabled until App has read the settings at launch.
 Each change is saved at once (see [settings.md](../storage/settings.md)). Unchecked, every bot seat at the table
@@ -91,7 +97,7 @@ leaving.
   bubbles keep their own expiry timers.
 - **Changes apply at once.** A change goes through the same save as on the Settings screen. Hiding opponent
   styles takes effect behind the dialog, on the same hand. `Default speed` only sets the next Game Config; the
-  running session keeps its speed. A save failure shows the same `role="alert"` line under the dialog header;
+  running session keeps its speed. The auto-open review checkbox applies from the next hand end. A save failure shows the same `role="alert"` line under the dialog header;
   it clears the next time the overlay opens.
 - **Focus.** On open the `Close` button is focused. Tab and Shift+Tab wrap inside the dialog. `Close` or Escape
   closes it (a click on the backdrop does nothing) and focus returns to the Settings control.
@@ -280,6 +286,9 @@ message with Retry for a failed write.
 - `tests/ui/default-speed.acceptance.test.tsx`, `tests/ui/settings-events.acceptance.test.tsx`,
   `e2e/default-speed.spec.ts` (every push): the Default speed radios, their save and relaunch, the next Game
   Config, a paused session that keeps its speed, keyboard use and the 1280x720 layout with wide fonts.
+- `tests/ui/auto-open-review.acceptance.test.tsx`, `tests/ui/review-hand-scope.acceptance.test.ts`,
+  `e2e/auto-open-review.spec.ts` (every push): the auto-open review checkbox, its save and relaunch, the badge or
+  panel at hand end (also after a change in the overlay mid-hand), and no review held past its hand number.
 - `tests/ui/error-screen.acceptance.test.tsx`, `tests/ui/unexpected-error.test.ts`,
   `tests/ui/advice-client-recovery.test.ts`: the error screen markup, which window events count, and the
   replacement of a failed advice client.

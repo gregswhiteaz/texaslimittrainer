@@ -6,3 +6,7 @@ Recommended: approve —
 2. tests/ui/settings-events.acceptance.test.tsx (TASK-12.5): the checkbox selector is scoped to the Display section (no assertion removed).
 3. tests/ui/opponent-styles.acceptance.test.tsx (TASK-12.2): "exactly 1 checkbox" becomes "exactly 1 checkbox within the Display section".
 **Answer: auto-accepted (recommended).** Listed for the user's review (edit 3 narrows a count's scope; the check itself stays).
+
+## Q-2 (from builder blocked-1) Locked TASK-12.3 test pins the overlay's input count at 3
+Recommended: re-pin `toHaveLength(3)` to `toHaveLength(4)` in tests/ui/settings-overlay.acceptance.test.tsx:162-163; other checks unchanged. SPEC-10's `git diff --quiet` list then excludes that file (recorded spec deviation).
+**Answer: auto-accepted (recommended).**

@@ -81,10 +81,11 @@ An entry whose decision was made with help shows a small outlined "hinted" tag r
 
 ## Grade summary badge (auto-open off)
 
-Whether the panel opens by itself is the auto-open setting (REQ-050.2). For now it is the `Table` prop
-`autoOpenReview` (default on) and is not saved anywhere; the app passes no value, so auto-open stays on. The
-Settings toggle and saving it are TASK-12.6. The setting is read when each hand ends, so a change applies from the
-next hand end.
+Whether the panel opens by itself is the auto-open setting (REQ-050.2): the Settings Play checkbox `Open the hand
+review panel after every hand` (TASK-12.6), on by default and saved at once as `autoOpenReview` in the settings
+record (`docs/storage/settings.md`). App passes it to `Table` as the `autoOpenReview` prop (on while the launch read
+is still pending). The setting is read when each hand ends, so a change, also one made in the Table's Settings
+overlay, applies from the next hand end; a panel or badge already showing is left as it is.
 
 When a hand ends, `afterHandReview(hand, autoOpen)` (`src/table/review.ts`) decides what the table shows:
 
@@ -106,6 +107,10 @@ no further deal). It shows only while the hand's result is on screen and no revi
 next hand is dealt. The badge never holds the next hand: without a click the next hand is dealt 1.5 s after the
 result. Clicking it opens the panel for that hand, held as with auto-open on, so the next hand waits for Deal next
 hand. When the user busts with auto-open off, nothing is held and the bust dialog opens over the badge.
+
+A held review or a badge never outlives its hand number (TASK-12.6). When the shown hand number changes, the
+render-time `scopeToHand` (`src/ui/table/Table.tsx`) drops both, so a badge click that lands while the next hand is being
+dealt cannot hold that hand with the earlier hand's review.
 
 ## Where it comes from
 

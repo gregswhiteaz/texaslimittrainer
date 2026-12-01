@@ -515,6 +515,7 @@ export default function App({
           {...('resume' in screen ? { resume: screen.resume } : { config: screen.config })}
           onLeave={leave}
           onHome={goHome}
+          autoOpenReview={(settings ?? DEFAULT_SETTINGS).autoOpenReview}
           showOpponentStyles={(settings ?? DEFAULT_SETTINGS).showOpponentStyles}
           logCollapsed={logCollapsed}
           onLogCollapsedChange={changeLogCollapsed}

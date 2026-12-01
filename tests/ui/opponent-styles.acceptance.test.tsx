@@ -79,7 +79,12 @@ describe('Show opponent styles at the table', () => {
     const on = render(DEFAULT_SETTINGS);
     const toggleOn = '<label class="settings-toggle"><input type="checkbox" checked=""/>' + LABEL;
     expect(occurrences(on, toggleOn)).toBe(1);
-    expect(occurrences(on, '<input type="checkbox"')).toBe(1);
+    expect(
+      occurrences(
+        on.slice(on.indexOf(DISPLAY), on.indexOf('<h2 id="settings-data">')),
+        '<input type="checkbox"',
+      ),
+    ).toBe(1);
     expect(on.indexOf(toggleOn)).toBeGreaterThan(on.indexOf(DISPLAY));
     expect(on.indexOf(toggleOn)).toBeLessThan(on.indexOf('<h2 id="settings-data">'));
 

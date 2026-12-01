@@ -10,6 +10,7 @@ export function TableScreen({
   resume,
   onLeave,
   onHome,
+  autoOpenReview,
   showOpponentStyles,
   logCollapsed,
   onLogCollapsedChange,
@@ -19,6 +20,8 @@ export function TableScreen({
   readonly resume?: ResumedSession;
   readonly onLeave?: (sessionId: string) => void;
   readonly onHome?: () => void;
+  /** REQ-050.2: open the review by itself after a reviewed hand (default on). */
+  readonly autoOpenReview?: boolean;
   /** REQ-050.3: style labels on bot seats (default on). */
   readonly showOpponentStyles?: boolean;
   /** The action log's collapsed state (TASK-4.3). */
@@ -36,6 +39,7 @@ export function TableScreen({
         resume={resume}
         onLeave={onLeave}
         onHome={onHome}
+        autoOpenReview={autoOpenReview}
         showOpponentStyles={showOpponentStyles}
         logCollapsed={logCollapsed}
         onLogCollapsedChange={onLogCollapsedChange}

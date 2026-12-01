@@ -74,12 +74,23 @@ test('every Settings control is reachable by Tab, native, keyboard-operable and 
       (el) => el.textContent || (el as HTMLInputElement).labels?.[0]?.textContent?.trim() || '',
     ),
   );
-  expect(expected).toEqual(['← Home', 'Rapid', 'Realistic', 'Show opponent styles at the table']);
+  expect(expected).toEqual([
+    '← Home',
+    'Rapid',
+    'Realistic',
+    'Open the hand review panel after every hand',
+    'Show opponent styles at the table',
+  ]);
   // WebKit on macOS skips buttons on plain Tab when Full Keyboard Access is off; buttonTabKey holds Alt only then.
   const order = await tabOrder(page, await buttonTabKey(page));
   // TASK-12.10: ← Home follows the focused h1 in the DOM, so the walk follows the DOM order of the controls.
   // A native radio group is one Tab stop: the checked radio (Rapid on a fresh install).
-  expect(order).toEqual(['← Home', 'Rapid', 'Show opponent styles at the table']);
+  expect(order).toEqual([
+    '← Home',
+    'Rapid',
+    'Open the hand review panel after every hand',
+    'Show opponent styles at the table',
+  ]);
 
   for (const control of await controls.all()) {
     expect(await control.evaluate((el) => el.tagName)).toMatch(

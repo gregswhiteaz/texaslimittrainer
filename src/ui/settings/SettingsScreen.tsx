@@ -26,6 +26,14 @@ export function withOpponentStyles(
   return settings && { ...settings, showOpponentStyles };
 }
 
+/** The record after the auto-open toggle changes; undefined (no change) while settings are still loading. */
+export function withAutoOpenReview(
+  settings: Settings | undefined,
+  autoOpenReview: boolean,
+): Settings | undefined {
+  return settings && { ...settings, autoOpenReview };
+}
+
 /** The record after Default speed changes; undefined (no change) while settings are still loading. */
 export function withDefaultSpeed(
   settings: Settings | undefined,
@@ -75,6 +83,18 @@ export function SettingsContent({
             </label>
           ))}
         </fieldset>
+        <label className="settings-toggle">
+          <input
+            type="checkbox"
+            checked={(settings ?? DEFAULT_SETTINGS).autoOpenReview}
+            disabled={settings === undefined || onSettingsChange === undefined}
+            onChange={(e) => {
+              const next = withAutoOpenReview(settings, e.currentTarget.checked);
+              if (next !== undefined) onSettingsChange?.(next);
+            }}
+          />
+          Open the hand review panel after every hand
+        </label>
       </section>
       <section className="settings-section" aria-labelledby="settings-display">
         <Heading id="settings-display">Display</Heading>
