@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-29T14:16:00Z'
-updated_date: '2026-12-01T21:50:00Z'
+updated_date: '2026-12-01T22:17:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -46,3 +46,9 @@ TASK-3.19 added src/table/money.ts (groupDigits/dollars/chips, locale-independen
 
 Full spec: doit/TASK-10.19/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: Report (money, chips, counts, BB/100, header limits), leak evidence and Game Config stakes/buy-in grouped via money.ts; Statistics BB/100 grouped. Re-pins: report-time.spec pace 1,000 (TASK-10.11, Q-1), session-report-errors unit 1,500. Gate PASS (12 files; 658 lines vs 600 warn).
+<!-- SECTION:NOTES:END -->

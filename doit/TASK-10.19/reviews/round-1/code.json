@@ -1,0 +1,30 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"},
+  {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/table/session-report-grouping.test.ts:duplicated-config-render-helper",
+   "severity": "NIT", "file": "tests/table/session-report-grouping.test.ts", "line": 55,
+   "issue": "configText re-implements the GameConfigScreen SSR render and the stake-select/Buy-in regexes that tests/ui/game-config-money.acceptance.test.tsx already defines, and the header/tile checks partly repeat report-money.acceptance. This adds to the 658-vs-600 line budget warning.",
+   "evidence": "configText (lines 55-69) mirrors render/stakeSelect/selectedTexts/buyInValue in tests/ui/game-config-money.acceptance.test.tsx:24-36.",
+   "fix": "Optional: keep as is (SPEC-05 needs the Config text under the German stub), or trim configText to the Buy-in regex only, since SPEC-03 already pins the selected option text."}
+ ],
+ "summary": "Source changes are minimal and match the spec exactly. signedDollars uses dollars. signedTenths groups the integer part. reportView shows the limits with amountText in the report's unit (chips for a sit-and-go, no $). The hand count, Rebuys, Hands played, hint counts, pace and leak evidence use groupDigits. Game Config's option text and Buy-in use dollars. There is no new formatter, no thousands regex or toLocaleString outside money.ts, and no `$${` left in session-report.ts or GameConfigScreen.tsx. A sweep of ReportScreen, StatisticsScreen, trends.ts, style-summary.ts and healthy-ranges.ts found no remaining ungrouped value that can reach 1,000. The remaining toFixed values are percentages, finishing-position averages and error rates, which A-4 excludes. Grouping is display only: parseSessionReport and the stored fields are untouched. Each re-pin is a one-token edit ('1000' -> '1,000' at e2e/report-time.spec.ts:168, '1500' -> '1,500' at tests/table/session-report-errors.test.ts:76). Nothing else in either file changed or was loosened. The new tests pin exact grouped strings, include sweeps for runs of 4 or more digits and a German-locale stub, so a broken implementation would fail them. I ran the report-money, report-time, report-finish and stake-choice e2e specs on Chromium and WebKit: 16/16 pass. The 658-vs-600 line budget overrun is almost all test code; the source diff is about 37 lines. No BLOCKER or MAJOR findings."}
