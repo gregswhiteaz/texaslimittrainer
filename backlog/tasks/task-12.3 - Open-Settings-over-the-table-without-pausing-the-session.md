@@ -1,11 +1,11 @@
 ---
 id: TASK-12.3
 title: Open Settings over the table without pausing the session
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T11:54:00Z'
+updated_date: '2026-12-01T11:55:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -20,6 +20,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-264
 parent_task_id: TASK-12
 priority: medium
 type: feature
@@ -96,3 +97,9 @@ Builder BLOCKED (SPEC-15): spec D-6 missed tests/ui/play-money.test.ts (fixture 
 
 Build: Settings overlay over the table (gear control, SettingsDialog), frozen session (bots, waits, clock), D-6 locked test extensions, play-money fixture deviation; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Settings gear to the Table header opening Settings (Play, Display, Your data, version) as a modal over the table. Session stays live. While open, bots, next-hand and sit-and-go-end waits (remaining time kept) and the session clock are frozen; close resumes. SettingsScreen HTML is unchanged. Verified: npm test 1934 pass, lint/typecheck pass, full Playwright 721 pass, judge r1 PASS 16/16, review 0 blocking. Review Q-1, Q-2 and A-1..A-7. Risks: spec missed tests/ui/play-money.test.ts (fixture-only fix); overlay may scroll a few px at 1280x720; bubble timers keep running behind overlay.
+<!-- SECTION:FINAL_SUMMARY:END -->
