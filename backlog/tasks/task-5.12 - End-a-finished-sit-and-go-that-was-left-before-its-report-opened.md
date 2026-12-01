@@ -1,9 +1,11 @@
 ---
 id: TASK-5.12
 title: End a finished sit-and-go that was left before its report opened
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-30T07:42:00Z'
+updated_date: '2026-12-01T20:01:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -26,3 +28,14 @@ If the user presses Home or closes the tab within the 1.5 s between a sit-and-go
 - [ ] #1 Given a sit-and-go whose final hand stored a finishing position but whose session was never ended (the user pressed Home within 1.5 s), When Home next loads, Then that session is ended with its Session Report written, and Home's Last session panel shows its Result
 - [ ] #2 Given that session has been ended this way, When Home loads again, Then it is not ended a second time and no second Session Report exists for it
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Store method endFinishedSessions(): end each unended sit-and-go with a finishingPosition and >=1 hand at its own updatedAt, oldest first, one transaction each; ConstraintError skipped (idempotent)
+2. Home's last-session effect runs it after tableWritesSettled and before latestReport
+3. Ending-screen fallback: if another tab already ended it, show the existing report
+4. Storage unit/acceptance tests + e2e (Home within 1.5 s, repeat loads, reopened tab, two tabs); storage docs
+
+Full spec: doit/TASK-5.12/spec.md
+<!-- SECTION:PLAN:END -->
