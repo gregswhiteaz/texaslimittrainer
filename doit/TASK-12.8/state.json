@@ -7,21 +7,21 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 1,
+  "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/bot-banter-replay.spec.ts": "3d2766bec3720a580c61ec07770366cfc117c0b46c38490840fdde7116639064",
+    "e2e/bot-banter-replay.spec.ts": "a2feb7678d74bf02e827be416f04d0d86857a36640b717205ae4dffae098f86a",
     "e2e/bot-banter.spec.ts": "c50c7360bfb4921acfda3a81c376a4e03eb1b96a007b6f561a998431b13f071d",
     "tests/ui/bot-banter.acceptance.test.tsx": "f56b0375b8cc216178a430285c4baa91720734a3b73b399b995ca03ed3f122fe"
   },
   "test_snapshot": {
     "e2e/bot-banter-replay.spec.ts": {
-      "sha": "3d2766bec3720a580c61ec07770366cfc117c0b46c38490840fdde7116639064",
-      "asserts": 12,
-      "skips": 1
+      "sha": "a2feb7678d74bf02e827be416f04d0d86857a36640b717205ae4dffae098f86a",
+      "asserts": 13,
+      "skips": 0
     },
     "e2e/bot-banter.spec.ts": {
       "sha": "c50c7360bfb4921acfda3a81c376a4e03eb1b96a007b6f561a998431b13f071d",
@@ -3387,9 +3387,7 @@
   "review_findings": {
     "1": 1
   },
-  "relock_pending": [
-    "e2e/bot-banter-replay.spec.ts"
-  ],
+  "relock_pending": [],
   "brief_history": {
     "e2e/bot-banter-replay.spec.ts:wiring-only-covered-by-opt-in-slow-test": [
       "review r1"

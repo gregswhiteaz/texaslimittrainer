@@ -1,13 +1,12 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { readStore, storedRecords } from './support/hand-records';
+import { headerHand, readStore, storedRecords } from './support/hand-records';
 import { installPausedClock, runUntil } from './support/paused-clock';
 import { stubReplayWords } from './support/table-harness-bundle';
 import { checkOrCall, enabledActions, handOver, header } from './support/table-locators';
 
 // TASK-12.8 (SPEC-07, A-6): with Bot banter off a live game shows no bubble, and every action is the one the
-// same game makes with banter on. Opt-in slow: run npm run e2e:slow.
-
-test.skip(process.env.TLH_SLOW_TESTS !== '1', 'replay check: run npm run e2e:slow');
+// same game makes with banter on, through five hands past the first bubble. Runs on every push (Q-2 reverses
+// A-6: about 10 hands per run, a few seconds).
 
 const ORIGIN = 'http://localhost:4173';
 /** Pinned replay code words: 9e3779b9 00000001 00000002 00000003 (the same deck every hand). */
@@ -22,10 +21,6 @@ const DEFAULTS = {
 
 const menu = (page: Page) => page.getByRole('navigation', { name: 'Main menu' });
 const bubbles = (page: Page) => page.locator('.banter-bubble');
-
-async function headerHand(page: Page): Promise<number> {
-  return Number(/Hand #(\d+)/.exec((await header(page).textContent()) ?? '')?.[1]);
-}
 
 /** A fresh browser context (fresh IndexedDB) on Home with the pinned words and a paused clock. */
 async function launch(browser: Browser, requests: string[]): Promise<Page> {
@@ -63,7 +58,7 @@ async function play(
       else if ((await dealNext.count()) > 0) await dealNext.click();
       return null;
     },
-    { maxRealMs: 100_000, label: 'game did not reach the target' },
+    { maxRealMs: 25_000, label: 'game did not reach the target' },
   );
 }
 
@@ -88,14 +83,16 @@ async function storedActions(page: Page, last: number): Promise<unknown[]> {
 test('with Bot banter off a live game shows no bubble and every action matches the same game with banter on', async ({
   browser,
 }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(60_000);
   const requests: string[] = [];
 
   const on = await launch(browser, requests);
   await startGame(on);
   await play(on, async () => (await bubbles(on).count()) > 0);
-  const last = await headerHand(on);
-  expect(last).toBeLessThanOrEqual(30);
+  const first = await headerHand(on);
+  expect(first).not.toBeNull();
+  expect(first).toBeLessThanOrEqual(30);
+  const last = (first as number) + 5;
   await play(on, atResultOf(on, last));
   const actionsOn = await storedActions(on, last);
   expect(actionsOn).toHaveLength(last);

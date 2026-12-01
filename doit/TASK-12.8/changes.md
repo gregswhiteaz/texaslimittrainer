@@ -8,8 +8,8 @@
 - `tests/ui/bot-banter.acceptance.test.tsx` — new: SPEC-01, SPEC-02, SPEC-05, SPEC-06, SPEC-12.
 - `tests/ui/bot-banter.test.tsx` — new: SPEC-03, SPEC-04.
 - `e2e/bot-banter.spec.ts` — new: SPEC-08, SPEC-09.
-- `e2e/bot-banter-replay.spec.ts` — new, opt-in slow (A-6): SPEC-07.
-- `package.json` — `e2e/bot-banter-replay.spec.ts` appended to the `e2e:slow` script (A-6).
+- `e2e/bot-banter-replay.spec.ts` — new: SPEC-07; runs on every push (Q-2 reverses A-6), plays to first bubble hand + 5, 60 s timeout, imports `headerHand` from `e2e/support/hand-records.ts`.
+- `package.json` — unchanged in net effect: the replay spec is not in the `e2e:slow` script (Q-2 reverses A-6).
 - `e2e/settings.spec.ts` — D-5 (1): `Bot banter` added to the control list and Tab order.
 - `tests/ui/settings-overlay.acceptance.test.tsx` — D-5 (2): overlay input count 6 → 7.
 - `tests/ui/opponent-styles.acceptance.test.tsx` — D-5 (3): Display checkbox count 1 → 2.

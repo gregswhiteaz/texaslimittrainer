@@ -19,3 +19,8 @@
   - `TLH_SLOW_TESTS=1 npx playwright test e2e/bot-banter-replay.spec.ts` → 2 passed (Chromium + WebKit); the pinned
     game first shows a bubble in hand 5, so hands 1..5 are compared.
 - Scope: 14 files (budget 14); ≈ 709 changed lines vs budget 620 (warn band; the four new test files are 642 lines).
+
+## FIX round 1
+- Item 1 [MAJOR] fixed: removed the `TLH_SLOW_TESTS` skip from `e2e/bot-banter-replay.spec.ts` and its entry in the `package.json` `e2e:slow` script (Q-2); test timeout 240 s -> 60 s, per-play `maxRealMs` 100 s -> 25 s. Spec A-6 not edited (spec is locked; deviation recorded by orchestrator as Q-2).
+- Q-2 MINORs: both runs now play to the result of hand H+5 (H = first-bubble hand) and compare stored actions for hands 1..H+5; local `headerHand` removed and imported from `e2e/support/hand-records.ts` (added a not-null assertion). No assertion removed.
+- Runs: `npx playwright test e2e/bot-banter-replay.spec.ts` 2 passed (chromium 5.8 s, webkit 6.0 s); `npx playwright test e2e/settings e2e/bot-banter` 36 passed; `npx playwright test e2e/banter.spec.ts` 4 passed; prettier unchanged, eslint and tsc clean.
