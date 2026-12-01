@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T10:17:00Z'
+updated_date: '2026-12-01T10:41:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -82,4 +82,6 @@ Full spec: doit/TASK-4.9/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: header clock 'Played m:ss · N hands/hr'; optional playingMs saved with start record and each hand (no DB bump); stops while hidden; gate PASS
+
+Judge r1 FAIL (3 locked realistic-speed e2e + SPEC-07 CI timeout). Fix: SessionClock interval only runs while no bot action is scheduled (recorded deviation: during bot turns the clock text updates when each bot action lands, up to ~3 s steps at Realistic); SPEC-07 explicit 30 s timeout.
 <!-- SECTION:NOTES:END -->

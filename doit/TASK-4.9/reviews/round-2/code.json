@@ -1,0 +1,29 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/ui/table/Table.tsx:clock-freezes-during-slow-bot-decision", "severity": "MINOR", "file": "src/ui/table/Table.tsx", "line": 866,
+   "issue": "While nextStep is 'bot' (and there is no leave prompt), SessionClock has no interval and only refreshes when Table re-renders. Normally that means a step of up to ~3 s at Realistic. But if the bot's worker decision is slow (for example the first strategy load, or a worker that never answers), the displayed time stays frozen until the decision lands. The stored and elapsed time stay correct because elapsedMs() is read at render and at the 'done' write. It can't freeze for good in normal play: 'user', 'done', 'deal', the leave prompt and Rapid all tick, and every bot step ends in apply or fail.",
+   "evidence": "ticking={prompting || nextStep(table) !== 'bot'}. scheduleBotAction (src/table/bot-pace.ts:18-58) applies only after both the delay gate and the worker promise.",
+   "fix": "This is an accepted deviation, so no change is needed for this task. If it matters later, gate ticking on the bot delay elapsing rather than on the whole bot step, or note the behaviour in the spec's A-6."},
+  {"fingerprint": "tests/ui/session-clock.acceptance.test.tsx:ticking-false-untested", "severity": "MINOR", "file": "tests/ui/session-clock.acceptance.test.tsx", "line": 1,
+   "issue": "No unit test covers the new `ticking` prop (no refresh while false, refresh again once true). Only the locked realistic e2e tests cover the timer's absence indirectly, and nothing checks that the clock picks up again after a bot turn.",
+   "evidence": "grep finds `ticking` only in SessionClock.tsx and Table.tsx.",
+   "fix": "Add a small happy-dom case: render <SessionClock ticking={false}>, advance now and timers, expect the old text; rerender with ticking true, advance 1000 ms, expect the new text."},
+  {"fingerprint": "src/ui/table/useTableSession.ts:clockNow-seam-unused", "severity": "MINOR", "file": "src/ui/table/useTableSession.ts", "line": 73,
+   "issue": "Carried over from round 1: no test uses the A-8 `clockNow` seam.",
+   "evidence": "Unchanged since round 1.",
+   "fix": "See round 1."}
+ ],
+ "summary": "Both judge items are fixed. The bot-turn gate on SessionClock's interval leaves bot scheduling as it was on main: realistic-pace, speed-choice and table-speed (Chromium) pass, as do all 6 session-clock e2e tests. The SPEC-07 unit test runs in 455 ms locally and has a 30 s cap with its reason stated. The clock ACs still hold: it ticks once a second at the user's turn, between hands, on deal, during the leave prompt and at Rapid (which has short bot steps), and it reads elapsedMs() fresh on every Table re-render during bot turns. It can't freeze for good unless a bot decision hangs, and the time itself is never wrong. No BLOCKER or MAJOR findings."}
