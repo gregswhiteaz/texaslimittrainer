@@ -54,6 +54,48 @@ export interface BanterBubble {
 const MIN_LINES = 10;
 const MAX_LINE_LENGTH = 48;
 
+/** A bot that spoke in hand N is quiet until hand N + BANTER_QUIET_HANDS (REQ-071.4, A-2). */
+export const BANTER_QUIET_HANDS = 10;
+/** Per-session bot id → the hand number of its latest bubble. */
+export type BanterLog = Readonly<Record<number, number>>;
+
+export type BanterLineProblem = 'card' | 'hand' | 'strategy';
+
+// TASK-4.8 A-4: whole-word bans, deliberately broad; a false positive costs one rewording.
+const LINE_RULES: readonly [BanterLineProblem, RegExp][] = [
+  ['card', /[♠♥♦♣♤♡♢♧]/u],
+  ['card', /\b(?:spades?|hearts?|diamonds?|clubs?|suited|offsuit)\b/i],
+  ['card', /\b[AKQJT][shdc]\b/],
+  [
+    'card',
+    /\b(?:aces?|kings?|queens?|jacks?|tens?|nines?|eights?|sevens?|six(?:es)?|fives?|fours?|threes?|twos?|deuces?|treys?)\b/i,
+  ],
+  [
+    'hand',
+    /\b(?:pairs?|two pair|trips|sets?|straights?|flush(?:es)?|full house|boat|quads|(?:three|four) of a kind|high card|royal|nuts|kickers?|overpairs?|broadway|wheel|gutshot|draws?|pockets?|rockets|cowboys|ladies|hooks|bullets)\b/i,
+  ],
+  ['strategy', /\bmy (?:hand|cards?|holding|range|plan)\b/i],
+  ['strategy', /\bI(?:'ve|'m holding| have| had| got| hold| held)\b/i],
+  ['strategy', /\b(?:I'll|I will|I shall|going to|gonna)\b/i],
+  [
+    'strategy',
+    /\b(?:bets?|betting|raise[sd]?|raising|re-?rais\w*|call(?:s|ed|ing)?|fold(?:s|ed|ing)?|check(?:s|ed|ing)?|bluff\w*|slow-?play\w*|value)\b/i,
+  ],
+  ['strategy', /\b(?:tight|loose|aggressive|passive|range|odds|equity|outs)\b/i],
+];
+
+const PROBLEM_TEXT: Readonly<Record<BanterLineProblem, string>> = {
+  card: 'names a card',
+  hand: 'names a hand',
+  strategy: 'says what the bot holds or will do',
+};
+
+/** The first rule `line` breaks (card, then hand, then strategy), or null. Curly ’ is read as '. */
+export function banterLineProblem(line: string): BanterLineProblem | null {
+  const text = line.replaceAll('\u2019', "'");
+  return LINE_RULES.find(([, rule]) => rule.test(text))?.[0] ?? null;
+}
+
 /** Validates one line file; throws RangeError(`${fileName}: …`) at the first problem. */
 export function parseBanterLines(
   raw: unknown,
@@ -88,6 +130,8 @@ export function parseBanterLines(
           `${style} line "${String(line)}" must be 1-${MAX_LINE_LENGTH} trimmed characters with no $ or digits`,
         );
       }
+      const problem = banterLineProblem(line as string);
+      if (problem !== null) fail(`${style} line "${line as string}" ${PROBLEM_TEXT[problem]}`);
       if (seen.has(line as string)) fail(`${style} repeats line "${String(line)}"`);
       seen.add(line as string);
     }
@@ -213,11 +257,50 @@ export function newlySeated(before: TableState, after: TableState): SeatNumber[]
     .sort((a, b) => a - b);
 }
 
-/** The bubbles of `table`'s hand so far: [] with no hand. Only dealt-in bots speak. Never mutates `table`. */
+/** Bot seats of `table` whose current bot id spoke fewer than BANTER_QUIET_HANDS hands ago in `log`. Ascending. */
+export function quietSeats(table: TableState, log: BanterLog): SeatNumber[] {
+  return table.seats
+    .filter((s) => {
+      if (s.kind !== 'bot') return false;
+      const id = table.botIds[s.seat];
+      const spoke = id === undefined ? undefined : log[id];
+      return spoke !== undefined && table.handNumber - spoke < BANTER_QUIET_HANDS;
+    })
+    .map((s) => s.seat)
+    .sort((a, b) => a - b);
+}
+
+/** A new log: `log` plus each bubble's current bot id → table.handNumber. Never mutates. */
+export function logBanter(
+  log: BanterLog,
+  table: TableState,
+  bubbles: readonly BanterBubble[],
+): BanterLog {
+  const next: Record<number, number> = { ...log };
+  for (const { seat } of bubbles) {
+    const id = table.botIds[seat];
+    if (id !== undefined) next[id] = table.handNumber;
+  }
+  return next;
+}
+
+/** Every bot seat's id of `table` → table.handNumber: the first hand after a resume (D-2). */
+export function resumedLog(table: TableState): BanterLog {
+  const log: Record<number, number> = {};
+  for (const s of table.seats) {
+    const id = table.botIds[s.seat];
+    if (s.kind === 'bot' && id !== undefined) log[id] = table.handNumber;
+  }
+  return log;
+}
+
+/** The bubbles of `table`'s hand so far: [] with no hand. Only dealt-in bots that `log` doesn't quieten speak.
+ *  Never mutates `table`. */
 export function tableBanter(
   table: TableState,
   seated: readonly SeatNumber[],
   words: (code: ReplayCode) => BanterWords = banterWords,
+  log: BanterLog = {},
 ): BanterBubble[] {
   const { hand, replayCode } = table;
   if (hand === null || replayCode === null) return [];
@@ -225,7 +308,10 @@ export function tableBanter(
   for (const s of table.seats) {
     if (s.kind === 'bot') styles.set(s.seat, s.style ?? 'TAG');
   }
-  const bots = hand.players.map((p) => p.seat).filter((seat) => styles.has(seat));
+  const quiet = new Set(quietSeats(table, log));
+  const bots = hand.players
+    .map((p) => p.seat)
+    .filter((seat) => styles.has(seat) && !quiet.has(seat));
   const dealt = new Set(bots);
   return chooseBanter(
     banterEvents(

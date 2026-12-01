@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Action, Stakes } from '../../engine/hand';
 import { userActionBar } from '../../table/action-bar';
 import { actionLog } from '../../table/action-log';
+import { banterWords } from '../../table/banter';
 import { handResultView, type HandResultView } from '../../table/hand-result';
 import {
   hintArrived,
@@ -732,7 +733,7 @@ export function Table({
     paused: prompting,
     onLeft: () => onLeave(sessionId),
   });
-  const bubbles = useBanter(table);
+  const bubbles = useBanter(table, banterWords, options.resume !== undefined);
   const unit = amountUnit(table.config);
   useEffect(() => {
     unitRef.current = unit;
