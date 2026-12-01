@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T07:16:00Z'
+updated_date: '2026-12-01T07:40:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -81,3 +81,9 @@ Plan key: E04-S07 · Dream: limit-holdem-trainer
 
 Full spec: doit/TASK-4.2/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: in-style banter bubbles (4 events, own seeded RNG, 48 lines); seed word 0xba7f per A-11; gate PASS
+<!-- SECTION:NOTES:END -->
