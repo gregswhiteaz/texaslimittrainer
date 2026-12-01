@@ -4,11 +4,11 @@ import { stubSeatingWords } from './support/table-harness-bundle';
 
 const ORIGIN = 'http://localhost:4173';
 const MIXED_ROWS = [
-  'Seat 6 Ava Tight-aggressive',
-  'Seat 1 Ben Calling station',
-  'Seat 2 Cal Maniac',
-  'Seat 3 Dee Rock',
-  'Seat 4 Eli Tight-aggressive',
+  'Seat 1 Ava Tight-aggressive',
+  'Seat 2 Ben Calling station',
+  'Seat 3 Cal Maniac',
+  'Seat 4 Dee Rock',
+  'Seat 5 Eli Tight-aggressive',
 ];
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
@@ -109,7 +109,7 @@ test('first use selects Mixed and Start game with Soft seats exactly the listed 
         (s) => s.textContent ?? '',
       );
       const style = li.querySelector('select')?.selectedOptions[0]?.textContent ?? '';
-      return { seat: seat.replace('Seat ', ''), name, style };
+      return { seat: String(((4 + Number(seat.replace('Seat ', ''))) % 6) + 1), name, style };
     }),
   );
   expect(listed.map((r) => r.style)).toEqual([
@@ -157,7 +157,7 @@ test('the rows follow the preset and the players count', async ({ page }) => {
   await playersSelect(page).selectOption({ label: '9' });
   await expect(opponents(page)).toHaveCount(8);
   const tough = await rowTexts(page);
-  expect(tough[0]).toBe('Seat 6 Ava Maniac');
+  expect(tough[0]).toBe('Seat 1 Ava Maniac');
   expect(tough.filter((r) => r.endsWith('Maniac'))).toHaveLength(1);
   expect(tough.slice(1).every((r) => r.endsWith('Tight-aggressive'))).toBe(true);
   await axeWithPausedClock(page);

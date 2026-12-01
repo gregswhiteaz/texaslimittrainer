@@ -259,9 +259,9 @@ export function GameConfigScreen({
             ))}
           </div>
           <ul className="config-seats">
-            {bots.map((s) => (
+            {bots.map((s, i) => (
               <li key={s.seat}>
-                <span className="seat-label">Seat {s.seat}</span>
+                <span className="seat-label">Seat {i + 1}</span>
                 <span className="seat-name">{s.name}</span>
                 <label className="config-style">
                   Style

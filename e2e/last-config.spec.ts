@@ -17,21 +17,21 @@ const AC1 = {
   styles: ['Maniac', 'TAG', 'TAG', 'TAG', 'TAG', 'Rock', 'TAG', 'TAG'],
 };
 const AC1_ROWS = [
-  'Seat 6 Ava Maniac',
-  'Seat 7 Ben Tight-aggressive',
-  'Seat 8 Cal Tight-aggressive',
-  'Seat 9 Dee Tight-aggressive',
-  'Seat 1 Eli Tight-aggressive',
-  'Seat 2 Fay Rock',
-  'Seat 3 Gus Tight-aggressive',
-  'Seat 4 Hal Tight-aggressive',
+  'Seat 1 Ava Maniac',
+  'Seat 2 Ben Tight-aggressive',
+  'Seat 3 Cal Tight-aggressive',
+  'Seat 4 Dee Tight-aggressive',
+  'Seat 5 Eli Tight-aggressive',
+  'Seat 6 Fay Rock',
+  'Seat 7 Gus Tight-aggressive',
+  'Seat 8 Hal Tight-aggressive',
 ];
 const DEFAULT_ROWS = [
-  'Seat 6 Ava Tight-aggressive',
-  'Seat 1 Ben Calling station',
-  'Seat 2 Cal Maniac',
-  'Seat 3 Dee Rock',
-  'Seat 4 Eli Tight-aggressive',
+  'Seat 1 Ava Tight-aggressive',
+  'Seat 2 Ben Calling station',
+  'Seat 3 Cal Maniac',
+  'Seat 4 Dee Rock',
+  'Seat 5 Eli Tight-aggressive',
 ];
 const LAST_READ_ERROR = 'Last configuration could not be read';
 

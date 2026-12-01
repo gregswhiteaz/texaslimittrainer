@@ -21,7 +21,6 @@ describe('Game Config random seat acceptance', () => {
         <GameConfigScreen config={config} onStart={() => undefined} onCancel={() => undefined} />,
       ).replace(/<!-- -->/g, '');
       const rows = seatRows(html);
-      const userSeat = Math.min(5, n);
 
       expect(rows.at(-1)).toEqual(['You', 'Seat chosen at random each session']);
       expect(rows.some((r) => r[0] === 'You' && r.some((cell) => /^Seat \d+$/.test(cell)))).toBe(
@@ -29,7 +28,7 @@ describe('Game Config random seat acceptance', () => {
       );
       expect(rows.slice(0, -1)).toEqual(
         Array.from({ length: n - 1 }, (_, i) => [
-          `Seat ${((userSeat + i) % n) + 1}`,
+          `Seat ${i + 1}`,
           BOT_NAMES[i],
           MIXED_LABELS[i % 4],
         ]),

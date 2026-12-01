@@ -117,11 +117,11 @@ const bySeatFrom = (userSeat: number, players: number) => (a: string, b: string)
 };
 
 const MIXED_DRAWN = [
-  'Seat 6 Ava Rock',
-  'Seat 1 Ben Maniac',
-  'Seat 2 Cal Calling station',
-  'Seat 3 Dee Tight-aggressive',
-  'Seat 4 Eli Rock',
+  'Seat 1 Ava Rock',
+  'Seat 2 Ben Maniac',
+  'Seat 3 Cal Calling station',
+  'Seat 4 Dee Tight-aggressive',
+  'Seat 5 Eli Rock',
 ];
 
 test('at 9 players randomise line-up gives every bot row one of the four styles', async ({
@@ -186,22 +186,22 @@ test('randomise replaces earlier edits and a preset change clears it', async ({ 
   await expect
     .poll(() => rowTexts(page))
     .toEqual([
-      'Seat 6 Ava Rock',
-      'Seat 1 Ben Maniac',
-      'Seat 2 Cal Calling station',
-      'Seat 3 Dee Maniac',
-      'Seat 4 Eli Rock',
+      'Seat 1 Ava Rock',
+      'Seat 2 Ben Maniac',
+      'Seat 3 Cal Calling station',
+      'Seat 4 Dee Maniac',
+      'Seat 5 Eli Rock',
     ]);
 
   await preset(page, 'Soft').check();
   await expect
     .poll(() => rowTexts(page))
     .toEqual([
-      'Seat 6 Ava Calling station',
-      'Seat 1 Ben Rock',
-      'Seat 2 Cal Calling station',
-      'Seat 3 Dee Rock',
-      'Seat 4 Eli Calling station',
+      'Seat 1 Ava Calling station',
+      'Seat 2 Ben Rock',
+      'Seat 3 Cal Calling station',
+      'Seat 4 Dee Rock',
+      'Seat 5 Eli Calling station',
     ]);
 
   await randomise(page).click();

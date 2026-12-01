@@ -70,11 +70,11 @@ describe('Home and Game Config acceptance', () => {
       ].map(([, cell]) => cell),
     );
     expect(rows).toEqual([
-      ['Seat 6', 'Ava', 'Tight-aggressive'],
-      ['Seat 1', 'Ben', 'Calling station'],
-      ['Seat 2', 'Cal', 'Maniac'],
-      ['Seat 3', 'Dee', 'Rock'],
-      ['Seat 4', 'Eli', 'Tight-aggressive'],
+      ['Seat 1', 'Ava', 'Tight-aggressive'],
+      ['Seat 2', 'Ben', 'Calling station'],
+      ['Seat 3', 'Cal', 'Maniac'],
+      ['Seat 4', 'Dee', 'Rock'],
+      ['Seat 5', 'Eli', 'Tight-aggressive'],
       ['You', 'Seat chosen at random each session'],
     ]);
     const buttons = [...html.matchAll(/<button[^>]*>(.*?)<\/button>/g)].map(([, label]) => label);

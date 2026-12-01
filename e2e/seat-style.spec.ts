@@ -140,11 +140,11 @@ test("changing one row's style changes only that row", async ({ page }) => {
   await expect
     .poll(() => rowTexts(page))
     .toEqual([
-      'Seat 6 Ava Tight-aggressive',
-      'Seat 1 Ben Calling station',
-      'Seat 2 Cal Rock',
-      'Seat 3 Dee Rock',
-      'Seat 4 Eli Tight-aggressive',
+      'Seat 1 Ava Tight-aggressive',
+      'Seat 2 Ben Calling station',
+      'Seat 3 Cal Rock',
+      'Seat 4 Dee Rock',
+      'Seat 5 Eli Tight-aggressive',
     ]);
   await expect(preset(page, 'Mixed')).toBeChecked();
 
@@ -153,11 +153,11 @@ test("changing one row's style changes only that row", async ({ page }) => {
     await expect
       .poll(() => rowTexts(page))
       .toEqual([
-        `Seat 6 Ava ${label}`,
-        'Seat 1 Ben Calling station',
-        'Seat 2 Cal Rock',
-        'Seat 3 Dee Rock',
-        'Seat 4 Eli Tight-aggressive',
+        `Seat 1 Ava ${label}`,
+        'Seat 2 Ben Calling station',
+        'Seat 3 Cal Rock',
+        'Seat 4 Dee Rock',
+        'Seat 5 Eli Tight-aggressive',
       ]);
     await expect(preset(page, 'Mixed')).toBeChecked();
   }
@@ -166,11 +166,11 @@ test("changing one row's style changes only that row", async ({ page }) => {
 test('changing a tough seat to rock and back starts the tough table', async ({ page }) => {
   await openGameConfig(page);
   const tough = [
-    'Seat 6 Ava Maniac',
-    'Seat 1 Ben Tight-aggressive',
-    'Seat 2 Cal Tight-aggressive',
-    'Seat 3 Dee Tight-aggressive',
-    'Seat 4 Eli Tight-aggressive',
+    'Seat 1 Ava Maniac',
+    'Seat 2 Ben Tight-aggressive',
+    'Seat 3 Cal Tight-aggressive',
+    'Seat 4 Dee Tight-aggressive',
+    'Seat 5 Eli Tight-aggressive',
   ];
 
   await preset(page, 'Tough').check();
@@ -184,11 +184,11 @@ test('changing a tough seat to rock and back starts the tough table', async ({ p
   await expect
     .poll(() => rowTexts(page))
     .toEqual([
-      'Seat 6 Ava Tight-aggressive',
-      'Seat 1 Ben Calling station',
-      'Seat 2 Cal Maniac',
-      'Seat 3 Dee Rock',
-      'Seat 4 Eli Tight-aggressive',
+      'Seat 1 Ava Tight-aggressive',
+      'Seat 2 Ben Calling station',
+      'Seat 3 Cal Maniac',
+      'Seat 4 Dee Rock',
+      'Seat 5 Eli Tight-aggressive',
     ]);
 
   await preset(page, 'Tough').check();
@@ -219,11 +219,11 @@ test('changing the players count clears the style edits', async ({ page }) => {
   await expect
     .poll(() => rowTexts(page))
     .toEqual([
-      'Seat 6 Ava Tight-aggressive',
-      'Seat 1 Ben Calling station',
-      'Seat 2 Cal Maniac',
-      'Seat 3 Dee Rock',
-      'Seat 4 Eli Tight-aggressive',
+      'Seat 1 Ava Tight-aggressive',
+      'Seat 2 Ben Calling station',
+      'Seat 3 Cal Maniac',
+      'Seat 4 Dee Rock',
+      'Seat 5 Eli Tight-aggressive',
     ]);
   await expect(preset(page, 'Mixed')).toBeChecked();
 });

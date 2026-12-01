@@ -111,10 +111,12 @@ describe('Game Config players acceptance', () => {
 
     for (const n of TABLE_SIZES) {
       const html = render(configForPlayers(DEFAULT_SESSION_CONFIG, n));
-      const userSeat = Math.min(5, n);
-      const botSeats = Array.from({ length: n - 1 }, (_, i) => ((userSeat + i) % n) + 1);
       expect(seatRows(html)).toEqual([
-        ...botSeats.map((seat, i) => [`Seat ${seat}`, BOT_NAMES[i], MIXED_LABELS[i % 4]]),
+        ...Array.from({ length: n - 1 }, (_, i) => [
+          `Seat ${i + 1}`,
+          BOT_NAMES[i],
+          MIXED_LABELS[i % 4],
+        ]),
         ['You', 'Seat chosen at random each session'],
       ]);
     }

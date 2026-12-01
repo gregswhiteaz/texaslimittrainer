@@ -48,11 +48,11 @@ describe('Game Config line-up acceptance', () => {
     ).toEqual(['Mixed', 'Tough', 'Soft']);
     expect(checkedPresets(html)).toEqual(['Mixed']);
     expect(seatRows(html)).toEqual([
-      ['Seat 6', 'Ava', 'Tight-aggressive'],
-      ['Seat 1', 'Ben', 'Calling station'],
-      ['Seat 2', 'Cal', 'Maniac'],
-      ['Seat 3', 'Dee', 'Rock'],
-      ['Seat 4', 'Eli', 'Tight-aggressive'],
+      ['Seat 1', 'Ava', 'Tight-aggressive'],
+      ['Seat 2', 'Ben', 'Calling station'],
+      ['Seat 3', 'Cal', 'Maniac'],
+      ['Seat 4', 'Dee', 'Rock'],
+      ['Seat 5', 'Eli', 'Tight-aggressive'],
       ['You', 'Seat chosen at random each session'],
     ]);
   });
@@ -63,18 +63,18 @@ describe('Game Config line-up acceptance', () => {
     expect(checkedPresets(html)).toEqual(['Tough']);
     const rows = botRows(html);
     expect(rows).toHaveLength(8);
-    expect(rows[0]).toEqual(['Seat 6', 'Ava', 'Maniac']);
+    expect(rows[0]).toEqual(['Seat 1', 'Ava', 'Maniac']);
     expect(rows.filter((r) => r[2] === 'Maniac')).toHaveLength(1);
     expect(rows.slice(1).every((r) => r[2] === 'Tight-aggressive')).toBe(true);
     expect(rows.map((r) => r[0])).toEqual([
-      'Seat 6',
-      'Seat 7',
-      'Seat 8',
-      'Seat 9',
       'Seat 1',
       'Seat 2',
       'Seat 3',
       'Seat 4',
+      'Seat 5',
+      'Seat 6',
+      'Seat 7',
+      'Seat 8',
     ]);
   });
 
