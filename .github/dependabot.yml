@@ -24,7 +24,9 @@ updates:
       typescript:
         patterns: [typescript, typescript-eslint]
     ignore:
+      # TASK-1.43: remove this ignore once .nvmrc and package.json "engines" move off Node 22.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # TASK-1.43: remove this ignore once a typescript-eslint release supports TypeScript 7 (check: npm view typescript-eslint peerDependencies).
       - dependency-name: typescript
         update-types: ['version-update:semver-major']

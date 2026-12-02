@@ -15,6 +15,23 @@ const SCHEDULE = [
   '      timezone: Etc/UTC',
 ].join('\n');
 
+const NPM_TAIL =
+  [
+    '    groups:',
+    '      npm-minor-patch:',
+    '        update-types: [minor, patch]',
+    '        exclude-patterns: [typescript, typescript-eslint]',
+    '      typescript:',
+    '        patterns: [typescript, typescript-eslint]',
+    '    ignore:',
+    '      # TASK-1.43: remove this ignore once .nvmrc and package.json "engines" move off Node 22.',
+    "      - dependency-name: '@types/node'",
+    "        update-types: ['version-update:semver-major']",
+    '      # TASK-1.43: remove this ignore once a typescript-eslint release supports TypeScript 7 (check: npm view typescript-eslint peerDependencies).',
+    '      - dependency-name: typescript',
+    "        update-types: ['version-update:semver-major']",
+  ].join('\n') + '\n';
+
 describe('Dependabot', () => {
   it('declares weekly github-actions and npm updates', () => {
     expect(config.startsWith('version: 2\nupdates:\n')).toBe(true);
@@ -51,10 +68,11 @@ describe('Dependabot', () => {
       '      typescript:\n        patterns: [typescript, typescript-eslint]\n',
     );
     expect(entries[1]).toContain(
-      "    ignore:\n      - dependency-name: '@types/node'\n        update-types: ['version-update:semver-major']\n",
+      "    ignore:\n      # TASK-1.43: remove this ignore once .nvmrc and package.json \"engines\" move off Node 22.\n      - dependency-name: '@types/node'\n        update-types: ['version-update:semver-major']\n",
     );
     expect(entries[1]).toContain(
       "      - dependency-name: typescript\n        update-types: ['version-update:semver-major']\n",
     );
+    expect(entries[1]?.slice(entries[1].indexOf('    groups:\n'))).toBe(NPM_TAIL);
   });
 });

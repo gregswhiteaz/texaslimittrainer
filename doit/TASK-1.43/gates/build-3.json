@@ -1,0 +1,58 @@
+{
+  "task": "TASK-1.43",
+  "phase": "build",
+  "run": 3,
+  "result": "PASS",
+  "changed_lines": 22,
+  "changed_files": [
+    ".github/dependabot.yml",
+    "tests/ci/dependabot.acceptance.test.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n                   \n  App.tsx          |   17.75 |     9.67 |    2.29 |   20.07 | ...41-559,570-690 \n  AppRoot.tsx      |   50.81 |    44.44 |      50 |    54.9 | ...,69-78,101-118 \n  ...adingFocus.ts |    87.5 |       75 |     100 |     100 | 11                \n ui/advice         |   94.91 |    96.42 |   94.11 |      96 |                   \n  advice-client.ts |   96.42 |    96.29 |   93.33 |   97.91 | 145               \n  advice.worker.ts |       0 |      100 |     100 |       0 | 3                 \n ui/config         |    59.3 |    44.73 |   45.16 |      64 |                   \n  ...ionDialog.tsx |   30.76 |    16.66 |      20 |      40 | 26-28,36-58       \n  ...figScreen.tsx |   64.38 |    57.69 |      50 |   67.69 | ...73-274,301-312 \n ui/error          |   88.88 |    33.33 |    87.5 |    92.3 |                   \n  ...ledScreen.tsx |      70 |        0 |      50 |   77.77 | 26-27             \n ui/settings       |   53.76 |    64.21 |   62.16 |   56.25 |                   \n  ...ataDialog.tsx |      25 |    14.28 |   14.28 |   31.25 | 25-27,31,40-69    \n  ...ngsDialog.tsx |   18.18 |    17.64 |      25 |   22.22 | 31-43,60-62,81-82 \n  ...ngsScreen.tsx |   76.19 |    86.66 |   76.19 |   72.97 | 114-122,222-234   \n ui/splash         |   88.88 |    76.19 |   72.72 |   91.17 |                   \n  SplashScreen.tsx |      90 |       75 |     100 |     100 | 21                \n  launch.ts        |   85.71 |    84.61 |   33.33 |   84.61 | 11-12             \n  strategy-load.ts |   91.66 |       50 |   83.33 |   91.66 | 9                 \n ui/stats          |   89.47 |      100 |      84 |   88.23 |                   \n  ...icsScreen.tsx |   89.47 |      100 |      84 |   88.23 | 231,250,269,287   \n ui/table          |   47.18 |    59.74 |   48.35 |   50.18 |                   \n  ActionBar.tsx    |      75 |       50 |     100 |     100 | 19                \n  ActionLog.tsx    |   77.27 |    63.63 |   77.77 |   88.23 | 32,45             \n  BustDialog.tsx   |   33.33 |        0 |      25 |   42.85 | 15-16,23-26       \n  HintCard.tsx     |     100 |    93.75 |     100 |     100 | 23                \n  LeaveDialog.tsx  |   44.44 |        0 |   33.33 |      50 | 15-17,32          \n  ...ledDialog.tsx |   47.05 |        0 |      20 |   57.14 | 25-26,30-31,38-41 \n  Table.tsx        |   50.87 |    74.64 |    40.9 |   54.72 | ...24,935-937,960 \n  TableArt.tsx     |   85.71 |       50 |     100 |     100 | 21                \n  ...ableMotion.ts |   25.49 |    21.87 |    37.5 |   28.26 | ...82,108-183,191 \n  ...bleSession.ts |   26.56 |    24.77 |   20.63 |   28.65 | ...77-478,482-490 \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 90.55% ( 7183/7932 )\nBranches     : 90.99% ( 5247/5766 )\nFunctions    : 86.81% ( 1626/1873 )\nLines        : 90.94% ( 6080/6685 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@0.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@0.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "22 changed lines vs budget 30 (fail above 60)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "2 files vs budget 2"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "1 acceptance test file(s) locked; 708 test files snapshotted"
+    }
+  ]
+}
