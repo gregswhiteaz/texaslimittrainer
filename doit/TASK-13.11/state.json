@@ -3529,7 +3529,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-02T13:08:41",
+      "event": "unlock",
+      "file": "e2e/a11y-sweep.spec.ts",
+      "reason": "TASK-13.16 user decision: app version starts at 1.0.0; re-pin the update-notice text 0.0.0 -> 1.0.0, no assertion removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-13.11",
   "spec_sha256": "9b4fc3b0517032b053b7101eca5c61db2e4a5915241a0d934b23f232cae75112",
   "review_findings": {
@@ -3538,5 +3545,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-279"
+  "doc_id": "doc-279",
+  "relock_pending": [
+    "e2e/a11y-sweep.spec.ts"
+  ]
 }

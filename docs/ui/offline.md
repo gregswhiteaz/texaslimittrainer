@@ -60,6 +60,8 @@ A new version never changes the app in the middle of a session:
   version writes nothing. The versions are compared as strings. If the read or write fails, no notice shows and
   `App version could not be recorded` is logged. Reset data clears the record with everything else.
 - `package.json`'s `version` is the version string, so a rebuild without a version bump shows no notice.
+  The version is bumped by hand (decision TASK-13.16: started at 1.0.0): run
+  `npm version <x.y.z> --no-git-tag-version`, then `npm run build`, and the next launch shows the notice.
 - A database newer than the running build (an old cached build after an update) shows the newer-data screen;
   see `docs/ui/splash.md`.
 

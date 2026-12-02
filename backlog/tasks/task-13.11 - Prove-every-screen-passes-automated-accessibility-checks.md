@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T13:34:00Z'
+updated_date: '2026-12-02T20:12:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -101,6 +101,8 @@ AC added from TASK-9.1 follow-up (doc-26).
 Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. (Unblocked transitively via TASK-13.4.)
 
 Build: e2e/a11y-sweep.spec.ts (24 states, every SCREEN_LIST id, both browsers, every push ~13 s; fixtures prove the gate fails); 0 serious/critical violations; no src change; gate PASS
+
+Locked e2e/a11y-sweep.spec.ts unlocked for TASK-13.16 (user decision, version 1.0.0): update-notice text re-pinned 0.0.0 -> 1.0.0; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

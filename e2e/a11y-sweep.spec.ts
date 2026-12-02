@@ -176,7 +176,7 @@ test('Home on first use and with the update notice', async ({ page }) => {
 
   await page.evaluate(storeOldAppVersion);
   await page.reload();
-  await expect(page.getByRole('status')).toHaveText('Updated to version 0.0.0');
+  await expect(page.getByRole('status')).toHaveText('Updated to version 1.0.0');
   await checkState(page, 'home:update-notice', 'real');
 });
 
