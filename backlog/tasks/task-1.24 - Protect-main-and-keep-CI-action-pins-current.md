@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-18T07:03:00Z'
-updated_date: '2026-11-26T00:07:00Z'
+updated_date: '2026-12-02T17:07:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -59,6 +59,8 @@ Follow-ups (Step 6a): TASK-1.33 apply branch protection once public/Pro; TASK-1.
 Locked test unlocked for TASK-1.50 Q-6 (user-approved CI split).
 
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
+
+Locked tests/ci/dependabot.acceptance.test.ts unlocked for TASK-1.43 AC#3: exact NPM_TAIL assertion added; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

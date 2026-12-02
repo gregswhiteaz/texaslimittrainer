@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-19T04:55:00Z'
-updated_date: '2026-11-20T01:06:00Z'
+updated_date: '2026-12-02T17:07:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -58,6 +58,8 @@ Judge R1: SPEC-01/02/03/05 PASS, SPEC-04 deferred (live Dependabot run). Q-2 (us
 Follow-ups (Step 6a): TASK-1.43 removal trigger + exact-match test for the temporary major ignores; live proof via TASK-1.34 AC#4/#5.
 
 Live proof (via TASK-1.34 AC#4/#5): Dependabot run 2026-11-20T00:30Z after bf46598: github_actions success (44646369376); npm_and_yarn success (44646370481) with 0 ETARGET/peer-dependency errors; log: 'All updates for @types/node were ignored', 'All updates for typescript were ignored', 'No update needed for typescript-eslint 8.73.0'; PR #2 closed by Dependabot ('@types/node is no longer being updated').
+
+Locked tests/ci/dependabot.acceptance.test.ts unlocked for TASK-1.43 AC#3: exact NPM_TAIL assertion added; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

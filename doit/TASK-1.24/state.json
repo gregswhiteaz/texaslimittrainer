@@ -543,6 +543,12 @@
       "event": "unlock",
       "file": "tests/ci/branch-protection.acceptance.test.ts",
       "reason": "TASK-1.53 Q-2 (user approved): re-pin CI job names/matrices/commands for E2E 4-way and 3 weighted sweep shards; no assertion dropped"
+    },
+    {
+      "t": "2026-12-02T10:07:09",
+      "event": "unlock",
+      "file": "tests/ci/dependabot.acceptance.test.ts",
+      "reason": "TASK-1.43 AC#3 (approved cross-story edit): exact npm groups/ignore tail; strengthen only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.24",
@@ -558,6 +564,7 @@
     "tests/ci/dependabot.acceptance.test.ts",
     "tests/ci/branch-protection.acceptance.test.ts",
     "tests/git/prune-merged-branches.acceptance.test.ts",
-    "tests/ci/branch-protection.acceptance.test.ts"
+    "tests/ci/branch-protection.acceptance.test.ts",
+    "tests/ci/dependabot.acceptance.test.ts"
   ]
 }

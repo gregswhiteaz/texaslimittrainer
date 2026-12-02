@@ -553,7 +553,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-02T10:07:09",
+      "event": "unlock",
+      "file": "tests/ci/dependabot.acceptance.test.ts",
+      "reason": "TASK-1.43 AC#3 (approved cross-story edit): exact npm groups/ignore tail; strengthen only"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.36",
   "spec_sha256": "5c06a90535e0f529bcb10459b136619bff9306631edef957b34b0eee05ef7396",
   "review_findings": {
@@ -562,5 +569,8 @@
   "judge_results": {
     "1": "FAIL"
   },
-  "doc_id": "doc-36"
+  "doc_id": "doc-36",
+  "relock_pending": [
+    "tests/ci/dependabot.acceptance.test.ts"
+  ]
 }
