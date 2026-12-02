@@ -1,10 +1,11 @@
 ---
 id: TASK-13.9
 title: Reach Home within 3 seconds on a repeat launch
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:14:00Z'
+updated_date: '2026-12-02T08:20:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -60,6 +61,17 @@ Plan key: E13-S10 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Launch-timing helper (navigation start → Home menu settled) with unit tests
+2. Every push: one-launch wiring check on the CSP build (SW-served, positive time, same-origin only), both browsers
+3. Opt-in slow group: 200 repeat launches, empty store and 100,000 hands, p95 ≤ 3000 ms in both browsers
+4. Shared seedScaleHands export; docs/ui/splash.md
+
+Full spec: doit/TASK-13.9/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#2, DoD#9",
+    "verification": "acceptance `e2e/launch-speed.spec.ts::a repeat launch is served by the service worker and records its time to Home`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/launch-speed.spec.ts::200 repeat launches reach Home within 3.0 s at the 95th percentile`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/launch-speed.spec.ts::100,000 stored hands still reach Home within 3.0 s at the 95th percentile over 200 launches`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "DoD#1",
+    "verification": "command `TLH_SLOW_TESTS=1 npx playwright test e2e/launch-speed.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "DoD#2",
+    "verification": "unit `tests/support/launch-speed.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#10, DoD#11",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run playtest -- --hands 10000`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#8, DoD#13",
+    "verification": "command `git diff --exit-code main -- src && npx playwright test e2e/home.spec.ts e2e/splash.spec.ts e2e/offline.spec.ts e2e/privacy.spec.ts e2e/launch-speed.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#12",
+    "verification": "manual `review docs/ui/splash.md and the published Backlog doc`",
+    "status": "pending"
+  }
+]
