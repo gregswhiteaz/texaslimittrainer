@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-20T00:29:00Z'
-updated_date: '2026-12-02T17:22:00Z'
+updated_date: '2026-12-02T18:52:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -30,9 +30,9 @@ Follow-up from TASK-1.36 (security MINOR, code MINOR). The semver-major ignores 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given .github/dependabot.yml, When it is read, Then a comment next to each major-version ignore names this task and the condition for removing it
+- [x] #1 Given .github/dependabot.yml, When it is read, Then a comment next to each major-version ignore names this task and the condition for removing it
 - [ ] #2 Given typescript-eslint publishes support for the next TypeScript major (or .nvmrc/engines move off Node 22), When that is noticed, Then the matching ignore is removed and the test updated
-- [ ] #3 Given the TASK-1.36 assertion in tests/ci/dependabot.acceptance.test.ts (approved cross-story edit, unlock under TASK-1.24), When it runs, Then it compares the whole npm groups/ignore tail to the exact expected block instead of fragments
+- [x] #3 Given the TASK-1.36 assertion in tests/ci/dependabot.acceptance.test.ts (approved cross-story edit, unlock under TASK-1.24), When it runs, Then it compares the whole npm groups/ignore tail to the exact expected block instead of fragments
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -49,4 +49,8 @@ Full spec: doit/TASK-1.43/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: TASK-1.43 comments above both semver-major ignores; exact NPM_TAIL assertion added (mutation-proved); AC#2 re-checked, still not met; gate PASS. Paused before review while main CI is fixed (TASK-1.60).
+
+Judge r1: SPEC-01 and SPEC-02 PASS (mutations prove the exact tail pins), SPEC-03 (AC#2) manual/external — condition re-checked 2026-12-02 still not met (typescript-eslint peer <6.1.0, TypeScript latest 7.0.2; Node 22). verdict.py exits 1 only because it counts 'manual' as not-pass; orchestrator ticked exactly the judge-proven ACs. Judged on local evidence (GitHub Actions outage).
+
+Step 6a / D-4: AC#2 proof moved to tracker TASK-1.61.
 <!-- SECTION:NOTES:END -->

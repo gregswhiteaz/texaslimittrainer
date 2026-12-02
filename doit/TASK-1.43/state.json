@@ -5,13 +5,17 @@
   "base_commit": "6f7e35af13802b765ff553fa748850313b0db846",
   "started": "2026-12-02T10:03:33",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 5,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 1
+  },
   "locked_tests": {
     "tests/ci/dependabot.acceptance.test.ts": "1ce6b6ba74f9b065d25969e57c119a02cd0b901d999d6cf72f0e9ab2d463f0d8"
   },
@@ -3562,5 +3566,8 @@
   "spec_sha256": "666201881bd794b67f929b3a0f855a3652821cc76e1773bf8d93cc1328e3a7a0",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "FAIL"
   }
 }
