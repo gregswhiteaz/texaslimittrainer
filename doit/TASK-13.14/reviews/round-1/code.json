@@ -1,0 +1,23 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/ui/table/useTableSession.ts:retry-only-constraint-mapping-untested", "severity": "NIT", "file": "src/ui/table/useTableSession.ts", "line": 295,
+   "issue": "A-1 (ConstraintError counts as saved only on a retry) has no test: dropping `retry &&` would leave every test green.",
+   "evidence": "No test drives a first-attempt ConstraintError. The spec says this case can't occur today (new session id per mount, rising hand numbers), and it lists it under 'Not doing'/A-1 rather than as a SPEC item.",
+   "fix": "Optional: add a unit or e2e case where the first add rejects with ConstraintError and assert the dialog shows. Otherwise leave as is."}
+ ],
+ "summary": "All five SPEC items are implemented as specified and there are no blocking findings. retryInFlight cannot get stuck: it is set only after the guard passes. Nothing after it can throw synchronously: retryFailedGrades only maps promises; gradedDecisions returns a rejected promise; handWrite and store.add run inside .then. Both settle handlers clear it before any other work, including on the leaving path. On unmount the ref is discarded along with the component. The ConstraintError mapping wraps only hand.store.add and only when retry=true. It is safe because HandStore.add writes hands, meta and sessions in one transaction, and meta/sessions use put with no unique indexes. So a hands-key ConstraintError proves that an earlier transaction committed the record and its session atomically. After it, the attempt resolves, handSave becomes 'saved' and write.current resolves, so the deal goes on normally (SPEC-01/02 reach Hand #3). The focus effect fires only on true->false. On success the dialog unmounts (Table passes null), so it does no focus work then. The write-faults refactor is behaviour-preserving: take()'s condition is the same predicate, put is unchanged, and play-money (6/6) and a11y-sweep (12/12) pass. Mutation checks in a scratch copy: removing the retryInFlight guard fails only SPEC-01's counter assertion (expected 1, received 2) in both chromium and webkit, while every other SPEC-01 assertion still passes. Disabling the retry ConstraintError mapping fails SPEC-02 in both engines (dialog stays visible). Removing the refocus call fails SPEC-03 in webkit (Retry not focused), and it passes in chromium as the spec expects. save-failed-retry + save-failed: 22/22 pass. I did not run the full e2e suite myself; SPEC-04 relies on the gates (lint, typecheck and npm test pass) plus these targeted e2e runs."}

@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-01T00:08:00Z'
-updated_date: '2026-12-02T14:50:00Z'
+updated_date: '2026-12-02T15:22:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -42,3 +42,9 @@ From TASK-13.3 review and judge. (1) J-1-01: retrySave guards on render-time sta
 
 Full spec: doit/TASK-13.14/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: retryInFlight ref (one write per Retry), retry ConstraintError counts as saved, Retry refocused after a failed retry; new e2e/save-failed-retry.spec.ts red before the fix (5/6 failing), green after; gate PASS
+<!-- SECTION:NOTES:END -->
