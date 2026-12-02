@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T06:37:00Z'
+updated_date: '2026-12-02T06:35:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -93,6 +93,8 @@ Locked test tests/ui/game-config-prefill.acceptance.test.tsx and e2e/last-config
 Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
 
 Locked test(s) amended by TASK-2.25 Q-2 (bot-row labels by clockwise position); no assertion dropped.
+
+Locked e2e/last-config.spec.ts unlocked for TASK-13.8 Q-5 (D-7): skip appVersion meta record; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -3419,6 +3419,12 @@
       "event": "unlock",
       "file": "e2e/reset-data.spec.ts",
       "reason": "TASK-12.4 review r1 MAJOR: SPEC-06 held-write test cannot fail without tableWritesSettled; strengthen only (+ focus/action-log checks)"
+    },
+    {
+      "t": "2026-12-01T23:35:44",
+      "event": "unlock",
+      "file": "e2e/reset-data.spec.ts",
+      "reason": "TASK-13.8 Q-6 (D-7): re-pin meta expectations for the new appVersion record; no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.4",
@@ -3432,7 +3438,9 @@
       "review r1"
     ]
   },
-  "relock_pending": [],
+  "relock_pending": [
+    "e2e/reset-data.spec.ts"
+  ],
   "judge_results": {
     "1": "PASS"
   },

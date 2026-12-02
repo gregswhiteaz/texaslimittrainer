@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:01:00Z'
+updated_date: '2026-12-02T06:35:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -100,6 +100,8 @@ AC added from TASK-13.2 follow-up (doc-144): DB v5 added a meta store holding th
 Build BLOCKED: tests/ui/play-money.test.ts missed by spec sweep; user approved Q-9 (2026-12-01) bringing it into scope for a fixture-only update. A-3 adjusted: focus to dialog Cancel after a failed delete.
 
 Build: deleteAllData() one-transaction clear of all 5 stores; ResetDataDialog; Reset all data… button; App resetAllData(); D-7 locked re-pins + Q-9 play-money fixture; gate PASS (build #3)
+
+Locked e2e/reset-data.spec.ts unlocked for TASK-13.8 Q-6 (D-7 a, b1, b2): re-pin meta expectations for appVersion; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
