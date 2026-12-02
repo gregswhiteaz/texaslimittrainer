@@ -1,0 +1,20 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/ci/dependabot.acceptance.test.ts:mixed-optional-chain-in-tail-assert", "severity": "NIT",
+   "file": "tests/ci/dependabot.acceptance.test.ts", "line": 76,
+   "issue": "`entries[1]?.slice(entries[1].indexOf(...))` uses `?.` on the receiver but plain access in the argument, which reads inconsistently. It is correct: TS narrows inside the optional call's arguments (typecheck passes), and an undefined entry yields undefined, so toBe still fails.",
+   "evidence": "Recorded TS2532 deviation from spec §5's `entries[1].slice(...)`; gate fix-5 PASS incl. typecheck.",
+   "fix": "Optional: leave as is, or bind `const npm = entries[1] ?? ''` once. No action needed."}
+ ],
+ "summary": "Both comment lines match spec §5/SPEC-01 byte for byte and sit directly above their `- dependency-name:` items. No key/value/order change. Ruby's YAML parser loads the file to the same two ignore objects, and prettier --check passes. NPM_TAIL equals the spec block and ends in '\\n'. The toBe compares the npm entry from '    groups:\\n' to EOF, so it pins the whole tail. I simulated mutations in memory (semver-major->minor, an appended ignore item, the trailing newline dropped, a one-character change in a comment) and each one fails the comparison. The builder's on-disk mutation (TypeScript 7->8, caught only by toBe at line 76) agrees. The @types/node fragment was updated exactly as the spec says, and no expect( line was removed (the expect count goes up by 1). Only the two in-scope files changed. The test file passes 3/3. SPEC-03 is a command check recorded in spec §3, and no ignore was removed, as D-1 requires."}

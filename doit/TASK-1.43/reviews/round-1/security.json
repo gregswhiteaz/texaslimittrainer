@@ -1,0 +1,14 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": ".github/dependabot.yml:major-ignores-suppress-security-prs",
+   "severity": "MINOR", "file": ".github/dependabot.yml", "line": 27,
+   "issue": "Residual risk, unchanged by this task: the semver-major ignores for @types/node and typescript also suppress any Dependabot security PR that is only fixable by a major bump. No reachable path. Both packages are dev-only (type definitions and the compiler) and do not ship to the browser bundle. The new comments name each removal condition precisely and give a concrete check command. This is accepted residual risk, recorded here so the record stays visible.",
+   "evidence": "No untrusted input. The config only controls which PRs Dependabot opens. @types/node 22.20.5 and typescript 6.0.3 are devDependencies in package.json, and .nvmrc is 22.18.0.",
+   "fix": "None required in this task. Make sure the D-4 tracker chore is actually created at Done so that removing the ignores stays on the backlog."},
+  {"fingerprint": ".github/dependabot.yml:comment-cites-closing-task",
+   "severity": "NIT", "file": ".github/dependabot.yml", "line": 27,
+   "issue": "Both comments cite TASK-1.43. Per D-4, that task will be Done, and the live reminder moves to a new tracker chore. A future reader who follows the task ID lands on a closed task.",
+   "evidence": "Comment text is 'TASK-1.43: remove this ignore once ...'. Spec D-4 creates a separate chore at Done.",
+   "fix": "Optional. Have the tracker chore's description reference these comment lines (or update the comment ID when the chore exists). The removal conditions are self-explanatory either way."}
+ ],
+ "summary": "The diff only adds two YAML comments and a stricter exact-match test assertion. It adds no inputs, secrets, dependencies or executable surface. The comments state each removal condition clearly: @types/node when .nvmrc/engines leave Node 22, and typescript when typescript-eslint peerDependencies admit TypeScript 7, with the npm view command to check. The exact NPM_TAIL assertion makes it harder to widen the ignores silently (for example, extra ignore entries or broader update-types), which is a small security improvement. The suppression of major-only security PRs remains accepted residual risk on dev-only packages (MINOR). No BLOCKER or MAJOR findings."}
