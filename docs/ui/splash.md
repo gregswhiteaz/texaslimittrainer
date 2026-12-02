@@ -48,6 +48,35 @@ is written. Other storage open failures (blocked, timed out) still open Home as 
 `tests/ui/newer-data.acceptance.test.tsx`, `e2e/newer-data.spec.ts`, and the offline case in
 `e2e/update.spec.ts`.
 
+## Launch time (TASK-13.9, REQ-055.4)
+
+A repeat launch reaches an interactive Home within 3.0 s at the 95th percentile, with an empty store and with
+100,000 stored hands (REQ-053.1). `e2e/launch-speed.spec.ts` checks it; nothing in `src/` is timed or marked.
+
+- What is timed: a launch is opening `/` in a new page of a browser context whose service worker (`sw.js`) is
+  already active and controlling, so the app comes from the cache with no network round trip. Browser process
+  start is not timed. The time runs from navigation start (`performance.now()` = 0) to the first DOM mutation or
+  animation frame where `nav[aria-label="Main menu"]` has a `data-paused` other than `loading`. By then the
+  splash has gone and the paused-session read has settled. An init script records it, so the app has no hook.
+  Every launch must be controlled by `sw.js` and make only same-origin requests, or the test fails.
+- Build: the production build with the CSP (`dist-csp`, `http://localhost:4174`), with service workers allowed.
+- Samples: 200 launches per case, all counted (the first visit before them installs the service worker and opens
+  the database). p95 is nearest-rank (`tests/support/bot-speed.ts`); a p95 of exactly 3000 ms passes.
+- 100,000-hand seed: TASK-11.12's 400 sessions × 250 hands, cloned from real played hands and written raw at v6
+  after the first visit (`seedScaleHands` in `e2e/support/hand-records.ts`). All sessions but the last are ended.
+  The last is a paused cash session (in TASK-11.12's layout it is a sit-and-go with a finishing position, which
+  Home would end), so every launch settles with `data-paused="shown"`. No reports are seeded, and the test checks
+  the store is unchanged after the 200 launches.
+- How to run: `npm run e2e:slow`, or `TLH_SLOW_TESTS=1 npx playwright test e2e/launch-speed.spec.ts`. Without
+  the variable only the wiring test runs (two launches, no bound).
+
+Results on 2026-12-02 (Apple silicon Mac, 200 launches each):
+
+| Browser  | Empty store p95 | 100,000 hands p95 |
+| -------- | --------------- | ----------------- |
+| Chromium | 100.00 ms       | 105.40 ms         |
+| WebKit   | 115.00 ms       | 119.00 ms         |
+
 ## Look and accessibility
 
 Centred in the dark theme: the 440 px logo (`src/assets/tlh-logo.jpg`, the same file Home uses; no copy), the
@@ -65,3 +94,5 @@ Home's `TLH Trainer` heading stays unique. `aria-busy` is true while loading.
   Playwright init script: while `window.__tlhStrategyUnloadable` is true, every advice worker is built from a
   blob script that throws on load, and `window.__tlhAdviceWorkers` counts advice-worker constructions. Nothing in
   `src/` has a test hook, and the app makes no new requests.
+- `e2e/launch-speed.spec.ts` (Chromium and WebKit): the repeat-launch wiring test on every push, and the opt-in
+  200-launch timing tests (empty store, 100,000 hands). `tests/support/launch-speed.test.ts`: the report helpers.

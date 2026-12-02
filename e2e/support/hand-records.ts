@@ -254,6 +254,41 @@ export function seedStoredEntries(entries: [string, IDBValidKey | null, unknown]
   });
 }
 
+/** Runs in the page: clones each session's hands from its pool (pool[i % length], hand i + 1, completedAt
+ *  startedAt + (i + 1) s) and adds them raw to tlh-trainer/hands (v6), one transaction per session. The 100,000-hand
+ *  seed of TASK-11.12 A-2, shared from TASK-13.9 on. */
+export async function seedScaleHands({
+  pools,
+  sessions,
+}: {
+  pools: Record<string, unknown[]>;
+  sessions: { sessionId: string; startedAt: number; hands: number; pool: string }[];
+}): Promise<void> {
+  const db = await new Promise<IDBDatabase>((resolve, reject) => {
+    const open = indexedDB.open('tlh-trainer', 6);
+    open.onsuccess = () => resolve(open.result);
+    open.onerror = () => reject(open.error);
+  });
+  for (const { sessionId, startedAt, hands, pool } of sessions) {
+    const records = pools[pool] as object[];
+    await new Promise<void>((resolve, reject) => {
+      const transaction = db.transaction('hands', 'readwrite');
+      const store = transaction.objectStore('hands');
+      for (let i = 0; i < hands; i++) {
+        store.add({
+          ...structuredClone(records[i % records.length]),
+          sessionId,
+          handNumber: i + 1,
+          completedAt: new Date(startedAt + (i + 1) * 1000).toISOString(),
+        });
+      }
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
+    });
+  }
+  db.close();
+}
+
 export const storedRecords = (page: Page): Promise<Record<string, unknown>[]> =>
   page.evaluate(readStore, 'hands') as Promise<Record<string, unknown>[]>;
 

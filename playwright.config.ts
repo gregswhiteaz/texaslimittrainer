@@ -10,7 +10,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   // Service workers would serve cached builds and bypass page.route; only e2e/offline.spec.ts,
-  // e2e/privacy.spec.ts and e2e/update.spec.ts allow them.
+  // e2e/privacy.spec.ts, e2e/update.spec.ts and e2e/launch-speed.spec.ts allow them.
   use: { baseURL: 'http://localhost:4173', viewport, serviceWorkers: 'block' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport } },
@@ -18,7 +18,8 @@ export default defineConfig({
   ],
   // Two builds (TASK-13.5 D-3). Locked specs start blob: workers and add inline <style>/<script>, which the
   // production CSP blocks (WebKit blocks blob: workers even with bypassCSP), so they run on a CSP-free build
-  // at 4173. Only e2e/privacy.spec.ts uses 4174, the real production build with the CSP.
+  // at 4173. Only e2e/privacy.spec.ts and e2e/launch-speed.spec.ts use 4174, the real production build with the
+  // CSP.
   webServer: [
     {
       command: 'npm run build && npm run preview -- --port 4173 --strictPort',
