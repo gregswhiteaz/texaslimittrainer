@@ -1,0 +1,12 @@
+{"reviewer": "security", "round": 2,
+ "findings": [
+  {"fingerprint": "tools/e2e/update-server.ts:unguarded-url-parse", "severity": "NIT", "file": "tools/e2e/update-server.ts", "line": 58,
+   "issue": "Carried over from round 1, file unchanged. A malformed absolute-form request target makes `new URL(request.url ...)` throw inside the request handler, and nothing catches it, so the test-only server process exits.",
+   "evidence": "raw HTTP request on loopback 4175/4176 -> request.url -> new URL throws -> uncaught -> process exit. Only a local process during an e2e run can do this, and the worst result is a failed test run.",
+   "fix": "Optional: wrap the URL parse in try/catch and answer 400."},
+  {"fingerprint": "tools/e2e/update-server.ts:deploy-no-origin-check", "severity": "NIT", "file": "tools/e2e/update-server.ts", "line": 59,
+   "issue": "Carried over from round 1, file unchanged. POST /__e2e/deploy is a CORS simple request, so a page open in the browser during an e2e run could switch the served test build between n and n1.",
+   "evidence": "cross-site page -> no-cors POST to localhost:4175/__e2e/deploy?build=n1 -> deployed build switches. The only effect is a switch between the project's own two test builds during a test run.",
+   "fix": "None required. Optionally reject deploy requests that carry an Origin header."}
+ ],
+ "summary": "Round 2: there were no BLOCKER, MAJOR or MINOR findings in round 1, so nothing needed fixing. Since 4029c4a5 the only non-doit changes are to e2e/update.spec.ts (an init script that wraps IDBObjectStore.prototype.get inside the Playwright test browser to flag when the appVersion read succeeds, a two-frame wait, and extra assertions), a comment in playwright.config.ts, and a docs note about --workers 1. None of these files are shipped, and they add no new input paths, sinks, dependencies, secrets or randomness. The runtime config is unchanged: only the comment changed, and serviceWorkers is still 'block'. The two round-1 NITs on the test-only server still apply, since that file was not changed."}
