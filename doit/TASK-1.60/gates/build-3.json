@@ -1,0 +1,53 @@
+{
+  "task": "TASK-1.60",
+  "phase": "build",
+  "run": 3,
+  "result": "FAIL",
+  "changed_lines": 191,
+  "changed_files": [
+    "e2e/paused-clock-turn.spec.ts",
+    "e2e/support/paused-clock.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "fail",
+      "detail": "$ npm run e2e\nexit 1\n\n> tlh-trainer@0.0.0 e2e\n> playwright test\n\nError: http://localhost:4173 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.\n\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@0.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@0.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "191 changed lines vs budget 200 (fail above 400)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "2 files vs budget 2"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}
