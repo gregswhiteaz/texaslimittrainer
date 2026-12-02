@@ -1,0 +1,27 @@
+# TASK-1.59 build log
+
+## BUILD (round 1)
+
+- Wrote `e2e/paused-clock-helper.spec.ts` first (SPEC-02, SPEC-03, SPEC-04), harness unchanged.
+- **Red before the fix** — `npx playwright test e2e/paused-clock-helper.spec.ts --project=chromium --project=webkit`
+  on the unchanged `e2e/support/paused-clock.ts`: 4 failed, 2 passed.
+  - SPEC-02 failed in **both** Chromium and WebKit at the `Hand #1` check after `slices(page, 29)`:
+    `Expected pattern: / · Hand #1$/  Received string: "Cash · 6 players · $4/$8 · Hand #2"` (the CI failure).
+  - SPEC-04 failed in both (no `__workerRequestsInFlight` counter yet). SPEC-03 passed trivially (no settle yet).
+- Changed `e2e/support/paused-clock.ts`: `countWorkerRequests` init script (installed first by
+  `installPausedClock`), `settle(page, 2000)`, settle before every `slicesUntil` check (both forms).
+- Test-setup fix found on the first green run: WebKit SPEC-04 read 1 in flight after terminate because the
+  app's own advice-worker `ready` request on Home was still pending. `silentWorker` now polls the counter to 0
+  before creating the silent worker. Also added a lower bound to SPEC-03 (settle really waits ≥ 2 000 ms), so
+  it cannot pass with a no-op settle.
+- Typecheck fix: `postMessage` override takes `(message, transferOrOptions?)` (the `Parameters<>` form picked
+  only the last overload).
+- Results after the fix:
+  - `npx playwright test e2e/paused-clock-helper.spec.ts --project=chromium --project=webkit --repeat-each=5`: 30 passed.
+  - `npm run e2e` (Chromium + WebKit): 775 passed, 33 skipped, 0 failed (2.6 min).
+  - `TLH_SLOW_TESTS=1 npx playwright test e2e/realistic-pace.spec.ts e2e/speed-choice.spec.ts e2e/table-speed.spec.ts --project=chromium --project=webkit`: 25 passed, 1 skipped (7.6 min).
+  - `npm test`: 1965 passed, 69 skipped (498 files passed, 12 skipped).
+  - `npm run typecheck`: clean. `npm run lint`: clean. `npm run format`: applied.
+- `git diff main -- e2e/settings-overlay.spec.ts e2e/next-hand.spec.ts e2e/review.spec.ts e2e/save-failed.spec.ts src/`: empty.
+- The first gate attempt failed only because my opt-in slow run still held port 4173. It finished before the retry.
+- SPEC-06 (30x repeat-each per browser) left to the judge, as the spec says.

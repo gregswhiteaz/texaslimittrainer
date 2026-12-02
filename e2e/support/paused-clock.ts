@@ -1,8 +1,72 @@
 import type { Page } from '@playwright/test';
 import { expectNoSeriousAxeViolations } from './axe';
 
-/** Fake timers that only advance through clock.runFor (no timer runs until then). */
+interface CounterWindow {
+  __workerRequestsInFlight?: () => number;
+}
+
+/**
+ * Init script: wraps window.Worker to count requests in flight (postMessage calls minus message events,
+ * per worker, never below 0; a terminated worker stops counting). Read by settle through
+ * window.__workerRequestsInFlight().
+ */
+export function countWorkerRequests(): void {
+  const RealWorker = window.Worker;
+  const live = new Map<Worker, number>();
+  (window as CounterWindow).__workerRequestsInFlight = () =>
+    [...live.values()].reduce((sum, count) => sum + count, 0);
+  class CountedWorker extends RealWorker {
+    constructor(url: string | URL, options?: WorkerOptions) {
+      super(url, options);
+      live.set(this, 0);
+      this.addEventListener('message', () => {
+        if (live.has(this)) live.set(this, Math.max(0, (live.get(this) ?? 0) - 1));
+      });
+    }
+    override postMessage(
+      message: unknown,
+      transferOrOptions?: Transferable[] | StructuredSerializeOptions,
+    ): void {
+      if (live.has(this)) live.set(this, (live.get(this) ?? 0) + 1);
+      super.postMessage(message, transferOrOptions as StructuredSerializeOptions);
+    }
+    override terminate(): void {
+      live.delete(this);
+      super.terminate();
+    }
+  }
+  window.Worker = CountedWorker;
+}
+
+/** Runs in the page: three chained MessageChannel tasks (React's commit and passive effects), then the count. */
+function flushAndCount(): Promise<number> {
+  return new Promise((resolve) => {
+    let hops = 3;
+    const channel = new MessageChannel();
+    channel.port1.onmessage = () => {
+      if (--hops > 0) channel.port2.postMessage(0);
+      else resolve((window as CounterWindow).__workerRequestsInFlight?.() ?? 0);
+    };
+    channel.port2.postMessage(0);
+  });
+}
+
+/**
+ * Waits in real time, without advancing the fake clock, until no worker request is in flight and React
+ * has committed the replies. Gives up silently after `maxRealMs` so a held or silent worker cannot hang
+ * a test.
+ */
+export async function settle(page: Page, maxRealMs = 2000): Promise<void> {
+  const start = Date.now();
+  while ((await page.evaluate(flushAndCount)) > 0 && Date.now() - start < maxRealMs);
+}
+
+/**
+ * Fake timers that only advance through clock.runFor (no timer runs until then), plus the worker-request
+ * counter that settle reads.
+ */
 export async function installPausedClock(page: Page): Promise<void> {
+  await page.addInitScript(countWorkerRequests);
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
 }
@@ -50,19 +114,24 @@ export async function runUntil<T>(
 
 /**
  * Runs 50 ms slices until `done` holds; returns whether it did. With `max`, at most `max` slices; without,
- * runUntil's fake and real-time bounds (throws past them).
+ * runUntil's fake and real-time bounds (throws past them). Each check runs after settle, so a worker reply
+ * cannot land in real time between a check and the next slice.
  */
 export async function slicesUntil(
   page: Page,
   done: () => Promise<boolean>,
   max?: number,
 ): Promise<boolean> {
-  if (max === undefined) return runUntil(page, done);
+  const settledDone = async () => {
+    await settle(page);
+    return done();
+  };
+  if (max === undefined) return runUntil(page, settledDone);
   for (let slice = 0; slice < max; slice++) {
-    if (await done()) return true;
+    if (await settledDone()) return true;
     await page.clock.runFor(50);
   }
-  return done();
+  return settledDone();
 }
 
 /** runUntil a Your actions button is enabled. */
