@@ -1,11 +1,11 @@
 ---
 id: TASK-12.8
 title: Turn bot banter off
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-02T00:11:00Z'
+updated_date: '2026-12-02T00:12:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-271
 parent_task_id: TASK-12
 priority: low
 type: feature
@@ -81,3 +82,9 @@ Build: 'Bot banter' checkbox last in Settings Display (screen + overlay); useBan
 
 Deviation Q-2: A-6 reversed — bot-banter replay e2e back in every-push suite (runs ~4 s), extended to H+5 hands (review r1 MAJOR).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a 'Bot banter' checkbox (last control of Display, default on) in Settings and the table overlay; it saves at once via the existing botBanter field, and useBanter gets an enabled flag so no bubble shows or is logged while off. Bot decisions are untouched (separate generator). Verified: all 13 SPEC items pass in judge round 1; npm test 1965/0, lint and typecheck clean, Chromium+WebKit e2e pass, 1,000-hand and 170-hand browser on/off runs give identical bot actions. Review: 2 rounds, 1 MAJOR + 2 MINOR fixed. To review: Q-1 (three locked-test edits in TASK-12.1/12.3/12.2 specs, no assertion removed), Q-2 (replay e2e runs on every push, about 6 s, reversing assumption A-6), assumptions A-1..A-5. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
