@@ -62,7 +62,7 @@ declare global {
   }
 }
 
-const SLOW = process.env.TLH_SLOW_TESTS !== '1';
+const SKIP_SLOW = process.env.TLH_SLOW_TESTS !== '1';
 const SLOW_REASON = 'timing check: run npm run e2e:slow';
 const ORIGIN = 'http://localhost:4173';
 const WORDS = [0x9e3779b9, 1, 2, 3];
@@ -304,7 +304,7 @@ test('with 500 stored sessions every screen opens and the new report holds only 
 test('with 100,000 stored hands every screen opens and the new report holds only its session', async ({
   page,
 }) => {
-  test.skip(SLOW, SLOW_REASON);
+  test.skip(SKIP_SLOW, SLOW_REASON);
   test.setTimeout(2_400_000);
   await walk(page, SCREEN_SCALE_HANDS_PER_SESSION);
 });
@@ -313,7 +313,7 @@ test('with 100,000 stored hands 200 hint cards show within 1.0 s at the 95th per
   context,
   browserName,
 }) => {
-  test.skip(SLOW, SLOW_REASON);
+  test.skip(SKIP_SLOW, SLOW_REASON);
   test.setTimeout(2_400_000);
   await seedContext(context);
   hintCode ??= buildHintSpeedHarness();
@@ -385,7 +385,7 @@ test('with 100,000 stored hands 200 review panels show within 1.0 s and 200 bot 
   context,
   browserName,
 }) => {
-  test.skip(SLOW, SLOW_REASON);
+  test.skip(SKIP_SLOW, SLOW_REASON);
   test.setTimeout(2_400_000);
   await seedContext(context);
   reviewCode ??= buildReviewSpeedHarness();
@@ -453,4 +453,12 @@ test('with 100,000 stored hands 200 review panels show within 1.0 s and 200 bot 
   expect(slowScale(reviewLabel, reviewTimes, REVIEW_PANEL_LIMIT_MS)).toEqual([]);
   expect(slowScale(botLabel, botTimes, BOT_DECISION_LIMIT_MS)).toEqual([]);
   expect(failures).toEqual([]);
+
+  const check = await context.newPage();
+  await check.goto('/');
+  await expect(menu(check)).not.toHaveAttribute('data-paused', 'loading');
+  expect(await countStore(check, 'hands')).toBeGreaterThan(
+    SCREEN_SCALE_SESSIONS * SCREEN_SCALE_HANDS_PER_SESSION,
+  );
+  await check.close();
 });

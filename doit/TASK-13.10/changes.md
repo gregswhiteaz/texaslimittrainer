@@ -13,3 +13,6 @@
 - `doit/TASK-13.10/build-log.md` — build log with the measured numbers.
 
 No new dependency. Nothing under `src/` changed.
+
+Fix round 1: `tests/support/screen-scale.test.ts` gains the uncontended null-reply case; `e2e/screen-scale.spec.ts`
+renames `SLOW` to `SKIP_SLOW` and ends the review test with the stored-hands count check.

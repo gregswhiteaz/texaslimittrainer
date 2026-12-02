@@ -137,6 +137,12 @@ describe('uncontendedBots', () => {
     ];
     expect(uncontendedBots(requests)).toEqual([]);
   });
+
+  it('drops an uncontended bot with no reply but keeps an answered one before it', () => {
+    expect(uncontendedBots([stamp(1, 'grade', 0, 10), stamp(2, 'bot', 20, null)])).toEqual([]);
+    const requests = [stamp(1, 'grade', 0, 10), stamp(2, 'bot', 20, 30), stamp(3, 'bot', 40, null)];
+    expect(uncontendedBots(requests)).toEqual([requests[1]]);
+  });
 });
 
 describe('longFrames', () => {

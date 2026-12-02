@@ -45,3 +45,23 @@ Commands run:
 - `npm run e2e`: 822 passed, 44 skipped (2.9 min).
 - `TLH_SLOW_TESTS=1 npx playwright test e2e/realistic-pace.spec.ts e2e/speed-choice.spec.ts e2e/table-speed.spec.ts`
   (both browsers): 25 passed, 1 skipped (7.7 min).
+
+## Fix round 1
+
+- MAJOR uncontended-null-reply-not-isolated: fixed. New unit case in `tests/support/screen-scale.test.ts`:
+  `uncontendedBots([grade 0→10, bot 20→null])` is `[]`, and `[grade 0→10, bot 20→30, bot 40→null]` keeps only the
+  answered bot. Mutation check: with `bot.replyAt !== null &&` replaced by `true &&` in
+  `tests/support/screen-scale.ts`, the new case fails (1 failed | 9 passed); restored, 10 passed.
+- MINOR review-run-store-write-unchecked: fixed. The review test now ends with the same `countStore(check, 'hands')`
+  > 500 × 200 check the hint test uses.
+- MINOR slow-flag-inverted-name: fixed. `SLOW` renamed to `SKIP_SLOW` (definition and its 3 uses).
+
+Commands run (one at a time):
+- `npm run test:unit`: 160 files passed; 629 tests passed, 1 skipped.
+- `npx playwright test e2e/screen-scale.spec.ts`: 2 passed, 6 skipped.
+- `TLH_SLOW_TESTS=1 npx playwright test e2e/screen-scale.spec.ts` (both browsers): 8 passed (2.3 min). Hint p95
+  31.00 ms (chromium) / 32.00 ms (webkit); review panel p95 15.00 ms and bot decision p95 12.00 ms (webkit).
+- `npm test`: 514 files passed, 12 skipped; 2034 tests passed, 69 skipped.
+- `npm run lint`: passed. `npm run typecheck`: passed.
+- Earlier gate runs 7 and 8 failed because they overlapped my own runs (a banter `beforeAll` timeout under CPU load,
+  then a coverage directory lock). Neither was a code failure.

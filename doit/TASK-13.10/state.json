@@ -7,18 +7,18 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 6,
+  "gate_runs": 9,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/screen-scale.spec.ts": "aa5af7dfee6eeb3ee807c91dce71d63b2d945b5c43f3f433806fd46eeeea97e3"
+    "e2e/screen-scale.spec.ts": "0b91b605dd1c1a12dd727866619b077ad926f0018d5e403c775c68724000a05b"
   },
   "test_snapshot": {
     "e2e/screen-scale.spec.ts": {
-      "sha": "aa5af7dfee6eeb3ee807c91dce71d63b2d945b5c43f3f433806fd46eeeea97e3",
-      "asserts": 46,
+      "sha": "0b91b605dd1c1a12dd727866619b077ad926f0018d5e403c775c68724000a05b",
+      "asserts": 48,
       "skips": 3
     },
     "tests/support/screen-scale.test.ts": {
@@ -3525,7 +3525,5 @@
       "review r1"
     ]
   },
-  "relock_pending": [
-    "e2e/screen-scale.spec.ts"
-  ]
+  "relock_pending": []
 }
