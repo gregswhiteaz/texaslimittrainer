@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig } from 'eslint/config';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import {
   adviceHiddenStateConfig,
@@ -35,5 +36,6 @@ export default defineConfig(
   botDeterminismConfig,
   botSeatPolicyConfig,
   adviceHiddenStateConfig,
+  { files: ['src/pwa/service-worker.js'], languageOptions: { globals: globals.serviceworker } },
   prettier,
 );

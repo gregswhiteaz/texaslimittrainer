@@ -9,7 +9,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: 'http://localhost:4173', viewport },
+  // Service workers would serve cached builds and bypass page.route; only e2e/offline.spec.ts allows them.
+  use: { baseURL: 'http://localhost:4173', viewport, serviceWorkers: 'block' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport } },
     { name: 'webkit', use: { ...devices['Desktop Safari'], viewport } },
