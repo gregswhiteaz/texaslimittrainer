@@ -1,0 +1,11 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": "playwright.config.ts:csp-free-build-in-default-dist",
+   "severity": "MINOR",
+   "file": "playwright.config.ts",
+   "line": 22,
+   "issue": "The CSP-free e2e build is written to the default output folder `dist/`, and the real production build goes to `dist-csp/`. After a local `npm run e2e`, `dist/` holds an index.html with no Content-Security-Policy. Anyone who serves or copies `dist/` without rebuilding ships the app with the control removed. The repo has no deploy workflow, and CI's `npm run build` step does not set TLH_E2E_NO_CSP, so there is no reachable path today. This is defence in depth only.",
+   "evidence": "playwright.config.ts webServer[0]: env TLH_E2E_NO_CSP=1 + `npm run build` (outDir dist/) -> vite.config.ts cspPlugin({enabled:false}) -> dist/index.html without CSP meta, left on disk after the run.",
+   "fix": "Swap the folders. Build the CSP-free test server into a test-only folder (for example `--outDir dist-e2e`, gitignored) and leave `dist/` to the real CSP build. A stale `dist/` then always carries the policy."}
+ ],
+ "summary": "No BLOCKER or MAJOR findings. The policy is strong. default-src 'self' also covers fonts, frames, media and manifests. script-src and style-src are 'self' with no unsafe-inline or unsafe-eval. object-src is 'none', and base-uri and form-action are 'self'. The only extra source is img-src data:, which is harmless. The advice worker is created with new URL(..., import.meta.url), so worker-src 'self' covers it. There are no innerHTML, eval or new Function sinks in src. The injection is safe. The policy is a compile-time constant with no untrusted input, and its single quotes sit inside a double-quoted attribute. injectCsp fails closed: it throws unless index.html has exactly one charset meta. The plugin applies only to builds, and its transformIndexHtml runs before precachePlugin hashes the files. The switch fails closed: only the exact value '1' disables the CSP. It is set only in the 4173 webServer env in playwright.config.ts. The CI build step does not set it. The acceptance build test deletes it from the environment and asserts the CSP is present. One MINOR: after a local e2e run, the CSP-free build sits in the default `dist/` folder. No new dependencies."}

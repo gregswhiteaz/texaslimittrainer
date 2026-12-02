@@ -4,7 +4,7 @@
   "branch": "doit/TASK-13.5",
   "base_commit": "36c88ce9e8848f4d4dc2b40bca2a5d00b6d2ff97",
   "started": "2026-12-01T22:20:40",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 2,
@@ -3446,5 +3446,8 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-13.5",
-  "spec_sha256": "fb3717a810b4a19887657a97457626d796a95aab1b3e7d3b4ddf5f960b18d665"
+  "spec_sha256": "fb3717a810b4a19887657a97457626d796a95aab1b3e7d3b4ddf5f960b18d665",
+  "review_findings": {
+    "1": 0
+  }
 }

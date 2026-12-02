@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T05:33:00Z'
+updated_date: '2026-12-02T06:03:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -82,4 +82,6 @@ Full spec: doit/TASK-13.5/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. The CSP stays a meta tag in index.html.
+
+Build: build-only CSP meta plugin (before precache), two e2e preview servers (4173 CSP-free test build, 4174 real dist-csp), privacy e2e (30 hands ~7 s) + personal-data static/runtime checks; recorded deviations in qa.md; gate PASS
 <!-- SECTION:NOTES:END -->
