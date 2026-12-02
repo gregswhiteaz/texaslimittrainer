@@ -1,0 +1,27 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}],
+ "findings": [
+  {"fingerprint": "e2e/support/end-faults.ts:hold-order-doc-mismatch", "severity": "NIT", "file": "e2e/support/end-faults.ts", "line": 37,
+   "issue": "The holdSessionEnd docstring says to install it 'after failSessionEnds', but the only caller (session-end-failed.spec.ts:142) installs it before, because leaveWithFailedEnd adds failSessionEnds later. Both orders work: if hold is the inner wrapper, failSessionEnds throws before reaching it; if it is the outer wrapper, the inner throw happens before `held` is set. So the held transaction is always the first one that does not fail. The wording still misleads.",
+   "evidence": "end-faults.ts:37 '(page.addInitScript(holdSessionEnd), after failSessionEnds)'; spec:142 calls addInitScript(holdSessionEnd) before leaveWithFailedEnd → addInitScript(failSessionEnds).",
+   "fix": "Change the wording to 'with failSessionEnds (either order): holds the first session-end transaction that is not failed'."},
+  {"fingerprint": "e2e/session-end-failed.spec.ts:late-failed-retry-untested", "severity": "NIT", "file": "e2e/session-end-failed.spec.ts", "line": 139,
+   "issue": "Only the 'retry saved' late outcome is tested. The 'retry failed after Back to Home' path (it must leave no stale endFailure) goes through the same `endRetry.current !== attempt` early return, so the mutation in the existing test already covers the guard. The fix brief also only asked for the saved case.",
+   "evidence": "App.tsx:349 has a single guard for both outcomes.",
+   "fix": "Optional: none needed. If wanted, hold a transaction that fails after release and assert that a new Leave table on another session still shows the normal flow."},
+  {"fingerprint": "tests/table/session-report-time.test.ts:key-order-only-on-style-path", "severity": "NIT", "file": "tests/table/session-report-time.test.ts", "line": 92,
+   "issue": "Carried from round 1, unchanged: the key order is pinned only on the style return path.",
+   "evidence": "See round-1.",
+   "fix": "Optional: also assert the order on a report with decisions."}
+ ],
+ "summary": "The round-1 MINOR src/ui/App.tsx:stale-retry-settle-after-back-to-home is fixed. retryEnd stores a fresh attempt object in endRetry, and the settle applies only if endRetry.current is still that object. endFailedHome sets it to null. I traced every path. (a) Two clicks in one task: the first click sets endRetry synchronously, so the second hits the `!== null` return (SPEC-07 still 2/2). (b) Normal settle: the ref is cleared, then applyEnd runs, so a failed retry can retry again. (c) Back to Home, then the retry saves: the outcome is ignored, Home stays, and the DB is ended. (d) Back to Home, then the retry fails: the outcome is ignored, and endFailure is already null from endFailedHome, so nothing goes stale. (e) Back to Home, then a new failure screen, then a new Retry while the old one is still pending: the identities differ, so only the new outcome applies, and the old settle can't clear the new ref. The ending effect is unchanged, and Back to Home only renders after it settles, so it needs no guard. Hold helper: it only takes effect through page.addInitScript in the one new test. Playwright's page fixture is per-test, so it can't leak, and no other file imports it (grep). It intercepts the oncomplete setter, which is how hand-store.ts:270 settles endSession, and it holds only the first non-failed reports readwrite transaction. Test strength: without the guard, applyEnd switches to the report screen after the MessageChannel round trip, so the Main menu / reportHeading assertions fail. The builder's mutation shows 6/6 failures. The stored-state assertions (endedAt set, one report with 2 hands, endAttempts 2) also prove the held retry really committed. The locked spec was only appended to, plus an import-list change, and its lock hash matches the current file. Runs (one at a time, foreground): e2e/session-end-failed.spec.ts 10/10 (chromium+webkit), e2e/session-end-retry.spec.ts 2/2, and the 3 unit files 6/6. Gate fix-7 PASS: npm test, lint and typecheck pass; the line budget warns at 597/560, which is under the fail limit. No BLOCKER or MAJOR."}
