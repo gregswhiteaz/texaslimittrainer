@@ -1,10 +1,11 @@
 ---
 id: TASK-13.8
 title: Get new versions at the next launch, never mid-session
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T05:11:00Z'
+updated_date: '2026-12-02T06:35:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -67,6 +68,18 @@ Plan key: E13-S08 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Precache install bypasses HTTP cache (cache:'reload'); keep no-skipWaiting
+2. Store last-run version in meta appVersion; Home shows 'Updated to version <x>' once after a version change
+3. VersionError → NewerDataError → 'A newer version of TLH Trainer is needed' screen, nothing written
+4. Isolated e2e update server (build N 1.0.0 → N+1 1.0.1, same origin) proving background download, no mid-session switch, notice on relaunch
+5. Locked re-pins per D-7 (Q-5, Q-6)
+
+Full spec: doit/TASK-13.8/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
