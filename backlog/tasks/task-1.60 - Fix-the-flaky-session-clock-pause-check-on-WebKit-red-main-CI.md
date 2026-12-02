@@ -1,16 +1,18 @@
 ---
 id: TASK-1.60
 title: Fix the flaky session-clock pause check on WebKit (red main CI)
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-02T17:23:00Z'
-updated_date: '2026-12-02T18:33:00Z'
+updated_date: '2026-12-02T18:34:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
 milestone: m-2
 dependencies: []
+documentation:
+  - doc-283
 parent_task_id: TASK-1
 priority: high
 ordinal: 291000
@@ -48,3 +50,9 @@ Build BLOCKED on SPEC-03 (single-message form cannot be red before the fix); res
 
 Build: flush(page) in runUntilMyTurn and at runUntil's bound; delayMessageChannels + TLH_E2E_MC_LAG; new e2e/paused-clock-turn.spec.ts red under lag before the fix; locked session-clock 1-hour pause red under lag before, 10/10 green after; full e2e 864 pass; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Fixed the flaky session-clock pause check (main CI run 46930793036, WebKit). Cause was a test-harness race: runUntilMyTurn returned before React re-armed the clock's 1 s interval, so a long runFor skipped the tick. Fix is test-only (no src/ change): new flush(page) (3 MessageChannel hops) called by runUntilMyTurn and at runUntil's bound; delayMessageChannels plus opt-in TLH_E2E_MC_LAG to reproduce. Verified: locked test failed under lag before the fix, 10/10 after, 180/180 per browser at 30x, full e2e 864 passed, review 1 round no blockers, judge round 1 PASS 6/6. Assumptions to review: A-1..A-5 and Q-3 (SPEC-03 uses the two-hop form, since the single-message form could not fail before the fix); Q-1/Q-2 change timing for 38/68 locked specs (full e2e green). Remaining: NIT that the interval spy records any 1000 ms interval. No follow-up tasks.
+<!-- SECTION:FINAL_SUMMARY:END -->
