@@ -1,17 +1,19 @@
 ---
 id: TASK-13.15
 title: Tell me when my session report could not be saved on Leave table
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-01T00:08:00Z'
-updated_date: '2026-12-02T16:59:00Z'
+updated_date: '2026-12-02T17:00:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
 milestone: m-2
 dependencies:
   - TASK-13.3
+documentation:
+  - doc-282
 parent_task_id: TASK-13
 priority: low
 ordinal: 287000
@@ -49,3 +51,9 @@ AC added from TASK-10.11 follow-up (doc-269): D-3 key-order test could not fail 
 
 Build: endLeftSession + EndFailedScreen ('Session report not saved', Retry, Back to Home) on the ending route; one attempt at a time; AC#3 key-order test now fails on a swap; red-first recorded; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Ending a session that cannot save its report now shows 'Session report not saved' on the ending route with Retry and Back to Home, instead of silently going Home. Retry reuses the original leave time and runs one attempt at a time; Back to Home leaves the session paused and resumable. Covers Leave table, See results and the sit-and-go timed end. AC#3: the key-order test now uses a report with a stored hand, and mutation proves it fails on a swap. Verified: npm test 2045 passed; e2e 856 passed; judge 9/9 with 16/16 holdout runs; review r2 clean (r1 stale-Retry race fixed with an attempt guard and test). Review Q-1..Q-4 (auto-accepted) and A-1..A-6. Risks: scope 597 lines vs 560; 3 NITs untracked.
+<!-- SECTION:FINAL_SUMMARY:END -->
