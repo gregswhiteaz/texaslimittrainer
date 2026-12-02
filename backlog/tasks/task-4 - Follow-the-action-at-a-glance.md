@@ -1,10 +1,10 @@
 ---
 id: TASK-4
 title: Follow the action at a glance
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:21:00Z'
+updated_date: '2026-12-02T20:29:00Z'
 labels:
   - epic
   - dream-limit-holdem-trainer
@@ -41,3 +41,9 @@ Plan key: E04 · Dream: limit-holdem-trainer
 - [ ] #2 Animations never slow practice: at most 250 ms at Rapid, none with reduce-motion [REQ-069.2, REQ-069.3]
 - [ ] #3 The header shows elapsed playing time and hands-per-hour pace [REQ-072.2]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closed by the user on 2026-12-02 when declaring coding complete; all child stories are Done (TASK-1.18 and TASK-1.61 closed as won't do).
+<!-- SECTION:NOTES:END -->

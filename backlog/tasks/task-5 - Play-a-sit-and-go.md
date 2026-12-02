@@ -1,10 +1,10 @@
 ---
 id: TASK-5
 title: Play a sit-and-go
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:21:00Z'
+updated_date: '2026-12-02T20:29:00Z'
 labels:
   - epic
   - dream-limit-holdem-trainer
@@ -42,3 +42,9 @@ Plan key: E05 · Dream: limit-holdem-trainer
 - [ ] #1 Levels rise every 10 hands on the published schedule and busted bots are not replaced [REQ-008.2, REQ-008.3, REQ-008.4]
 - [ ] #2 The sit-and-go ends with the user's finishing position out of the starting players [REQ-008.5, REQ-008.6]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closed by the user on 2026-12-02 when declaring coding complete; all child stories are Done (TASK-1.18 and TASK-1.61 closed as won't do).
+<!-- SECTION:NOTES:END -->

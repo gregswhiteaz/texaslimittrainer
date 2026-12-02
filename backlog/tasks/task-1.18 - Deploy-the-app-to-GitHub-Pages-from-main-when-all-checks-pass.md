@@ -1,10 +1,10 @@
 ---
 id: TASK-1.18
 title: Deploy the app to GitHub Pages from main when all checks pass
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:14:00Z'
+updated_date: '2026-12-02T20:29:00Z'
 labels:
   - dream-limit-holdem-trainer
   - wont-do
@@ -67,4 +67,6 @@ Plan key: E01-S18 · Dream: limit-holdem-trainer
 
 <!-- SECTION:NOTES:BEGIN -->
 WON'T DO — user decision 2026-12-01 (decision-10): the repo will be private and the app is not published. Deployment clauses of REQ-064 (REQ-064.2 deploy on main, REQ-064.3 deploy only when checks pass) are dropped; CI checks on every push remain. Left in To Do only because the project has no Won't-do status; autopilot must not pick it.
+
+Closed as won't do by the user on 2026-12-02 when declaring coding complete. Status set to Done because the project has no Won't-do status; acceptance criteria intentionally left unticked.
 <!-- SECTION:NOTES:END -->

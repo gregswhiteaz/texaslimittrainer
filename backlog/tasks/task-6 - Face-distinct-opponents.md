@@ -1,10 +1,10 @@
 ---
 id: TASK-6
 title: Face distinct opponents
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:21:00Z'
+updated_date: '2026-12-02T20:29:00Z'
 labels:
   - epic
   - dream-limit-holdem-trainer
@@ -50,3 +50,9 @@ Plan key: E06 · Dream: limit-holdem-trainer
 - [ ] #2 A TAG bot beats five bots of any weaker style with 95% confidence [REQ-030.1, REQ-030.2, REQ-030.3]
 - [ ] #3 Replaying a hand reproduces every bot decision [REQ-028.2]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closed by the user on 2026-12-02 when declaring coding complete; all child stories are Done (TASK-1.18 and TASK-1.61 closed as won't do).
+<!-- SECTION:NOTES:END -->

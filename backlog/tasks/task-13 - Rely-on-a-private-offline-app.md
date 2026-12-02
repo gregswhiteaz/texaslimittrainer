@@ -1,10 +1,10 @@
 ---
 id: TASK-13
 title: Rely on a private offline app
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:21:00Z'
+updated_date: '2026-12-02T20:29:00Z'
 labels:
   - epic
   - dream-limit-holdem-trainer
@@ -44,3 +44,9 @@ Plan key: E13 · Dream: limit-holdem-trainer
 - [ ] #2 No requests other than the app's own files; CSP restricts to own origin [REQ-058.1, REQ-058.3]
 - [ ] #3 Storage failures, migrations and unexpected errors never lose completed hands [REQ-053.2, REQ-054.3, REQ-056.3]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closed by the user on 2026-12-02 when declaring coding complete; all child stories are Done (TASK-1.18 and TASK-1.61 closed as won't do).
+<!-- SECTION:NOTES:END -->

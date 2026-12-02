@@ -1,10 +1,10 @@
 ---
 id: TASK-1
 title: Prove the game headlessly
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:21:00Z'
+updated_date: '2026-12-02T20:29:00Z'
 labels:
   - epic
   - dream-limit-holdem-trainer
@@ -50,3 +50,9 @@ Plan key: E01 · Dream: limit-holdem-trainer
 - [ ] #2 Every hand follows casino fixed-limit rules: blinds, order of action, bet + 3 raises cap, all-ins, side pots, showdown, button movement [REQ-014.4, REQ-016.3, REQ-018.3, REQ-019.1]
 - [ ] #3 Seeded playtest runs report zero invariant violations over 1,000,000 hands and are reproducible [REQ-056.2, REQ-062.4]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closed by the user on 2026-12-02 when declaring coding complete; all child stories are Done (TASK-1.18 and TASK-1.61 closed as won't do).
+<!-- SECTION:NOTES:END -->

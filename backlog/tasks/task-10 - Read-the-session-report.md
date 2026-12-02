@@ -1,10 +1,10 @@
 ---
 id: TASK-10
 title: Read the session report
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:21:00Z'
+updated_date: '2026-12-02T20:29:00Z'
 labels:
   - epic
   - dream-limit-holdem-trainer
@@ -42,3 +42,9 @@ Plan key: E10 · Dream: limit-holdem-trainer
 - [ ] #2 Up to three leaks are shown with evidence and a one-sentence fix [REQ-044.5, REQ-047.2]
 - [ ] #3 Home shows the latest session snapshot linking to its report [REQ-003.1, REQ-003.2]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closed by the user on 2026-12-02 when declaring coding complete; all child stories are Done (TASK-1.18 and TASK-1.61 closed as won't do).
+<!-- SECTION:NOTES:END -->

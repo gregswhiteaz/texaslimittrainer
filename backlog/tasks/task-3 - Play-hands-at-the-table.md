@@ -1,10 +1,10 @@
 ---
 id: TASK-3
 title: Play hands at the table
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:21:00Z'
+updated_date: '2026-12-02T20:29:00Z'
 labels:
   - epic
   - dream-limit-holdem-trainer
@@ -51,3 +51,9 @@ Plan key: E03 · Dream: limit-holdem-trainer
 - [ ] #2 At Rapid speed 200 hands per hour are playable [REQ-011.1, REQ-024.3]
 - [ ] #3 Every completed hand is stored before the next is dealt [REQ-052.1]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closed by the user on 2026-12-02 when declaring coding complete; all child stories are Done (TASK-1.18 and TASK-1.61 closed as won't do).
+<!-- SECTION:NOTES:END -->
