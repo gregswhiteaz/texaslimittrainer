@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T14:22:00Z'
+updated_date: '2026-12-02T14:39:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -43,32 +43,32 @@ Plan key: E13-S06 · Dream: limit-holdem-trainer
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given `npm run build`, When the manifest in the output is validated, Then it has name "TLH Trainer", start_url and scope under the deployed base path, display standalone and icons of 192 and 512 px [REQ-060.2, REQ-063.4]
-- [ ] #2 Given the built app served over HTTPS in Chromium, When it has loaded, Then the browser reports it installable (the beforeinstallprompt event fires) [REQ-060.2]
-- [ ] #3 Given the built app loaded in WebKit, When its document head is read, Then it has the title "TLH Trainer", an apple-touch-icon link to the 180 px icon generated from the logo and a link to the manifest [REQ-060.2, REQ-060.3, REQ-063.4]
+- [x] #1 Given `npm run build`, When the manifest in the output is validated, Then it has name "TLH Trainer", start_url and scope under the deployed base path, display standalone and icons of 192 and 512 px [REQ-060.2, REQ-063.4]
+- [x] #2 Given the built app served over HTTPS in Chromium, When it has loaded, Then the browser reports it installable (the beforeinstallprompt event fires) [REQ-060.2]
+- [x] #3 Given the built app loaded in WebKit, When its document head is read, Then it has the title "TLH Trainer", an apple-touch-icon link to the 180 px icon generated from the logo and a link to the manifest [REQ-060.2, REQ-060.3, REQ-063.4]
 - [ ] #4 Given the app is added to the Dock from Safari on macOS, When it is launched from the Dock, Then it opens in its own window without browser tabs or address bar, named 'TLH Trainer' with the TLH logo icon (recorded manual check) [REQ-060.2, REQ-060.3]
 - [ ] #5 Given the app is installed from the latest Chrome on macOS, When it is launched from the Dock, Then it opens in its own window without browser tabs or address bar, named 'TLH Trainer' with the TLH logo icon (recorded manual check) [REQ-060.2, REQ-060.3]
-- [ ] #6 Given the generated icons, When they are compared with brand/tlh-logo.jpg, Then each is derived from the logo (resized and padded only) and the manifest and apple-touch-icon reference them [REQ-060.3, REQ-061.3]
-- [ ] #7 Given `npm run build`, When the image-asset check runs, Then the logo and the generated icons pass and any other image file still fails naming the file [REQ-067.3]
-- [ ] #8 Given the installable app's icons, When they are generated, Then they come from the brand logo (dreams/limit-holdem-trainer/brand/tlh-logo.jpg or src/assets/tlh-logo.jpg) and no other image source
-- [ ] #9 Given npm run e2e has just run, When the user builds and serves or installs the app locally (npm run build then npm run preview, or the documented install steps), Then the served and installed index.html carries the Content-Security-Policy meta — the CSP-free e2e test build never occupies the folder the user serves (e.g. it builds into a test-only folder such as dist-e2e)
+- [x] #6 Given the generated icons, When they are compared with brand/tlh-logo.jpg, Then each is derived from the logo (resized and padded only) and the manifest and apple-touch-icon reference them [REQ-060.3, REQ-061.3]
+- [x] #7 Given `npm run build`, When the image-asset check runs, Then the logo and the generated icons pass and any other image file still fails naming the file [REQ-067.3]
+- [x] #8 Given the installable app's icons, When they are generated, Then they come from the brand logo (dreams/limit-holdem-trainer/brand/tlh-logo.jpg or src/assets/tlh-logo.jpg) and no other image source
+- [x] #9 Given npm run e2e has just run, When the user builds and serves or installs the app locally (npm run build then npm run preview, or the documented install steps), Then the served and installed index.html carries the Content-Security-Policy meta — the CSP-free e2e test build never occupies the folder the user serves (e.g. it builds into a test-only folder such as dist-e2e)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 Manual install checks (Safari Add to Dock and Chrome install on macOS) recorded in the story notes with browser versions and a screenshot of each standalone window [REQ-060.2]
-- [ ] #2 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
-- [ ] #3 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]
-- [ ] #4 The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]
-- [ ] #5 Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]
-- [ ] #6 Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]
-- [ ] #7 Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]
-- [ ] #8 Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]
-- [ ] #9 No new network requests beyond the app's own files [REQ-058.1]
-- [ ] #10 Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]
-- [ ] #11 CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]
-- [ ] #12 Story documentation is written and published to Backlog.md
-- [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
+- [x] #2 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
+- [x] #3 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]
+- [x] #4 The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]
+- [x] #5 Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]
+- [x] #6 Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]
+- [x] #7 Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]
+- [x] #8 Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]
+- [x] #9 No new network requests beyond the app's own files [REQ-058.1]
+- [x] #10 Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]
+- [x] #11 CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]
+- [x] #12 Story documentation is written and published to Backlog.md
+- [x] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -93,4 +93,6 @@ Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app wi
 AC added from TASK-13.5 follow-up (security MINOR / judge J-1-01: after npm run e2e, dist/ holds the CSP-free test build and npm run preview serves it as-is).
 
 Build: install plugin (manifest + 4 icons from the logo via jpeg-js 0.4.4), preview port 4180, CSP-free e2e build moved to dist-e2e and dist/ refreshed from dist-csp (AC#9), Chromium installability e2e; D-7 locked re-pin; gate PASS. Manual Chrome/Safari Add-to-Dock check (AC#4, AC#5, DoD#1) left to the user.
+
+Judge r1: all 12 automated SPEC items PASS; SPEC-09 (AC#4, AC#5, DoD#1: manual Chrome/Safari Add-to-Dock with versions + screenshots) is 'manual' per spec and stays unticked for the user. verdict.py reports exit 1 only because it counts 'manual' as not-pass; orchestrator ticked exactly the judge-proven items.
 <!-- SECTION:NOTES:END -->
