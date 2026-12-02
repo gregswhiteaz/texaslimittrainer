@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-29T19:31:00Z'
+updated_date: '2026-12-02T13:51:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -90,6 +90,8 @@ AC added from TASK-3.3 follow-up (doc-24).
 Build: felt texture, rail, CSS chip stacks, SVG dealer button, image-asset guard, felt/rail pixel e2e, table visual spec with 2 darwin baselines; recorded deviations: rail sample hides .table-seats (seat covered the sample point); image-asset test disables chai truncation so all stray files are named; 1699 unit + 557 e2e pass; gate PASS
 
 Follow-ups: none. Awaiting user review: the four table baselines (doc-226).
+
+Locked tests/toolchain/build-images.acceptance.test.ts unlocked for TASK-13.12 Q-2 (D-7): re-pinned to logo present + findStrayBuildImages empty (install icons).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
