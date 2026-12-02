@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { isImageFile, listFiles } from '../support/image-assets';
+import { findStrayBuildImages, isImageFile, listFiles } from '../support/image-assets';
 import { REPO_ROOT, TOOLCHAIN_TIMEOUT_MS } from '../support/sandbox';
 
 describe('build images', () => {
@@ -21,8 +21,10 @@ describe('build images', () => {
         expect(result.status, result.stdout + result.stderr).toBe(0);
 
         const images = listFiles(outDir).filter(isImageFile);
-        expect(images).toHaveLength(1);
-        expect(images[0]).toMatch(/^assets\/tlh-logo-[\w-]+\.jpg$/);
+        expect(images.filter((file) => /^assets\/tlh-logo-[\w-]+\.jpg$/.test(file))).toHaveLength(
+          1,
+        );
+        expect(findStrayBuildImages(outDir)).toEqual([]);
       } finally {
         rmSync(tmp, { recursive: true, force: true });
       }

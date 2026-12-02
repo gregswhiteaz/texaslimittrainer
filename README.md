@@ -38,13 +38,27 @@ Every check runs with one command and exits non-zero on failure.
 | -------------------------- | ----------------------------------------------------------------------------------------------- |
 | `npm run dev`              | Start the Vite dev server                                                                       |
 | `npm run build`            | Build the static app into `dist/`                                                               |
-| `npm run preview`          | Serve the built `dist/` locally                                                                 |
+| `npm run preview`          | Serve the built `dist/` at http://localhost:4180                                                |
 | `npm test`                 | Run unit and property tests (Vitest) with coverage thresholds                                   |
 | `npm run e2e`              | Build, serve and smoke-test the app in Chromium and WebKit, with an axe scan                    |
 | `npm run lint`             | File-sync conflict copy check, ESLint (including the headless-boundary rule) and Prettier check |
 | `npm run typecheck`        | TypeScript strict type check                                                                    |
 | `npm run format`           | Format all files with Prettier                                                                  |
 | `npm run playtest:million` | Play 1,000,000 cash hands over table sizes 2 to 10 in parallel shards and check every invariant |
+
+## Install as an app
+
+TLH Trainer installs from the production build served on your Mac. It is not published anywhere.
+
+1. Run `npm run build && npm run preview` and keep it running for the first launch.
+2. Chrome: open http://localhost:4180 and click the install icon in the address bar, then Install.
+3. Safari (macOS Sonoma or later): open http://localhost:4180 and choose File > Add to Dock. Keep the name
+   "TLH Trainer" and click Add.
+4. Launch TLH Trainer from the Dock. It opens in its own window without tabs or an address bar.
+
+After the first launch the installed app also opens with the preview server stopped (the service worker serves
+it). Hands saved under the old address http://localhost:4173 do not appear at 4180; nothing is deleted. A Safari
+Dock app keeps its own website data, separate from Safari tabs. See `docs/ui/install.md`.
 
 ## Continuous integration
 

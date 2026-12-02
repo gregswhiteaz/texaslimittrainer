@@ -98,10 +98,10 @@ also `nextBotName`, a number that gives the position in the bot-name pool.
 
 ## Checking it yourself
 
-1. `npm run build && npm run preview`, then open http://localhost:4173 in Chrome.
+1. `npm run build && npm run preview`, then open http://localhost:4180 in Chrome.
 2. DevTools → Elements: `<head>` holds the `Content-Security-Policy` meta tag.
 3. Play a few hands with Hint and a review, then Leave table. Console shows no "Content Security Policy"
-   message, and Network lists only `localhost:4173`.
+   message, and Network lists only `localhost:4180`.
 4. In the Console, run
    `document.head.append(Object.assign(document.createElement('script'), { src: 'https://example.com/x.js' }))`.
    It is refused with a Content Security Policy error.

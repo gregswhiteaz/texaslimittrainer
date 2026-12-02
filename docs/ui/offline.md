@@ -95,7 +95,7 @@ registration is ignored and the app keeps working online. `npm run dev` never re
 
 A preview build that was opened once keeps being served from the old cache until the new worker takes over. To
 drop a stale worker in Chrome: DevTools → Application → Service workers → Unregister (and Storage → Clear site
-data to empty the cache). To try offline: `npm run build && npm run preview`, open http://localhost:4173, wait
+data to empty the cache). To try offline: `npm run build && npm run preview`, open http://localhost:4180, wait
 until `sw.js` shows as activated, then tick Network → Offline and reload.
 
 ## Tests

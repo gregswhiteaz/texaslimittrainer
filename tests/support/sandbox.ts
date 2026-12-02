@@ -28,6 +28,8 @@ const CONFIG_FILES = [
   'tools/ci/sweep-shards.ts',
   'tools/ci/sweep-weights.json',
   'tools/pwa/precache-plugin.ts',
+  'tools/pwa/install-plugin.ts',
+  'tools/pwa/app-icons.ts',
   'tools/privacy/csp-plugin.ts',
 ];
 

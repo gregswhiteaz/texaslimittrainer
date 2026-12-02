@@ -10,7 +10,8 @@ export default defineConfig({
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   // Service workers would serve cached builds and bypass page.route; only e2e/offline.spec.ts,
-  // e2e/privacy.spec.ts, e2e/update.spec.ts and e2e/launch-speed.spec.ts allow them.
+  // e2e/privacy.spec.ts, e2e/update.spec.ts and e2e/launch-speed.spec.ts allow them. e2e/install.spec.ts launches
+  // its own Chromium profiles for the install check.
   use: { baseURL: 'http://localhost:4173', viewport, serviceWorkers: 'block' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport } },
@@ -18,11 +19,14 @@ export default defineConfig({
   ],
   // Two builds (TASK-13.5 D-3). Locked specs start blob: workers and add inline <style>/<script>, which the
   // production CSP blocks (WebKit blocks blob: workers even with bypassCSP), so they run on a CSP-free build
-  // at 4173. Only e2e/privacy.spec.ts and e2e/launch-speed.spec.ts use 4174, the real production build with the
-  // CSP.
+  // at 4173. Only e2e/privacy.spec.ts, e2e/launch-speed.spec.ts and e2e/install.spec.ts use 4174, the real
+  // production build with the CSP.
+  // TASK-13.12 D-3: the CSP-free build lives only in the test-only dist-e2e. 4174 also copies its CSP build to
+  // dist, so the folder `npm run preview` serves always holds the production build.
   webServer: [
     {
-      command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+      command:
+        'npm run build -- --outDir dist-e2e --emptyOutDir && npm run preview -- --outDir dist-e2e --port 4173 --strictPort',
       env: { TLH_E2E_NO_CSP: '1' },
       url: 'http://localhost:4173',
       reuseExistingServer: false,
@@ -30,7 +34,7 @@ export default defineConfig({
     },
     {
       command:
-        'npm run build -- --outDir dist-csp --emptyOutDir && npm run preview -- --outDir dist-csp --port 4174 --strictPort',
+        'npm run build -- --outDir dist-csp --emptyOutDir && rm -rf dist && cp -R dist-csp dist && npm run preview -- --outDir dist-csp --port 4174 --strictPort',
       url: 'http://localhost:4174',
       reuseExistingServer: false,
       timeout: 120_000,

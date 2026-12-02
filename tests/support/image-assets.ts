@@ -21,6 +21,28 @@ export function listFiles(root: string, dir: string = root): string[] {
   });
 }
 
+/** The only image files allowed in the build output: the logo and the icons generated from it (TASK-13.12). */
+export const ALLOWED_BUILD_IMAGES: readonly (string | RegExp)[] = [
+  /^assets\/tlh-logo-[\w-]+\.jpg$/,
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'icons/apple-touch-icon-180.png',
+];
+
+/** Image files under the build output `outDir` that match no `ALLOWED_BUILD_IMAGES` entry, sorted. */
+export function findStrayBuildImages(outDir: string): string[] {
+  return listFiles(outDir)
+    .filter(
+      (path) =>
+        isImageFile(path) &&
+        !ALLOWED_BUILD_IMAGES.some((allowed) =>
+          typeof allowed === 'string' ? allowed === path : allowed.test(path),
+        ),
+    )
+    .sort();
+}
+
 /** Image files under `root`/src and `root`/public other than the TLH logo, sorted. */
 export function findStrayImages(root: string): string[] {
   return SCANNED_ROOTS.filter((dir) => existsSync(join(root, dir)))

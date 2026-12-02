@@ -19,3 +19,4 @@ Recommended: charcoal `#0e0f12` (app background).
 ## Q-5 Install port
 Recommended: `preview: { port: 4180, strictPort: true }`; e2e keeps its explicit ports.
 **Answer: auto-accepted (recommended).** Listed for review: an app installed at localhost:4180 has its own storage; anything saved under localhost:4173 does not appear there (nothing is deleted).
+- Orchestrator (recorded): docs/ui/privacy.md lines 101/104 port 4173 → 4180 to match D-6 (builder flagged it as stale).

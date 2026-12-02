@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-csp/
+dist-e2e/
 dist-update/
 coverage/
 .DS_Store
