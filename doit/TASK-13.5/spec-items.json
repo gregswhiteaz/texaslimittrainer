@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/privacy/privacy-build.acceptance.test.ts::the built index.html Content-Security-Policy allows only 'self' for scripts, styles, connections and workers`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1, DoD#8",
     "verification": "acceptance `tests/privacy/privacy-build.acceptance.test.ts::the build and package.json carry no tracking library and no third-party runtime URL`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/privacy/personal-data.acceptance.test.ts::no form field in the UI asks for personal details`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/privacy/personal-data.acceptance.test.ts::no stored record type holds personal details`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1, AC#3, AC#6, DoD#1, DoD#8",
     "verification": "acceptance `e2e/privacy.spec.ts::a full session requests only the app's own files, stores nothing personal and reports no CSP violation`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#5, DoD#1",
     "verification": "acceptance `e2e/privacy.spec.ts::a script and a fetch from another origin are blocked and reported`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#5",
     "verification": "acceptance `e2e/privacy.spec.ts::without the CSP the same probe loads the script and the fetch`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#4",
     "verification": "unit `tests/privacy/privacy-helpers.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#3",
     "verification": "unit `tests/privacy/privacy-helpers.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#2, DoD#8, DoD#10",
     "verification": "command `npx vitest run tests/toolchain/build.test.ts tests/pwa tests/ci/ci-shards.acceptance.test.ts && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#9, DoD#12",
     "verification": "command `npm run lint && npm run typecheck && npm test && git diff --quiet main -- src index.html`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#11",
     "verification": "manual `grep -n \"Content-Security-Policy\" docs/ui/privacy.md`; `backlog doc list --plain` shows the TASK-13.5 doc.",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "AC#4, AC#6",
     "verification": "acceptance `tests/privacy/privacy-build.acceptance.test.ts::the service worker precaches the CSP index.html`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
