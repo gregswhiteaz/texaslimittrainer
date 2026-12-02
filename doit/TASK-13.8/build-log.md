@@ -30,3 +30,12 @@
 - Scope: 30 files and 1432 changed lines, against a budget of 29 files and 1350 lines (warn only).
 - Index note: an intent-to-add (`add -N`), run to measure the diff, left the new files as intent-to-add entries in the index. No content was staged or committed. The hook blocked undoing it.
 - The story doc (`backlog doc create`, SPEC-16) is left to the orchestrator's docs step.
+
+## FIX r1 (orchestrator strengthening)
+
+- 1 MINOR first-home-only-notice-untested: fixed. "says so once" now clicks `← Home` from Settings on the first N+1 launch and asserts `.home-update` count 0 and no notice status. Proof: with `updatedTo={false && leftFirstHome ? null : updatedTo}` (leftFirstHome forced false) the test failed in Chromium and WebKit at the new `.home-update` toHaveCount(0) (2 failed); App.tsx restored byte-for-byte (no diff).
+- 2 NIT same-version-no-notice-timing: fixed. The second relaunch adds an init script (`watchAppVersionRead`) that flags a successful IDB `get('appVersion')`; the test polls that flag, waits two animation frames, then checks no notice.
+- 3 NIT stale-service-worker-comment: fixed. `playwright.config.ts` comment names offline, privacy and update specs.
+- 4 Docs: fixed. `docs/ui/offline.md` notes `--workers 1` with `--repeat-each` for `e2e/update.spec.ts` (per-port deploy state).
+- No assertion removed or loosened.
+- Commands: `npx playwright test e2e/update.spec.ts --repeat-each=3 --workers 1` (both browsers): 24 passed. `npm run lint`, `npm run typecheck`: clean. `npm test`: 512 files passed, 12 skipped; 2021 tests passed, 69 skipped. `npm run e2e`: 818 passed, 34 skipped (2.8 min).

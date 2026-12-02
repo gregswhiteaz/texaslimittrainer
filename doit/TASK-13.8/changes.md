@@ -12,7 +12,7 @@
 - `src/ui/App.tsx` — reads `launchUpdateNotice()` on mount and passes it to Home until the user first leaves Home in that launch; a Return Home remount starts with the notice off (A-5).
 - `src/ui/styles.css` — `.home-update`.
 - `vite.config.ts` — `__APP_VERSION__` uses `TLH_E2E_APP_VERSION` when set and non-empty (A-8).
-- `playwright.config.ts` — third `webServer`: builds `dist-update/n` (1.0.0) and `dist-update/n1` (1.0.1) and runs the update server on 4175/4176 (D-5).
+- `playwright.config.ts` — comment names the offline, privacy and update specs as the ones allowing service workers (fix r1); third `webServer`: builds `dist-update/n` (1.0.0) and `dist-update/n1` (1.0.1) and runs the update server on 4175/4176 (D-5).
 - `tools/e2e/update-server.ts` — new. `contentType`, `resolveFile`, `createUpdateServer` (per-server deploy state, long max-age, 404 outside the build, 400/405) (A-7).
 - `tools/e2e/serve-updates.ts` — new. Entry: `--root`, `--ports`; listens on `localhost`. Loads `update-server.ts` with a dynamic `import()` of the `.ts` URL (Node runs the file directly, and the tsconfig has no `allowImportingTsExtensions`); a type-only import keeps it type-checked.
 - `.gitignore`, `.prettierignore`, `eslint.config.js` — ignore `dist-update`.
@@ -22,11 +22,11 @@
 - `tests/ui/home-update.acceptance.test.tsx` — new. SPEC-07.
 - `tests/ui/newer-data.acceptance.test.tsx` — new. SPEC-09.
 - `tests/e2e-tools/update-server.test.ts` — new. SPEC-13.
-- `e2e/update.spec.ts` — new. SPEC-01–05, SPEC-11 (Chromium and WebKit).
+- `e2e/update.spec.ts` — new. SPEC-01–05, SPEC-11 (Chromium and WebKit). Fix r1: leave Home and return asserts no notice (A-5); the second relaunch's no-notice check waits for the app's `appVersion` read (`watchAppVersionRead`) and two frames.
 - `e2e/newer-data.spec.ts` — new. SPEC-10 (Chromium and WebKit).
 - `e2e/last-config.spec.ts` — locked (TASK-2.10); exactly the D-7(a) edit.
 - `e2e/reset-data.spec.ts` — locked (TASK-12.4); exactly the D-7(b1–b4) edits and the `withoutAppVersion` helper.
-- `docs/ui/offline.md` — "Updates" section, the e2e update server, install `cache: 'reload'`, tests; drops the "update experience is TASK-13.8" line (SPEC-16).
+- `docs/ui/offline.md` — note to run `e2e/update.spec.ts` with `--workers 1` under `--repeat-each` (fix r1); "Updates" section, the e2e update server, install `cache: 'reload'`, tests; drops the "update experience is TASK-13.8" line (SPEC-16).
 - `docs/ui/splash.md` — the newer-data screen (SPEC-16).
 
 No new dependencies.

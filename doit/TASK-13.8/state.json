@@ -7,14 +7,14 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 3,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
     "e2e/newer-data.spec.ts": "869aa777e636785ee2a43ae58b343f42fe435391fe7001906ea38794b3c74df3",
-    "e2e/update.spec.ts": "09c3664a194feb84db2090c0eb40b2c09221546ff25901c94650874115b34850",
+    "e2e/update.spec.ts": "06efcbb5dac319961caa214c075dc1daba8ba27615410c679265dde2a6b286cf",
     "tests/pwa/update-notice.acceptance.test.ts": "736e1e5a5e682ccfeeb103c80e7badaed0d33fbbd4052cfdb4650e84765905b8",
     "tests/ui/home-update.acceptance.test.tsx": "a6bdc0d7541c6739fbd4e8c2d6c433e339810a9c3386d5c85a87898a256bf047",
     "tests/ui/newer-data.acceptance.test.tsx": "bc988afce996855fe101959efe9248c455054b4f86df0019d81702af4bab3932"
@@ -721,8 +721,8 @@
       "skips": 1
     },
     "e2e/update.spec.ts": {
-      "sha": "09c3664a194feb84db2090c0eb40b2c09221546ff25901c94650874115b34850",
-      "asserts": 51,
+      "sha": "06efcbb5dac319961caa214c075dc1daba8ba27615410c679265dde2a6b286cf",
+      "asserts": 55,
       "skips": 0
     },
     "e2e/worker-delay-hand.spec.ts": {
@@ -3494,7 +3494,5 @@
   "review_findings": {
     "1": 0
   },
-  "relock_pending": [
-    "e2e/update.spec.ts"
-  ]
+  "relock_pending": []
 }

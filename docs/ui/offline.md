@@ -70,7 +70,8 @@ A new version never changes the app in the middle of a session:
 string; e2e only, never shipped) and runs `tools/e2e/serve-updates.ts`. That is a test-only `node:http` server on
 `localhost` ports 4175 (Chromium project) and 4176 (WebKit project). Each port serves `n` until
 `POST /__e2e/deploy?build=n1` (or `n`) switches it, every file with `Cache-Control: public, max-age=31536000`.
-Paths outside the build directory get 404. To try it by hand:
+Paths outside the build directory get 404. The deploy state is per port and shared by every test on it, so
+run `e2e/update.spec.ts` with `--workers 1` whenever you use `--repeat-each`. To try it by hand:
 
 ```sh
 TLH_E2E_APP_VERSION=1.0.0 npm run build -- --outDir dist-update/n --emptyOutDir

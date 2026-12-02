@@ -29,8 +29,27 @@ declare global {
   interface Window {
     __tlhLaunchMark?: boolean;
     __tlhController?: ServiceWorker | null;
+    __tlhAppVersionRead?: boolean;
   }
 }
+
+/** Init script: sets window.__tlhAppVersionRead once a get('appVersion') on any object store succeeds. */
+function watchAppVersionRead(): void {
+  const get = IDBObjectStore.prototype.get;
+  IDBObjectStore.prototype.get = function (this: IDBObjectStore, query: IDBValidKey | IDBKeyRange) {
+    const request = get.call(this, query);
+    if (query === 'appVersion') {
+      request.addEventListener('success', () => {
+        window.__tlhAppVersionRead = true;
+      });
+    }
+    return request;
+  };
+}
+
+/** Runs in the page: resolves after two animation frames. */
+const afterTwoFrames = (): Promise<void> =>
+  new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 
 const PORTS: Readonly<Record<string, number>> = { chromium: 4175, webkit: 4176 };
 const DIST = (build: 'n' | 'n1', file: string) =>
@@ -276,17 +295,27 @@ test('the next launch runs the new version and says so once', async ({
   await expectNoSeriousAxeViolations(relaunched);
   await relaunched.getByRole('button', { name: /^Settings/ }).click();
   await expect(settingsVersion(relaunched)).toHaveText('Version 1.0.1');
+  // D-2/A-5: leaving Home ends the notice for this launch.
+  await relaunched.getByRole('button', { name: '← Home' }).click();
+  await expect(homeHeading(relaunched)).toBeVisible();
+  await expect(relaunched.locator('.home-update')).toHaveCount(0);
+  await expect(relaunched.getByRole('status').filter({ hasText: NOTICE })).toHaveCount(0);
   if (network === undefined) throw new Error('network log not attached');
   expectAllFromServiceWorker(network, origin);
   await relaunched.close();
 
   // SPEC-04: launched again on 1.0.1, no notice.
-  const again = await relaunchOffline(context);
+  const again = await relaunchOffline(context, async (opened) => {
+    await opened.addInitScript(watchAppVersionRead);
+  });
   await expect(homeHeading(again)).toBeVisible();
   await expect(again.locator('nav[aria-label="Main menu"]')).not.toHaveAttribute(
     'data-paused',
     'loading',
   );
+  // The launch's version check has read the stored version, and React has had two frames to render a notice.
+  await expect.poll(() => again.evaluate(() => window.__tlhAppVersionRead === true)).toBe(true);
+  await again.evaluate(afterTwoFrames);
   await expect(again.locator('.home-update')).toHaveCount(0);
   await expect(again.getByRole('status').filter({ hasText: NOTICE })).toHaveCount(0);
   expect(await storedAppVersion(again)).toEqual({ version: '1.0.1' });
