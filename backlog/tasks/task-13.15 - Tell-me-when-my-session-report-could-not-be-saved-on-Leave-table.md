@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-01T00:08:00Z'
-updated_date: '2026-12-02T15:52:00Z'
+updated_date: '2026-12-02T16:23:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -46,4 +46,6 @@ Full spec: doit/TASK-13.15/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-10.11 follow-up (doc-269): D-3 key-order test could not fail (no-hand report).
+
+Build: endLeftSession + EndFailedScreen ('Session report not saved', Retry, Back to Home) on the ending route; one attempt at a time; AC#3 key-order test now fails on a swap; red-first recorded; gate PASS
 <!-- SECTION:NOTES:END -->
