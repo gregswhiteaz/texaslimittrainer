@@ -14,3 +14,11 @@ Commands and results:
 - `npm run lint` — clean. `npm run typecheck` — clean.
 - `npm test` — FAILED: 499 files passed and 1 failed (12 skipped); 1965 tests passed and 3 failed (69 skipped). All 3 failures are in `tests/ui/play-money.test.ts` (`appScreens`): its fixed `UI_FILES` fixture has no `ResetDataDialog.tsx`, so the new `reset-data-dialog` SCREEN_LIST entry is reported as stale. The spec's sweep and D-7 miss this file. An attempt to apply the same fixture update TASK-12.3 made for SettingsDialog was denied by the permission classifier. See `blocked.json`.
 - Not run because the build is blocked: full `npm run e2e`, and the `TLH_SLOW_TESTS=1` realistic-pace, speed-choice and table-speed runs.
+
+## FIX (resolves BUILD blocked.json; Q-9 user-approved)
+- Item 1: fixed. `tests/ui/play-money.test.ts`: added the `src/ui/settings/ResetDataDialog.tsx` entry to `UI_FILES` (same shape as SettingsDialog) and `'ResetDataDialog'` (sorted) to both expected dialog lists. Additions only (3 lines); no assertion removed or loosened.
+- Item 2: fixed (full verification run):
+  - `npm test`: 500 files passed, 12 skipped; 1968 tests passed, 69 skipped, 0 failed.
+  - `npx playwright test` (chromium + webkit): 794 passed, 34 skipped, 0 failed (2.7 m).
+  - `TLH_SLOW_TESTS=1 npx playwright test e2e/realistic-pace.spec.ts e2e/speed-choice.spec.ts e2e/table-speed.spec.ts` (both browsers): 25 passed, 1 skipped (realistic-pace Chromium-only test on webkit), 0 failed (7.3 m).
+  - `npm run lint`: clean. `npm run typecheck`: clean.

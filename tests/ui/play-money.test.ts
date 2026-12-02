@@ -29,6 +29,7 @@ const UI_FILES = [
   { path: 'src/ui/table/HintCard.tsx', source: '<section aria-label="Hint">…</section>' },
   { path: 'src/ui/table/LeaveDialog.tsx', source: '<dialog ref={dialog}>…</dialog>' },
   { path: 'src/ui/table/SaveFailedDialog.tsx', source: '<dialog ref={dialog}>…</dialog>' },
+  { path: 'src/ui/settings/ResetDataDialog.tsx', source: '<dialog ref={dialog}>…</dialog>' },
   { path: 'src/ui/settings/SettingsDialog.tsx', source: '<dialog ref={dialog}>…</dialog>' },
 ];
 
@@ -87,6 +88,7 @@ describe('appScreens', () => {
         'BustDialog',
         'EndSessionDialog',
         'LeaveDialog',
+        'ResetDataDialog',
         'SaveFailedDialog',
         'SettingsDialog',
       ],
@@ -122,6 +124,7 @@ describe('appScreens', () => {
       'ConfirmBox',
       'EndSessionDialog',
       'LeaveDialog',
+      'ResetDataDialog',
       'SaveFailedDialog',
       'SettingsDialog',
     ]);

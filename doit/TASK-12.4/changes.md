@@ -20,5 +20,6 @@
   - `tests/ui/storage-warning.acceptance.test.tsx` — `RESET` constant; section end after warning + button (screen and overlay).
   - `tests/ui/screen-list.acceptance.test.ts` — `ResetDataDialog` in the dialog list.
   - `e2e/play-money.spec.ts` — visits `reset-data-dialog` from Settings (open, check, Cancel).
+- `tests/ui/play-money.test.ts` — (user-approved Q-9, fixture-only, additions only) `ResetDataDialog.tsx` added to the `UI_FILES` fixture and `'ResetDataDialog'` to the two expected dialog lists.
 
 No new dependencies.
