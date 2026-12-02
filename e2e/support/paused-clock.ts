@@ -58,7 +58,9 @@ function flushAndCount(): Promise<number> {
  */
 export async function settle(page: Page, maxRealMs = 2000): Promise<void> {
   const start = Date.now();
-  while ((await page.evaluate(flushAndCount)) > 0 && Date.now() - start < maxRealMs);
+  while (Date.now() - start < maxRealMs) {
+    if ((await page.evaluate(flushAndCount)) === 0) return;
+  }
 }
 
 /**
@@ -186,6 +188,7 @@ export function delayWorkerReplies(ms: number): void {
 
 interface TimerWindow {
   __pausedTimers?: [typeof setTimeout, typeof clearTimeout];
+  __axeTimerWorker?: Worker;
 }
 
 /** Runs in the page: real timers from a Web Worker (untouched by the fake clock) for axe. */
@@ -201,6 +204,7 @@ function useWorkerTimers(): void {
     callback?.();
   };
   (window as TimerWindow).__pausedTimers = [window.setTimeout, window.clearTimeout];
+  (window as TimerWindow).__axeTimerWorker = worker;
   window.setTimeout = ((callback: (...args: unknown[]) => void, ms = 0, ...args: unknown[]) => {
     const id = next++;
     callbacks.set(id, () => callback(...args));
@@ -213,9 +217,12 @@ function useWorkerTimers(): void {
   }) as typeof clearTimeout;
 }
 
+/** Also terminates the timer worker, so its unanswered clear/cancelled posts leave the in-flight count. */
 function restorePausedTimers(): void {
   const timers = (window as TimerWindow).__pausedTimers;
   if (timers) [window.setTimeout, window.clearTimeout] = timers;
+  (window as TimerWindow).__axeTimerWorker?.terminate();
+  delete (window as TimerWindow).__axeTimerWorker;
 }
 
 /** axe needs running timers; under the paused clock it gets worker timers for the duration of the scan.

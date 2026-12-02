@@ -25,3 +25,10 @@
 - `git diff main -- e2e/settings-overlay.spec.ts e2e/next-hand.spec.ts e2e/review.spec.ts e2e/save-failed.spec.ts src/`: empty.
 - The first gate attempt failed only because my opt-in slow run still held port 4173. It finished before the retry.
 - SPEC-06 (30x repeat-each per browser) left to the judge, as the spec says.
+
+## FIX (review round 1)
+
+- MAJOR counter-leaks-on-axe-timer-worker: fixed. `useWorkerTimers` stores its worker as `__axeTimerWorker`; `restorePausedTimers` terminates and deletes it. New self-test `e2e/paused-clock-counter.spec.ts::an axe scan under the paused clock leaves no worker request in flight` (0 in flight after the scan, then an unbounded slicesUntil returns in < 500 ms). Red without the terminate (Received: 2, both browsers).
+- MINOR bounded-slicesuntil-settle-untested: fixed in the new file, because `e2e/paused-clock-helper.spec.ts` is locked. `bounded slicesUntil also waits out a silent worker before its check`: max=1, ≥ 2000 and < 3000 ms real, fake clock unchanged. Red with settle removed from the bounded loop (Received: 0).
+- NIT empty-body-while-loop: fixed. `settle` now loops `while (elapsed < cap) { if (count === 0) return; }`.
+- Runs: helper + counter + settings-overlay + next-hand + review + save-failed, chromium + webkit: 56 passed. All 55 `axeWithPausedClock` specs, chromium + webkit: 378 passed, 2 skipped. `npm run e2e`: 779 passed, 33 skipped (the existing opt-in slow tests). eslint + tsc clean. `npm run format` run.
