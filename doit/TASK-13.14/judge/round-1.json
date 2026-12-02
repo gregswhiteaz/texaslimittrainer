@@ -1,0 +1,49 @@
+{
+  "round": 1,
+  "test_suite": {
+    "command": "npm test",
+    "result": "PASS",
+    "passed": 2042,
+    "failed": 0,
+    "notes": "518 files passed, 12 skipped (69 tests skipped, opt-in slow tests). Also: npm run lint PASS, npm run typecheck PASS, npm run e2e 846 passed / 0 failed / 46 skipped (Chromium + WebKit). Branch CI for head 34bda7db: CI success, Visual success."
+  },
+  "end_to_end": {
+    "command": "Production build with CSP (vite build to a scratch outDir + vite preview on 4180), driven by Playwright in Chromium and WebKit with an independent IndexedDB fault injector: New game -> Start game, play to hand 2, fail its write",
+    "result": "PASS",
+    "expected": "(a) Double-click Retry, Enter pressed twice, and three clicks in one task each start exactly one hand write; the dialog closes; the next hand deals; storage holds [1,2] (then [1,2,3]) with handsPlayed matching. (b) A write that commits but is reported failed shows the dialog with hand 2 already stored; Retry closes the dialog, hand 3 deals, storage holds exactly one hand-2 record (byte-identical to before Retry) with its single session (handsPlayed 2); the save error is logged only once (first attempt); hand 3 is stored afterwards. (c) A mouse-clicked Retry that fails leaves Retry enabled and focused; keyboard Enter retries; a second failure refocuses Retry; a third Enter succeeds and play continues. (d) A first-attempt ConstraintError still shows the dialog (A-1).",
+    "actual": "All of the above observed in both Chromium and WebKit (10/10 checks passed). Against the base commit build the same checks fail where expected: three same-task clicks start more than one write, the committed-but-reported-failed Retry leaves the dialog open, and in WebKit focus is not on Retry after a failed mouse-clicked Retry."
+  },
+  "integrity": {
+    "result": "PASS",
+    "notes": "doit.py test-integrity exit 0 with no output. Diff vs 75895180 reviewed: product changes are the retryInFlight ref guard, a retry-only ConstraintError->saved mapping on hand.store.add, and a Retry refocus effect in SaveFailedDialog. No recognition of test inputs, no hard-coded expected values, no mocks of the unit under test; test hooks live only in e2e/support and are not imported by src. No locked test modified. The builder's acceptance spec fails on the base build (5 of 6 runs; the Chromium focus case passes on base, which is consistent with J-1-02 being WebKit-only)."
+  },
+  "items": [
+    {
+      "spec": "SPEC-01",
+      "result": "PASS",
+      "evidence": "npx playwright test e2e/save-failed-retry.spec.ts -> 'two Retry activations in one task...' passes in chromium and webkit; fails on base build (dialog stays visible). Test asserts write-count delta = 1, dialog hidden, stored [1,2], handsPlayed 2, Hand #3 dealt, no pageerror. Holdout: three same-task clicks, mouse double-click, and Enter pressed twice each start exactly one write and play continues to the next hand, both engines; same-task check fails on base build."
+    },
+    {
+      "spec": "SPEC-02",
+      "result": "PASS",
+      "evidence": "Acceptance 'a retry that finds the hand already stored...' passes in both engines; fails on base (dialog stays visible). Holdout with an independent commit-but-report-failure fault: dialog shows with [1,2] stored; Retry closes it, hand 3 deals, exactly one hand-2 record identical to the pre-Retry one, single session with handsPlayed 2, 'Hand record could not be saved' logged once (not for the retry, per A-2), hand 3 later stored. Fails on base build."
+    },
+    {
+      "spec": "SPEC-03",
+      "result": "PASS",
+      "evidence": "Acceptance 'after a mouse-clicked Retry fails, focus is back on Retry' passes in chromium and webkit; webkit fails on base (Received: inactive). Holdout: after a failed mouse-clicked Retry, Retry is enabled and focused; keyboard Enter starts a new retry; after a second failure focus is back on Retry; a third Enter succeeds, dialog closes, hand 3 deals. WebKit fails on base."
+    },
+    {
+      "spec": "SPEC-04",
+      "result": "PASS",
+      "evidence": "npm run lint exit 0 (eslint + prettier clean); npm run typecheck exit 0; npm test 2042 passed / 0 failed; npm run e2e 846 passed / 0 failed / 46 skipped. test-integrity PASS, locked tests untouched (locked e2e/save-failed.spec.ts 18/18 runs pass)."
+    },
+    {
+      "spec": "SPEC-05",
+      "result": "PASS",
+      "evidence": "docs/storage/hand-records.md 'Write failure' states Retry starts one write at a time (a second activation while it runs, even in the same task, does nothing), that a retry rejected with ConstraintError means the hand and its session are already stored and counts as saved (nothing logged), and that focus returns to Retry after another failure. 'Immutability' still says add of an existing key rejects with ConstraintError and leaves the record unchanged, and notes the retry case."
+    }
+  ],
+  "findings": [],
+  "summary": "All five SPEC items PASS. Vitest 2042/0, lint and typecheck clean, full e2e 846/0 in both engines, CI green. End-to-end on the production build in Chromium and WebKit: repeated Retry activations start exactly one write and play continues; a committed-but-reported-failed write closes on Retry with one record and its session stored; a failed retry puts focus back on Retry and Enter works. Both the builder's tests and the holdout checks fail against the base build, so they test the fix. No integrity problems and no blocking findings."
+}

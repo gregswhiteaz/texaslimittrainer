@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-01T00:08:00Z'
-updated_date: '2026-12-02T15:22:00Z'
+updated_date: '2026-12-02T15:38:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -27,9 +27,9 @@ From TASK-13.3 review and judge. (1) J-1-01: retrySave guards on render-time sta
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the save-failed dialog, When Retry is activated twice before React re-renders, Then exactly one write starts, and when it succeeds the dialog closes and play continues
-- [ ] #2 Given a retry that fails with ConstraintError because the hand is already stored, When it completes, Then the hand is treated as saved (dialog closes) rather than leaving the dialog stuck
-- [ ] #3 Given a mouse-clicked Retry that fails, When the dialog re-enables Retry, Then keyboard focus is on Retry in Chromium and WebKit
+- [x] #1 Given the save-failed dialog, When Retry is activated twice before React re-renders, Then exactly one write starts, and when it succeeds the dialog closes and play continues
+- [x] #2 Given a retry that fails with ConstraintError because the hand is already stored, When it completes, Then the hand is treated as saved (dialog closes) rather than leaving the dialog stuck
+- [x] #3 Given a mouse-clicked Retry that fails, When the dialog re-enables Retry, Then keyboard focus is on Retry in Chromium and WebKit
 <!-- AC:END -->
 
 ## Implementation Plan
