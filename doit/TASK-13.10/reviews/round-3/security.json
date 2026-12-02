@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 3,
+ "findings": [],
+ "summary": "Rounds 1 and 2 had no findings, so nothing carries over. Since 7f8ffb2e the only code change is in tests/support/screen-scale.test.ts: the fixture onePerPool becomes onePerSize. It plays one cash hand per table size and shares it across every scalePools key of that size, and the unused sitAndGoPool import is gone. The fixture is local, deterministic test data, and nothing outside reaches it. Nothing under src/ changed. There is no new dependency, input path, shell/fs/network use, secret or randomness. The other changes are doit/ workflow bookkeeping. No findings."}
