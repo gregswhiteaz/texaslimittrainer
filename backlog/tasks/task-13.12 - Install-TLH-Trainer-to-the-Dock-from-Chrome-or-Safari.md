@@ -1,10 +1,11 @@
 ---
 id: TASK-13.12
 title: Install TLH Trainer to the Dock from Chrome or Safari
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T06:17:00Z'
+updated_date: '2026-12-02T13:51:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -69,6 +70,18 @@ Plan key: E13-S06 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Build-only install plugin: manifest.webmanifest (name/short_name 'TLH Trainer', start_url/scope/id '/', standalone, charcoal colours) + 4 icons generated from the logo via jpeg-js + in-repo resize/PNG encoder; head links incl. apple-touch-icon
+2. Image allow-list accepts the icons; locked build-images test re-pinned (Q-2, TASK-4.4)
+3. e2e: CSP-free test build moves to dist-e2e; 4174 copies dist-csp to dist (AC#9); install spec proves Chromium installability + negative control
+4. preview port 4180 (strictPort); README + docs/ui/install.md + offline.md port line
+5. Manual Chrome/Safari Add-to-Dock check stays with the user (AC#4, AC#5, DoD#1 unticked at Done)
+
+Full spec: doit/TASK-13.12/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
