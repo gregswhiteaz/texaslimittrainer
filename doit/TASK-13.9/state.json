@@ -3501,7 +3501,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-02T02:21:47",
+      "event": "unlock",
+      "file": "e2e/launch-speed.spec.ts",
+      "reason": "TASK-13.9 judge J-1-01: SW-served guard can't fail (app re-registers + clients.claim before the check); strengthen only"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-13.9",
   "spec_sha256": "4dc71d796069755ad16a09b49561dc623ee14f89f684842e007451fd5a5b91e4",
   "review_findings": {
@@ -3509,5 +3516,8 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "relock_pending": [
+    "e2e/launch-speed.spec.ts"
+  ]
 }

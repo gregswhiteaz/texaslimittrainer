@@ -81,4 +81,6 @@ Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app wi
 Build BLOCKED on SPEC-03 vs A-5 seed layout (last session was a finished SnG); resolved as recorded deviation Q-1 (auto-accepted): session 399 seeded as a paused cash session.
 
 Build: launch-speed e2e (every-push wiring check; opt-in 200-launch p95 empty + 100,000 hands, both browsers). p95: Chromium 100.00 ms / 105.40 ms, WebKit 115.00 ms / 119.00 ms (limit 3000 ms). Q-1 seed deviation; gate PASS
+
+Judge r1 PASS (8/8). Orchestrator strengthening for J-1-01 (SW-served guard could not fail): e2e/launch-speed.spec.ts unlocked under TASK-13.9.
 <!-- SECTION:NOTES:END -->
