@@ -1,10 +1,11 @@
 ---
 id: TASK-13.10
 title: Keep every screen within its time limits with 100,000 stored hands
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:14:00Z'
+updated_date: '2026-12-02T10:17:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -65,6 +66,17 @@ Plan key: E13-S11 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Measure A-10 first (review panel, bot decision, frames at 100,000 hands, both browsers)
+2. e2e/screen-scale.spec.ts: every-push 1,000-hand screen walk; opt-in 100,000-hand walk + report equality, hint p95/frames, review/bot p95/frames
+3. Shared seed + play helpers (e2e/support/scale-play.ts, tests/support/screen-scale.ts with unit tests)
+4. docs/storage/hand-records.md results table
+
+Full spec: doit/TASK-13.10/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
