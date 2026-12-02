@@ -4,9 +4,10 @@ title: Deploy the app to GitHub Pages from main when all checks pass
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-17T23:22:00Z'
+updated_date: '2026-12-02T04:14:00Z'
 labels:
   - dream-limit-holdem-trainer
+  - wont-do
 milestone: m-2
 dependencies:
   - TASK-1.8
@@ -61,3 +62,9 @@ Plan key: E01-S18 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+WON'T DO — user decision 2026-12-01 (decision-10): the repo will be private and the app is not published. Deployment clauses of REQ-064 (REQ-064.2 deploy on main, REQ-064.3 deploy only when checks pass) are dropped; CI checks on every push remain. Left in To Do only because the project has no Won't-do status; autopilot must not pick it.
+<!-- SECTION:NOTES:END -->

@@ -4,7 +4,7 @@ title: Get new versions at the next launch, never mid-session
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T05:57:00Z'
+updated_date: '2026-12-02T04:14:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -71,4 +71,6 @@ Plan key: E13-S08 · Dream: limit-holdem-trainer
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-13.7 follow-up (doc-257: VersionError/blocked/timeout opens still show Home with failing storage)
+
+Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. (Unblocked transitively via TASK-13.4.)
 <!-- SECTION:NOTES:END -->

@@ -4,12 +4,11 @@ title: Install TLH Trainer to the Dock from Chrome or Safari
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-18T20:51:00Z'
+updated_date: '2026-12-02T04:14:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
 dependencies:
-  - TASK-1.18
   - TASK-4.4
   - TASK-2.12
 references:
@@ -74,4 +73,6 @@ Plan key: E13-S06 · Dream: limit-holdem-trainer
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-3.5 follow-up (doc-20).
+
+Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. Manifest start_url/scope use '/'. The manual install check must confirm whether Safari Add to Dock accepts the localhost build; if not, record it and confirm the Chrome path.
 <!-- SECTION:NOTES:END -->
