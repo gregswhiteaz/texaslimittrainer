@@ -1,10 +1,11 @@
 ---
 id: TASK-13.5
 title: Keep all my data on this device with no third-party requests
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:14:00Z'
+updated_date: '2026-12-02T05:33:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -64,6 +65,18 @@ Plan key: E13-S09 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Build-only Vite CSP plugin injects the meta CSP into index.html before the precache plugin hashes it
+2. Two e2e preview servers: 4173 CSP-free test build (TLH_E2E_NO_CSP) for existing specs; 4174 real dist-csp build for e2e/privacy.spec.ts
+3. Privacy e2e: 30-hand session + Home/Statistics/Settings with only same-origin app-file requests; injection probe blocked with violation event
+4. Static + runtime checks that no personal data is stored or collected
+5. docs/ui/privacy.md
+
+Full spec: doit/TASK-13.5/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
