@@ -1,0 +1,33 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"},
+  {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "e2e/launch-speed.spec.ts:redundant-pools-spread-and-cast", "severity": "MINOR", "file": "e2e/launch-speed.spec.ts", "line": 187,
+   "issue": "Carried over from round 1 and still present. The pools are copied into a new object with a wider type annotation, then cast again where they are used. The copy and the local variable do nothing.",
+   "evidence": "const pools: Record<string, readonly HandRecord[]> = { ...scalePools() }; ... pools: pools as Record<string, unknown[]>",
+   "fix": "Pass `pools: scalePools() as Record<string, unknown[]>` inline. Then drop the local `pools` and the HandRecord import."},
+  {"fingerprint": "e2e/launch-speed.spec.ts:median-is-lower-middle", "severity": "NIT", "file": "e2e/launch-speed.spec.ts", "line": 152,
+   "issue": "Carried over from round 1. The logged 'median' is the lower of the two middle samples. It is only logged, never asserted.",
+   "evidence": "sorted[LAUNCH_SAMPLES / 2 - 1]",
+   "fix": "Leave it as is, or log the mean of the two middle values."}
+ ],
+ "summary": "Round 2 covers commit 78576a0b, which fixes J-1-01. timedLaunch now asserts that response.fromServiceWorker() is true for the launch document. It also asserts that window.__tlhLaunchController equals http://localhost:4174/sw.js; the init script records it at document start, before the app can re-register sw.js or claim the page. Neither existing assertion was removed or loosened. Both new checks are on the shared timedLaunch, so the wiring test and all 800 timed launches are guarded. The checks can fail: I ran my own scratch mutants (outside the repo, in the scratchpad) that unregister every SW registration after the first visit. Mutant A, with both checks, failed in Chromium and WebKit at fromServiceWorker (Expected true, Received false). Mutant C, with only the document-start check, failed in both browsers (Expected sw.js, Received null). Mutant D, with only fromServiceWorker, failed in both browsers. So each check catches the problem on its own. Flakiness: the wiring test passed 50/50 with --repeat-each=25 in both browsers. TLH_SLOW_TESTS=1 passed 6/6 in 1.4 min, with p95 Chromium 96.9 / 103.2 ms and WebKit 111 / 115 ms, so the new checks held on 800 launches with no failures. The controller is set when the document is created for a controlled navigation, so the document-start read is deterministic. Regressions: none. The suite without the flag gives 2 passed and 4 skipped. home/splash/offline/privacy passed 36/36. The unit tests passed 3/3. Lint (including prettier) and typecheck are clean. There is no src/ diff against the base commit, and the working tree is clean. The two round-1 findings that were not blocking (one MINOR, one NIT) are still there. There are no BLOCKER or MAJOR findings."}
