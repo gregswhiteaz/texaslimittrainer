@@ -1,4 +1,5 @@
-// Register every new App screen and dialog component here; the play-money check visits each (TASK-2.15).
+// Register every new App screen and dialog component here; the play-money check (TASK-2.15) and the accessibility sweep
+// (e2e/a11y-sweep.spec.ts, TASK-13.11) visit each.
 
 export type ScreenEntry =
   | { readonly id: string; readonly kind: 'screen'; readonly route: string }
