@@ -1,17 +1,18 @@
-# Fix brief — TASK-13.10 (review round 1)
+# Fix brief — TASK-13.10 (judge round 1)
 
 Fix exactly these items. Nothing else: no MINOR/NIT changes, no refactors, no new features.
 Acceptance tests and the spec are locked. If an item is wrong or impossible, write blocked.json and stop.
 
-## 1. [MAJOR] tests/support/screen-scale.test.ts:uncontended-null-reply-not-isolated (code review)
-- Where: tests/support/screen-scale.test.ts:130
-- Problem: SPEC-05 requires uncontendedBots to drop a bot whose replyAt is null, but the only such case (stamp(5, 'bot', 200, null)) is posted while stamp(3, 'hint', 100, null) is still unanswered, so it is dropped by the contention rule anyway. The null-reply branch is untested.
-- Evidence: Mutation in a scratch copy: replacing `bot.replyAt !== null &&` with `true &&` in uncontendedBots (tests/support/screen-scale.ts:84) leaves all 9 unit tests passing.
-- Expected fix: Add a separate case where every earlier request has replied and the bot itself has replyAt null, e.g. uncontendedBots([stamp(1, 'grade', 0, 10), stamp(2, 'bot', 20, null)]) toEqual [] (and keep it after an answered bot so the filter is shown to be specific).
+## 1. SPEC-07 failed
+- Expected: npm test passes and CI is green on doit/TASK-13.10
+- Actual: CI 'Unit tests with coverage' fails on every pushed commit of the branch: the scaleReports unit case exceeds the default 5 s test timeout on the CI runner (6.4 s; 2.6 s locally)
+- Observed via: gh run list / gh run view --log-failed for runs 46870989365 and 46866889820
+
+## 2. [HIGH] J-1-01
+- Problem: Expected: branch CI green, npm test passing on the CI runner. Actual: 'Unit tests with coverage' fails on both pushed CI runs because the tests/support/screen-scale.test.ts case 'scaleReports gives one valid stored report per ended session, in layout order' takes 6.4 s on the runner and hits vitest's default 5,000 ms timeout (2.6 s locally).
+- Expected fix: Make that unit case reliably finish within its timeout on the CI runner (e.g. build reports for fewer sessions while still checking ids/order/validity, or give the case an explicit timeout with real headroom), without removing its assertions; then confirm the CI run for the new head is green.
 
 
-## Also (orchestrator; strengthening only)
-- MINOR e2e/screen-scale.spec.ts:review-run-store-write-unchecked (line ~455): end the review test with the same store-count check the hint test uses (hands > 100000 after play).
-- MINOR e2e/screen-scale.spec.ts:slow-flag-inverted-name (line ~65): rename `SLOW` (true when slow tests are OFF) to `SKIP_SLOW`.
-- For the MAJOR: show the new unit case fails with `bot.replyAt !== null &&` replaced by `true &&` in tests/support/screen-scale.ts, then restore; record in build-log.md.
-Remove or loosen no assertion.
+## Orchestrator note
+- Preferred fix: make the `scaleReports` unit test cheaper (smaller representative fixture/subset building) while keeping every assertion; an explicit per-test timeout is acceptable only alongside that, never instead of real speed (it runs in every push's unit job).
+- Proof: run the file under coverage (`npx vitest run --coverage tests/support/screen-scale.test.ts`) and report the test's time; then push and confirm branch CI's "Unit tests with coverage" job is green.
