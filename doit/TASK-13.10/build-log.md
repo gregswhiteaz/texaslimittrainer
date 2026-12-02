@@ -65,3 +65,16 @@ Commands run (one at a time):
 - `npm run lint`: passed. `npm run typecheck`: passed.
 - Earlier gate runs 7 and 8 failed because they overlapped my own runs (a banter `beforeAll` timeout under CPU load,
   then a coverage directory lock). Neither was a code failure.
+
+## FIX (judge round 1)
+- SPEC-07 / J-1-01 HIGH (CI unit timeout): fixed. Under coverage, the `scaleReports` case spent about 2.5 s of its
+  2.6 s playing 12 bot hands, one per pool key, at 100–340 ms each. Every key of a table size now shares one played cash
+  hand, so the case plays 3 hands. `sessionReport` reads only each hand's `hand` and `userSeat` for style counts, so
+  the reports stay representative. Every assertion is unchanged, no per-test timeout was added, and nothing under
+  `src/` changed.
+
+Commands run (one at a time):
+- `npx vitest run --coverage tests/support/screen-scale.test.ts`: 10 passed. The `scaleReports` case took 681 ms
+  (it was 2.6 s locally and 6.4 s on CI before the fix).
+- `npm test`: exit 0; 514 files passed, 12 skipped; 2034 tests passed, 69 skipped (the case took 944 ms under full-suite load).
+- `npm run lint`: passed. `npm run typecheck`: passed.

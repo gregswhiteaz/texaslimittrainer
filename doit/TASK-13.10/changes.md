@@ -16,3 +16,6 @@ No new dependency. Nothing under `src/` changed.
 
 Fix round 1: `tests/support/screen-scale.test.ts` gains the uncontended null-reply case; `e2e/screen-scale.spec.ts`
 renames `SLOW` to `SKIP_SLOW` and ends the review test with the stored-hands count check.
+
+Judge fix round 1: `tests/support/screen-scale.test.ts` builds the `scaleReports` case's pools from one played hand
+per table size (3 hands) instead of one per pool key (12), so the case runs well under vitest's 5 s timeout on CI.

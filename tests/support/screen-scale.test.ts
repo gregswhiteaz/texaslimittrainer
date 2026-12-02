@@ -15,7 +15,7 @@ import {
   slowScale,
   uncontendedBots,
 } from './screen-scale';
-import { cashPool, sitAndGoPool } from './stat-records';
+import { cashPool } from './stat-records';
 import type { ScalePools } from './statistics-speed';
 
 /** 200 times whose 190th smallest (the nearest-rank p95) is `at`. */
@@ -73,22 +73,24 @@ describe('screenScaleLayout', () => {
   });
 });
 
-/** One played hand per scalePools key: the full pools (279 hands) take tens of seconds under coverage. */
-function onePerPool(): ScalePools {
+/** One played hand per table size, shared by every scalePools key of that size: playing a hand per key (12)
+ *  took 6.4 s on the CI runner under coverage, and a report's style counts read only the hand and user seat. */
+function onePerSize(): ScalePools {
   const stake = CASH_STAKES[1] as Stake;
   const pools: Record<string, readonly HandRecord[]> = {};
   for (const players of [2, 6, 10]) {
+    const pool = cashPool(stake, 1, players);
     for (const lineUp of ['Mixed', 'Tough', 'Soft'] as const) {
-      pools[`cash ${players} ${lineUp}`] = cashPool(stake, 1, players, lineUp);
+      pools[`cash ${players} ${lineUp}`] = pool;
     }
-    pools[`sit-and-go ${players}`] = sitAndGoPool(1, players);
+    pools[`sit-and-go ${players}`] = pool;
   }
   return pools;
 }
 
 it('scaleReports gives one valid stored report per ended session, in layout order', () => {
   const layout = screenScaleLayout(2);
-  const reports = scaleReports(layout, onePerPool());
+  const reports = scaleReports(layout, onePerSize());
   expect(reports.map((r) => r.sessionId)).toEqual(layout.slice(0, 499).map((s) => s.sessionId));
   for (const report of reports) {
     expect(parseSessionReport(report)).toEqual(report);
