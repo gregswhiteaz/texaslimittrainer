@@ -9,7 +9,7 @@
 - `src/ui/styles.css` — `.settings-reset`; `.reset-data-dialog` / `-actions` / `-confirm` / `-cancel` join the shared dialog rules; overrides for the dialog's heading/text inside `.settings-section`; `.reset-data-error`.
 - `e2e/support/screen-list.ts` — registers `reset-data-dialog` (`ResetDataDialog`).
 - `e2e/support/hand-records.ts` — `readAllStores()` (every store as `[key, value]` pairs via cursor) and `seedStoredEntries()`.
-- `e2e/reset-data.spec.ts` — new Playwright tests SPEC-01…SPEC-07, SPEC-11.
+- `e2e/reset-data.spec.ts` — new Playwright tests SPEC-01…SPEC-07, SPEC-11. Review r1: `holdGradeRequests` init script and a second SPEC-06 test that holds the grade replies, so the hand write has no transaction yet when Delete everything is clicked; SPEC-03 also starts a game after the reset (action log expanded) and resets again from the overlay; SPEC-07 checks Cancel is focused after a failed delete.
 - `tests/storage/reset-data.test.ts` — new unit tests SPEC-09, SPEC-10.
 - `tests/ui/reset-data.acceptance.test.tsx` — new markup acceptance test SPEC-08.
 - `docs/ui/navigation.md` — Reset all data paragraph (screen, overlay, first-use Home).

@@ -7,13 +7,13 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 3,
+  "gate_runs": 5,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/reset-data.spec.ts": "c82268157a3b196a9021183a771f5fad47d5a62ab5ef043f6864a2f12bc0eac3",
+    "e2e/reset-data.spec.ts": "7b18de5c8958dad694ae0ab97cf3eda77596f6bb51f60846d4ed4ecd1b7eedbb",
     "tests/ui/reset-data.acceptance.test.tsx": "683c21e600dab4d5ae99ec3e010b8ebf485620cf2dd7b51d970759b3dd9dd973"
   },
   "test_snapshot": {
@@ -388,8 +388,8 @@
       "skips": 0
     },
     "e2e/reset-data.spec.ts": {
-      "sha": "c82268157a3b196a9021183a771f5fad47d5a62ab5ef043f6864a2f12bc0eac3",
-      "asserts": 80,
+      "sha": "7b18de5c8958dad694ae0ab97cf3eda77596f6bb51f60846d4ed4ecd1b7eedbb",
+      "asserts": 96,
       "skips": 1
     },
     "e2e/responsive-table.spec.ts": {
@@ -3416,7 +3416,5 @@
       "review r1"
     ]
   },
-  "relock_pending": [
-    "e2e/reset-data.spec.ts"
-  ]
+  "relock_pending": []
 }

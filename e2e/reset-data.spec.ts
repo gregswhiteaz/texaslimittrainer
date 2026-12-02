@@ -94,6 +94,31 @@ function faultMetaClear(): void {
   };
 }
 
+/** Init script: while window.__tlhGradeHold is true, every grade request posted to a Worker is kept back, so the
+ *  hand write still waits on its grades and has opened no IndexedDB transaction. window.__tlhReleaseGrades()
+ *  ends the hold and posts the kept requests. */
+function holdGradeRequests(): void {
+  const hold = window as {
+    __tlhGradeHold?: boolean;
+    __tlhHeldGrades?: number;
+    __tlhReleaseGrades?: () => void;
+  };
+  const held: [Worker, unknown][] = [];
+  const postMessage = Worker.prototype.postMessage;
+  Worker.prototype.postMessage = function (this: Worker, message: unknown, ...rest: unknown[]) {
+    if (hold.__tlhGradeHold === true && (message as { kind?: unknown }).kind === 'grade') {
+      held.push([this, message]);
+      hold.__tlhHeldGrades = held.length;
+      return;
+    }
+    (postMessage as (...args: unknown[]) => void).call(this, message, ...rest);
+  } as typeof Worker.prototype.postMessage;
+  hold.__tlhReleaseGrades = () => {
+    hold.__tlhGradeHold = false;
+    for (const [worker, message] of held.splice(0)) postMessage.call(worker, message);
+  };
+}
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(stubPersist);
 });
@@ -274,6 +299,22 @@ test('Delete everything clears every store and opens first-use Home with default
   expect(await allStores(page)).toEqual(EMPTY);
   await expectDefaults(page);
 
+  // The seeded collapsed action log is forgotten in memory too: a new game shows it expanded.
+  await menu(page)
+    .getByRole('button', { name: /^New game/ })
+    .click();
+  await page.getByRole('button', { name: 'Start game', exact: true }).click();
+  await expect(
+    page.getByRole('region', { name: 'Action log' }).getByRole('button'),
+  ).toHaveAttribute('aria-expanded', 'true');
+  await settingsControl(page).click();
+  await expect(overlay(page)).toBeVisible();
+  await expect(stylesToggle(page)).toBeEnabled();
+  await openResetDialog(page);
+  await deleteButton(page).click();
+  await expectFirstUseHome(page);
+  expect(await allStores(page)).toEqual(EMPTY);
+
   await page.reload();
   await expect(menu(page)).not.toHaveAttribute('data-paused', 'loading');
   await expect(page.locator('.home-first-use')).toHaveText(FIRST_USE);
@@ -379,6 +420,45 @@ test('a held hand write finishes before the reset clears it', async ({ page }) =
   expect(await allStores(page)).toEqual(EMPTY);
 });
 
+test('a hand write still waiting on its grades finishes before the reset clears it', async ({
+  page,
+}) => {
+  await installPausedClock(page);
+  await page.addInitScript(stubReplayWords, WORDS);
+  await page.addInitScript(holdGradeRequests);
+  await launch(page);
+  await menu(page)
+    .getByRole('button', { name: /^New game/ })
+    .click();
+  await page.getByRole('button', { name: 'Start game', exact: true }).click();
+  await expect(header(page)).toBeVisible();
+  await page.evaluate(() => {
+    (window as { __tlhGradeHold?: boolean }).__tlhGradeHold = true;
+  });
+  await playToResult(page, 1, fakeSlice(page));
+  expect(
+    await page.evaluate(() => (window as { __tlhHeldGrades?: number }).__tlhHeldGrades ?? 0),
+  ).toBeGreaterThan(0);
+  expect((await allStores(page)).hands).toEqual([]);
+
+  await settingsControl(page).click();
+  await expect(overlay(page)).toBeVisible();
+  await openResetDialog(page);
+  await deleteButton(page).click();
+  await expect(resetDialog(page)).toBeVisible();
+  await expect(cancelButton(page)).toBeDisabled();
+  await expect(deleteButton(page)).toBeDisabled();
+  const waiting = await allStores(page);
+  expect(waiting.hands).toEqual([]);
+  expect(waiting.sessions).toHaveLength(1);
+
+  await page.evaluate(() => (window as { __tlhReleaseGrades?: () => void }).__tlhReleaseGrades?.());
+  await expectFirstUseHome(page);
+  expect(await allStores(page)).toEqual(EMPTY);
+  await slices(page, 100);
+  expect(await allStores(page)).toEqual(EMPTY);
+});
+
 test('a failed reset changes nothing and shows an alert', async ({ page }) => {
   await page.addInitScript(faultMetaClear);
   await launch(page);
@@ -394,6 +474,7 @@ test('a failed reset changes nothing and shows an alert', async ({ page }) => {
   await expect(resetDialog(page).getByRole('alert')).toHaveText(FAILED);
   await expect(resetDialog(page)).toBeVisible();
   await expect(cancelButton(page)).toBeEnabled();
+  await expect(cancelButton(page)).toBeFocused();
   await expect(deleteButton(page)).toBeEnabled();
   expect(await allStores(page)).toEqual(before);
 
