@@ -5,13 +5,27 @@
   "base_commit": "f53926bad7777c1e62971744072a81e2466dd9c1",
   "started": "2026-12-01T15:37:10",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0
+  },
   "locked_tests": {
     "e2e/bot-banter-replay.spec.ts": "a2feb7678d74bf02e827be416f04d0d86857a36640b717205ae4dffae098f86a",
     "e2e/bot-banter.spec.ts": "c50c7360bfb4921acfda3a81c376a4e03eb1b96a007b6f561a998431b13f071d",
@@ -3393,5 +3407,8 @@
     "e2e/bot-banter-replay.spec.ts:wiring-only-covered-by-opt-in-slow-test": [
       "review r1"
     ]
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
