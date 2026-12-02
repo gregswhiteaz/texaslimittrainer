@@ -1,0 +1,20 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/ci/dependabot.acceptance.test.ts::Dependabot > keeps @types/node and typescript on supported majors and groups typescript with typescript-eslint`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/ci/dependabot.acceptance.test.ts::Dependabot > keeps @types/node and typescript on supported majors and groups typescript with typescript-eslint`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "command `npm view typescript-eslint peerDependencies && npm view typescript dist-tags && cat .nvmrc && grep -A2 '\"engines\"' package.json`",
+    "status": "pending"
+  }
+]

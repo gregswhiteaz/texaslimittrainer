@@ -3,9 +3,11 @@ id: TASK-1.43
 title: >-
   Lift the temporary Dependabot major-version ignores when they are no longer
   needed
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-20T00:29:00Z'
+updated_date: '2026-12-02T17:07:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -32,3 +34,13 @@ Follow-up from TASK-1.36 (security MINOR, code MINOR). The semver-major ignores 
 - [ ] #2 Given typescript-eslint publishes support for the next TypeScript major (or .nvmrc/engines move off Node 22), When that is noticed, Then the matching ignore is removed and the test updated
 - [ ] #3 Given the TASK-1.36 assertion in tests/ci/dependabot.acceptance.test.ts (approved cross-story edit, unlock under TASK-1.24), When it runs, Then it compares the whole npm groups/ignore tail to the exact expected block instead of fragments
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Comment above each semver-major ignore in .github/dependabot.yml naming TASK-1.43 and its removal condition
+2. tests/ci/dependabot.acceptance.test.ts: exact NPM_TAIL toBe (groups→end), fragment updated for the comment; no assertion removed
+3. AC#2 (remove ignores) not met today; stays unticked, proof moves to a tracker chore (D-4)
+
+Full spec: doit/TASK-1.43/spec.md
+<!-- SECTION:PLAN:END -->

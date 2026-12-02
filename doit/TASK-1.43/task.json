@@ -1,0 +1,131 @@
+{
+  "id": "TASK-1.43",
+  "title": "Lift the temporary Dependabot major-version ignores when they are no longer needed",
+  "status": "To Do",
+  "archived": false,
+  "type": "chore",
+  "priority": "low",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-holdem-trainer",
+    "follow-up"
+  ],
+  "milestone": "m-0",
+  "parentTaskId": "TASK-1",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 3,
+  "references": [
+    "doc-36"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 203000,
+  "createdAt": "2026-11-20T00:29:00Z",
+  "updatedAt": null,
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-1.43 - Lift-the-temporary-Dependabot-major-version-ignores-when-they-are-no-longer-needed.md",
+  "description": "Follow-up from TASK-1.36 (security MINOR, code MINOR). The semver-major ignores for @types/node and typescript are an interim workaround: they also suppress major-only security PRs. They should be removed once typescript-eslint supports the next TypeScript major or the project moves off Node 22, and the pinning test should match the block exactly.",
+  "dependencies": [
+    "TASK-1.36"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-1.43",
+    "nodes": [
+      {
+        "id": "TASK-1.43",
+        "title": "Lift the temporary Dependabot major-version ignores when they are no longer needed",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap the strict TypeScript project with one-command checks",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Run every check in GitHub Actions on each push and pull request",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.24",
+        "title": "Protect main and keep CI action pins current",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.36",
+        "title": "Tune Dependabot so its PRs match the runtime and peer pins",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.24",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.36",
+        "to": "TASK-1.24"
+      },
+      {
+        "from": "TASK-1.43",
+        "to": "TASK-1.36"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given .github/dependabot.yml, When it is read, Then a comment next to each major-version ignore names this task and the condition for removing it",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given typescript-eslint publishes support for the next TypeScript major (or .nvmrc/engines move off Node 22), When that is noticed, Then the matching ignore is removed and the test updated",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the TASK-1.36 assertion in tests/ci/dependabot.acceptance.test.ts (approved cross-story edit, unlock under TASK-1.24), When it runs, Then it compares the whole npm groups/ignore tail to the exact expected block instead of fragments",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}
