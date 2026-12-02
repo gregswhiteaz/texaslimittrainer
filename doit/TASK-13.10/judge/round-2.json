@@ -1,0 +1,33 @@
+{"round": 2,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 2034, "failed": 0,
+   "notes": "Local at 5515eaaf: 514 files passed, 12 skipped; 2034 tests passed, 69 skipped; exit 0; coverage 90.8/91.33/86.97/91.21 (thresholds hold). The scaleReports case took 1043 ms in the full run under coverage (667 ms when run alone with coverage). Branch CI is green: run 46876745565 (ae73937d, same test code) all 11 jobs success, scaleReports case 1714 ms on the runner; run 46878070713 for head 5515eaaf success, scaleReports case 2010 ms (5000 ms timeout, so about 40% of the budget is used, down from 6369 ms in round 1)."},
+ "end_to_end": {"command": "TLH_SLOW_TESTS=1 npx playwright test e2e/screen-scale.spec.ts; then npx playwright test e2e/screen-scale.spec.ts",
+   "result": "PASS",
+   "expected": "SPEC-01..04 pass in Chromium and WebKit; p95 lines within limits (hint/review <= 1000 ms, bot <= 100 ms); no frame gap > 100 ms in advice windows; without the flag only the wiring walk runs",
+   "actual": "Re-run fresh this round. With flag: 8 passed (2.1 min). Hint card p95 31.80 ms chromium / 31.00 ms webkit; Review panel p95 29.60 / 13.00 ms; Bot decision p95 1.00 / 13.00 ms; longest frame gap in advice windows 33.4 ms chromium, 20.0 ms webkit. 100,000-hand walk 16.2 s chromium / 22.8 s webkit. Without flag: 2 passed (wiring walk 7.4 s / 7.8 s), 6 skipped. The independent 100,000-hand all-screens walk from round 1 (including Statistics) is reused: no src, e2e or helper code changed since then."},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity TASK-13.10 exit 0. git diff --exit-code main -- src is empty. Since round 1 (c3b603f7..5515eaaf) the only non-doit change is tests/support/screen-scale.test.ts: the scaleReports fixture now plays one hand per table size (cashPool for 2/6/10 players), shared by every pool key, instead of one per key, and the unused sitAndGoPool import is dropped. All three assertions in that case are kept unchanged (session ids in layout order for 499 reports, parseSessionReport round-trip equality, handsPlayed 2). No helper, spec or product code was touched. There is no special-casing or hard-coding. The round-1 mutation checks still apply because the code they cover is unchanged."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS",
+   "evidence": "Fresh: npx playwright test e2e/screen-scale.spec.ts -> wiring walk passed chromium 7.4 s, webkit 7.8 s; the other 6 skipped. Spec file unchanged since round 1, so the round-1 assertion read and mutation results still hold (a foreign hand in the report and a console.error at Home both fail the test)."},
+  {"spec": "SPEC-02", "result": "PASS",
+   "evidence": "Fresh with TLH_SLOW_TESTS=1: 100,000-hand walk passed chromium 16.2 s, webkit 22.8 s. The round-1 holdout 100,000-hand walk (own seed, every screen, report holds only its session's 201 hands) is reused because the code is unchanged."},
+  {"spec": "SPEC-03", "result": "PASS",
+   "evidence": "Fresh: 'Hint card (chromium, 100,000 hands): p95 31.80 ms over 200 samples (limit 1000 ms)', webkit 31.00 ms; hint-window frame gaps at most 33.4 ms chromium and 19.0 ms webkit; passed in both browsers."},
+  {"spec": "SPEC-04", "result": "PASS",
+   "evidence": "Fresh: Review panel p95 29.60 ms chromium / 13.00 ms webkit (limit 1000); Bot decision p95 1.00 / 13.00 ms (limit 100); review-window frame gaps at most 33.3 ms chromium and 20.0 ms webkit; passed in both. The round-1 mutation (a 150 ms bot delay fails the bound) is reused because the code is unchanged."},
+  {"spec": "SPEC-05", "result": "PASS",
+   "evidence": "npx vitest run --coverage tests/support/screen-scale.test.ts -> 10 passed, scaleReports 667 ms. The test-file diff keeps every assertion and changes only the fixture. Holdout helper checks re-run against head (layout rules, RangeErrors, scaleReports over the full real pools with all 12 distinct pools: 499 valid reports with matching ids/endedAt, nearest-rank p95, contention edges, longFrames edges) -> 5/5 passed. The full-pool case in the holdout covers the sit-and-go pools that the shrunk unit fixture no longer uses."},
+  {"spec": "SPEC-06", "result": "PASS",
+   "evidence": "package.json is unchanged since round 1 and e2e:slow still includes e2e/screen-scale.spec.ts. Fresh: 8 passed with the flag, 2 passed and 6 skipped without it. Docs are unchanged and the p95 lines in them match this round's numbers within noise."},
+  {"spec": "SPEC-07", "result": "PASS",
+   "evidence": "Fresh local: git diff --exit-code main -- src empty; npm run lint pass (Prettier clean); npm run typecheck pass; npm test exit 0 (2034 passed); npm run playtest -- --hands 10000 -> 'Invariant violations: 0'. CI: run 46876745565 (ae73937d) all 11 jobs green, including 'Unit tests with coverage' (scaleReports 1714 ms); run 46878070713 for head 5515eaaf green (scaleReports 2010 ms of its 5000 ms timeout). J-1-01 is resolved."},
+  {"spec": "SPEC-08", "result": "PASS",
+   "evidence": "docs/storage/hand-records.md is unchanged since round 1 and still has the '100,000 stored hands (TASK-13.10, REQ-053.1)' section. The Backlog story doc is still not published (backlog doc list has no TASK-13.10 entry); that happens at finalisation (J-1-02, LOW, carried over)."}
+ ],
+ "findings": [
+  {"id": "J-2-01", "severity": "LOW", "spec": "SPEC-08",
+   "expected_vs_actual": "Expected: story doc published with backlog doc create. Actual: not yet published (carried over from J-1-02).",
+   "fix": "Publish the story doc at finalisation."}
+ ],
+ "summary": "All 8 SPEC items pass. J-1-01 is fixed: the scaleReports unit case now builds its fixture from 3 played hands instead of 12 and keeps all three assertions. It runs in 1.7-2.0 s on the CI runner under coverage (timeout 5 s; it was 6.4 s), and branch CI is green for ae73937d and for head 5515eaaf. Fresh slow and fast e2e runs pass in both browsers with p95s far under their limits (hint ~31 ms, review 13-30 ms, bot 1-13 ms, frame gaps <= 33.4 ms). Local npm test, lint, typecheck and the 10,000-hand playtest pass, src is unchanged and integrity is clean. Only one LOW item remains: the Backlog doc is to be published at finalisation."}
