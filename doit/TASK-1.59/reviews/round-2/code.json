@@ -1,0 +1,31 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "e2e/support/paused-clock.ts:delay-wrapper-double-decrement",
+   "severity": "MINOR", "file": "e2e/support/paused-clock.ts", "line": 22,
+   "issue": "Carried over from round 1; it was not in the fix brief, and nothing changed. When delayWorkerReplies is installed after installPausedClock, the counter's listener sees each reply twice: the original event and DelayedWorker's re-dispatched one. With two or more requests in flight, the count can reach 0 while a reply is still held. The clamp at 0 makes this harmless today, because no worker-delay spec calls slicesUntil. The undercount is not documented, though.",
+   "evidence": "DelayedWorker re-dispatches with this.dispatchEvent(again) (paused-clock.ts:180), which runs every listener on the instance, including the counter's listener at :22.",
+   "fix": "Add one sentence to the countWorkerRequests doc comment: a Worker wrapper added later that re-dispatches replies can make the count low."},
+  {"fingerprint": "e2e/support/paused-clock.ts:axe-helper-copy-comment-stale",
+   "severity": "NIT", "file": "e2e/support/paused-clock.ts", "line": 229,
+   "issue": "The axeWithPausedClock doc comment still says 'Copied from e2e/resume.spec.ts (locked)'. useWorkerTimers/restorePausedTimers now differ from that copy (they save and terminate __axeTimerWorker), so a reader might try to 'resync' them and drop the terminate.",
+   "evidence": "paused-clock.ts:207 and :224-225 add __axeTimerWorker handling that resume.spec.ts does not have.",
+   "fix": "Change it to 'Adapted from e2e/resume.spec.ts (locked); also terminates the timer worker for the request counter.'"}
+ ],
+ "summary": "The round-1 MAJOR (counter-leaks-on-axe-timer-worker) is fixed. useWorkerTimers stores its worker as window.__axeTimerWorker, and restorePausedTimers (which runs in axeWithPausedClock's finally) terminates it. CountedWorker.terminate deletes the worker from the live map, so its unanswered posts leave the count. The fix is minimal and runs synchronously before the evaluate returns. Mutation check: a scratch spec (outside the repo) reproduced the pre-fix axe flow without terminate. After a Home axe scan, __workerRequestsInFlight() read 2 in both Chromium and WebKit. So the new self-test 'an axe scan under the paused clock leaves no worker request in flight' (expect 0) would go red without the fix. Its second half (slicesUntil under 500 ms) would also fail, because settle would wait out the 2 s cap. The new bounded test (silent worker, slicesUntil(page, () => true, 1), real time at least 2000 and under 3000, fake time unchanged) fails if settle is removed from the bounded loop or if the cap breaks. This closes the round-1 MINOR. Putting these tests in the new e2e/paused-clock-counter.spec.ts is acceptable, and they are sound. The settle loop rewrite behaves the same and is clearer (NIT closed). No regressions: the locked hashes for paused-clock-helper.spec.ts and settings-overlay.spec.ts match state.json, and there is no src/ change. Gate fix-5 shows full npm test + e2e green (779 passed), with lint and typecheck green. I re-ran paused-clock-counter, paused-clock-helper, settings-overlay, next-hand, review and save-failed once in both browsers: 56/56 passed. The scope budget warns at 3 files / 231 lines (fail is above 360). The third file is the requested self-test. Remaining: one MINOR carried over (undocumented double decrement with a later delay wrapper) and one NIT (stale 'Copied from' comment)."}
