@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T06:35:00Z'
+updated_date: '2026-12-02T07:14:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -89,4 +89,6 @@ AC added from TASK-13.7 follow-up (doc-257: VersionError/blocked/timeout opens s
 Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. (Unblocked transitively via TASK-13.4.)
 
 AC added from TASK-13.4 follow-up (review r1 MINOR: install fetches went through the HTTP cache).
+
+Build: cache:'reload' precache, appVersion meta + Home 'Updated to version' notice, NewerDataError screen, isolated e2e update server (4175/4176, ~7 s/project); D-7 locked re-pins; gate PASS
 <!-- SECTION:NOTES:END -->
