@@ -1,11 +1,11 @@
 ---
 id: TASK-13.9
 title: Reach Home within 3 seconds on a repeat launch
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T09:21:00Z'
+updated_date: '2026-12-02T09:40:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-277
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -84,3 +85,9 @@ Build: launch-speed e2e (every-push wiring check; opt-in 200-launch p95 empty + 
 
 Judge r1 PASS (8/8). Orchestrator strengthening for J-1-01 (SW-served guard could not fail): e2e/launch-speed.spec.ts unlocked under TASK-13.9.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Tests only; nothing in src/ changed. Added e2e/launch-speed.spec.ts (fast wiring check on every push; two opt-in timing tests in the slow group, 200 repeat launches each, empty store and 100,000 hands, Chromium and WebKit), pure p95 helpers with unit tests, a shared in-page seeder, and a Launch time section in docs/ui/splash.md. Measured p95 (limit 3000 ms): Chromium 98.10 ms empty and 106.40 ms at 100,000 hands; WebKit 110.00 ms and 117.00 ms. Verified: judge round 1 PASS 8/8, npm test 2024 passed, npm run e2e 820 passed, review round 2 clean. Q-1 (auto-accepted): session 399 of the 100,000-hand seed was a finished sit-and-go, so it is seeded as a paused cash session. Judge finding J-1-01 (service worker guard could not fail) fixed with fromServiceWorker plus a document-start controller check, proven by mutation. Assumptions A-1 to A-7 are in the doc for review. Risk: none known. TASK-13.10 overlaps AC#2 for Home.
+<!-- SECTION:FINAL_SUMMARY:END -->
