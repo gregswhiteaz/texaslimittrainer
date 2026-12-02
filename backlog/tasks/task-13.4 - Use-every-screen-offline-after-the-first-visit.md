@@ -1,10 +1,11 @@
 ---
 id: TASK-13.4
 title: Use every screen offline after the first visit
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:14:00Z'
+updated_date: '2026-12-02T04:25:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -65,6 +66,18 @@ Plan key: E13-S07 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. In-repo Vite precache plugin generates sw.js from a hand-written template (list of every build file + content hash)
+2. Cache-first service worker; clients.claim on activate, no skipWaiting
+3. Register in production builds after load
+4. Playwright blocks service workers by default; e2e/offline.spec.ts opts in (20-hand offline session, negative control)
+5. tests/pwa/precache.acceptance.test.ts on every push; docs/ui/offline.md
+
+Full spec: doit/TASK-13.4/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
