@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#2, DoD#1, DoD#2, DoD#8",
+    "verification": "acceptance `e2e/reset-data.spec.ts::Reset all data opens a confirmation with Cancel focused`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#3, DoD#2",
+    "verification": "acceptance `e2e/reset-data.spec.ts::Cancel, Enter and Escape leave every stored record unchanged`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#4, AC#5, AC#6, AC#9, DoD#2",
+    "verification": "acceptance `e2e/reset-data.spec.ts::Delete everything clears every store and opens first-use Home with default settings`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#9, DoD#2",
+    "verification": "acceptance `e2e/reset-data.spec.ts::after a reset the next launch asks for persistent storage again`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#7, DoD#1, DoD#2, DoD#8",
+    "verification": "acceptance `e2e/reset-data.spec.ts::reset from the table overlay deletes the active session and writes no report`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#4, AC#7, DoD#2",
+    "verification": "acceptance `e2e/reset-data.spec.ts::a held hand write finishes before the reset clears it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3, AC#4, DoD#2",
+    "verification": "acceptance `e2e/reset-data.spec.ts::a failed reset changes nothing and shows an alert`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#2, DoD#2",
+    "verification": "acceptance `tests/ui/reset-data.acceptance.test.tsx::the reset button and dialog markup`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#4, AC#9, DoD#2",
+    "verification": "unit `tests/storage/reset-data.test.ts::deleteAllData empties every store in one transaction`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#3, AC#4, DoD#2",
+    "verification": "unit `tests/storage/reset-data.test.ts::a failure part-way through deletes nothing`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#8, DoD#2",
+    "verification": "acceptance `e2e/reset-data.spec.ts::with 100,000 stored hands Settings opens and Delete everything empties storage`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#1, AC#2, DoD#8",
+    "verification": "command `npx playwright test e2e/settings.spec.ts e2e/settings-overlay.spec.ts e2e/storage-warning.spec.ts e2e/play-money.spec.ts && npx vitest run tests/ui/settings.acceptance.test.tsx tests/ui/settings-overlay.acceptance.test.tsx tests/ui/storage-warning.acceptance.test.tsx tests/ui/screen-list.acceptance.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#9, DoD#10, DoD#11, DoD#13",
+    "verification": "command `npm run lint && npm run typecheck && npm test && git diff --quiet main -- src/engine src/bots src/advice src/stats src/playtest src/table src/main.tsx`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#12",
+    "verification": "manual `grep -n \"Reset all data\" docs/ui/navigation.md docs/storage/settings.md`; `backlog doc list --plain` shows the TASK-12.4 doc.",
+    "status": "pending"
+  }
+]

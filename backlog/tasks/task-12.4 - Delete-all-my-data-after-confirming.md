@@ -1,10 +1,11 @@
 ---
 id: TASK-12.4
 title: Delete all my data after confirming
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T18:42:00Z'
+updated_date: '2026-12-02T02:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -77,6 +78,18 @@ Plan key: E12-S08 · Dream: limit-holdem-trainer
 - [ ] #12 Story documentation is written and published to Backlog.md
 - [ ] #13 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. deleteAllData(): one readwrite transaction clearing every store (hands, sessions, reports, settings, meta)
+2. ResetDataDialog (native dialog, Cancel focused, deleting/failed states)
+3. 'Reset all data…' button last in Settings Your data (screen and overlay)
+4. App: settle table writes, delete, reset in-memory state, show first-use Home
+5. Locked-test edits per D-7 (Q-4..Q-8); tests for AC#1-9 incl. 100k-hand reset
+
+Full spec: doit/TASK-12.4/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
