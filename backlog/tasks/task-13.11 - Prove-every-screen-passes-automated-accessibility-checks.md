@@ -1,10 +1,11 @@
 ---
 id: TASK-13.11
 title: Prove every screen passes automated accessibility checks
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:14:00Z'
+updated_date: '2026-12-02T12:38:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -79,6 +80,17 @@ Plan key: E13-S12 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. e2e/support/a11y-sweep.ts: checkState (axe + play-money) with state-named failures; sweptScreenIds
+2. e2e/a11y-sweep.spec.ts on 4173: 24 states across both browsers, every SCREEN_LIST id swept; unlabelled-button and Deposit fixtures prove the gate fails
+3. tests/ci/a11y-sweep.acceptance.test.ts: sweep runs every push, not opt-in
+4. docs/ui/accessibility.md
+
+Full spec: doit/TASK-13.11/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
