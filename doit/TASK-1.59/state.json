@@ -5,13 +5,20 @@
   "base_commit": "26b4b56dd244bcfa7f75fbfeb63680acd6d7c8f4",
   "started": "2026-12-01T17:20:06",
   "review_round": 2,
-  "judge_round": 0,
-  "sendbacks": 0,
+  "judge_round": 1,
+  "sendbacks": 1,
   "gate_runs": 5,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 1,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0
+  },
   "locked_tests": {
     "e2e/paused-clock-helper.spec.ts": "404f9789ddeedb8d08401cd6c9a9362f2d8f4c09a0af7239fec6944995e733cc",
     "e2e/settings-overlay.spec.ts": "c9a84d8817801c1efbf995b82de06c3a70efa38d3feadd6393ffcc2d00daa53f"
@@ -3378,7 +3385,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-01T18:48:28",
+      "event": "unlock",
+      "file": "e2e/paused-clock-helper.spec.ts",
+      "reason": "TASK-1.59 judge J-1-01: setup must wait for app launch (Home menu not loading) before polling 0 in flight; setup-only, no assertion removed or loosened"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.59",
   "spec_sha256": "f89cada0928a778cdd87c7172aa43f97ce79131b5ecb503c22c65def721fb4fb",
   "review_findings": {
@@ -3388,6 +3402,15 @@
   "brief_history": {
     "e2e/support/paused-clock.ts:counter-leaks-on-axe-timer-worker": [
       "review r1"
+    ],
+    "SPEC-03": [
+      "judge r1"
     ]
-  }
+  },
+  "judge_results": {
+    "1": "FAIL"
+  },
+  "relock_pending": [
+    "e2e/paused-clock-helper.spec.ts"
+  ]
 }

@@ -3,36 +3,36 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `e2e/settings-overlay.spec.ts::the next hand is dealt 1.0 s after closing when settings opened 0.5 s into the auto-deal wait`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, AC#1",
     "verification": "acceptance `e2e/paused-clock-helper.spec.ts::slicesUntil sees a late worker reply at the fake time it lands`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2",
     "verification": "acceptance `e2e/paused-clock-helper.spec.ts::slicesUntil gives up waiting for a silent worker after 2 s real`",
-    "status": "pending"
+    "status": "fail"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#2",
     "verification": "acceptance `e2e/paused-clock-helper.spec.ts::a terminated worker no longer holds slicesUntil`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#2",
     "verification": "command `npm run e2e && npx playwright test e2e/save-failed.spec.ts e2e/settings-overlay.spec.ts e2e/next-hand.spec.ts e2e/review.spec.ts e2e/paused-clock-helper.spec.ts --project=chromium --project=webkit`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#3",
     "verification": "manual `npx playwright test e2e/settings-overlay.spec.ts --repeat-each=30 --project=chromium && npx playwright test e2e/settings-overlay.spec.ts --repeat-each=30 --project=webkit`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
