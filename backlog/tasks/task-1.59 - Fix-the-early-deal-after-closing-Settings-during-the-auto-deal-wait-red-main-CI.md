@@ -3,9 +3,11 @@ id: TASK-1.59
 title: >-
   Fix the early deal after closing Settings during the auto-deal wait (red main
   CI)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-02T00:20:00Z'
+updated_date: '2026-12-02T00:31:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -28,3 +30,14 @@ Main CI run 46776932585 (commit c82065cc) failed in e2e/settings-overlay.spec.ts
 - [ ] #2 Given the cause is found, When it is a product timer bug, Then a failing unit or acceptance test reproduces it before the fix; when it is a test-harness timing issue, Then the harness is fixed so real time cannot advance the deal, with no assertion removed or loosened
 - [ ] #3 Given the fix, When e2e/settings-overlay.spec.ts runs 30 times in a row (repeat-each) in each browser, Then it passes every time
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a passive worker-request counter to installPausedClock
+2. slicesUntil settles (no outstanding worker request + 3 MessageChannel hops, 2 s cap) before each check
+3. Self-test e2e/paused-clock-helper.spec.ts forcing the race (red first), no-hang and terminate cases
+4. Full e2e green in Chromium and WebKit; 30x repeat-each judge check
+
+Full spec: doit/TASK-1.59/spec.md
+<!-- SECTION:PLAN:END -->

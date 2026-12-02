@@ -1,0 +1,19 @@
+{
+  "task": "TASK-1.59",
+  "stage": "spec",
+  "branch": "doit/TASK-1.59",
+  "base_commit": "26b4b56dd244bcfa7f75fbfeb63680acd6d7c8f4",
+  "started": "2026-12-01T17:20:06",
+  "review_round": 0,
+  "judge_round": 0,
+  "sendbacks": 0,
+  "gate_runs": 0,
+  "questions": 0,
+  "assumptions": 0,
+  "escalations": 0,
+  "item_failures": {},
+  "locked_tests": {},
+  "test_snapshot": {},
+  "history": [],
+  "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.59"
+}
