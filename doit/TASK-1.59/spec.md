@@ -1,6 +1,6 @@
 # Spec: TASK-1.59 — Fix the early deal after closing Settings during the auto-deal wait (red main CI)
 
-Status: DRAFT
+Status: READY
 Task: TASK-1.59 · Parent/epic: TASK-1 · Requirements: n/a (guards TASK-12.3 SPEC-08 / REQ-050.7) · Dream: limit-holdem-trainer
 
 ## 1. Summary
