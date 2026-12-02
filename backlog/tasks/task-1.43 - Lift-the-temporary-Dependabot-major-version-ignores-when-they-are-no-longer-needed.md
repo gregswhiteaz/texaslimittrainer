@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-20T00:29:00Z'
-updated_date: '2026-12-02T17:07:00Z'
+updated_date: '2026-12-02T17:22:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -44,3 +44,9 @@ Follow-up from TASK-1.36 (security MINOR, code MINOR). The semver-major ignores 
 
 Full spec: doit/TASK-1.43/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: TASK-1.43 comments above both semver-major ignores; exact NPM_TAIL assertion added (mutation-proved); AC#2 re-checked, still not met; gate PASS. Paused before review while main CI is fixed (TASK-1.60).
+<!-- SECTION:NOTES:END -->
