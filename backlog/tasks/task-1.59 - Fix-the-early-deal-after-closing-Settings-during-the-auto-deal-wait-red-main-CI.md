@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-02T00:20:00Z'
-updated_date: '2026-12-02T01:48:00Z'
+updated_date: '2026-12-02T02:28:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -26,9 +26,9 @@ Main CI run 46776932585 (commit c82065cc) failed in e2e/settings-overlay.spec.ts
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given Settings is opened 0.5 s into the 1.5 s auto-deal wait and closed after 10 s, When 0.95 s of fake time passes, Then the next hand has not been dealt, and it is dealt by 1.05 s — in both Chromium and WebKit
-- [ ] #2 Given the cause is found, When it is a product timer bug, Then a failing unit or acceptance test reproduces it before the fix; when it is a test-harness timing issue, Then the harness is fixed so real time cannot advance the deal, with no assertion removed or loosened
-- [ ] #3 Given the fix, When e2e/settings-overlay.spec.ts runs 30 times in a row (repeat-each) in each browser, Then it passes every time
+- [x] #1 Given Settings is opened 0.5 s into the 1.5 s auto-deal wait and closed after 10 s, When 0.95 s of fake time passes, Then the next hand has not been dealt, and it is dealt by 1.05 s — in both Chromium and WebKit
+- [x] #2 Given the cause is found, When it is a product timer bug, Then a failing unit or acceptance test reproduces it before the fix; when it is a test-harness timing issue, Then the harness is fixed so real time cannot advance the deal, with no assertion removed or loosened
+- [x] #3 Given the fix, When e2e/settings-overlay.spec.ts runs 30 times in a row (repeat-each) in each browser, Then it passes every time
 <!-- AC:END -->
 
 ## Implementation Plan

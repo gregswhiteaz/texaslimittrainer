@@ -1,0 +1,62 @@
+{
+  "round": 2,
+  "test_suite": {
+    "command": "npm test && npm run e2e",
+    "result": "PASS",
+    "passed": 779,
+    "failed": 0,
+    "notes": "npm test (vitest + coverage) exit 0: 498 files / 1965 tests passed, 69 skipped, no timeouts. npm run e2e (both projects) exit 0: 779 passed, 33 skipped (opt-in slow), 0 failed. Typecheck and lint exit 0. Branch CI: run 46792977794 on 1705f95c was cancelled (superseded by the push of 324661de, not a failure). 324661de differs from 1705f95c only under doit/, so the code is the same. CI run 46793148964 on 324661de completed success: all E2E shards (chromium 1-2, webkit 1-2), unit, lint/typecheck/build/playtest and sweep shards green."
+  },
+  "end_to_end": {
+    "command": "npx playwright test e2e/paused-clock-helper.spec.ts e2e/settings-overlay.spec.ts e2e/next-hand.spec.ts e2e/review.spec.ts",
+    "result": "PASS",
+    "expected": "All green in Chromium and WebKit. The forced-lag race no longer deals Hand #2 at close+950 ms.",
+    "actual": "The SPEC-05 named run (save-failed, settings-overlay, next-hand, review, paused-clock-helper; both projects) passed 52/52. Independent forced-lag reproduction of the locked auto-deal-resume flow: the pre-fix harness is still red 10/10 ('Hand #2' at close+950, the CI failure). The fixed harness is green 10/10 at 20 ms delay / 100 ms lag and 20/20 at 150 ms delay / 200 ms lag, in both browsers."
+  },
+  "integrity": {
+    "result": "PASS",
+    "notes": "doit.py test-integrity TASK-1.59 and TASK-12.3 both exit 0. The only code change since round 1 is in e2e/paused-clock-helper.spec.ts. It adds a wait in the silent-worker setup until the Home 'Main menu' nav exists and is no longer data-paused=loading, placed before the existing 'poll 0 in flight'. Nothing else changed: no assertion removed or loosened, and all expected values are the same. The unlock is recorded in state.json history, and the file is relocked with a matching hash. The wait really gates on the app's 'ready' reply: AppRoot renders App/Home only after launchReady(), which awaits the advice worker's 'ready' answer. In Playwright 1.65, a not.toHaveAttribute on a missing element keeps retrying, so it cannot pass while the splash is still shown. paused-clock.ts is byte-identical to round 1. No src/, config or workflow change. git diff main on settings-overlay, next-hand, review and save-failed specs is empty. Working tree clean."
+  },
+  "items": [
+    {
+      "spec": "SPEC-01",
+      "result": "PASS",
+      "evidence": "The locked test in settings-overlay.spec.ts passes in both browsers: in the full e2e run, in the named run, and 30x per browser (SPEC-06). The file is unchanged (test-integrity TASK-12.3 exit 0; git diff main empty). Holdout forced-lag mirror of the flow: red 10/10 on the pre-fix harness, green 30/30 on the fixed harness across two lag settings in both browsers."
+    },
+    {
+      "spec": "SPEC-02",
+      "result": "PASS",
+      "evidence": "paused-clock-helper.spec.ts 'slicesUntil sees a late worker reply…' passes 25x in Chromium and 25x in WebKit, and in the full e2e run. The test body is unchanged since round 1. Round 1 showed it goes red in both browsers on the reverted harness, and the harness is byte-identical now. The test asserts Hand #1 after 29 slices and Hand #2 within 2 slices, so it can fail."
+    },
+    {
+      "spec": "SPEC-03",
+      "result": "PASS",
+      "evidence": "J-1-01 is resolved. The holdout reproduction forces an early-returning navigation (waitUntil commit, with and without 300/800 ms script delay). With the old setup, the in-flight count after posting to the silent worker transiently reads 2 in 9/10 runs (the race). With the new setup, it reads exactly 1 throughout 600 ms of sampling in 30/30 runs across both browsers. In those runs slicesUntil returns true after 2-3 s real and the fake clock is unchanged. The real spec passes 25x per browser together with paused-clock-counter.spec.ts (Chromium 125/125, WebKit 125/125), in the full e2e run and in branch CI 46793148964 (same code as 1705f95c). Holdout settle checks also passed 5x per browser: slow reply releases early, two silent workers still capped at ~2 s, custom cap, no-counter page, bounded max=0, unbounded real-time bound."
+    },
+    {
+      "spec": "SPEC-04",
+      "result": "PASS",
+      "evidence": "paused-clock-helper.spec.ts 'a terminated worker no longer holds slicesUntil' passes 25x per browser and in full e2e/CI. Its shared setup now waits for the app launch. Holdout: with the new setup under early navigation, terminate gives 0 in flight and slicesUntil returns in <500 ms (passes in both browsers). Terminating one of two silent workers leaves only the other's count. Two axe scans leave 0 in flight."
+    },
+    {
+      "spec": "SPEC-05",
+      "result": "PASS",
+      "evidence": "npm run e2e: 779 passed, 33 skipped, 0 failed (both projects). Named run save-failed + settings-overlay + next-hand + review + paused-clock-helper (both projects): 52 passed. git diff main on the §11 locked files is empty. Branch CI on the head code is green."
+    },
+    {
+      "spec": "SPEC-06",
+      "result": "PASS",
+      "evidence": "npx playwright test e2e/settings-overlay.spec.ts --repeat-each=30 --project=chromium → 270 passed (57.8 s); --project=webkit → 270 passed (1.9 m). 0 failed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-2-01",
+      "severity": "LOW",
+      "spec": "SPEC-03",
+      "expected_vs_actual": "Branch CI run 46792977794 on 1705f95c did not complete; it was cancelled when 324661de was pushed. The green run 46793148964 is on 324661de, whose non-doit/ tree is identical to 1705f95c. Informational only.",
+      "fix": "None required."
+    }
+  ],
+  "summary": "All six SPEC items pass. J-1-01 is fixed: the silent-worker setup now waits for the app's launch (Home menu rendered and no longer loading). That happens only after the advice worker's 'ready' reply, so the precondition count is a stable 1 even with forced early navigation. The old setup reproduces the race in 9/10 runs. The helper and counter specs pass 25x per browser. Unit and full e2e suites are green, settings-overlay passes 30x per browser, and branch CI on the head code is green. Integrity is clean: a recorded setup-only edit and no other code changes since round 1."
+}

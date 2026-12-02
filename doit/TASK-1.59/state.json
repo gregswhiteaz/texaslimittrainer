@@ -5,7 +5,7 @@
   "base_commit": "26b4b56dd244bcfa7f75fbfeb63680acd6d7c8f4",
   "started": "2026-12-01T17:20:06",
   "review_round": 3,
-  "judge_round": 1,
+  "judge_round": 2,
   "sendbacks": 1,
   "gate_runs": 7,
   "questions": 0,
@@ -14,7 +14,7 @@
   "item_failures": {
     "SPEC-01": 0,
     "SPEC-02": 0,
-    "SPEC-03": 1,
+    "SPEC-03": 0,
     "SPEC-04": 0,
     "SPEC-05": 0,
     "SPEC-06": 0
@@ -3409,7 +3409,8 @@
     ]
   },
   "judge_results": {
-    "1": "FAIL"
+    "1": "FAIL",
+    "2": "PASS"
   },
   "relock_pending": []
 }

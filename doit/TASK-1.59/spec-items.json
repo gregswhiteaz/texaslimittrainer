@@ -15,7 +15,7 @@
     "id": "SPEC-03",
     "verifies": "AC#2",
     "verification": "acceptance `e2e/paused-clock-helper.spec.ts::slicesUntil gives up waiting for a silent worker after 2 s real`",
-    "status": "fail"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
