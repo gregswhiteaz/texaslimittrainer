@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T18:25:00Z'
+updated_date: '2026-12-02T02:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -90,6 +90,8 @@ Build: Settings Play 'Default speed' radios (Rapid/Realistic) saved via writeSet
 Locked test amended by TASK-12.6 Q-1 (D-5) for the new review-panel toggle; no assertion dropped.
 
 Locked test edit approved under TASK-12.7 Q-1 (Deck colours radios).
+
+Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

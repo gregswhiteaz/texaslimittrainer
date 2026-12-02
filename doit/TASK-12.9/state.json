@@ -3304,6 +3304,12 @@
       "event": "unlock",
       "file": "e2e/storage-warning.spec.ts",
       "reason": "review r1 MAJOR: strengthen SPEC-01 null step and SPEC-02 fresh-context check (strengthen only)"
+    },
+    {
+      "t": "2026-12-01T19:48:51",
+      "event": "unlock",
+      "file": "tests/ui/storage-warning.acceptance.test.tsx",
+      "reason": "TASK-12.4 Q-n (D-7): add Reset all data button/dialog; re-pin only, no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.9",
@@ -3312,7 +3318,9 @@
     "1": 1,
     "2": 0
   },
-  "relock_pending": [],
+  "relock_pending": [
+    "tests/ui/storage-warning.acceptance.test.tsx"
+  ],
   "brief_history": {
     "e2e/storage-warning.spec.ts:null-step-passes-on-stale-state": [
       "review r1"

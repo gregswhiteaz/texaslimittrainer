@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-25T14:22:00Z'
-updated_date: '2026-11-28T00:55:00Z'
+updated_date: '2026-12-02T02:48:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -57,6 +57,8 @@ Locked e2e edits unlocked under owners: report-navigation (TASK-11.6), back-focu
 Build: buttonTabKey helper (Tab first, Alt+Tab fallback, probe page); four e2e files switched, assertion counts 30/8/22/41 unchanged; gate PASS
 
 Step 6a: none (optional manual off-setting run is the user's choice; tabOrder merge is a tidy-up below the bar).
+
+Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T19:44:00Z'
+updated_date: '2026-12-02T02:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -91,6 +91,8 @@ From TASK-13.2: the persistent-storage request result is stored in the IndexedDB
 Build: one-line amber storage warning in Settings Your data (screen + overlay) when persistent storage is not granted / unknown / unreadable; re-read on each open. No locked-test edits. Gate PASS (10 files, 402 lines).
 
 Step 6a: no follow-up tasks (nothing above the value bar).
+
+Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

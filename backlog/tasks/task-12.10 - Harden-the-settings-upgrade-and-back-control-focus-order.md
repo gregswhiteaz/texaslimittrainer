@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-25T15:55:00Z'
-updated_date: '2026-11-30T22:29:00Z'
+updated_date: '2026-12-02T02:48:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -55,6 +55,8 @@ Judge r1 FAIL (J-1-01: second call hung behind the pending blocked open). Fixed:
 Step 6a: created follow-up (second tab during blocked upgrade + small cleanups).
 
 TASK-12.5 Q-4: locked Settings test(s) re-pinned for the Default speed radios (no assertion dropped).
+
+Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

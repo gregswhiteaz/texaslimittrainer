@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-02T00:20:00Z'
-updated_date: '2026-12-02T02:28:00Z'
+updated_date: '2026-12-02T02:48:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -50,6 +50,8 @@ Full spec: doit/TASK-1.59/spec.md
 Build: slicesUntil settles on in-flight advice-worker requests + 3 MessageChannel hops (2 s cap) before each check; self-test e2e/paused-clock-helper.spec.ts red before fix in both browsers; full e2e 775 pass; gate PASS (build #3; #2 failed on unrelated heavy unit-test timeouts under load)
 
 Judge r1 FAIL J-1-01 (setup race in own self-test, WebKit CI 46786801683). Unlocked e2e/paused-clock-helper.spec.ts under TASK-1.59 for a setup-only wait (no assertion change).
+
+Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

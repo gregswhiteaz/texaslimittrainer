@@ -3096,6 +3096,12 @@
       "event": "unlock",
       "file": "tests/ui/default-speed.acceptance.test.tsx",
       "reason": "TASK-12.7 Q-1: scope radio count to default-speed group"
+    },
+    {
+      "t": "2026-12-01T19:48:51",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-12.4 Q-n (D-7): add Reset all data button/dialog; re-pin only, no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.5",
@@ -3109,6 +3115,7 @@
   "doc_id": "doc-253",
   "relock_pending": [
     "tests/ui/settings-events.acceptance.test.tsx",
-    "tests/ui/default-speed.acceptance.test.tsx"
+    "tests/ui/default-speed.acceptance.test.tsx",
+    "e2e/settings.spec.ts"
   ]
 }

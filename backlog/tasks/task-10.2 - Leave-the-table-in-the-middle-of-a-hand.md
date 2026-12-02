@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T23:20:00Z'
+updated_date: '2026-12-02T02:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -97,6 +97,8 @@ Locked test(s) unlocked for TASK-12.1 Q-5 (Settings added to Home, route list an
 Locked test e2e/table-display.spec.ts amended by TASK-3.16 Q-5: duplicated helpers moved to e2e/support (no assertion, expected value or test name changed); unlocked under TASK-10.2 with reason logged.
 
 TASK-13.3 Q-5: locked test(s) re-pinned for the save-failed dialog (no assertion dropped).
+
+Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

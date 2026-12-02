@@ -2034,6 +2034,24 @@
       "event": "unlock",
       "file": "e2e/settings.spec.ts",
       "reason": "TASK-12.8 Q-1: add Bot banter to control list and Tab order"
+    },
+    {
+      "t": "2026-12-01T19:48:51",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-12.4 Q-n (D-7): add Reset all data button/dialog; re-pin only, no assertion removed"
+    },
+    {
+      "t": "2026-12-01T19:48:51",
+      "event": "unlock",
+      "file": "tests/ui/screen-list.acceptance.test.ts",
+      "reason": "TASK-12.4 Q-n (D-7): add Reset all data button/dialog; re-pin only, no assertion removed"
+    },
+    {
+      "t": "2026-12-01T19:48:51",
+      "event": "unlock",
+      "file": "e2e/play-money.spec.ts",
+      "reason": "TASK-12.4 Q-n (D-7): add Reset all data button/dialog; re-pin only, no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.1",
@@ -2051,6 +2069,9 @@
     "e2e/play-money.spec.ts",
     "e2e/settings.spec.ts",
     "e2e/settings.spec.ts",
-    "e2e/settings.spec.ts"
+    "e2e/settings.spec.ts",
+    "e2e/settings.spec.ts",
+    "tests/ui/screen-list.acceptance.test.ts",
+    "e2e/play-money.spec.ts"
   ]
 }
