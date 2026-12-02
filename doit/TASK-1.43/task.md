@@ -3,11 +3,13 @@ File: /Users/gregwhite/Documents/claudeworkspaces/limitholdem/backlog/tasks/task
 Task TASK-1.43 - Lift the temporary Dependabot major-version ignores when they are no longer needed
 ==================================================
 
-Status: ○ To Do
+Status: ◒ In Progress
 Priority: Low
 Type: chore
 Ordinal: 203000
+Assignee: @claude
 Created: 2026-11-20 00:29 (UTC)
+Updated: 2026-12-02 17:22 (UTC)
 Labels: dream-limit-holdem-trainer, follow-up
 Milestone: m-0
 Parent: TASK-1 - Prove the game headlessly
@@ -34,4 +36,16 @@ Acceptance Criteria:
 Definition of Done:
 --------------------------------------------------
 No Definition of Done items defined
+
+Implementation Plan:
+--------------------------------------------------
+1. Comment above each semver-major ignore in .github/dependabot.yml naming TASK-1.43 and its removal condition
+2. tests/ci/dependabot.acceptance.test.ts: exact NPM_TAIL toBe (groups→end), fragment updated for the comment; no assertion removed
+3. AC#2 (remove ignores) not met today; stays unticked, proof moves to a tracker chore (D-4)
+
+Full spec: doit/TASK-1.43/spec.md
+
+Implementation Notes:
+--------------------------------------------------
+Build: TASK-1.43 comments above both semver-major ignores; exact NPM_TAIL assertion added (mutation-proved); AC#2 re-checked, still not met; gate PASS. Paused before review while main CI is fixed (TASK-1.60).
 

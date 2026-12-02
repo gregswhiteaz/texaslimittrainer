@@ -1,12 +1,14 @@
 {
   "id": "TASK-1.43",
   "title": "Lift the temporary Dependabot major-version ignores when they are no longer needed",
-  "status": "To Do",
+  "status": "In Progress",
   "archived": false,
   "type": "chore",
   "priority": "low",
   "project": null,
-  "assignees": [],
+  "assignees": [
+    "@claude"
+  ],
   "reporter": null,
   "labels": [
     "dream-limit-holdem-trainer",
@@ -22,7 +24,7 @@
   "modifiedFiles": [],
   "ordinal": 203000,
   "createdAt": "2026-11-20T00:29:00Z",
-  "updatedAt": null,
+  "updatedAt": "2026-12-02T17:22:00Z",
   "dueDate": null,
   "isReady": true,
   "path": "backlog/tasks/task-1.43 - Lift-the-temporary-Dependabot-major-version-ignores-when-they-are-no-longer-needed.md",
@@ -36,7 +38,7 @@
       {
         "id": "TASK-1.43",
         "title": "Lift the temporary Dependabot major-version ignores when they are no longer needed",
-        "status": "To Do",
+        "status": "In Progress",
         "state": "resolved",
         "completed": false,
         "dependencyDepth": 0,
@@ -124,8 +126,8 @@
     }
   ],
   "definitionOfDone": [],
-  "implementationPlan": null,
-  "implementationNotes": null,
+  "implementationPlan": "1. Comment above each semver-major ignore in .github/dependabot.yml naming TASK-1.43 and its removal condition\n2. tests/ci/dependabot.acceptance.test.ts: exact NPM_TAIL toBe (groups\u2192end), fragment updated for the comment; no assertion removed\n3. AC#2 (remove ignores) not met today; stays unticked, proof moves to a tracker chore (D-4)\n\nFull spec: doit/TASK-1.43/spec.md",
+  "implementationNotes": "Build: TASK-1.43 comments above both semver-major ignores; exact NPM_TAIL assertion added (mutation-proved); AC#2 re-checked, still not met; gate PASS. Paused before review while main CI is fixed (TASK-1.60).",
   "comments": [],
   "finalSummary": null
 }
