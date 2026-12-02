@@ -1,11 +1,11 @@
 ---
 id: TASK-13.8
 title: Get new versions at the next launch, never mid-session
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T07:54:00Z'
+updated_date: '2026-12-02T07:55:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-276
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -91,4 +92,12 @@ Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app wi
 AC added from TASK-13.4 follow-up (review r1 MINOR: install fetches went through the HTTP cache).
 
 Build: cache:'reload' precache, appVersion meta + Home 'Updated to version' notice, NewerDataError screen, isolated e2e update server (4175/4176, ~7 s/project); D-7 locked re-pins; gate PASS
+
+Step 6a: spike TASK-13.16 created (how the version changes per local build so the update notice can appear).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Version updates now apply only at the next launch: install fetches bypass the HTTP cache, Home shows 'Updated to version N' once (last-run version in meta key appVersion), and a database newer than the build shows a 'newer version needed' screen and writes nothing. Verified: judge passed all 16 SPEC items in round 1; npm test 512 files green, e2e 818 passed, judge real-build checks passed in Chromium and WebKit; review took 2 rounds with no blocking findings. Review: Q-1 to Q-6 auto-accepted; flag Q-3 (new builds apply two launches later; option B visibilitychange update() would be one launch sooner); A-1 to A-11; D-7 edited two locked tests (TASK-2.10, TASK-12.4). Risks: package.json is 0.0.0 and local rebuilds do not bump it, so the notice will not appear in practice; spike candidate on per-build versioning. Scope 30 files, about 1465 lines vs 29/1350.
+<!-- SECTION:FINAL_SUMMARY:END -->
