@@ -51,6 +51,11 @@ function flushAndCount(): Promise<number> {
   });
 }
 
+/** Runs the page's queued React work (three MessageChannel hops) without fake time or a worker wait. */
+export async function flush(page: Page): Promise<void> {
+  await page.evaluate(flushAndCount);
+}
+
 /**
  * Waits in real time, without advancing the fake clock, until no worker request is in flight and React
  * has committed the replies. Gives up silently after `maxRealMs` so a held or silent worker cannot hang
@@ -68,6 +73,9 @@ export async function settle(page: Page, maxRealMs = 2000): Promise<void> {
  * counter that settle reads.
  */
 export async function installPausedClock(page: Page): Promise<void> {
+  // Opt-in forced lag (`TLH_E2E_MC_LAG=<ms>`), so a locked spec can be run unchanged under a slow page.
+  const lag = Number(process.env.TLH_E2E_MC_LAG);
+  if (Number.isInteger(lag) && lag > 0) await page.addInitScript(delayMessageChannels, lag);
   await page.addInitScript(countWorkerRequests);
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
@@ -107,6 +115,10 @@ export async function runUntil<T>(
     if (result) return result;
     const real = Date.now() - start;
     if (fake >= maxFakeMs || real >= maxRealMs) {
+      // A render queued by the last slice may run after runFor returns: let it land, then check once more.
+      await flush(page);
+      const last = await check();
+      if (last) return last;
       throw new Error(`${label} after ${fake} ms fake / ${real} ms real`);
     }
     await page.clock.runFor(50);
@@ -146,6 +158,8 @@ export async function runUntilMyTurn(
     ...bounds,
     label: 'runUntilMyTurn: not my turn',
   });
+  // The turn's passive effects (e.g. the session clock's interval) run a task after the buttons commit.
+  await flush(page);
 }
 
 /**
@@ -184,6 +198,38 @@ export function delayWorkerReplies(ms: number): void {
     }
   }
   window.Worker = DelayedWorker;
+}
+
+/**
+ * Init script (page.addInitScript(delayMessageChannels, ms)): a slow page task queue. Every message posted
+ * on a MessageChannel port the page creates is delivered `ms` real milliseconds late, in posting order. The
+ * delay runs in a blob worker, whose timers the page clock does not touch.
+ */
+export function delayMessageChannels(ms: number): void {
+  const RealMessageChannel = window.MessageChannel;
+  const source = `onmessage = (e) => setTimeout(() => postMessage(e.data), ${Number(ms)});`;
+  const timer = new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })));
+  const held = new Map<number, () => void>();
+  let next = 1;
+  timer.onmessage = ({ data }: MessageEvent<number>) => {
+    const deliver = held.get(data);
+    held.delete(data);
+    deliver?.();
+  };
+  class DelayedMessageChannel extends RealMessageChannel {
+    constructor() {
+      super();
+      for (const port of [this.port1, this.port2]) {
+        const post = port.postMessage.bind(port) as (...args: unknown[]) => void;
+        port.postMessage = (...args: unknown[]) => {
+          const id = next++;
+          held.set(id, () => post(...args));
+          timer.postMessage(id);
+        };
+      }
+    }
+  }
+  window.MessageChannel = DelayedMessageChannel;
 }
 
 interface TimerWindow {

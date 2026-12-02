@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-02T17:23:00Z'
-updated_date: '2026-12-02T17:41:00Z'
+updated_date: '2026-12-02T17:45:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -40,3 +40,9 @@ Main CI run 46930793036 (commit da487be5) failed in e2e/session-clock.spec.ts:18
 
 Full spec: doit/TASK-1.60/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build BLOCKED on SPEC-03 (single-message form cannot be red before the fix); resolved as recorded deviation Q-3 (auto-accepted): two-hop form, measured red 10/10 before and green after.
+<!-- SECTION:NOTES:END -->
