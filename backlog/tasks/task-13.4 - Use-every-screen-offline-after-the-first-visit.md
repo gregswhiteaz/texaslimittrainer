@@ -1,11 +1,11 @@
 ---
 id: TASK-13.4
 title: Use every screen offline after the first visit
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T05:11:00Z'
+updated_date: '2026-12-02T05:12:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-274
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -87,4 +88,12 @@ Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app wi
 Build BLOCKED on SPEC-02 wording (hands 2–20 are lone preflop folds, which open no review per REQ-043.12); resolved as recorded deviation Q-2 (auto-accepted, option 1). Other recorded deviations: ignoreVary cache match (vite preview Vary: Origin); sandbox CONFIG_FILES gains precache plugin.
 
 Build: in-repo precache plugin + hand-written cache-first service worker, prod-only registration, e2e SW blocked by default with opt-in offline spec (20-hand session ~5 s); gate PASS
+
+Step 6a: AC added to TASK-13.8 (precache install bypasses HTTP cache).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a hand-written service worker plus an in-repo Vite precache plugin (no new dependency). After one online visit the app relaunches offline (splash, Home) and plays a 20-hand cash session with hints, reviews, Leave table and Session Report. Every response comes from the worker cache. A check in every push proves the precache list equals the build output. Verified: judge round 1 PASS on all 11 SPEC items; npm test 1986 passed; full e2e 802 passed in Chromium and WebKit; lint and typecheck clean. Review to do: assumptions A-1 to A-8 in the story doc, and two recorded deviations. Q-2: hands 2-20 are lone preflop folds that open no review (REQ-043.12), so the spec expects none there. The cache lookup uses ignoreVary because vite preview sends Vary: Origin. This used 15 files against a budget of 14. Risks and follow-ups: one WebKit table-motion flake that did not reproduce. Hardening for TASK-13.8: precache with cache:'reload'. After a rebuild the browser serves the old build until all tabs close (docs/ui/offline.md).
+<!-- SECTION:FINAL_SUMMARY:END -->

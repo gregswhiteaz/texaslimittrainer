@@ -4,7 +4,7 @@ title: Get new versions at the next launch, never mid-session
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:14:00Z'
+updated_date: '2026-12-02T05:11:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -49,6 +49,7 @@ Plan key: E13-S08 · Dream: limit-holdem-trainer
 - [ ] #5 Given the update notice was shown once, When the app is launched again on the same version, Then Home does not show the notice [REQ-065.3]
 - [ ] #6 Given a fresh install of version N+1 with no earlier version, When Home opens, Then no update notice is shown [REQ-065.3]
 - [ ] #7 Given the stored database is newer than the running build (VersionError on open, e.g. an older cached build after an update), When the app launches, Then it does not show Home over failing storage but tells the user to reload to get the latest version, and writes nothing
+- [ ] #8 Given the service worker installs a new version, When it fetches the precache files, Then each request bypasses the browser HTTP cache (cache: 'reload'), so a host with a long max-age can never produce a cache that mixes files from two builds
 <!-- AC:END -->
 
 ## Definition of Done
@@ -73,4 +74,6 @@ Plan key: E13-S08 · Dream: limit-holdem-trainer
 AC added from TASK-13.7 follow-up (doc-257: VersionError/blocked/timeout opens still show Home with failing storage)
 
 Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. (Unblocked transitively via TASK-13.4.)
+
+AC added from TASK-13.4 follow-up (review r1 MINOR: install fetches went through the HTTP cache).
 <!-- SECTION:NOTES:END -->
