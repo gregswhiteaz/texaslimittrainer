@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/save-failed-retry.spec.ts::two Retry activations in one task start one write, close the dialog and deal on`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/save-failed-retry.spec.ts::a retry that finds the hand already stored closes the dialog and deals on`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `e2e/save-failed-retry.spec.ts::after a mouse-clicked Retry fails, focus is back on Retry`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#2",
+    "verification": "manual `docs/storage/hand-records.md` sections \"Write failure\" and \"Immutability\"",
+    "status": "pending"
+  }
+]

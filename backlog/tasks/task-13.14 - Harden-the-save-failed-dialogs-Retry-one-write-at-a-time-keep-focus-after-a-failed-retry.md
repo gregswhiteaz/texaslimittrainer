@@ -3,9 +3,11 @@ id: TASK-13.14
 title: >-
   Harden the save-failed dialog's Retry: one write at a time, keep focus after a
   failed retry
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-01T00:08:00Z'
+updated_date: '2026-12-02T14:50:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -29,3 +31,14 @@ From TASK-13.3 review and judge. (1) J-1-01: retrySave guards on render-time sta
 - [ ] #2 Given a retry that fails with ConstraintError because the hand is already stored, When it completes, Then the hand is treated as saved (dialog closes) rather than leaving the dialog stuck
 - [ ] #3 Given a mouse-clicked Retry that fails, When the dialog re-enables Retry, Then keyboard focus is on Retry in Chromium and WebKit
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. retryInFlight ref guards retrySave (one write per Retry, no timer)
+2. On retry only, ConstraintError from hand add counts as saved: dialog closes, play continues
+3. SaveFailedDialog returns focus to Retry after a failed retry
+4. e2e/save-failed-retry.spec.ts (double-activation, already-stored, focus) with handWritesStarted / armUnreportedWrite helpers; both browsers
+
+Full spec: doit/TASK-13.14/spec.md
+<!-- SECTION:PLAN:END -->
