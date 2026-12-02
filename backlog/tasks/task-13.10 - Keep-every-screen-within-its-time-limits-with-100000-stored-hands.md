@@ -1,11 +1,11 @@
 ---
 id: TASK-13.10
 title: Keep every screen within its time limits with 100,000 stored hands
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T12:20:00Z'
+updated_date: '2026-12-02T12:21:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -21,6 +21,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-278
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -85,3 +86,9 @@ Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app wi
 
 Build: e2e/screen-scale.spec.ts (every-push 1,000-hand walk; opt-in 100,000-hand walk, hint/review/bot p95 and frames). At 100,000 hands p95: review 29/13 ms, bot 1.2/12 ms, hint 30.9/32 ms; longest frame 33.4/20 ms (Chromium/WebKit). No src change; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Tests only; nothing in src/ changed. New e2e/screen-scale.spec.ts, helpers and unit tests prove that with 100,000 stored hands (500 sessions) every screen opens without error and the REQ-055 limits hold in Chromium and WebKit. p95 at 100,000 hands, Chromium/WebKit: hint 30.9/32.0 ms, review panel 29.0/13.0 ms, bot decision 1.2/12.0 ms, worst frame gap 33.4/20.0 ms. A-10 was measured first and held. The 1,000-hand wiring walk runs on every push and the 100,000-hand checks are opt-in (npm run e2e:slow). Verified: npm test 2034 passed, lint and typecheck clean, judge round 2 passed 8/8, CI green (judge round 1 failed on a CI-only unit timeout, fixed). Review assumptions A-1 to A-10, especially A-3 (timing in the test pages) and A-4 (uncontended bot round trip). Risk: the first Statistics open on seeded data takes 3-4 s (not tracked, seeded data only).
+<!-- SECTION:FINAL_SUMMARY:END -->
