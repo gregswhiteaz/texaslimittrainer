@@ -231,3 +231,79 @@ npm run e2e:slow
 # or just this test
 TLH_SLOW_TESTS=1 npx playwright test e2e/hand-records-kill.spec.ts --project=chromium
 ```
+
+## 100,000 stored hands (TASK-13.10, REQ-053.1)
+
+`e2e/screen-scale.spec.ts` checks that every screen still opens, and that the REQ-055 limits hold, with
+100,000 stored hands.
+
+**Seed** (`screenScaleLayout()` and `scaleReports()` in `tests/support/screen-scale.ts`):
+
+- 500 sessions of 200 hands each.
+- Session s seats 2, 6 or 10 players (s % 3) and starts 6 h after session s − 1. Its id is s in hex, padded to
+  32 digits.
+- Sessions 0…498 are ended. Those with s % 4 = 3 are sit-and-gos finishing 1 + (s % players); the rest are cash
+  games.
+- Session 499 is a paused 6-player cash session ($4/$8), so Home offers to resume it.
+- The hands are clones of really played pool hands (`scalePools`, written by `seedScaleHands`).
+- Each ended session also has the stored report built from its own 200 hands, giving 499 reports.
+
+**Why no index is needed.**
+
+- Hands are keyed `[sessionId, handNumber]`, so ending a session reads its own hands by key.
+- Reports and sessions are keyed by `sessionId`.
+- The only full scans at launch and Home are over sessions and reports, a few hundred records each.
+- During play, the Table only adds one record per hand. Hints, grades and bot moves never read the store.
+
+**What is checked:**
+
+- **Screen walk.** With the clock paused, the test opens Splash → Home (Resume shown) → Game Config → Home →
+  Resume → Table → Hand Review panel → Leave table → Session Report. It checks:
+  - each screen opens;
+  - no `pageerror` or `console.error` is raised;
+  - every request is same-origin;
+  - the new report equals `sessionReport` over the session's own hands, read by a key range;
+  - the 499 seeded reports are unchanged.
+- **Hint card.** 200 hints by `cellQuotas()` in the hint timing page (`e2e/support/hint-speed-harness.tsx`),
+  timed from click to painted card.
+- **Review panel and bot decision.** 200 reviewed hands by `reviewQuotas()` in the review timing page
+  (`e2e/support/review-speed-harness.tsx`). The review panel is timed from hand end to painted panel. A bot
+  decision is timed as the round trip of a bot request posted while no other advice request was unanswered (the
+  first 67/67/66 at 2/6/10 seats).
+- **Frames.** No gap over 100 ms between `requestAnimationFrame` timestamps may overlap an advice window. In
+  Chromium, no long task over 100 ms may overlap one either.
+
+The timing pages open in the seeded context, so every hand they play is written into the 100,000-hand store.
+Launch and Statistics at this scale are timed separately by [`e2e/launch-speed.spec.ts`](../../e2e/launch-speed.spec.ts)
+and [`e2e/statistics-speed.spec.ts`](../../e2e/statistics-speed.spec.ts).
+
+**Running it.**
+
+- On every push: a wiring walk on a 1,000-hand seed (500 sessions × 2 hands), with no time bound.
+- Opt-in, the rest:
+
+```sh
+npm run e2e:slow
+# or just this spec
+TLH_SLOW_TESTS=1 npx playwright test e2e/screen-scale.spec.ts --workers=1
+```
+
+**Results** on the reference machine (Apple silicon Mac, 2026-12-02, `--workers=1`):
+
+| Check                                        | Limit            | Chromium                        | WebKit         |
+| -------------------------------------------- | ---------------- | ------------------------------- | -------------- |
+| Hint card p95 (200 hints)                    | 1000 ms          | 30.90 ms                        | 32.00 ms       |
+| Review panel p95 (200 hands)                 | 1000 ms          | 29.00 ms                        | 13.00 ms       |
+| Bot decision p95 (200 uncontended requests)  | 100 ms           | 1.20 ms                         | 12.00 ms       |
+| Longest frame gap in hint windows            | 100 ms           | 33.3 ms (no long task > 100 ms) | 19.0 ms        |
+| Longest frame gap in advice-request windows  | 100 ms           | 33.4 ms (no long task > 100 ms) | 20.0 ms        |
+| Screen walk at 100,000 hands (incl. seeding) | opens, no errors | passed, 12.7 s                  | passed, 13.4 s |
+
+```text
+Hint card (chromium, 100,000 hands): p95 30.90 ms over 200 samples (limit 1000 ms)
+Review panel (chromium, 100,000 hands): p95 29.00 ms over 200 samples (limit 1000 ms)
+Bot decision (chromium, 100,000 hands): p95 1.20 ms over 200 samples (limit 100 ms)
+Hint card (webkit, 100,000 hands): p95 32.00 ms over 200 samples (limit 1000 ms)
+Review panel (webkit, 100,000 hands): p95 13.00 ms over 200 samples (limit 1000 ms)
+Bot decision (webkit, 100,000 hands): p95 12.00 ms over 200 samples (limit 100 ms)
+```
