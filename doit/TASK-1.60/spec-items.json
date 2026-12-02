@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `e2e/paused-clock-turn.spec.ts::a resumed clock reads 15:10 within one tick under a slow page task queue`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/paused-clock-turn.spec.ts::runUntilMyTurn returns after the user's turn effects have run`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/paused-clock-turn.spec.ts::runUntil sees a change queued by its last slice`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/paused-clock-turn.spec.ts::runUntil still throws at its bound without extra fake time`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#2",
+    "verification": "manual `TLH_E2E_MC_LAG=20 npx playwright test e2e/session-clock.spec.ts -g \"1-hour pause\" --repeat-each=5 --workers 1 --timeout 90000` (both projects; ~23 s per run under the lag)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3",
+    "verification": "manual `npx playwright test e2e/session-clock.spec.ts --repeat-each=30 --workers 1 --project=chromium`, then the same with `--project=webkit`, then `npm run e2e`",
+    "status": "pending"
+  }
+]
