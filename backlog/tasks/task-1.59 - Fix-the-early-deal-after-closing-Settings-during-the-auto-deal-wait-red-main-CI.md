@@ -3,7 +3,7 @@ id: TASK-1.59
 title: >-
   Fix the early deal after closing Settings during the auto-deal wait (red main
   CI)
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-02T00:20:00Z'
@@ -13,6 +13,8 @@ labels:
   - dream-limit-holdem-trainer
 milestone: m-2
 dependencies: []
+documentation:
+  - doc-272
 parent_task_id: TASK-1
 priority: high
 ordinal: 288000
@@ -49,3 +51,9 @@ Build: slicesUntil settles on in-flight advice-worker requests + 3 MessageChanne
 
 Judge r1 FAIL J-1-01 (setup race in own self-test, WebKit CI 46786801683). Unlocked e2e/paused-clock-helper.spec.ts under TASK-1.59 for a setup-only wait (no assertion change).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Fixed the red main CI (run 46776932585, settings-overlay.spec.ts:337). Root cause was a test-harness race, not a product bug: a real-time advice-worker reply could land between a slicesUntil check and the next fake-clock slice, so the test opened Settings 550 ms into the wait. slicesUntil now settles on in-flight worker requests first (test-only, no src/ change; 3 files, 236 lines vs budget 2/180). Verified: full e2e 779 passed in both browsers, 30x repeats green, 3 review rounds, judge round 2 passed all 6 items (round 1 failed on a setup race in the new self-test, fixed by a setup-only edit to the task's locked test). Please review assumptions A-1 to A-5 and auto-accepted Q-1 to Q-4 (about 24 locked specs now run with the counter). Risks: same latent race may exist for other runUntil users; a MINOR and a NIT carried over, not tracked.
+<!-- SECTION:FINAL_SUMMARY:END -->
