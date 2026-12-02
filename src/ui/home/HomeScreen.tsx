@@ -1,5 +1,6 @@
 import logoUrl from '../../assets/tlh-logo.jpg';
 import type { HomeSnapshot } from '../../table/home-snapshot';
+import { updateNoticeText } from '../../pwa/update-notice';
 import { useHeadingFocus } from '../useHeadingFocus';
 
 export interface HomeScreenProps {
@@ -18,6 +19,8 @@ export interface HomeScreenProps {
   readonly onOpenReport?: () => void;
   /** True when no session has ended yet: shows the first-use message instead of a snapshot (TASK-2.17). */
   readonly firstUse?: boolean;
+  /** TASK-13.8 D-2: the new version on the first Home after an update; undefined or null: no notice. */
+  readonly updatedTo?: string | null;
 }
 
 /** REQ-003.3's first-use text (TASK-2.17). */
@@ -66,6 +69,7 @@ export function HomeScreen({
   lastSession,
   onOpenReport,
   firstUse,
+  updatedTo,
 }: HomeScreenProps): React.JSX.Element {
   const heading = useHeadingFocus(focusHeading);
   return (
@@ -74,6 +78,11 @@ export function HomeScreen({
         <img src={logoUrl} alt="" width={64} height={64} />
         <h1 ref={heading}>TLH Trainer</h1>
       </header>
+      {updatedTo != null && (
+        <p className="home-update" role="status">
+          {updateNoticeText(updatedTo)}
+        </p>
+      )}
       <div className="home-body">
         <nav
           aria-label="Main menu"

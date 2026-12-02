@@ -66,6 +66,15 @@ export class MigrationError extends Error {
   }
 }
 
+/** The stored database is newer than this build: its open failed with `cause`, a VersionError (TASK-13.8 A-6). */
+export class NewerDataError extends Error {
+  override name = 'NewerDataError';
+
+  constructor(cause: unknown) {
+    super('Stored data is newer than this version', { cause });
+  }
+}
+
 const failures = new WeakMap<IDBTransaction, unknown>();
 
 /** Records `error` as the upgrade's failure cause (first call per transaction wins) and aborts it once (A-3). */

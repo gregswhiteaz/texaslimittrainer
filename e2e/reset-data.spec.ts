@@ -61,6 +61,9 @@ const settingsControl = (page: Page) =>
 const stylesToggle = (page: Page) =>
   page.getByRole('checkbox', { name: 'Show opponent styles at the table' });
 const allStores = (page: Page) => page.evaluate(readAllStores);
+/** TASK-13.8 Q-6: every launch also stores meta['appVersion']. */
+const withoutAppVersion = (meta: [IDBValidKey, unknown][] | undefined) =>
+  (meta ?? []).filter(([key]) => key !== 'appVersion');
 const persistCalls = (page: Page): Promise<number> =>
   page.evaluate(() => Number(localStorage.getItem('tlhPersistCalls') ?? '0'));
 const fakeSlice = (page: Page) => () => page.clock.runFor(50);
@@ -123,13 +126,14 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(stubPersist);
 });
 
-/** First launch: waits for Home and for the launch's persistent-storage record. */
+/** First launch: waits for Home and for the launch's persistent-storage record and the launch's appVersion
+ *  record (TASK-13.8). */
 async function launch(page: Page): Promise<void> {
   await page.goto('/');
   await expect(menu(page)).not.toHaveAttribute('data-paused', 'loading');
   await expect
     .poll(async () => (await allStores(page)).meta?.map(([key]) => key))
-    .toEqual(['persistentStorage']);
+    .toEqual(['appVersion', 'persistentStorage']);
 }
 
 /** AC#3 seed: 3 ended sessions with their reports and a paused session (500 hands), changed settings, and
@@ -267,6 +271,7 @@ test('Cancel, Enter and Escape leave every stored record unchanged', async ({ pa
   expect(before.reports).toHaveLength(3);
   expect(before.meta?.map(([key]) => key).sort()).toEqual([
     'actionLog',
+    'appVersion',
     'lastConfig',
     'persistentStorage',
   ]);
@@ -328,7 +333,9 @@ test('Delete everything clears every store and opens first-use Home with default
 test('after a reset the next launch asks for persistent storage again', async ({ page }) => {
   await launch(page);
   expect(await persistCalls(page)).toBe(1);
-  expect((await allStores(page)).meta).toEqual([['persistentStorage', { granted: true }]]);
+  expect(withoutAppVersion((await allStores(page)).meta)).toEqual([
+    ['persistentStorage', { granted: true }],
+  ]);
 
   await openSettings(page);
   await openResetDialog(page);
@@ -341,7 +348,7 @@ test('after a reset the next launch asks for persistent storage again', async ({
   await expect(menu(page)).not.toHaveAttribute('data-paused', 'loading');
   await expect.poll(() => persistCalls(page)).toBe(2);
   await expect
-    .poll(async () => (await allStores(page)).meta)
+    .poll(async () => withoutAppVersion((await allStores(page)).meta))
     .toEqual([['persistentStorage', { granted: true }]]);
 });
 

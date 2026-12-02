@@ -22,8 +22,8 @@ function loadWorker({ addAllFails = false } = {}) {
     [`${ORIGIN}/index.html`, 'cached index'],
   ]);
   const cache = {
-    addAll: vi.fn((urls: string[]) =>
-      addAllFails ? Promise.reject(new Error('offline')) : Promise.resolve(urls),
+    addAll: vi.fn((requests: Request[]) =>
+      addAllFails ? Promise.reject(new Error('offline')) : Promise.resolve(requests),
     ),
     match: vi.fn((request: string | { url: string }) =>
       Promise.resolve(stored.get(typeof request === 'string' ? request : request.url)),
@@ -45,7 +45,7 @@ function loadWorker({ addAllFails = false } = {}) {
     skipWaiting,
     addEventListener: (type: string, listener: Listener) => listeners.set(type, listener),
   };
-  runInNewContext(SOURCE, { self, caches, fetch, URL });
+  runInNewContext(SOURCE, { self, caches, fetch, URL, Request });
 
   /** Dispatches `type` and returns the promise given to waitUntil or respondWith (undefined if none). */
   const dispatch = (type: string, request?: object): Promise<unknown> | undefined => {
@@ -66,13 +66,17 @@ const get = (path: string, mode = 'cors', origin = ORIGIN) => ({
 });
 
 describe('service worker', () => {
-  it('install precaches every listed file into the versioned cache', async () => {
+  it('install precaches every listed file into the versioned cache, past the HTTP cache', async () => {
     const worker = loadWorker();
     await worker.dispatch('install');
     expect(worker.caches.open).toHaveBeenCalledWith('tlh-precache-v1');
-    expect(worker.cache.addAll).toHaveBeenCalledWith([
-      `${ORIGIN}/assets/a-1.js`,
-      `${ORIGIN}/index.html`,
+    expect(worker.cache.addAll).toHaveBeenCalledTimes(1);
+    const requests = worker.cache.addAll.mock.calls[0]?.[0] ?? [];
+    // TASK-13.8 AC#8: one Request per listed file, in order, each with cache: 'reload'.
+    expect(requests.every((request) => request instanceof Request)).toBe(true);
+    expect(requests.map(({ url, cache }) => ({ url, cache }))).toEqual([
+      { url: `${ORIGIN}/assets/a-1.js`, cache: 'reload' },
+      { url: `${ORIGIN}/index.html`, cache: 'reload' },
     ]);
     expect(worker.skipWaiting).not.toHaveBeenCalled();
   });
@@ -80,6 +84,7 @@ describe('service worker', () => {
   it('install fails when any file cannot be cached', async () => {
     const worker = loadWorker({ addAllFails: true });
     await expect(worker.dispatch('install')).rejects.toThrow('offline');
+    expect(worker.skipWaiting).not.toHaveBeenCalled();
   });
 
   it('activate deletes older precaches only and claims the clients once', async () => {

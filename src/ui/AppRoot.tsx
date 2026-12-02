@@ -1,9 +1,10 @@
 import { Component } from 'react';
-import { MigrationError } from '../storage/migrations';
+import { MigrationError, NewerDataError } from '../storage/migrations';
 import { sharedAdviceClient } from './advice/advice-client';
 import App from './App';
 import { ErrorScreen } from './error/ErrorScreen';
 import { MigrationErrorScreen } from './error/MigrationErrorScreen';
+import { NewerDataScreen } from './error/NewerDataScreen';
 import { unexpectedFromErrorEvent, unexpectedFromRejection } from './error/unexpected-error';
 import { SplashScreen } from './splash/SplashScreen';
 import { launchReady } from './splash/launch';
@@ -16,6 +17,8 @@ interface State {
   readonly launch: 'loading' | 'failed' | 'ready';
   /** TASK-13.7: the step of a failed stored-data migration; once set, only the migration error screen shows. */
   readonly migration: { readonly from: number; readonly to: number } | null;
+  /** TASK-13.8: the stored database is newer than this build; once set, only the newer-data screen shows. */
+  readonly newerData: boolean;
 }
 
 /**
@@ -25,7 +28,13 @@ interface State {
  * ignored (A-2).
  */
 export class AppRoot extends Component<object, State> {
-  override state: State = { error: false, returned: false, launch: 'loading', migration: null };
+  override state: State = {
+    error: false,
+    returned: false,
+    launch: 'loading',
+    migration: null,
+    newerData: false,
+  };
   /** Set with the first error and cleared by Return Home, so only that error is logged (A-2, D-4). */
   #showing = false;
   /** Only the latest load attempt may set `launch` (StrictMode double mount, Retry). */
@@ -84,6 +93,11 @@ export class AppRoot extends Component<object, State> {
           this.setState({ migration: { from: error.from, to: error.to } });
           return;
         }
+        if (error instanceof NewerDataError) {
+          // launchReady has logged it (TASK-13.8 A-6).
+          this.setState({ newerData: true });
+          return;
+        }
         console.error('Strategy data could not be loaded', error);
         this.setState({ launch: 'failed' });
       },
@@ -105,8 +119,9 @@ export class AppRoot extends Component<object, State> {
   };
 
   override render(): React.JSX.Element {
-    const { error, returned, launch, migration } = this.state;
+    const { error, returned, launch, migration, newerData } = this.state;
     if (migration !== null) return <MigrationErrorScreen from={migration.from} to={migration.to} />;
+    if (newerData) return <NewerDataScreen />;
     if (error) return <ErrorScreen onHome={this.#returnHome} />;
     if (launch === 'ready') return <App returned={returned} />;
     return <SplashScreen failed={launch === 'failed'} onRetry={this.#load} />;

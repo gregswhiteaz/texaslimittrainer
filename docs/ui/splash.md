@@ -5,8 +5,9 @@ strategy data (charts, ranges, bot styles) have loaded. Home then opens with no 
 
 - `src/ui/splash/SplashScreen.tsx`: the splash in its loading and failed states, and its text constants.
 - `src/ui/splash/strategy-load.ts`: `loadStrategy()` and `STRATEGY_LOAD_TIMEOUT_MS`.
-- `src/ui/AppRoot.tsx`: the launch gate (`launch: 'loading' | 'failed' | 'ready'`): ErrorScreen if an
-  unexpected error is showing, else App once `ready`, else the splash.
+- `src/ui/AppRoot.tsx`: the launch gate (`launch: 'loading' | 'failed' | 'ready'`): the migration or newer-data
+  screen if launch found one, else ErrorScreen if an unexpected error is showing, else App once `ready`, else the
+  splash.
 - `src/table/advice-service.ts` / `src/ui/advice/advice-client.ts`: the `'ready'` request and
   `AdviceClient.ready()`.
 
@@ -34,6 +35,18 @@ worker, which is asked for `'ready'` again. Only the latest attempt sets the sta
 A failed stored-data migration (TASK-13.7) is different: `launchReady` rejects with the `MigrationError` and
 the splash is replaced by the migration error screen naming the failing step, with no Retry, and Home never
 opens. See `docs/storage/migrations.md`, "When a migration fails".
+
+A database newer than the running build (TASK-13.8 AC#7; for example an older cached build opened after an
+update) makes the storage open fail with a `VersionError`. `launchReady` logs
+`Stored data is newer than this version` and rejects with `NewerDataError` (`src/storage/migrations.ts`), whatever
+the strategy load did. `AppRoot` then shows `src/ui/error/NewerDataScreen.tsx` in place of the whole app (after
+the migration screen in priority): the heading `A newer version of TLH Trainer is needed` and the text
+`Your data was saved by a newer version of TLH Trainer than this one.` and
+`Nothing was changed. Close TLH Trainer and open it again, or reload the page, to get the latest version.` It has
+no controls (a Reload button could loop while an old worker controls the only tab), App never mounts and nothing
+is written. Other storage open failures (blocked, timed out) still open Home as before. Tests:
+`tests/ui/newer-data.acceptance.test.tsx`, `e2e/newer-data.spec.ts`, and the offline case in
+`e2e/update.spec.ts`.
 
 ## Look and accessibility
 

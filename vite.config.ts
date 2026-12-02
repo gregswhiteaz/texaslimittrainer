@@ -10,7 +10,8 @@ export default defineConfig({
   // cspPlugin edits index.html before precachePlugin hashes the written files (D-5).
   plugins: [react(), cspPlugin({ enabled: process.env.TLH_E2E_NO_CSP !== '1' }), precachePlugin()],
   // Only the version string is inlined, never the rest of package.json (TASK-12.1 A-4).
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  // TLH_E2E_APP_VERSION exists only for the e2e update server's builds N and N+1 (TASK-13.8 A-8); never ship it.
+  define: { __APP_VERSION__: JSON.stringify(process.env.TLH_E2E_APP_VERSION || pkg.version) },
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
     environment: 'node',

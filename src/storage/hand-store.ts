@@ -37,6 +37,12 @@ import {
   type ActionLogPreferenceWriter,
 } from './action-log-preference';
 import {
+  APP_VERSION_KEY,
+  parseAppVersionRecord,
+  type AppVersionReader,
+  type AppVersionWriter,
+} from './app-version-record';
+import {
   parsePersistentStorage,
   type PersistentStorageReader,
   type PersistentStorageWriter,
@@ -75,6 +81,8 @@ export const PERSISTENT_STORAGE_KEY = 'persistentStorage';
 export { LAST_CONFIG_KEY };
 /** The META_STORE key of the action-log preference record (TASK-4.3 D-1), { collapsed: boolean }. */
 export { ACTION_LOG_KEY };
+/** The META_STORE key of the last-run version record (TASK-13.8 D-1), { version: string }. */
+export { APP_VERSION_KEY };
 
 /** An open blocked by another connection that did not close on `versionchange` (e.g. an older app build). */
 export class UpgradeBlockedError extends Error {
@@ -405,7 +413,9 @@ type AppStore = HandStore &
   LastConfigReader &
   LastConfigWriter &
   ActionLogPreferenceReader &
-  ActionLogPreferenceWriter & {
+  ActionLogPreferenceWriter &
+  AppVersionReader &
+  AppVersionWriter & {
     /** Resolves once the database is open with every due migration step done; rejects as any call does. */
     ready(): Promise<void>;
     /** The schema version of every logical store (D-1). */
@@ -644,6 +654,19 @@ export function openHandStore(
       return completed(
         transaction,
         transaction.objectStore(META_STORE).put({ collapsed }, ACTION_LOG_KEY),
+      );
+    },
+    async readLastRunVersion() {
+      const value: unknown = await requested((await readOnly(META_STORE)).get(APP_VERSION_KEY));
+      return parseAppVersionRecord(value);
+    },
+    async writeLastRunVersion(version) {
+      const transaction = (await database()).transaction(META_STORE, 'readwrite', {
+        durability: 'strict',
+      });
+      return completed(
+        transaction,
+        transaction.objectStore(META_STORE).put({ version }, APP_VERSION_KEY),
       );
     },
     async deleteAllData() {

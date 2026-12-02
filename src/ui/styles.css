@@ -52,6 +52,12 @@ h1[tabindex='-1']:focus {
   border-radius: 12px;
 }
 
+.home-update {
+  margin: 0;
+  color: #a7aeb8;
+  font-size: 15px;
+}
+
 .home-body {
   display: flex;
   flex-wrap: wrap;

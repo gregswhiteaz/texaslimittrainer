@@ -9,6 +9,7 @@ import {
   type TrendGrouping,
 } from '../stats/trends';
 import type { LineUpPreset } from '../bots/lineup';
+import { launchUpdateNotice } from '../pwa/update-notice';
 import { sharedHandStore } from '../storage/hand-store';
 import { homeSnapshot, isFirstUse } from '../table/home-snapshot';
 import { lastConfigOf, type LastConfig } from '../table/last-config';
@@ -115,6 +116,20 @@ export default function App({
   // The ending screen this App has started ending, so StrictMode's second effect run (same object) does not
   // end it twice, while each Leave table (a new object) does, even for a resumed session id.
   const endingScreen = useRef<Extract<Screen, { name: 'ending' }> | null>(null);
+  // TASK-13.8 A-5: the update notice shows on the launch's first Home only, so not after Return Home either.
+  const [updatedTo, setUpdatedTo] = useState<string | null>(null);
+  const [leftFirstHome, setLeftFirstHome] = useState(returned);
+  if (screen.name !== 'home' && !leftFirstHome) setLeftFirstHome(true);
+  useEffect(() => {
+    let cancelled = false;
+    void launchUpdateNotice().then((version) => {
+      if (!cancelled) setUpdatedTo(version);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     sharedHandStore()
@@ -521,6 +536,7 @@ export default function App({
         return (
           <HomeScreen
             focusHeading={screen.returned}
+            updatedTo={leftFirstHome ? null : updatedTo}
             onNewGame={() => {
               setPaused(undefined);
               setScreen({ name: 'config' });

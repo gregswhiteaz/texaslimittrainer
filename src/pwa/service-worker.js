@@ -26,7 +26,14 @@ const onFetch = /** @type {WorkerScope['onFetch']} */ (self.addEventListener.bin
 const urlOf = (/** @type {string} */ file) => new URL(file, sw.registration.scope).href;
 
 onLifecycle('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE_FILES.map(urlOf))));
+  // cache: 'reload' bypasses the HTTP cache, so a long max-age can never mix two builds' files (TASK-13.8 AC#8).
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) =>
+        cache.addAll(PRECACHE_FILES.map((file) => new Request(urlOf(file), { cache: 'reload' }))),
+      ),
+  );
 });
 
 onLifecycle('activate', (event) => {

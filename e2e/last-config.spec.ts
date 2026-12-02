@@ -211,6 +211,7 @@ test('a fresh install shows cash game, 6 players, $4 / $8, the mixed seats and r
   await expect(homeHeading(page)).toBeVisible();
   expect(await storedLast(page)).toBeUndefined();
   for (const value of await page.evaluate(readStore, 'meta')) {
+    if (Object.keys(value as object).join() === 'version') continue; // TASK-13.8 Q-5: the appVersion record
     expect(Object.keys(value as object)).toEqual(['granted']);
   }
 

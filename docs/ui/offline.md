@@ -27,8 +27,9 @@ A template without one of the markers fails the build with `service-worker templ
 
 ## Cache rules
 
-- Install: opens `tlh-precache-<version>` and adds every listed file. If any file cannot be fetched, install
-  fails and the worker never activates; the next online visit tries again.
+- Install: opens `tlh-precache-<version>` and adds every listed file, each as a `Request` with
+  `cache: 'reload'`, so the fetch bypasses the browser's HTTP cache (TASK-13.8 AC#8). If any file cannot be
+  fetched, install fails and the worker never activates; the next online visit tries again.
 - Activate: deletes other `tlh-precache-*` caches (never caches with other names) and claims open pages, so the
   first page is controlled without a reload.
 - Fetch: only same-origin GET requests are handled. A navigation gets the cached `index.html` (the app has no
@@ -37,7 +38,50 @@ A template without one of the markers fails the build with `service-worker templ
   precache requests did not. A miss falls through to the network. Non-GET and cross-origin requests are not
   touched.
 - No `skipWaiting()`, no reload, no messages and no logging. After a new build, the new worker waits until every
-  tab of the old version is closed; the update experience is TASK-13.8.
+  tab of the old version is closed (see "Updates").
+
+## Updates (TASK-13.8, REQ-065.2, REQ-065.3)
+
+A new version never changes the app in the middle of a session:
+
+- Detection is the browser's own: `register()` at every launch and every navigation check `sw.js` for changes.
+  The app adds no polling, timer or message channel. A version deployed while the app runs is downloaded at the
+  next check, so it may apply one launch later.
+- The new worker installs in the background and then waits (`registration.waiting`). The running version keeps
+  serving every request from its own cache, with no reload, until every tab of it is closed. The next launch
+  runs the new version; its activate step deletes the old cache.
+- `cache: 'reload'` on the install fetches matters when the host sends a long `max-age`: without it, the new
+  cache could hold the old build's `index.html` from the HTTP cache next to the new build's assets.
+- The version that last ran is kept in the `meta` store under `appVersion` as `{ version: string }`
+  (`src/storage/app-version-record.ts`). After launch (so after every migration), `launchUpdateNotice()` in
+  `src/pwa/update-notice.ts` runs once per page load: if a valid stored version differs from `APP_VERSION`, it
+  writes the new one and Home shows `Updated to version <x>` (`<p class="home-update" role="status">`) until the
+  user leaves Home. A fresh install (no record, or an invalid one) writes the record and shows nothing; the same
+  version writes nothing. The versions are compared as strings. If the read or write fails, no notice shows and
+  `App version could not be recorded` is logged. Reset data clears the record with everything else.
+- `package.json`'s `version` is the version string, so a rebuild without a version bump shows no notice.
+- A database newer than the running build (an old cached build after an update) shows the newer-data screen;
+  see `docs/ui/splash.md`.
+
+### The e2e update server
+
+`e2e/update.spec.ts` needs two builds at one origin. The third `webServer` in `playwright.config.ts` builds
+`1.0.0` into `dist-update/n` and `1.0.1` into `dist-update/n1` (`TLH_E2E_APP_VERSION` overrides the version
+string; e2e only, never shipped) and runs `tools/e2e/serve-updates.ts`. That is a test-only `node:http` server on
+`localhost` ports 4175 (Chromium project) and 4176 (WebKit project). Each port serves `n` until
+`POST /__e2e/deploy?build=n1` (or `n`) switches it, every file with `Cache-Control: public, max-age=31536000`.
+Paths outside the build directory get 404. To try it by hand:
+
+```sh
+TLH_E2E_APP_VERSION=1.0.0 npm run build -- --outDir dist-update/n --emptyOutDir
+TLH_E2E_APP_VERSION=1.0.1 npm run build -- --outDir dist-update/n1 --emptyOutDir
+node tools/e2e/serve-updates.ts --root dist-update --ports 4175,4176
+# open http://localhost:4175, start a game, then:
+curl -X POST 'http://localhost:4175/__e2e/deploy?build=n1'
+```
+
+DevTools → Application → Service workers then shows the new worker "waiting to activate" after a reload check.
+Close the tab and open the origin again: Home says `Updated to version 1.0.1`.
 
 ## Registration
 
@@ -59,8 +103,13 @@ until `sw.js` shows as activated, then tick Network → Offline and reload.
   (axe clean), and a 20-hand cash session with Hint, the Hand Review panel and Leave table ends in a saved
   Session Report, with every request answered by the service worker. A negative control shows the same offline
   relaunch fails without a service worker.
+- `e2e/update.spec.ts` (update server): N+1 installs and waits while N plays 11 hands with no reload and only
+  N's files; the next offline launch runs N+1, shows the notice once, and Settings says `Version 1.0.1`; a fresh
+  install shows no notice; a newer database offline shows the newer-data screen.
 - Every other e2e spec runs with service workers blocked (`serviceWorkers: 'block'` in `playwright.config.ts`),
-  so cached builds never mask a change and `page.route` still sees every request. Only `e2e/offline.spec.ts`
-  opts in with `test.use({ serviceWorkers: 'allow' })`.
+  so cached builds never mask a change and `page.route` still sees every request. Only `e2e/offline.spec.ts`,
+  `e2e/privacy.spec.ts` and `e2e/update.spec.ts` opt in with `test.use({ serviceWorkers: 'allow' })`.
 - Unit: `tests/pwa/precache.test.ts` (helpers), `tests/pwa/service-worker.test.ts` (the rendered worker in
-  `node:vm`), `tests/pwa/register-service-worker.test.ts`.
+  `node:vm`), `tests/pwa/register-service-worker.test.ts`, `tests/pwa/update-notice.test.ts`,
+  `tests/pwa/update-notice.acceptance.test.ts`, `tests/ui/home-update.acceptance.test.tsx`,
+  `tests/e2e-tools/update-server.test.ts`.

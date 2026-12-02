@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-csp/
+dist-update/
 coverage/
 .DS_Store
 *.log
