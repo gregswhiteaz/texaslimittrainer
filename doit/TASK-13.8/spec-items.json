@@ -3,96 +3,96 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#7, DoD#8",
     "verification": "acceptance `e2e/update.spec.ts::a new version downloads in the background and waits while the session runs`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#8",
     "verification": "acceptance `e2e/update.spec.ts::a new version downloads in the background and waits while the session runs`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, AC#8, DoD#7, DoD#12",
     "verification": "acceptance `e2e/update.spec.ts::the next launch runs the new version and says so once`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, AC#5, DoD#7",
     "verification": "acceptance `e2e/update.spec.ts::the next launch runs the new version and says so once`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#6",
     "verification": "acceptance `e2e/update.spec.ts::a fresh install of the new version shows no update notice`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#4, AC#5, AC#6",
     "verification": "acceptance `tests/pwa/update-notice.acceptance.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#4, AC#6",
     "verification": "acceptance `tests/ui/home-update.acceptance.test.tsx`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#5, AC#6",
     "verification": "unit `tests/pwa/update-notice.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#7",
     "verification": "acceptance `tests/ui/newer-data.acceptance.test.tsx`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#7, DoD#7, DoD#8",
     "verification": "acceptance `e2e/newer-data.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#12, AC#7",
     "verification": "acceptance `e2e/update.spec.ts::offline, a newer stored database shows the reload screen`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#8",
     "verification": "unit `tests/pwa/service-worker.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "AC#8, DoD#1",
     "verification": "unit `tests/e2e-tools/update-server.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#1, DoD#2",
     "verification": "command `npx playwright test e2e/last-config.spec.ts e2e/reset-data.spec.ts e2e/offline.spec.ts e2e/privacy.spec.ts e2e/migration-failure.spec.ts e2e/schema-migration.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#9, DoD#10",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run playtest -- --hands 10000`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#11",
     "verification": "manual `review docs/ui/offline.md, docs/ui/splash.md and the published Backlog doc`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

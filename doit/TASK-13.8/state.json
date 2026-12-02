@@ -5,13 +5,30 @@
   "base_commit": "cfa5c9cf76c33431825d132ad4b5a4953a1a1347",
   "started": "2026-12-01T23:25:07",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0,
+    "SPEC-15": 0,
+    "SPEC-16": 0
+  },
   "locked_tests": {
     "e2e/newer-data.spec.ts": "869aa777e636785ee2a43ae58b343f42fe435391fe7001906ea38794b3c74df3",
     "e2e/update.spec.ts": "06efcbb5dac319961caa214c075dc1daba8ba27615410c679265dde2a6b286cf",
@@ -3495,5 +3512,8 @@
     "1": 0,
     "2": 0
   },
-  "relock_pending": []
+  "relock_pending": [],
+  "judge_results": {
+    "1": "PASS"
+  }
 }
