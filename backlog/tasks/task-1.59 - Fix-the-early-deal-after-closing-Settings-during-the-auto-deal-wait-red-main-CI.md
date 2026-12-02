@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-02T00:20:00Z'
-updated_date: '2026-12-02T00:31:00Z'
+updated_date: '2026-12-02T01:04:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -41,3 +41,9 @@ Main CI run 46776932585 (commit c82065cc) failed in e2e/settings-overlay.spec.ts
 
 Full spec: doit/TASK-1.59/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: slicesUntil settles on in-flight advice-worker requests + 3 MessageChannel hops (2 s cap) before each check; self-test e2e/paused-clock-helper.spec.ts red before fix in both browsers; full e2e 775 pass; gate PASS (build #3; #2 failed on unrelated heavy unit-test timeouts under load)
+<!-- SECTION:NOTES:END -->
