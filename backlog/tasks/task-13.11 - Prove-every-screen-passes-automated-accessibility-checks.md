@@ -1,11 +1,11 @@
 ---
 id: TASK-13.11
 title: Prove every screen passes automated accessibility checks
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T13:33:00Z'
+updated_date: '2026-12-02T13:34:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -29,6 +29,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-279
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -101,3 +102,9 @@ Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app wi
 
 Build: e2e/a11y-sweep.spec.ts (24 states, every SCREEN_LIST id, both browsers, every push ~13 s; fixtures prove the gate fails); 0 serious/critical violations; no src change; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added an accessibility sweep (e2e/a11y-sweep.spec.ts, support/a11y-sweep.ts, CI tooling test, docs/ui/accessibility.md). It checks 24 states in Chromium and WebKit with axe plus a play-money check on every push (about 13 s) and covers every SCREEN_LIST id. Measured first: 0 serious/critical violations on all 24 states, so no src/ change. Verified: judge PASS on 10/10 items, including mutations (removed label, real-money text and a fake screen id all fail naming state and rule). e2e 834 passed, lint, typecheck and unit tests clean, CI green. Assumptions to review: A-1..A-6 (D-1: sweep runs on 4173 because the CSP build blocks blob workers). Risks: 2 gate failures from machine load, not code. Follow-ups: only 2 optional NITs (sit-and-go state marker; 'copied' comment should say 'adapted').
+<!-- SECTION:FINAL_SUMMARY:END -->
