@@ -151,7 +151,12 @@ for any hand write still running and then calls `endSession` ([reports.md](../st
 least one completed hand the Session report opens, its `Session report` heading focused: the header line
 (game, players, limits, hands) and the cash tiles Result, BB/100 and Rebuys, then `Back to Home`. With 0
 completed hands the session is deleted and Home opens with no report. An ended session never shows in Resume.
-If the session cannot be ended, the error is logged and Home opens with the session still paused.
+If the session cannot be ended (TASK-13.15), the error is logged, nothing is changed and the busy screen
+becomes `Session report not saved` (heading focused): `The session report could not be saved. Retry the save,
+or go back to Home.`, with `Retry` and `Back to Home`. Retry ends the session again at the time it was left,
+one attempt at a time (Retry is disabled while it runs, and focused again if it fails); when it works the
+Session report opens, and the session is ended once. Back to Home leaves the session paused and resumable. The
+same applies to See results and the sit-and-go timed end, which leave the table the same way.
 
 **Leave table during a hand (TASK-10.2, REQ-004.7, REQ-004.8).** From the hand's deal until its result shows,
 Leave table first opens a modal dialog, `Leave now? Your hand will be folded.`, with `Cancel` (focused) and

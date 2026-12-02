@@ -355,7 +355,8 @@ h1[tabindex='-1']:focus {
 }
 
 .screen .report-home,
-.screen .error-home {
+.screen .error-home,
+.screen .end-failed-retry {
   align-self: flex-start;
   padding: 0 24px;
   background: #d7262e;

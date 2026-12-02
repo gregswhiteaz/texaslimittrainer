@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { ActionRecord, SeatNumber } from '../../src/engine/hand';
 import { seatSession, type SessionConfig } from '../../src/table/session';
 import { playingTimeText } from '../../src/table/session-clock';
 import { sessionRecord } from '../../src/table/session-record';
@@ -6,6 +7,7 @@ import {
   parseSessionReport,
   sessionReport,
   timeTiles,
+  type ReportHand,
   type SessionReport,
 } from '../../src/table/session-report';
 
@@ -26,6 +28,29 @@ function report(
   );
   return sessionReport(record, ENDED);
 }
+
+const act = (
+  street: ActionRecord['street'],
+  seat: SeatNumber,
+  type: ActionRecord['type'],
+): ActionRecord => ({ street, seat, type, amount: 0, added: 0 });
+
+/** A 6-seat hand with the user on seat 1 and no decisions, so the report adds only `style` (A-6). */
+const HAND: ReportHand = {
+  userSeat: 1,
+  seats: [1, 2, 3, 4, 5, 6].map((seat) => ({ seat })),
+  actions: [
+    act('preflop', 2, 'small-blind'),
+    act('preflop', 3, 'big-blind'),
+    act('preflop', 1, 'fold'),
+  ],
+  board: [],
+  result: {
+    endedBy: 'fold',
+    showdown: [],
+    awards: [{ pot: 12, amount: 12, winners: [{ seat: 3, amount: 12 }] }],
+  },
+};
 
 const time = (value: string) => ({ key: 'time', label: 'Playing time', value });
 const pace = (value: string) => ({ key: 'pace', label: 'Hands per hour', value });
@@ -63,6 +88,16 @@ describe('session report time', () => {
 
     // The field sits before the optional per-hand sections (D-3).
     expect(Object.keys(report(300, 5_400_000)).at(-1)).toBe('playingMs');
+    // TASK-13.15 AC#3: with a stored hand, so `style` exists and a swapped order fails.
+    const record = sessionRecord(
+      { ...seatSession(), handNumber: 301 },
+      { sessionId: SESSION_ID, startedAt: STARTED, updatedAt: ENDED, playingMs: 5_400_000 },
+    );
+    const keys = Object.keys(sessionReport(record, ENDED, [HAND]));
+    expect(keys).toContain('style');
+    expect(keys.indexOf('playingMs')).toBeGreaterThanOrEqual(0);
+    expect(keys.indexOf('playingMs')).toBeLessThan(keys.indexOf('style'));
+    expect(keys.slice(-2)).toEqual(['playingMs', 'style']);
   });
 
   it('parseSessionReport validates playingMs', () => {

@@ -20,6 +20,8 @@ import { DEFAULT_SETTINGS, gameConfigDefaults, type Settings } from '../table/se
 import { resumeSummary } from '../table/table-view';
 import { DeckColoursContext } from './cards/PlayingCard';
 import { GameConfigScreen } from './config/GameConfigScreen';
+import { endLeftSession, type EndOutcome } from './end-left-session';
+import { EndFailedScreen } from './error/EndFailedScreen';
 import { HomeScreen } from './home/HomeScreen';
 import { ReportScreen } from './report/ReportScreen';
 import { createSettingsSaver } from './settings/settings-save';
@@ -116,6 +118,13 @@ export default function App({
   // The ending screen this App has started ending, so StrictMode's second effect run (same object) does not
   // end it twice, while each Leave table (a new object) does, even for a resumed session id.
   const endingScreen = useRef<Extract<Screen, { name: 'ending' }> | null>(null);
+  // TASK-13.15 D-4: the failed end of the shown ending screen, kept apart so the ending effect never re-runs.
+  const [endFailure, setEndFailure] = useState<{
+    readonly sessionId: string;
+    readonly endedAt: Date;
+    readonly retrying: boolean;
+  } | null>(null);
+  const endInFlight = useRef(false);
   // TASK-13.8 A-5: the update notice shows on the launch's first Home only, so not after Return Home either.
   const [updatedTo, setUpdatedTo] = useState<string | null>(null);
   const [leftFirstHome, setLeftFirstHome] = useState(returned);
@@ -299,36 +308,49 @@ export default function App({
   // Leave table ends the session here, after the Table has unmounted: every passive effect of earlier
   // commits (including the one that queues the last hand's write) has run, so tableWritesSettled() covers
   // every table write and endSession runs after all of them (A-4, A-5).
+  // A failed end keeps the ending screen and shows EndFailedScreen; Retry ends again at the same endedAt.
+  const applyEnd = (outcome: EndOutcome, sessionId: string, endedAt: Date): void => {
+    if (outcome.kind === 'failed') {
+      setEndFailure({ sessionId, endedAt, retrying: false });
+      return;
+    }
+    setEndFailure(null);
+    setScreen(
+      outcome.kind === 'home'
+        ? { name: 'home', returned: true }
+        : { name: 'report', report: outcome.report },
+    );
+  };
   const ending = screen.name === 'ending' ? screen : null;
   useEffect(() => {
     if (ending === null || endingScreen.current === ending) return;
     endingScreen.current = ending;
-    tableWritesSettled()
-      .then(() => sharedHandStore().endSession(ending.sessionId, new Date()))
-      .then(
-        (report) =>
-          setScreen(
-            report === null ? { name: 'home', returned: true } : { name: 'report', report },
-          ),
-        (error: unknown) => {
-          const failed = (): void => {
-            console.error('Session could not be ended', error);
-            setScreen({ name: 'home', returned: true });
-          };
-          if (!(error instanceof DOMException && error.name === 'ConstraintError')) {
-            failed();
-            return;
-          }
-          // Another tab's Home may have ended it first (TASK-5.12 A-3): show that stored report.
-          sharedHandStore()
-            .getReport(ending.sessionId)
-            .then(
-              (report) => (report === null ? failed() : setScreen({ name: 'report', report })),
-              failed,
-            );
-        },
+    void tableWritesSettled().then(async () => {
+      const endedAt = new Date();
+      applyEnd(
+        await endLeftSession(sharedHandStore(), ending.sessionId, endedAt),
+        ending.sessionId,
+        endedAt,
       );
+    });
   }, [ending]);
+
+  /** Retry on EndFailedScreen: one attempt at a time, even for two clicks in one task (A-4). */
+  const retryEnd = (): void => {
+    if (endFailure === null || endInFlight.current) return;
+    const { sessionId, endedAt } = endFailure;
+    endInFlight.current = true;
+    setEndFailure({ sessionId, endedAt, retrying: true });
+    void endLeftSession(sharedHandStore(), sessionId, endedAt).then((outcome) => {
+      endInFlight.current = false;
+      applyEnd(outcome, sessionId, endedAt);
+    });
+  };
+
+  const endFailedHome = (): void => {
+    setEndFailure(null);
+    setScreen({ name: 'home', returned: true });
+  };
 
   useEffect(() => {
     const onPopState = (event: PopStateEvent): void => {
@@ -374,10 +396,11 @@ export default function App({
   };
 
   /** Leave table: shows the ending screen, whose effect ends the session once its writes settle, then shows
-   *  its report, or Home if it had no completed hand or could not be ended (A-4, A-5). */
+   *  its report, Home if it had no completed hand, or EndFailedScreen if it could not be ended (A-4, A-5). */
   const leave = (sessionId: string): void => {
     if (tableKey.current === null) return;
     closeTable();
+    setEndFailure(null);
     setScreen({ name: 'ending', sessionId });
   };
 
@@ -613,7 +636,15 @@ export default function App({
           />
         );
       case 'ending':
-        return <main className="screen" aria-busy="true"></main>;
+        return endFailure !== null && endFailure.sessionId === screen.sessionId ? (
+          <EndFailedScreen
+            retrying={endFailure.retrying}
+            onRetry={retryEnd}
+            onHome={endFailedHome}
+          />
+        ) : (
+          <main className="screen" aria-busy="true"></main>
+        );
       case 'report':
         return (
           <ReportScreen
