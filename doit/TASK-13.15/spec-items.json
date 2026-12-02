@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/session-end-failed.spec.ts::a failed report write on Leave table shows the message with Retry and does not go Home`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/session-end-failed.spec.ts::Retry after storage recovers opens the Session Report and ends the session once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `e2e/session-end-failed.spec.ts::Retry while storage still fails keeps the message and focuses Retry`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/session-end-retry.spec.ts::Leave table after a failed end of the same resumed session shows its report`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#2",
+    "verification": "unit `tests/ui/end-left-session.test.ts::endLeftSession maps every end result to one outcome`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/ui/end-failed-screen.acceptance.test.tsx::the failure screen shows the heading, message, Retry and Back to Home`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/session-end-failed.spec.ts::two Retry activations in one task start one end attempt`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#3",
+    "verification": "unit `tests/table/session-report-time.test.ts::timeTiles omits the row without playingMs and the pace below 10 hands or at 0 ms`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#3",
+    "verification": "manual mutation check by the Judge: apply the swap, run `npx vitest run tests/table/session-report-time.test.ts` (expect exit \u2260 0), then `git checkout src/table/session-report.ts` and rerun (expect exit 0)",
+    "status": "pending"
+  }
+]

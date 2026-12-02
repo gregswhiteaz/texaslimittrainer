@@ -1,10 +1,11 @@
 ---
 id: TASK-13.15
 title: Tell me when my session report could not be saved on Leave table
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-01T00:08:00Z'
-updated_date: '2026-12-01T21:34:00Z'
+updated_date: '2026-12-02T15:52:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -28,6 +29,18 @@ From TASK-13.3 Q-3. When ending a session (Leave table / See results) fails to w
 - [ ] #2 Given that message, When Retry succeeds, Then the Session Report opens with the stored hands and the session is ended exactly once
 - [ ] #3 Given a Session Report built from a session with stored hands and a playingMs, When its keys are listed, Then playingMs comes before style (TASK-10.11 D-3), and the test in tests/table/session-report-time.test.ts fails if that order is swapped
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. endLeftSession(ender, id, endedAt) returns report | home | failed (never rejects)
+2. App endFailure state + in-flight ref; EndFailedScreen on the existing ending route ('Session report not saved', Retry, Back to Home)
+3. Retry reuses endedAt; session ends exactly once (strict transaction + ConstraintError/getReport fallback)
+4. e2e: failure screen, Retry success to the report, Back to Home keeps the session resumable; session-end-retry.spec.ts gains one click (Q-4)
+5. AC#3: key-order test with a hand so style exists; fails if playingMs/style swap
+
+Full spec: doit/TASK-13.15/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
