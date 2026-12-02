@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-02T17:23:00Z'
-updated_date: '2026-12-02T18:12:00Z'
+updated_date: '2026-12-02T18:33:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -24,9 +24,9 @@ Main CI run 46930793036 (commit da487be5) failed in e2e/session-clock.spec.ts:18
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the 1-hour pause scenario, When e2e/session-clock.spec.ts runs under forced lag (delayed worker replies / slow runner), Then it reproduces the CI failure before the fix and passes after it, in Chromium and WebKit
-- [ ] #2 Given the fix, When the cause is in the test harness, Then the harness is fixed (e.g. runUntil settles like slicesUntil) so real time cannot leak into the check, with no assertion removed or loosened; when it is a product bug, Then a failing test reproduces it first
-- [ ] #3 Given the fix, When e2e/session-clock.spec.ts runs 30 times in a row (repeat-each, --workers 1) in each browser, Then it passes every time, and the full e2e suite stays green
+- [x] #1 Given the 1-hour pause scenario, When e2e/session-clock.spec.ts runs under forced lag (delayed worker replies / slow runner), Then it reproduces the CI failure before the fix and passes after it, in Chromium and WebKit
+- [x] #2 Given the fix, When the cause is in the test harness, Then the harness is fixed (e.g. runUntil settles like slicesUntil) so real time cannot leak into the check, with no assertion removed or loosened; when it is a product bug, Then a failing test reproduces it first
+- [x] #3 Given the fix, When e2e/session-clock.spec.ts runs 30 times in a row (repeat-each, --workers 1) in each browser, Then it passes every time, and the full e2e suite stays green
 <!-- AC:END -->
 
 ## Implementation Plan
