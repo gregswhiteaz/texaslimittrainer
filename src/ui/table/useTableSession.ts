@@ -126,6 +126,8 @@ export function rebuyAndDeal(t: TableState, code: ReplayCode): TableState {
 }
 
 const noop = (): void => undefined;
+const isConstraintError = (error: unknown): boolean =>
+  error instanceof DOMException && error.name === 'ConstraintError';
 let pending: Promise<void> = Promise.resolve();
 
 /** Adds `write` to the chain tableWritesSettled waits for; its rejection is swallowed there. */
@@ -269,9 +271,12 @@ export function useTableSession({
   const grades = useRef<DecisionGrades>(NO_GRADES);
   const [handSave, setHandSave] = useState<HandSave>('saved');
   const lastHand = useRef<HandToWrite | null>(null);
-  // One attempt at the done hand's write, first or retried: logs a failure and shows it unless leaving.
+  // Set synchronously by retrySave, so a second Retry before the re-render starts no write (TASK-13.14 D-1).
+  const retryInFlight = useRef(false);
+  // One attempt at the done hand's write, first or retried: logs a failure and shows it unless leaving. A retry
+  // that finds the hand already stored (ConstraintError) counts as saved: the session was stored with it.
   const writeHand = useCallback(
-    (hand: HandToWrite): Promise<void> => {
+    (hand: HandToWrite, retry = false): Promise<void> => {
       const attempt = gradedDecisions(grades.current, hand.table).then((decisions) => {
         gradedCallback.current?.(hand.done, decisions);
         const { record, session } = handWrite(
@@ -285,11 +290,20 @@ export function useTableSession({
           decisions,
           hand.counts,
         );
-        return (started.current ?? Promise.resolve()).then(() => hand.store.add(record, session));
+        return (started.current ?? Promise.resolve()).then(() =>
+          hand.store.add(record, session).catch((error: unknown) => {
+            if (retry && isConstraintError(error)) return;
+            throw error;
+          }),
+        );
       });
       attempt.then(
-        () => setHandSave('saved'),
+        () => {
+          retryInFlight.current = false;
+          setHandSave('saved');
+        },
         (error: unknown) => {
+          retryInFlight.current = false;
           console.error('Hand record could not be saved', error);
           if (!leavingRef.current) setHandSave('failed');
         },
@@ -466,12 +480,14 @@ export function useTableSession({
 
   const retrySave = useCallback(() => {
     const hand = lastHand.current;
-    if (handSave !== 'failed' || leavingRef.current || hand === null) return;
+    if (retryInFlight.current || handSave !== 'failed' || leavingRef.current || hand === null)
+      return;
+    retryInFlight.current = true;
     setHandSave('retrying');
     grades.current = retryFailedGrades(grades.current, hand.table, (d) =>
       requestDecisionGrade(createAdviceWorker, d),
     );
-    write.current = writeHand(hand);
+    write.current = writeHand(hand, true);
   }, [handSave, createAdviceWorker, writeHand]);
 
   return {

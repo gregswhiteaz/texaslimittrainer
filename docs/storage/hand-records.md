@@ -128,7 +128,9 @@ event, so a committed record survives the browser process being killed.
 For hand records `HandStore` has only `add`, `get` and `count`; there is no put, update or delete
 (`putSession`/`getSession` touch only the `sessions` store). `add` of an existing `(sessionId, handNumber)`
 rejects with a `ConstraintError` and leaves the stored record, and the session passed with it, unchanged. The hook
-never writes a duplicate: each table mount has a new session id and hand numbers only increase. Nothing
+never writes a duplicate: each table mount has a new session id and hand numbers only increase. The one case
+where `add` meets an existing record is a Retry after a write that committed but was reported as failed; that
+`ConstraintError` still overwrites nothing, and the hook treats it as saved (see Write failure). Nothing
 deletes records automatically (no age or count limit).
 
 ## Write failure
@@ -142,9 +144,13 @@ will be dealt. Retry the save, or leave the table." Escape is ignored, and focus
 
 - **Retry** repeats the write with the same inputs: the same `completedAt`, observed counts and table, so the
   stored record is exactly what the first attempt would have written. Only the decision grades that failed are
-  requested again (`retryFailedGrades`); resolved grades are reused. Retry is disabled while it runs. On success
-  the dialog closes and the next hand follows the usual rules from that moment (1.5 s auto-deal, the held review
-  panel, the bust dialog, or the sit-and-go results). On failure the error is logged again and the dialog stays.
+  requested again (`retryFailedGrades`); resolved grades are reused. Retry is disabled while it runs, and it
+  starts one write at a time: a second activation while a retry's write runs (even in the same task, before
+  React re-renders) does nothing (TASK-13.14). On success the dialog closes and the next hand follows the usual
+  rules from that moment (1.5 s auto-deal, the held review panel, the bust dialog, or the sit-and-go results). A
+  retry that `add` rejects with `ConstraintError` means the hand, and the session written in the same
+  transaction, are already stored, so it counts as saved (nothing is logged). On any other failure the error is
+  logged again, the dialog stays, and focus returns to Retry.
 - **Leave table** runs the normal Leave table flow without a further save attempt: the session ends and its
   report covers the stored hands only.
 

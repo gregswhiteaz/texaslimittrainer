@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 export const SAVE_FAILED_HEADING = 'Last hand not saved';
 export const SAVE_FAILED_MESSAGE =
@@ -19,10 +19,17 @@ export function SaveFailedDialog({
   onLeave,
 }: SaveFailedDialogProps): React.JSX.Element {
   const dialog = useRef<HTMLDialogElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const wasRetrying = useRef(retrying);
   useLayoutEffect(() => {
     const element = dialog.current;
     if (element !== null && !element.open) element.showModal();
   }, []);
+  // A failed retry re-enables Retry; WebKit left focus on the dialog after disabling it (TASK-13.14 D-3).
+  useEffect(() => {
+    if (wasRetrying.current && !retrying) retryButton.current?.focus();
+    wasRetrying.current = retrying;
+  }, [retrying]);
   return (
     <dialog
       ref={dialog}
@@ -37,7 +44,13 @@ export function SaveFailedDialog({
       <h2 id="save-failed-heading">{SAVE_FAILED_HEADING}</h2>
       <p>{SAVE_FAILED_MESSAGE}</p>
       <div className="save-failed-actions">
-        <button type="button" className="save-failed-retry" disabled={retrying} onClick={onRetry}>
+        <button
+          ref={retryButton}
+          type="button"
+          className="save-failed-retry"
+          disabled={retrying}
+          onClick={onRetry}
+        >
           Retry
         </button>
         <button type="button" className="save-failed-leave" onClick={onLeave}>
