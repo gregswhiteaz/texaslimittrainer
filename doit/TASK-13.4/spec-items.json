@@ -3,66 +3,66 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1, DoD#7, DoD#12",
     "verification": "acceptance `e2e/offline.spec.ts::after one online visit the app relaunches offline to the splash and Home`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1, DoD#7, DoD#12",
     "verification": "acceptance `e2e/offline.spec.ts::offline, a 20-hand cash session with hints and reviews ends in a saved Session Report`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1, DoD#8",
     "verification": "acceptance `e2e/offline.spec.ts::offline, a 20-hand cash session with hints and reviews ends in a saved Session Report`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1, AC#3",
     "verification": "acceptance `e2e/offline.spec.ts::without the service worker the offline relaunch fails`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/pwa/precache.acceptance.test.ts::the precache list in the built sw.js names every file in the build output`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#4",
     "verification": "unit `tests/pwa/precache.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#1, AC#3",
     "verification": "unit `tests/pwa/service-worker.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, DoD#4",
     "verification": "unit `tests/pwa/register-service-worker.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#2, DoD#8, DoD#10",
     "verification": "command `npx vitest run tests/toolchain/build.test.ts tests/ui/screen-list.acceptance.test.ts && npx playwright test e2e/play-money.spec.ts e2e/error-recovery.spec.ts e2e/splash.spec.ts e2e/smoke.spec.ts e2e/home.spec.ts && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#9",
     "verification": "command `npm run lint && npm run typecheck && npm test && git diff --quiet main -- src/engine src/bots src/advice src/stats src/playtest src/table`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#11",
     "verification": "manual `grep -n \"sw.js\" docs/ui/offline.md`; `backlog doc list --plain` shows the TASK-13.4 doc.",
-    "status": "pending"
+    "status": "pass"
   }
 ]
