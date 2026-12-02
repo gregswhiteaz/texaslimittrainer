@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T08:24:00Z'
+updated_date: '2026-12-02T09:01:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -79,4 +79,6 @@ Full spec: doit/TASK-13.9/spec.md
 Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. (Unblocked transitively via TASK-13.4.)
 
 Build BLOCKED on SPEC-03 vs A-5 seed layout (last session was a finished SnG); resolved as recorded deviation Q-1 (auto-accepted): session 399 seeded as a paused cash session.
+
+Build: launch-speed e2e (every-push wiring check; opt-in 200-launch p95 empty + 100,000 hands, both browsers). p95: Chromium 100.00 ms / 105.40 ms, WebKit 115.00 ms / 119.00 ms (limit 3000 ms). Q-1 seed deviation; gate PASS
 <!-- SECTION:NOTES:END -->
