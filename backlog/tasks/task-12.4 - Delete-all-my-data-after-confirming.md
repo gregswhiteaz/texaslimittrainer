@@ -1,11 +1,11 @@
 ---
 id: TASK-12.4
 title: Delete all my data after confirming
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:00:00Z'
+updated_date: '2026-12-02T04:01:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -23,6 +23,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-273
 parent_task_id: TASK-12
 priority: medium
 type: feature
@@ -100,3 +101,9 @@ Build BLOCKED: tests/ui/play-money.test.ts missed by spec sweep; user approved Q
 
 Build: deleteAllData() one-transaction clear of all 5 stores; ResetDataDialog; Reset all data… button; App resetAllData(); D-7 locked re-pins + Q-9 play-money fixture; gate PASS (build #3)
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Reset all data… button to Settings (screen and Table overlay) with a confirmation dialog (Cancel focused). Delete everything waits for in-flight table writes, clears every IndexedDB store in one atomic transaction, resets in-memory state and opens first-use Home. From the overlay the active session is deleted with no report. Verified: judge PASS 14/14 SPEC in round 1; npm test 1968 pass; e2e 796 pass (Chromium + WebKit); 2 review rounds (1 MAJOR, a test that could not fail, fixed with a mutation proof). Assumptions to review: A-1..A-8, A-3 adjusted (focus to Cancel after a failed delete); A-4 other tabs are not coordinated, so a second open tab could write data back after a reset. Q-1..Q-8 and Q-3a were auto-accepted; Q-9 (fixture-only edit to tests/ui/play-money.test.ts) approved by the user. Five locked tests edited per D-7. Risk: judge J-1-01 (LOW) a synchronous clear() throw would leave data half deleted; unreachable in real browsers, not tracked.
+<!-- SECTION:FINAL_SUMMARY:END -->
