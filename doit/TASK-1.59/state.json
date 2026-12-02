@@ -7,7 +7,7 @@
   "review_round": 2,
   "judge_round": 1,
   "sendbacks": 1,
-  "gate_runs": 5,
+  "gate_runs": 7,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -20,13 +20,13 @@
     "SPEC-06": 0
   },
   "locked_tests": {
-    "e2e/paused-clock-helper.spec.ts": "404f9789ddeedb8d08401cd6c9a9362f2d8f4c09a0af7239fec6944995e733cc",
+    "e2e/paused-clock-helper.spec.ts": "3c578382d65cb21f69cae8db52933e090fe82cfed3088a3ae10bad4966a04a9d",
     "e2e/settings-overlay.spec.ts": "c9a84d8817801c1efbf995b82de06c3a70efa38d3feadd6393ffcc2d00daa53f"
   },
   "test_snapshot": {
     "e2e/paused-clock-helper.spec.ts": {
-      "sha": "404f9789ddeedb8d08401cd6c9a9362f2d8f4c09a0af7239fec6944995e733cc",
-      "asserts": 15,
+      "sha": "3c578382d65cb21f69cae8db52933e090fe82cfed3088a3ae10bad4966a04a9d",
+      "asserts": 16,
       "skips": 0
     },
     "e2e/action-bar-limits.spec.ts": {
@@ -3410,7 +3410,5 @@
   "judge_results": {
     "1": "FAIL"
   },
-  "relock_pending": [
-    "e2e/paused-clock-helper.spec.ts"
-  ]
+  "relock_pending": []
 }

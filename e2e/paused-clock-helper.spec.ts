@@ -27,7 +27,12 @@ const inFlight = (page: Page): Promise<number> =>
 async function silentWorker(page: Page): Promise<void> {
   await installPausedClock(page);
   await page.goto('/');
-  // The app's own advice-worker ready request must have been answered first.
+  // The app's own advice-worker ready request must have been posted and answered first:
+  // the Home menu stops loading only once that reply has landed.
+  await expect(page.getByRole('navigation', { name: 'Main menu' })).not.toHaveAttribute(
+    'data-paused',
+    'loading',
+  );
   await expect.poll(() => inFlight(page)).toBe(0);
   await page.evaluate(() => {
     const url = URL.createObjectURL(

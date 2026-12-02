@@ -32,3 +32,7 @@
 - MINOR bounded-slicesuntil-settle-untested: fixed in the new file, because `e2e/paused-clock-helper.spec.ts` is locked. `bounded slicesUntil also waits out a silent worker before its check`: max=1, ≥ 2000 and < 3000 ms real, fake clock unchanged. Red with settle removed from the bounded loop (Received: 0).
 - NIT empty-body-while-loop: fixed. `settle` now loops `while (elapsed < cap) { if (count === 0) return; }`.
 - Runs: helper + counter + settings-overlay + next-hand + review + save-failed, chromium + webkit: 56 passed. All 55 `axeWithPausedClock` specs, chromium + webkit: 378 passed, 2 skipped. `npm run e2e`: 779 passed, 33 skipped (the existing opt-in slow tests). eslint + tsc clean. `npm run format` run.
+
+## FIX (judge round 1)
+- SPEC-03 / J-1-01 (HIGH): fixed. `e2e/paused-clock-helper.spec.ts` `silentWorker` setup now waits for the Main menu nav to lose `data-paused="loading"` (app's ready request posted and answered) before the `inFlight == 0` poll and the silent post, same as `paused-clock-counter.spec.ts`. Setup-only; no assertion removed or changed.
+- Runs: helper + counter `--repeat-each=20` webkit: 100 passed; chromium: 100 passed. `npm run e2e`: 779 passed, 33 skipped (opt-in slow tests). Prettier clean.

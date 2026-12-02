@@ -1,0 +1,59 @@
+{
+  "task": "TASK-1.59",
+  "phase": "fix",
+  "run": 7,
+  "result": "PASS",
+  "changed_lines": 236,
+  "changed_files": [
+    "e2e/paused-clock-counter.spec.ts",
+    "e2e/paused-clock-helper.spec.ts",
+    "e2e/support/paused-clock.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test && npm run e2e\nexit 0\ns it after that hand (1.7s)\n  \u2713  794 [webkit] \u203a e2e/table-motion.spec.ts:215:1 \u203a the action bar is enabled when the flop deal starts at both speeds (547ms)\n  \u2713  800 [webkit] \u203a e2e/table.spec.ts:123:1 \u203a default table seats the user and five bots with $160 each (673ms)\n  \u2713  795 [webkit] \u203a e2e/table-motion.spec.ts:230:1 \u203a the bar is enabled while an earlier animation is still running (1.4s)\n  \u2713  789 [webkit] \u203a e2e/table-display.spec.ts:183:1 \u203a the table fits 1280 wide, is axe clean and makes only same-origin requests (2.5s)\n  \u2713  798 [webkit] \u203a e2e/table-speed.spec.ts:255:1 \u203a switching to rapid on the table shows the next bot actions within 300 ms (1.3s)\n  \u2713  801 [webkit] \u203a e2e/table.spec.ts:137:1 \u203a stake $10/$20 starts every stack at $400 with no buy-in control (564ms)\n  \u2713  797 [webkit] \u203a e2e/table-speed.spec.ts:239:1 \u203a switching to realistic on the table makes the next bot actions wait 0.8 to 3.0 s (1.6s)\n  \u2713  799 [webkit] \u203a e2e/table-speed.spec.ts:276:1 \u203a the session saved after the hand holds the speed chosen on the table (1.8s)\n  \u2713  804 [webkit] \u203a e2e/table.spec.ts:224:1 \u203a ten idle minutes on my turn change nothing (636ms)\n  \u2713  803 [webkit] \u203a e2e/table.spec.ts:203:1 \u203a after a preflop fold the bots finish the hand without me (673ms)\n  \u2713  806 [webkit] \u203a e2e/table.visual.spec.ts:18:1 \u203a the table matches its approved visual snapshot (480ms)\n  \u2713  802 [webkit] \u203a e2e/table.spec.ts:153:1 \u203a check or call at every decision plays to showdown with my cards face up (989ms)\n  \u2713  809 [webkit] \u203a e2e/worker-delay-hand.spec.ts:58:1 \u203a runUntil throws at its fake-time bound (449ms)\n  \u2713  796 [webkit] \u203a e2e/table-motion.spec.ts:277:1 \u203a a live Rapid session animates all three events and then plays the next deal at the Realistic duration (2.8s)\n  \u2713  805 [webkit] \u203a e2e/table.spec.ts:242:1 \u203a my buttons are enabled within 100 ms of the bot action, axe clean, no outside requests (1.8s)\n  \u2713  812 [webkit] \u203a e2e/worker-delay.spec.ts:57:1 \u203a runUntilMyTurn throws when my turn never comes (887ms)\n  \u2713  810 [webkit] \u203a e2e/worker-delay.spec.ts:33:1 \u203a with every worker reply 2 s late the bounded advance still reaches my turn (6.8s)\n  \u2713  811 [webkit] \u203a e2e/worker-delay.spec.ts:47:1 \u203a with every worker reply 2 s late a fixed 1,000 ms budget is not enough (6.7s)\n  \u2713  807 [webkit] \u203a e2e/worker-delay-hand.spec.ts:36:1 \u203a with every worker reply 2 s late runUntil plays the hand to its end (12.9s)\n  \u2713  808 [webkit] \u203a e2e/worker-delay-hand.spec.ts:44:1 \u203a with every worker reply 2 s late a 400-slice loop does not reach the end of the hand (12.8s)\n\n  33 skipped\n  779 passed (2.7m)\n[WebServer] [plugin builtin:vite-reporter] \n[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:\n[WebServer] - Using dynamic import() to code-split the application\n[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@0.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@0.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "236 changed lines vs budget 180 (fail above 360)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "warn",
+      "detail": "3 files vs budget 2"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}
