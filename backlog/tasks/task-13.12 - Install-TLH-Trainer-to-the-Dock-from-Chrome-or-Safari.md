@@ -4,7 +4,7 @@ title: Install TLH Trainer to the Dock from Chrome or Safari
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T04:14:00Z'
+updated_date: '2026-12-02T06:17:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -50,6 +50,7 @@ Plan key: E13-S06 · Dream: limit-holdem-trainer
 - [ ] #6 Given the generated icons, When they are compared with brand/tlh-logo.jpg, Then each is derived from the logo (resized and padded only) and the manifest and apple-touch-icon reference them [REQ-060.3, REQ-061.3]
 - [ ] #7 Given `npm run build`, When the image-asset check runs, Then the logo and the generated icons pass and any other image file still fails naming the file [REQ-067.3]
 - [ ] #8 Given the installable app's icons, When they are generated, Then they come from the brand logo (dreams/limit-holdem-trainer/brand/tlh-logo.jpg or src/assets/tlh-logo.jpg) and no other image source
+- [ ] #9 Given npm run e2e has just run, When the user builds and serves or installs the app locally (npm run build then npm run preview, or the documented install steps), Then the served and installed index.html carries the Content-Security-Policy meta — the CSP-free e2e test build never occupies the folder the user serves (e.g. it builds into a test-only folder such as dist-e2e)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -75,4 +76,6 @@ Plan key: E13-S06 · Dream: limit-holdem-trainer
 AC added from TASK-3.5 follow-up (doc-20).
 
 Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. Manifest start_url/scope use '/'. The manual install check must confirm whether Safari Add to Dock accepts the localhost build; if not, record it and confirm the Chrome path.
+
+AC added from TASK-13.5 follow-up (security MINOR / judge J-1-01: after npm run e2e, dist/ holds the CSP-free test build and npm run preview serves it as-is).
 <!-- SECTION:NOTES:END -->

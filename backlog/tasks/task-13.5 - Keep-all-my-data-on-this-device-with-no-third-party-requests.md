@@ -1,11 +1,11 @@
 ---
 id: TASK-13.5
 title: Keep all my data on this device with no third-party requests
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T06:16:00Z'
+updated_date: '2026-12-02T06:18:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-275
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -84,4 +85,12 @@ Full spec: doit/TASK-13.5/spec.md
 Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. The CSP stays a meta tag in index.html.
 
 Build: build-only CSP meta plugin (before precache), two e2e preview servers (4173 CSP-free test build, 4174 real dist-csp), privacy e2e (30 hands ~7 s) + personal-data static/runtime checks; recorded deviations in qa.md; gate PASS
+
+Step 6a: AC added to TASK-13.12 (served/installed build must carry the CSP; e2e CSP-free build moves out of dist/).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a build-time Content-Security-Policy meta (default/script/style/connect/worker all 'self') to the built index.html via an in-repo Vite plugin; dev server unchanged. Added tests proving: a 30-hand session on the real build requests only the app's own files with zero CSP violations (Chromium and WebKit); injected cross-origin script/fetch are blocked and reported; no tracking library or third-party URL in bundle or package.json; no form field or stored record holds personal details. Verified: npm test 1998 passed, npm run e2e 808 passed 0 failed, CI green, judge PASS round 1 (13/13), review 1 round no blockers. Assumptions to review: A-1..A-11, especially Q-1 (test-only TLH_E2E_NO_CSP switch turns the CSP off in the 4173 e2e build, real build on 4174). Risk: after npm run e2e, dist/ holds the CSP-free build and npm run preview serves it without rebuilding; to be handled as an AC on TASK-13.12. NIT: 4174 server inherits TLH_E2E_NO_CSP from shell (SPEC-05 would fail loudly).
+<!-- SECTION:FINAL_SUMMARY:END -->
