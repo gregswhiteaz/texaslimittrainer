@@ -3,11 +3,11 @@ id: TASK-1.43
 title: >-
   Lift the temporary Dependabot major-version ignores when they are no longer
   needed
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-20T00:29:00Z'
-updated_date: '2026-12-02T18:53:00Z'
+updated_date: '2026-12-02T19:24:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
