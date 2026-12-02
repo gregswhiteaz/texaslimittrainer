@@ -3,17 +3,19 @@ id: TASK-13.14
 title: >-
   Harden the save-failed dialog's Retry: one write at a time, keep focus after a
   failed retry
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-01T00:08:00Z'
-updated_date: '2026-12-02T15:38:00Z'
+updated_date: '2026-12-02T15:39:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
 milestone: m-2
 dependencies:
   - TASK-13.3
+documentation:
+  - doc-281
 parent_task_id: TASK-13
 priority: low
 ordinal: 286000
@@ -48,3 +50,9 @@ Full spec: doit/TASK-13.14/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: retryInFlight ref (one write per Retry), retry ConstraintError counts as saved, Retry refocused after a failed retry; new e2e/save-failed-retry.spec.ts red before the fix (5/6 failing), green after; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Retry in the save-failed dialog now writes the hand once (retryInFlight ref), a retry that hits ConstraintError counts as saved, and focus returns to Retry after a failed retry (WebKit-only bug). Verified: tests red before fix (5 of 6), reviewer mutations; judge passed 5/5 in round 1; npm test 2042 pass, e2e 846 pass, CI green. Review 1 round, no blocking. Assumptions A-1..A-4 to review (A-1: only retries treat ConstraintError as saved, untested NIT). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
