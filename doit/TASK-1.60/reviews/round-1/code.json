@@ -1,0 +1,25 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "e2e/paused-clock-turn.spec.ts:interval-spy-matches-any-1s-interval", "severity": "NIT", "file": "e2e/paused-clock-turn.spec.ts", "line": 31,
+   "issue": "spyOnSecondIntervals records every 1000 ms setInterval in the page, not just SessionClock's. A future unrelated 1 s interval set or cleared around the turn could make SPEC-02's last-entry assertion pass or fail for a reason unrelated to the turn flush.",
+   "evidence": "`if (ms === 1000) { ids.add(id); log.push('set'); }` - today SessionClock is the only 1 s interval, so the test is accurate now (red before the fix in both browsers, confirmed).",
+   "fix": "Optional: leave as is, or add a one-line note that SessionClock is assumed to be the page's only 1 s interval."}
+ ],
+ "summary": "The diff matches the spec. flush() is a single page.evaluate of flushAndCount (three MessageChannel hops). It uses no fake time and doesn't wait for workers, so it can only fail the way any page.evaluate fails (page closed). runUntilMyTurn flushes after its condition holds. runUntil's flush plus re-check runs only inside the `fake >= maxFakeMs || real >= maxRealMs` branch, keeps the same error text with `real` measured before the flush, and never runs another slice. TLH_E2E_MC_LAG is parsed with Number and needs a positive integer. Unset, empty or non-numeric values add nothing, and the knob is set nowhere in package.json, playwright.config.ts or .github/workflows. Q-3's two-hop SPEC-03 is acceptable on substance: it still checks a change queued by the final slice that lands after runFor returns, and it only passes because of the bound flush. Verified: the new spec passes 8/8 (chromium + webkit). On a scratch copy with both fixes reverted, SPEC-01, SPEC-02 and SPEC-03 fail in both browsers with the specified errors ('... after 1000 ms fake', last interval 'clear'), and SPEC-04 still passes, as the spec says. Gate build-4: PASS, npm run e2e exit 0, 864 passed, 0 failed (46 conditional skips), lint, typecheck and scope budget pass, tests locked. No BLOCKER or MAJOR."}

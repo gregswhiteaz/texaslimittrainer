@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-02T17:23:00Z'
-updated_date: '2026-12-02T17:45:00Z'
+updated_date: '2026-12-02T18:12:00Z'
 labels:
   - follow-up
   - dream-limit-holdem-trainer
@@ -45,4 +45,6 @@ Full spec: doit/TASK-1.60/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build BLOCKED on SPEC-03 (single-message form cannot be red before the fix); resolved as recorded deviation Q-3 (auto-accepted): two-hop form, measured red 10/10 before and green after.
+
+Build: flush(page) in runUntilMyTurn and at runUntil's bound; delayMessageChannels + TLH_E2E_MC_LAG; new e2e/paused-clock-turn.spec.ts red under lag before the fix; locked session-clock 1-hour pause red under lag before, 10/10 green after; full e2e 864 pass; gate PASS
 <!-- SECTION:NOTES:END -->
