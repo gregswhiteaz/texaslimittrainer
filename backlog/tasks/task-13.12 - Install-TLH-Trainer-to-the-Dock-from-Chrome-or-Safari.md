@@ -1,11 +1,11 @@
 ---
 id: TASK-13.12
 title: Install TLH Trainer to the Dock from Chrome or Safari
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T14:39:00Z'
+updated_date: '2026-12-02T14:40:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-280
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -95,4 +96,12 @@ AC added from TASK-13.5 follow-up (security MINOR / judge J-1-01: after npm run 
 Build: install plugin (manifest + 4 icons from the logo via jpeg-js 0.4.4), preview port 4180, CSP-free e2e build moved to dist-e2e and dist/ refreshed from dist-csp (AC#9), Chromium installability e2e; D-7 locked re-pin; gate PASS. Manual Chrome/Safari Add-to-Dock check (AC#4, AC#5, DoD#1) left to the user.
 
 Judge r1: all 12 automated SPEC items PASS; SPEC-09 (AC#4, AC#5, DoD#1: manual Chrome/Safari Add-to-Dock with versions + screenshots) is 'manual' per spec and stays unticked for the user. verdict.py reports exit 1 only because it counts 'manual' as not-pass; orchestrator ticked exactly the judge-proven items.
+
+Step 6a: manual install proof (AC#4, AC#5, DoD#1) moved to tracker TASK-13.17 (user's manual check).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Installable production build: build-only Vite plugin emits manifest.webmanifest and 4 icons (192, 512, maskable 512, apple-touch 180) generated from the TLH logo with new devDependency jpeg-js 0.4.4; head links injected after the CSP meta. vite preview now uses port 4180. CSP-free e2e build moved to dist-e2e and dist/ is refreshed from dist-csp (AC#9, closes the TASK-13.5 security MINOR). Verified: judge round 1 passed all 12 automated SPEC items (npm test 2042 passed, e2e 840 passed, CI green); Chromium fires beforeinstallprompt with a negative control. Review: 1 round, no blocking findings. Assumptions to review: Q-1 (new devDependency), Q-5 (app installed at localhost:4180 has separate storage from 4173; nothing deleted, docs/ui/install.md explains), plus A-1..A-8 and Q-2 locked-test re-pin. Open: AC#4, AC#5, DoD#1 need the user's manual Chrome and Safari install (README / docs/ui/install.md steps); Safari from localhost is unconfirmed. Scope 20 files / 921 lines vs budget 18 / 760.
+<!-- SECTION:FINAL_SUMMARY:END -->
