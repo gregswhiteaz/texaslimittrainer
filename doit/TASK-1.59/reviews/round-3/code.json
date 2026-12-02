@@ -1,0 +1,31 @@
+{"reviewer": "code", "round": 3,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "e2e/support/paused-clock.ts:delay-wrapper-double-decrement",
+   "severity": "MINOR", "file": "e2e/support/paused-clock.ts", "line": 22,
+   "issue": "Carried over from rounds 1 and 2 and still unchanged (it was not in any fix brief). When a Worker wrapper that re-dispatches replies is installed later, the counter can drop too low. This is harmless today because of the clamp at 0, and no worker-delay spec calls slicesUntil.",
+   "evidence": "DelayedWorker re-dispatches with this.dispatchEvent(again), and the counter's message listener runs a second time.",
+   "fix": "Add one sentence to the countWorkerRequests doc comment saying the count can read low if a later wrapper re-dispatches replies."},
+  {"fingerprint": "e2e/support/paused-clock.ts:axe-helper-copy-comment-stale",
+   "severity": "NIT", "file": "e2e/support/paused-clock.ts", "line": 229,
+   "issue": "Carried over. The comment still says 'Copied from e2e/resume.spec.ts', but the helpers now also terminate __axeTimerWorker.",
+   "evidence": "paused-clock.ts:207 and :224-225.",
+   "fix": "Change the wording to 'Adapted from ...; also terminates the timer worker for the request counter.'"}
+ ],
+ "summary": "J-1-01 is fixed. The only source change since 646a5a1e is in e2e/paused-clock-helper.spec.ts: silentWorker() gets one added wait (5 lines), and its comment is reworded. Before polling inFlight == 0, the setup now waits until the Main menu nav does not have data-paused='loading'. This closes the race. The nav is rendered by App, and App mounts only once AppRoot's launchReady() has resolved. launchReady awaits loadStrategy, which resolves when the advice worker answers 'ready'. So when the nav exists, the app's ready request has already been posted and answered. In Playwright, a negated matcher on a missing element keeps retrying, so the wait cannot pass before the nav mounts. The 'loading' to 'none' change also means the paused-session read is done. This is the same wait that the SPEC-01 test in this file and paused-clock-counter.spec.ts already use. No assertion was removed or loosened. The poll toBe(0), the posting of the silent worker and every test body are byte-identical. The other changed paths are only doit/ workflow files and the backlog task file. No src/ change. The locked hash in state.json matches the file (3c578382...), and the unlock reason is logged. Gate fix-7 passes: npm test + e2e 779 passed, lint and typecheck pass, test integrity passes, and the scope-budget results are only warnings. I ran paused-clock-helper.spec.ts with --repeat-each=10 in both browsers: 60/60 passed. Still open: one MINOR and one NIT carried over, neither blocking."}
