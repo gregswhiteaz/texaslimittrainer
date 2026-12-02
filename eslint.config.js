@@ -16,6 +16,7 @@ export default defineConfig(
   {
     ignores: [
       'dist',
+      'dist-csp',
       'coverage',
       'playwright-report',
       'test-results',

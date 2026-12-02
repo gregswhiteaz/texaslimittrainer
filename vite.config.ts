@@ -2,10 +2,13 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import pkg from './package.json' with { type: 'json' };
 import { WeightedSequencer } from './tools/ci/sweep-shards.js';
+import { cspPlugin } from './tools/privacy/csp-plugin.js';
 import { precachePlugin } from './tools/pwa/precache-plugin.js';
 
 export default defineConfig({
-  plugins: [react(), precachePlugin()],
+  // TLH_E2E_NO_CSP=1 exists only for the CSP-free e2e server on port 4173 (TASK-13.5 D-3); never ship it.
+  // cspPlugin edits index.html before precachePlugin hashes the written files (D-5).
+  plugins: [react(), cspPlugin({ enabled: process.env.TLH_E2E_NO_CSP !== '1' }), precachePlugin()],
   // Only the version string is inlined, never the rest of package.json (TASK-12.1 A-4).
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   test: {

@@ -28,6 +28,7 @@ const CONFIG_FILES = [
   'tools/ci/sweep-shards.ts',
   'tools/ci/sweep-weights.json',
   'tools/pwa/precache-plugin.ts',
+  'tools/privacy/csp-plugin.ts',
 ];
 
 /** Timeout for every toolchain test that runs a real npm script. */
