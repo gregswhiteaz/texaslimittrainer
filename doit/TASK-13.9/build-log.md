@@ -24,3 +24,12 @@
   - `npm run e2e`: 820 passed, 38 skipped (3.6 min).
   - `TLH_SLOW_TESTS=1`, both browsers: realistic-pace 5 passed, 1 skipped (7.5 min); speed-choice 14 passed (11.5 s); table-speed 6 passed (18.2 s).
   - Gate runs build-1 and fix-5 failed only because the stop hook ran `npm test` while my own e2e or `npm test` run was still going (timeouts, then the vitest coverage-directory lock). They were not code failures.
+
+## FIX (2026-12-02): J-1-01 strengthening (orchestrator brief)
+- J-1-01 (SW guard could not fail): fixed. `timedLaunch` (used by the wiring test and by every timed launch through `timedLaunches`) now asserts that the `page.goto('/')` document response has `fromServiceWorker() === true`. It also asserts that `window.__tlhLaunchController`, which the init script records as `navigator.serviceWorker.controller?.scriptURL ?? null` at document start (before the app can re-register or `clients.claim()`), is `${ORIGIN}/sw.js`. The existing post-settle controller check is kept. No assertion was removed or loosened.
+- Proof (scratch edits, reverted, not committed): after `firstVisit`, unregister every SW registration, then run the wiring test.
+  - With both new guards: 2 failed, chromium and webkit, at `fromServiceWorker()` (Expected true, Received false).
+  - With only the document-start controller guard (fromServiceWorker line removed in scratch): 2 failed, chromium and webkit (Expected "http://localhost:4174/sw.js", Received null).
+  - The committed spec passes unchanged: `npx playwright test e2e/launch-speed.spec.ts`: 2 passed, 4 skipped.
+- `TLH_SLOW_TESTS=1 npx playwright test e2e/launch-speed.spec.ts`: 6 passed (1.4 min). p95: chromium empty 98.10 ms, chromium 100k 106.40 ms, webkit empty 110.00 ms, webkit 100k 117.00 ms (limit 3000 ms).
+- `npm test`: 513 files passed, 12 skipped. 2024 tests passed, 69 skipped. `npm run lint`: clean (exit 0). `npm run typecheck`: clean. `npm run format`: no changes.

@@ -7,7 +7,7 @@
   "review_round": 1,
   "judge_round": 1,
   "sendbacks": 0,
-  "gate_runs": 6,
+  "gate_runs": 7,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -22,12 +22,12 @@
     "SPEC-08": 0
   },
   "locked_tests": {
-    "e2e/launch-speed.spec.ts": "8e2b87b08fe5d9c6fd6d68ca8ad2445ba51860f83182f344faac6af080efeacd"
+    "e2e/launch-speed.spec.ts": "3b49d2722a3c3e3619cf4cc8d931ec6835cf8cb741bc99af00558c22e18d13bf"
   },
   "test_snapshot": {
     "e2e/launch-speed.spec.ts": {
-      "sha": "8e2b87b08fe5d9c6fd6d68ca8ad2445ba51860f83182f344faac6af080efeacd",
-      "asserts": 15,
+      "sha": "3b49d2722a3c3e3619cf4cc8d931ec6835cf8cb741bc99af00558c22e18d13bf",
+      "asserts": 17,
       "skips": 2
     },
     "tests/support/launch-speed.test.ts": {
@@ -3517,7 +3517,5 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": [
-    "e2e/launch-speed.spec.ts"
-  ]
+  "relock_pending": []
 }

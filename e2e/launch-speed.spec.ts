@@ -28,6 +28,7 @@ import { recordNetwork, waitForServiceWorkerControl } from './support/offline';
 declare global {
   interface Window {
     __tlhHomeInteractive?: Promise<number>;
+    __tlhLaunchController?: string | null;
   }
 }
 
@@ -38,9 +39,12 @@ const SW_URL = `${ORIGIN}/sw.js`;
 
 test.use({ serviceWorkers: 'allow', baseURL: ORIGIN });
 
-/** Init script: resolves window.__tlhHomeInteractive with performance.now() (ms since navigation start) at the first
- *  DOM mutation or animation frame where the main menu exists and its paused-session read has settled (A-2). */
+/** Init script: records in window.__tlhLaunchController the service worker controlling the document at document
+ *  start (before the app can register or claim), and resolves window.__tlhHomeInteractive with performance.now() (ms
+ *  since navigation start) at the first DOM mutation or animation frame where the main menu exists and its
+ *  paused-session read has settled (A-2). */
 function watchHomeInteractive(): void {
+  window.__tlhLaunchController = navigator.serviceWorker.controller?.scriptURL ?? null;
   window.__tlhHomeInteractive = new Promise((resolve) => {
     let done = false;
     const settled = (): boolean => {
@@ -87,7 +91,9 @@ async function timedLaunch(
 ): Promise<number> {
   const page = await context.newPage();
   const network = recordNetwork(page);
-  await page.goto('/');
+  const response = await page.goto('/');
+  expect(response?.fromServiceWorker()).toBe(true);
+  expect(await page.evaluate(() => window.__tlhLaunchController)).toBe(SW_URL);
   await expect(menu(page)).toHaveAttribute('data-paused', paused);
   expect(await page.evaluate(() => navigator.serviceWorker.controller?.scriptURL)).toBe(SW_URL);
   const time = await page.evaluate(() => window.__tlhHomeInteractive as Promise<number>);
