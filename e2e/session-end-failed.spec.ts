@@ -1,6 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { END_FAILED_HEADING, END_FAILED_MESSAGE } from '../src/ui/error/EndFailedScreen';
-import { endAttempts, failSessionEnds } from './support/end-faults';
+import {
+  endAttempts,
+  failSessionEnds,
+  heldEndCommitted,
+  holdSessionEnd,
+  releaseSessionEnd,
+} from './support/end-faults';
 import {
   handOver,
   header,
@@ -128,4 +134,33 @@ test('two Retry activations in one task start one end attempt', async ({ page })
   expect(await endAttempts(page)).toBe(2);
   expect(await storedReports(page)).toHaveLength(1);
   expect(logs.console.some((text) => text.includes('ConstraintError'))).toBe(false);
+});
+
+test('Back to Home during a Retry stays Home when that Retry saves the report', async ({
+  page,
+}) => {
+  await page.addInitScript(holdSessionEnd);
+  await leaveWithFailedEnd(page, 1, 2);
+  const [before] = (await storedSessions(page)) as [Json];
+
+  await retry(page).click();
+  await expect.poll(() => heldEndCommitted(page)).toBe(true);
+  await backToHome(page).click();
+  await expect(page.getByRole('navigation', { name: 'Main menu' })).toBeVisible();
+
+  await releaseSessionEnd(page);
+  await page.clock.runFor(1000);
+  await expect(page.getByRole('navigation', { name: 'Main menu' })).toBeVisible();
+  await expect(reportHeading(page)).toHaveCount(0);
+  await expect(heading(page)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Resume session/ })).toHaveCount(0);
+
+  expect(await endAttempts(page)).toBe(2);
+  const sessions = (await storedSessions(page)).filter((s) => s.sessionId === before.sessionId);
+  expect(sessions).toHaveLength(1);
+  expect(typeof sessions[0]?.endedAt).toBe('string');
+  const reports = await storedReports(page);
+  expect(reports).toHaveLength(1);
+  expect(reports[0]?.sessionId).toBe(before.sessionId);
+  expect(reports[0]?.handsPlayed).toBe(2);
 });

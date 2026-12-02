@@ -7,20 +7,20 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 3,
+  "gate_runs": 7,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/session-end-failed.spec.ts": "0642e7f7ac40589928ad11696cac2e4bf62e97d6ff24e5954a4a73f35fd1b86d",
+    "e2e/session-end-failed.spec.ts": "a10f75d40b14bc7326e2649d31fd3da11f4db324f530dded909027b74dd9b3e6",
     "e2e/session-end-retry.spec.ts": "d730be3482ca0e16d9ad1f47563af43015889615e8cdc48a322336afb86fc121",
     "tests/ui/end-failed-screen.acceptance.test.tsx": "83e3e6bd914efb62556046d19f9cd920c31bf004102997f2fcfbff9d86d19f39"
   },
   "test_snapshot": {
     "e2e/session-end-failed.spec.ts": {
-      "sha": "0642e7f7ac40589928ad11696cac2e4bf62e97d6ff24e5954a4a73f35fd1b86d",
-      "asserts": 35,
+      "sha": "a10f75d40b14bc7326e2649d31fd3da11f4db324f530dded909027b74dd9b3e6",
+      "asserts": 47,
       "skips": 0
     },
     "tests/ui/end-failed-screen.acceptance.test.tsx": {
@@ -3572,7 +3572,5 @@
   "review_findings": {
     "1": 0
   },
-  "relock_pending": [
-    "e2e/session-end-failed.spec.ts"
-  ]
+  "relock_pending": []
 }

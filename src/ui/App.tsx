@@ -124,7 +124,8 @@ export default function App({
     readonly endedAt: Date;
     readonly retrying: boolean;
   } | null>(null);
-  const endInFlight = useRef(false);
+  // The Retry in flight on the shown failure screen; Back to Home drops it, so its late outcome is ignored.
+  const endRetry = useRef<object | null>(null);
   // TASK-13.8 A-5: the update notice shows on the launch's first Home only, so not after Return Home either.
   const [updatedTo, setUpdatedTo] = useState<string | null>(null);
   const [leftFirstHome, setLeftFirstHome] = useState(returned);
@@ -337,17 +338,22 @@ export default function App({
 
   /** Retry on EndFailedScreen: one attempt at a time, even for two clicks in one task (A-4). */
   const retryEnd = (): void => {
-    if (endFailure === null || endInFlight.current) return;
+    if (endFailure === null || endRetry.current !== null) return;
     const { sessionId, endedAt } = endFailure;
-    endInFlight.current = true;
+    const attempt = {};
+    endRetry.current = attempt;
     setEndFailure({ sessionId, endedAt, retrying: true });
     void endLeftSession(sharedHandStore(), sessionId, endedAt).then((outcome) => {
-      endInFlight.current = false;
+      // After Back to Home the stored session is already right (ended if saved, paused if not): leave the
+      // screen the user is on.
+      if (endRetry.current !== attempt) return;
+      endRetry.current = null;
       applyEnd(outcome, sessionId, endedAt);
     });
   };
 
   const endFailedHome = (): void => {
+    endRetry.current = null;
     setEndFailure(null);
     setScreen({ name: 'home', returned: true });
   };

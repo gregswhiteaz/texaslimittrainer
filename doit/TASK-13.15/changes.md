@@ -13,3 +13,8 @@
 - `docs/ui/navigation.md` — modified: "Leave table ends the session" describes the failure screen, Retry and Back to Home.
 
 No new dependencies.
+
+## FIX r1
+- `src/ui/App.tsx` — modified: the `endInFlight` boolean became the `endRetry` attempt ref; a Retry applies its outcome only while it is still the current attempt, and Back to Home drops it, so a late outcome no longer replaces Home or leaves a stale `endFailure`.
+- `e2e/support/end-faults.ts` — modified (test-only): `holdSessionEnd` init script (the first session-end transaction commits but its `oncomplete` waits for release), `heldEndCommitted(page)`, `releaseSessionEnd(page)`.
+- `e2e/session-end-failed.spec.ts` — modified: new test "Back to Home during a Retry stays Home when that Retry saves the report".
