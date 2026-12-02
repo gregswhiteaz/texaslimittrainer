@@ -41,7 +41,8 @@ first visit. All install URLs are same-origin, so the CSP (`default-src 'self'`)
 ### Data and origins
 
 - The app's data belongs to its origin. Data saved under http://localhost:4173 (the old preview port) does not
-  appear at http://localhost:4180; nothing is deleted. Open 4173 again to see it.
+  appear at http://localhost:4180; nothing is deleted. To see it, run `npm run preview -- --port 4173` (not
+  while `npm run e2e` is running, which uses 4173) and open http://localhost:4173.
 - A Safari Dock app keeps its own website data, separate from Safari: hands played in a Safari tab do not appear
   in the Dock app. Chrome's installed app shares its Chrome profile's data for the same origin.
 

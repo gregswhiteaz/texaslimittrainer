@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T13:51:00Z'
+updated_date: '2026-12-02T14:22:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -91,4 +91,6 @@ AC added from TASK-3.5 follow-up (doc-20).
 Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app will not be published to GitHub Pages. 'Deployed' / 'deployed base path' / 'served over HTTPS' in this story means the production build served locally (e.g. vite preview) at base path '/' on localhost, which browsers treat as a secure context for service workers and install. Manifest start_url/scope use '/'. The manual install check must confirm whether Safari Add to Dock accepts the localhost build; if not, record it and confirm the Chrome path.
 
 AC added from TASK-13.5 follow-up (security MINOR / judge J-1-01: after npm run e2e, dist/ holds the CSP-free test build and npm run preview serves it as-is).
+
+Build: install plugin (manifest + 4 icons from the logo via jpeg-js 0.4.4), preview port 4180, CSP-free e2e build moved to dist-e2e and dist/ refreshed from dist-csp (AC#9), Chromium installability e2e; D-7 locked re-pin; gate PASS. Manual Chrome/Safari Add-to-Dock check (AC#4, AC#5, DoD#1) left to the user.
 <!-- SECTION:NOTES:END -->
