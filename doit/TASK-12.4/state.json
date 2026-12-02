@@ -4,7 +4,7 @@
   "branch": "doit/TASK-12.4",
   "base_commit": "8f55f74b1cef8706044042a427048c3b2ad339fd",
   "started": "2026-12-01T19:38:03",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 3,
@@ -3398,7 +3398,25 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-01T20:33:41",
+      "event": "unlock",
+      "file": "e2e/reset-data.spec.ts",
+      "reason": "TASK-12.4 review r1 MAJOR: SPEC-06 held-write test cannot fail without tableWritesSettled; strengthen only (+ focus/action-log checks)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.4",
-  "spec_sha256": "0d9c246c49b40f1bab2ec23272e4737baeed879ebdd76923666b7b11730a7797"
+  "spec_sha256": "0d9c246c49b40f1bab2ec23272e4737baeed879ebdd76923666b7b11730a7797",
+  "review_findings": {
+    "1": 1
+  },
+  "brief_history": {
+    "e2e/reset-data.spec.ts:held-write-test-cannot-detect-missing-tableWritesSettled": [
+      "review r1"
+    ]
+  },
+  "relock_pending": [
+    "e2e/reset-data.spec.ts"
+  ]
 }

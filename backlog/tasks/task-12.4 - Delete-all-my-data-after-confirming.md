@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T03:06:00Z'
+updated_date: '2026-12-02T03:30:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -97,4 +97,6 @@ Full spec: doit/TASK-12.4/spec.md
 AC added from TASK-13.2 follow-up (doc-144): DB v5 added a meta store holding the persistent-storage result.
 
 Build BLOCKED: tests/ui/play-money.test.ts missed by spec sweep; user approved Q-9 (2026-12-01) bringing it into scope for a fixture-only update. A-3 adjusted: focus to dialog Cancel after a failed delete.
+
+Build: deleteAllData() one-transaction clear of all 5 stores; ResetDataDialog; Reset all data… button; App resetAllData(); D-7 locked re-pins + Q-9 play-money fixture; gate PASS (build #3)
 <!-- SECTION:NOTES:END -->
