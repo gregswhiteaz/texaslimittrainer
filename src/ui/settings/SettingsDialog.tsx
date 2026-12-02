@@ -11,6 +11,8 @@ export interface SettingsOverlayOptions {
   readonly onOpen: () => void;
   /** TASK-12.9: shows the storage warning in Your data. */
   readonly storageWarning?: boolean;
+  /** TASK-12.4: deletes all stored data; resolves once done (App then shows Home), rejects on failure. */
+  readonly onResetAll?: () => Promise<void>;
 }
 
 export interface SettingsDialogProps {
@@ -21,6 +23,7 @@ export interface SettingsDialogProps {
   readonly onClose: () => void;
   readonly version?: string;
   readonly storageWarning?: boolean;
+  readonly onResetAll?: () => Promise<void>;
 }
 
 /** Tab from the last control goes to the first and Shift+Tab from the first to the last (TASK-12.3). */
@@ -49,6 +52,7 @@ export function SettingsDialog({
   onClose,
   version,
   storageWarning = false,
+  onResetAll,
 }: SettingsDialogProps): React.JSX.Element {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -92,6 +96,7 @@ export function SettingsDialog({
         version={version}
         headingLevel={3}
         storageWarning={storageWarning}
+        onResetAll={onResetAll}
       />
     </dialog>
   );

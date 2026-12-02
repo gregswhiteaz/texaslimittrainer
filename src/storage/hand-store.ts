@@ -410,6 +410,10 @@ type AppStore = HandStore &
     ready(): Promise<void>;
     /** The schema version of every logical store (D-1). */
     schemaVersions(): Promise<SchemaVersions>;
+    /** TASK-12.4 A-1: clears every object store in one strict readwrite transaction. Resolves on commit; on
+     *  any failure the transaction aborts, nothing is deleted, and it rejects with the request's or the
+     *  transaction's error. */
+    deleteAllData(): Promise<void>;
   };
 
 /**
@@ -641,6 +645,29 @@ export function openHandStore(
         transaction,
         transaction.objectStore(META_STORE).put({ collapsed }, ACTION_LOG_KEY),
       );
+    },
+    async deleteAllData() {
+      const db = await database();
+      const transaction = db.transaction(Array.from(db.objectStoreNames), 'readwrite', {
+        durability: 'strict',
+      });
+      const requests = Array.from(transaction.objectStoreNames, (store) =>
+        transaction.objectStore(store).clear(),
+      );
+      return new Promise<void>((resolve, reject) => {
+        // The first failed clear's error; a pending request's error getter throws, so check readyState. An
+        // explicit abort leaves both errors null.
+        const fail = () =>
+          reject(
+            requests.find((request) => request.readyState === 'done' && request.error !== null)
+              ?.error ??
+              transaction.error ??
+              new DOMException('The deletion was aborted.', 'AbortError'),
+          );
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = fail;
+        transaction.onabort = fail;
+      });
     },
   };
 }

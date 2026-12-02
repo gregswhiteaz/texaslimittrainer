@@ -83,6 +83,7 @@ test('every Settings control is reachable by Tab, native, keyboard-operable and 
     'Four-colour',
     'Show opponent styles at the table',
     'Bot banter',
+    'Reset all data…',
   ]);
   // WebKit on macOS skips buttons on plain Tab when Full Keyboard Access is off; buttonTabKey holds Alt only then.
   const order = await tabOrder(page, await buttonTabKey(page));
@@ -95,6 +96,7 @@ test('every Settings control is reachable by Tab, native, keyboard-operable and 
     'Two-colour',
     'Show opponent styles at the table',
     'Bot banter',
+    'Reset all data…',
   ]);
 
   for (const control of await controls.all()) {

@@ -84,6 +84,21 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
   radios in the Settings Play section (Rapid, Realistic; TASK-12.5) write `defaultSpeed`. A running or paused
   session keeps the speed in its own config.
 
+## Reset all data (TASK-12.4)
+
+`deleteAllData()` on the store clears every object store (`Array.from(db.objectStoreNames)`: today `hands`,
+`sessions`, `reports`, `settings` and `meta`) with `clear()` in **one** readwrite transaction with strict
+durability. A failure or a crash aborts that transaction, so nothing is deleted; the call then rejects with the
+failed request's error, else the transaction's (an `AbortError` when neither is set). The database is not
+deleted or recreated and its version stays 6. The settings store is left empty, so `readSettings()` returns
+`DEFAULT_SETTINGS`; `readLastConfig()`, `readActionLogCollapsed()` and `readPersistentStorage()` return `null`.
+
+App's `resetAllData()` first awaits `tableWritesSettled()`: IndexedDB runs overlapping readwrite transactions in
+creation order, so a hand or settings write already started commits first and is then cleared. With `meta`
+empty, the next launch asks for persistent storage again (`requestPersistenceOnce`); the same page load does
+not ask, and Settings shows the storage warning until then. Other open tabs are not told; a tab still playing
+may write its session again.
+
 ## Tests
 
 - `tests/table/settings.test.ts`: `parseSettings` and the defaults.
@@ -100,3 +115,10 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
 - `e2e/default-speed.spec.ts`: Default speed on a fresh install, after a relaunch, in the next Game Config, and
   not applied to a paused session; keyboard and 1280x720 layout with wide fonts.
 - `e2e/support/hand-records.ts` opens the database at version 6 and mirrors the version 4 and 5 steps.
+- `tests/storage/reset-data.test.ts`: `deleteAllData` empties every store in one strict transaction and a failure
+  part-way through deletes nothing.
+- `tests/ui/reset-data.acceptance.test.tsx`: the `Reset all data…` button's place in Your data and the dialog
+  markup (open, deleting, failed).
+- `e2e/reset-data.spec.ts`: the confirmation (focus, axe, same-origin), Cancel/Enter/Escape change nothing,
+  Delete everything from Settings and from the overlay over the Table, a held hand write, a failed delete, the
+  next launch's persistence request, and 100,000 hands (Chromium, every push).

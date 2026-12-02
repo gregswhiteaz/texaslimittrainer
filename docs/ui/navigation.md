@@ -31,6 +31,20 @@ Each time Settings opens, App reads the recorded persistent-storage answer (TASK
 the read failed), Your data ends with one amber line, `This browser can clear your history if it runs low on
 storage.` (`<p class="settings-storage-warning">`, no role, not focusable); when it is granted there is no warning.
 
+**Reset all data (TASK-12.4).** Your data ends with a `Reset all data…` button, after the data paragraph and the
+storage warning. It opens a modal confirmation, `Delete all your data?`, which says every session, hand, report,
+statistic and setting stored in this browser will be permanently deleted and that there is no backup. Its
+buttons are `Cancel` (focused) and `Delete everything`. Cancel, Enter on the focused Cancel, or Escape closes it,
+deletes nothing and puts focus back on `Reset all data…`. `Delete everything` disables both buttons (Escape is
+ignored meanwhile), waits for any table write still running, then clears every store in one transaction (see
+[settings.md](../storage/settings.md#reset-all-data-task-124)). App then resets its settings, last configuration,
+action-log preference and persistent-storage answer and shows Home in its first-use state: the `No sessions yet`
+message, no Last session panel, no Resume session, heading focused. If the delete fails, the dialog stays open
+with `Your data could not be deleted, so nothing was changed.` (`role="alert"`) and both buttons enabled again.
+The same button is in the Settings overlay over the Table: there the reset dialog opens on top of the overlay,
+Escape closes only the reset dialog, and `Delete everything` also deletes the active session (no report is
+written), leaves the Table's history entry and opens Home. Reset is the only way the app deletes data.
+
 On Settings and Statistics `← Home` follows the h1 in the DOM (CSS `order: -1` still shows it first), so one
 Tab (`Alt+Tab` in WebKit) from the focused heading reaches `← Home` (TASK-12.10).
 

@@ -158,6 +158,102 @@ export function seedStoredReports(records: unknown[]): Promise<void> {
   });
 }
 
+/** Runs in the page: every store of tlh-trainer (v6, created as readStore does) as `[key, value]` pairs in key
+ *  order, read with a cursor in one transaction (TASK-12.4 A-5). */
+export function readAllStores(): Promise<Record<string, [IDBValidKey, unknown][]>> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('tlh-trainer', 6);
+    open.onupgradeneeded = (event) => {
+      if (event.oldVersion < 1) {
+        open.result.createObjectStore('hands', { keyPath: ['sessionId', 'handNumber'] });
+      }
+      if (event.oldVersion < 2) open.result.createObjectStore('sessions', { keyPath: 'sessionId' });
+      if (event.oldVersion < 3) open.result.createObjectStore('reports', { keyPath: 'sessionId' });
+      if (event.oldVersion < 4) {
+        open.result.createObjectStore('settings').put(
+          {
+            defaultSpeed: 'rapid',
+            autoOpenReview: true,
+            showOpponentStyles: true,
+            fourColourDeck: false,
+            botBanter: true,
+          },
+          'settings',
+        );
+      }
+      if (event.oldVersion < 5) open.result.createObjectStore('meta');
+    };
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const names = Array.from(db.objectStoreNames);
+      const transaction = db.transaction(names, 'readonly');
+      const all: Record<string, [IDBValidKey, unknown][]> = {};
+      for (const name of names) {
+        const entries: [IDBValidKey, unknown][] = [];
+        all[name] = entries;
+        const cursor = transaction.objectStore(name).openCursor();
+        cursor.onsuccess = () => {
+          const at = cursor.result;
+          if (at === null) return;
+          entries.push([at.key, at.value]);
+          at.continue();
+        };
+      }
+      transaction.oncomplete = () => {
+        db.close();
+        resolve(all);
+      };
+      transaction.onerror = () => reject(transaction.error);
+    };
+  });
+}
+
+/** Runs in the page: puts each `[store, key, value]` into tlh-trainer (v6) in one transaction; a null key
+ *  means the store's key path gives the key. */
+export function seedStoredEntries(entries: [string, IDBValidKey | null, unknown][]): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('tlh-trainer', 6);
+    open.onupgradeneeded = (event) => {
+      if (event.oldVersion < 1) {
+        open.result.createObjectStore('hands', { keyPath: ['sessionId', 'handNumber'] });
+      }
+      if (event.oldVersion < 2) open.result.createObjectStore('sessions', { keyPath: 'sessionId' });
+      if (event.oldVersion < 3) open.result.createObjectStore('reports', { keyPath: 'sessionId' });
+      if (event.oldVersion < 4) {
+        open.result.createObjectStore('settings').put(
+          {
+            defaultSpeed: 'rapid',
+            autoOpenReview: true,
+            showOpponentStyles: true,
+            fourColourDeck: false,
+            botBanter: true,
+          },
+          'settings',
+        );
+      }
+      if (event.oldVersion < 5) open.result.createObjectStore('meta');
+    };
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const transaction = db.transaction(
+        [...new Set(entries.map(([store]) => store))],
+        'readwrite',
+      );
+      for (const [store, key, value] of entries) {
+        if (key === null) transaction.objectStore(store).put(value);
+        else transaction.objectStore(store).put(value, key);
+      }
+      transaction.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+      transaction.onerror = () => reject(transaction.error);
+    };
+  });
+}
+
 export const storedRecords = (page: Page): Promise<Record<string, unknown>[]> =>
   page.evaluate(readStore, 'hands') as Promise<Record<string, unknown>[]>;
 

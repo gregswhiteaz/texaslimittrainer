@@ -1,9 +1,11 @@
+import { useRef, useState } from 'react';
 import { SPEEDS } from '../../table/session';
 import { DEFAULT_SETTINGS, type DefaultSpeed, type Settings } from '../../table/settings';
 import { APP_VERSION, versionText } from '../app-version';
 import type { DeckColours } from '../cards/card-art';
 import { SPEED_LABELS } from '../speed-labels';
 import { useHeadingFocus } from '../useHeadingFocus';
+import { ResetDataDialog } from './ResetDataDialog';
 
 // TASK-12.1: the Settings screen. Later stories add the controls (TASK-12.2, 12.4-12.9).
 
@@ -19,6 +21,8 @@ export interface SettingsScreenProps {
   readonly saveFailed?: boolean;
   /** TASK-12.9: shows the storage warning in Your data. */
   readonly storageWarning?: boolean;
+  /** TASK-12.4: deletes all stored data; resolves once done (App then shows Home), rejects on failure. */
+  readonly onResetAll?: () => Promise<void>;
 }
 
 /** TASK-12.9: whether Settings warns that the browser can clear history. `recorded` is the
@@ -88,7 +92,11 @@ export interface SettingsContentProps {
   readonly headingLevel?: 2 | 3;
   /** TASK-12.9: persistent storage is not granted or unknown; shows the warning in Your data. */
   readonly storageWarning?: boolean;
+  /** TASK-12.4: deletes all stored data; resolves once done (App then shows Home), rejects on failure. */
+  readonly onResetAll?: () => Promise<void>;
 }
+
+type ResetState = 'closed' | 'open' | 'deleting' | 'failed';
 
 /** The Play, Display and Your data sections and the version line, in that order (TASK-12.3). */
 export function SettingsContent({
@@ -97,8 +105,23 @@ export function SettingsContent({
   version = APP_VERSION,
   headingLevel = 2,
   storageWarning = false,
+  onResetAll,
 }: SettingsContentProps): React.JSX.Element {
   const Heading = headingLevel === 3 ? 'h3' : 'h2';
+  const [reset, setReset] = useState<ResetState>('closed');
+  const resetButton = useRef<HTMLButtonElement>(null);
+  const confirmReset = (): void => {
+    if (onResetAll === undefined) {
+      setReset('closed');
+      return;
+    }
+    setReset('deleting');
+    // On success App shows Home, which unmounts this content (D-5).
+    onResetAll().then(
+      () => setReset('closed'),
+      () => setReset('failed'),
+    );
+  };
   return (
     <>
       <section className="settings-section" aria-labelledby="settings-play">
@@ -192,6 +215,26 @@ export function SettingsContent({
             This browser can clear your history if it runs low on storage.
           </p>
         )}
+        <button
+          ref={resetButton}
+          type="button"
+          className="settings-reset"
+          onClick={() => setReset('open')}
+        >
+          Reset all data…
+        </button>
+        {reset !== 'closed' && (
+          <ResetDataDialog
+            deleting={reset === 'deleting'}
+            failed={reset === 'failed'}
+            onConfirm={confirmReset}
+            onCancel={() => {
+              setReset('closed');
+              // WebKit does not focus a clicked button, so focus is set here (A-3).
+              resetButton.current?.focus();
+            }}
+          />
+        )}
       </section>
       <p className="settings-version">{versionText(version)}</p>
     </>
@@ -205,6 +248,7 @@ export function SettingsScreen({
   onSettingsChange,
   saveFailed = false,
   storageWarning = false,
+  onResetAll,
 }: SettingsScreenProps): React.JSX.Element {
   const heading = useHeadingFocus(true);
   return (
@@ -225,6 +269,7 @@ export function SettingsScreen({
         onSettingsChange={onSettingsChange}
         version={version}
         storageWarning={storageWarning}
+        onResetAll={onResetAll}
       />
     </main>
   );

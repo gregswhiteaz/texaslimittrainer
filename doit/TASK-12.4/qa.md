@@ -35,3 +35,8 @@ Recommended: add `ResetDataDialog` to the dialog list.
 ## Q-8 Locked e2e/play-money.spec.ts (TASK-2.15, 10.2, 11.1, 12.1, 12.3)
 Recommended: open the reset dialog from Settings, run the check, Cancel.
 **Answer: auto-accepted (recommended).**
+
+## Q-9 Builder BLOCKED: tests/ui/play-money.test.ts missed by the sweep
+The spec requires `reset-data-dialog` in `e2e/support/screen-list.ts`; `tests/ui/play-money.test.ts` (not locked) checks the screen list against a fixed fake-dialog fixture `UI_FILES` and fails with the new entry. TASK-12.3 made the identical fixture update for SettingsDialog (d570f2d0).
+Recommended: bring the file into scope — add `ResetDataDialog.tsx` to the `UI_FILES` fixture and `'ResetDataDialog'` to its two expected dialog lists; no assertion removed or loosened.
+**Answer: approved by the user (2026-12-01).** Recorded deviation from the locked spec's file list.

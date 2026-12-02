@@ -9,6 +9,7 @@ import { SettingsScreen } from '../../src/ui/settings/SettingsScreen';
 const noop = (): void => undefined;
 const W =
   '<p class="settings-storage-warning">This browser can clear your history if it runs low on storage.</p>';
+const RESET = '<button type="button" class="settings-reset">Reset all data…</button>';
 const occurrences = (text: string, part: string): number => text.split(part).length - 1;
 
 const screen = (storageWarning?: boolean): string =>
@@ -54,7 +55,7 @@ describe('Settings storage warning', () => {
     expect(heading).toBeGreaterThan(-1);
     expect(paragraph).toBeGreaterThan(heading);
     expect(warning).toBeGreaterThan(paragraph);
-    expect(sectionEnd).toBe(warning + W.length);
+    expect(sectionEnd).toBe(warning + W.length + RESET.length);
     expect(version).toBeGreaterThan(warning);
     expect(shown).not.toContain('role="alert"');
 
@@ -64,7 +65,9 @@ describe('Settings storage warning', () => {
     const overlayHeading = overlay.indexOf('<h3 id="settings-data">Your data</h3>');
     expect(overlayHeading).toBeGreaterThan(-1);
     expect(overlayWarning).toBeGreaterThan(overlayHeading);
-    expect(overlay.indexOf('</section>', overlayHeading)).toBe(overlayWarning + W.length);
+    expect(overlay.indexOf('</section>', overlayHeading)).toBe(
+      overlayWarning + W.length + RESET.length,
+    );
 
     for (const html of [screen(false), screen(), dialog(false), dialog()]) {
       expect(html).not.toContain('settings-storage-warning');

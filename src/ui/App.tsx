@@ -491,6 +491,30 @@ export default function App({
       });
   };
 
+  /** TASK-12.4: once every table write has settled, deletes all stored data in one transaction, then resets
+   *  what App holds and shows Home in its first-use state. Rejects, changing nothing, if the delete fails. */
+  const resetAllData = async (): Promise<void> => {
+    await tableWritesSettled();
+    try {
+      await sharedHandStore().deleteAllData();
+    } catch (error) {
+      console.error('Data could not be deleted', error);
+      throw error;
+    }
+    startRequest.current++;
+    setEndPrompt(null);
+    saver.current.setSaved(DEFAULT_SETTINGS);
+    setSettings(DEFAULT_SETTINGS);
+    setSettingsSaveFailed(false);
+    setLastConfig(null);
+    logTouched.current = false;
+    setLogCollapsed(false);
+    setPersistentStorage(undefined);
+    if (tableKey.current !== null) closeTable();
+    setPaused(undefined);
+    setScreen({ name: 'home', returned: true });
+  };
+
   const content = ((): React.JSX.Element => {
     switch (screen.name) {
       case 'home':
@@ -568,6 +592,7 @@ export default function App({
                 checkPersistentStorage();
               },
               storageWarning: showsStorageWarning(persistentStorage),
+              onResetAll: resetAllData,
             }}
           />
         );
@@ -614,6 +639,7 @@ export default function App({
             onSettingsChange={changeSettings}
             saveFailed={settingsSaveFailed}
             storageWarning={showsStorageWarning(persistentStorage)}
+            onResetAll={resetAllData}
           />
         );
     }

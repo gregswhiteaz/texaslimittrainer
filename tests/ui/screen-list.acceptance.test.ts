@@ -23,6 +23,7 @@ it('the screen list names every App screen and every dialog component', () => {
       'BustDialog',
       'EndSessionDialog',
       'LeaveDialog',
+      'ResetDataDialog',
       'SaveFailedDialog',
       'SettingsDialog',
     ],

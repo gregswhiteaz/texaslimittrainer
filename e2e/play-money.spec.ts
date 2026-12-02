@@ -116,6 +116,12 @@ test('every listed screen and dialog shows only play money', async ({ page }) =>
   await page.getByRole('button', { name: /^Settings/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
   await checkPlayMoney(page, 'settings');
+  await page.getByRole('button', { name: 'Reset all data…', exact: true }).click();
+  const resetDialog = page.getByRole('dialog', { name: 'Delete all your data?' });
+  await expect(resetDialog).toBeVisible();
+  await checkPlayMoney(page, 'reset-data-dialog');
+  await resetDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(resetDialog).toBeHidden();
   await page.getByRole('button', { name: '← Home' }).click();
 
   await page.getByRole('button', { name: /^New game/ }).click();

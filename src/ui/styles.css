@@ -1812,6 +1812,7 @@ h1[tabindex='-1']:focus {
 .bust-dialog,
 .end-session-dialog,
 .leave-dialog,
+.reset-data-dialog,
 .save-failed-dialog {
   box-sizing: border-box;
   max-width: min(420px, calc(100vw - 32px));
@@ -1825,6 +1826,7 @@ h1[tabindex='-1']:focus {
 .bust-dialog::backdrop,
 .end-session-dialog::backdrop,
 .leave-dialog::backdrop,
+.reset-data-dialog::backdrop,
 .save-failed-dialog::backdrop {
   background: rgb(0 0 0 / 60%);
 }
@@ -1832,6 +1834,7 @@ h1[tabindex='-1']:focus {
 .bust-dialog h2,
 .end-session-dialog h2,
 .leave-dialog h2,
+.reset-data-dialog h2,
 .save-failed-dialog h2 {
   margin: 0 0 8px;
   font-size: 20px;
@@ -1840,6 +1843,7 @@ h1[tabindex='-1']:focus {
 
 .bust-dialog p,
 .end-session-dialog p,
+.reset-data-dialog p,
 .save-failed-dialog p {
   margin: 0 0 20px;
   font-size: 15px;
@@ -1848,6 +1852,7 @@ h1[tabindex='-1']:focus {
 .bust-actions,
 .end-session-actions,
 .leave-actions,
+.reset-data-actions,
 .save-failed-actions {
   display: flex;
   gap: 12px;
@@ -1857,6 +1862,7 @@ h1[tabindex='-1']:focus {
 .bust-rebuy,
 .end-session-confirm,
 .leave-confirm,
+.reset-data-confirm,
 .save-failed-retry {
   min-height: 52px;
   padding: 0 28px;
@@ -1873,6 +1879,7 @@ h1[tabindex='-1']:focus {
 .bust-leave,
 .end-session-cancel,
 .leave-cancel,
+.reset-data-cancel,
 .save-failed-leave {
   min-height: 44px;
   padding: 0 14px;
@@ -1894,6 +1901,7 @@ h1[tabindex='-1']:focus {
 }
 
 .end-session-actions button:disabled,
+.reset-data-actions button:disabled,
 .save-failed-actions button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -2159,6 +2167,37 @@ h1[tabindex='-1']:focus {
 
 .settings-storage-warning {
   color: #ffb44c;
+}
+
+/* TASK-12.4: Reset all data, a neutral outlined button after the Your data text (A-6). */
+.settings-reset {
+  display: block;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 14px;
+  background: none;
+  color: #f2f3f5;
+  border: 1px solid #4a515c;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* The reset dialog sits inside a Settings section, so its heading and text override the section's rules. */
+.settings-section .reset-data-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.settings-section .reset-data-dialog p {
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+
+.settings-section .reset-data-dialog .reset-data-error {
+  color: #ff6b70;
 }
 
 .settings-toggle {

@@ -263,7 +263,9 @@ test('tab stays inside the settings overlay and closing returns focus to the set
     );
     const pairs = visited.slice(1).map((name, i) => `${visited[i]}>${name}`);
     expect(pairs).toContain(
-      press === key ? 'checkbox>settings-dialog-close' : 'settings-dialog-close>checkbox',
+      press === key
+        ? 'settings-reset>settings-dialog-close'
+        : 'settings-dialog-close>settings-reset',
     );
   }
 
