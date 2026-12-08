@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T16:13:00Z'
-updated_date: '2026-12-08T17:27:00Z'
+updated_date: '2026-12-08T17:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -55,6 +55,8 @@ Full spec: doit/TASK-13.18/spec.md
 Build: install plugin follows Vite's base; npm run build:pages (vite build --base /texaslimittrainer/); e2e/pages-base.spec.ts on a sub-path preview server (port 4177); default build manifest/head byte-identical; gate PASS
 
 Follow-ups: TASK-1.18 AC#4-#6 added (favicon under base, published wording in docs, trailing-slash URL). decision-12 empty body not tracked (decision CLI takes only a title).
+
+Locked test unlocked by TASK-1.18 Q-1 (auto-accepted 2026-12-08) for an additive edit (Pages deploy job / favicon link); no assertion weakened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

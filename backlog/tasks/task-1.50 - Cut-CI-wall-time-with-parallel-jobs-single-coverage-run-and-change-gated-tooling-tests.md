@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-22T03:13:00Z'
-updated_date: '2026-11-26T11:24:00Z'
+updated_date: '2026-12-08T17:54:00Z'
 labels:
   - chore
   - ci
@@ -63,6 +63,8 @@ Follow-ups (Step 6a): created TASK-1.51 (spike: Actions usage vs budget). Post-m
 Post-merge: main CI #171 (44986680853, 551c270) success, all 7 jobs, wall 260 s (≤ 540 s); Visual #91 success; branch pruned. First nightly 06:00 UTC run still to record.
 
 CI test expected audit level changed critical -> high for TASK-1.25 Q-1 (unlocked, stricter)
+
+Locked test unlocked by TASK-1.18 Q-1 (auto-accepted 2026-12-08) for an additive edit (Pages deploy job / favicon link); no assertion weakened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

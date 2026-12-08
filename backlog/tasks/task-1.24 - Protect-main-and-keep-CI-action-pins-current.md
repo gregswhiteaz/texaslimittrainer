@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-18T07:03:00Z'
-updated_date: '2026-12-02T17:07:00Z'
+updated_date: '2026-12-08T17:54:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -61,6 +61,8 @@ Locked test unlocked for TASK-1.50 Q-6 (user-approved CI split).
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
 
 Locked tests/ci/dependabot.acceptance.test.ts unlocked for TASK-1.43 AC#3: exact NPM_TAIL assertion added; no assertion removed.
+
+Locked test unlocked by TASK-1.18 Q-1 (auto-accepted 2026-12-08) for an additive edit (Pages deploy job / favicon link); no assertion weakened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

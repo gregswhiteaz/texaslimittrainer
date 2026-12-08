@@ -1,0 +1,296 @@
+{
+  "id": "TASK-1.18",
+  "title": "Deploy the app to GitHub Pages from main when all checks pass",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-holdem-trainer"
+  ],
+  "milestone": "m-2",
+  "parentTaskId": "TASK-1",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 6,
+  "references": [
+    "dreams/limit-holdem-trainer/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 109000,
+  "createdAt": "2026-11-17T22:46:00Z",
+  "updatedAt": "2026-12-08T17:27:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-1.18 - Deploy-the-app-to-GitHub-Pages-from-main-when-all-checks-pass.md",
+  "description": "As a learner, I want each green build of main published to GitHub Pages, so that I always open the latest working version of the trainer.\n\nThe GitHub Actions workflow deploys the `npm run build` output to GitHub Pages only from the main branch and only when lint, typecheck, tests, the 10,000-hand playtest and the build all pass.\n\n## Requirements covered\n- REQ-064 (Should): Continuous integration and deployment \u2014 On every push to GitHub, a GitHub Actions workflow shall run lint, typecheck, tests, a 10,000-hand playtest and the build, and on the main branch shall deploy the build to GitHub Pages when all pass.\n\nCovers: REQ-064\n\n## Notes\nSet Vite `base` to the Pages path; service-worker scope is handled by E13.\n\nPlan key: E01-S18 \u00b7 Dream: limit-holdem-trainer",
+  "dependencies": [
+    "TASK-1.8",
+    "TASK-13.18"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-1.18",
+    "nodes": [
+      {
+        "id": "TASK-1.18",
+        "title": "Deploy the app to GitHub Pages from main when all checks pass",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1",
+        "title": "Prove the game headlessly",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap the strict TypeScript project with one-command checks",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Rank showdown hands by real poker hand rankings",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Deal every hand from a seeded shuffle with a replay code",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Play a complete fixed-limit hand from blinds to showdown",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Give each deciding seat only its own view of the hand",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Run seeded bot-only hands from the command line",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Run every check in GitHub Actions on each push and pull request",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.8",
+        "title": "Check game invariants after every playtest action",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-13.18",
+        "title": "Serve the app and its offline/install files from the GitHub Pages base path",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1",
+        "to": "TASK-1.18"
+      },
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.18",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-1.18",
+        "to": "TASK-13.18"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a push to main where lint, typecheck, tests, the 10,000-hand playtest and the build all pass, When the workflow finishes, Then the build is deployed to GitHub Pages [REQ-064.3]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a push to main where any check fails, When the workflow finishes, Then no deployment happens [REQ-064.3]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given a push to another branch or a pull request where all checks pass, When the workflow finishes, Then no deployment happens [REQ-064.3]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given the deployed site, When https://gregswhiteaz.github.io/texaslimittrainer/ is opened, Then the browser tab shows the TLH Trainer icon and no request goes to https://gregswhiteaz.github.io/favicon.ico (index.html links an icon under the base path)",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given the site is live, When README.md and docs/ui/install.md are read, Then they give the published URL instead of saying the app is not published anywhere",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given the deployed site, When https://gregswhiteaz.github.io/texaslimittrainer (no trailing slash) is opened, Then it reaches the app",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors [REQ-059.1, REQ-059.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "The golden-spot suite passes 100% (applies from the story that creates the suite, E07-S14, onward) [REQ-039.4]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Coverage thresholds hold: >= 90% engine/bots/advice/statistics, >= 70% overall [REQ-059.3]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Engine, bots, advice and statistics code imports no UI or browser-only code [REQ-059.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Stories that touch the engine, bots or advice: a 10,000-hand playtest reports zero invariant violations (applies once the playtest runner exists, E01-S07, onward) [REQ-056.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Stories that add or change a screen: Playwright test of the screen flow in Chromium and WebKit, and axe reports zero serious or critical violations (axe tooling is provisioned in the toolchain story E01-S01) [REQ-057.1]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "No new network requests beyond the app's own files [REQ-058.1]",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Strategy-content stories: text is original and every chart, range or golden spot carries its justification [REQ-061.2]",
+      "checked": false
+    },
+    {
+      "index": 10,
+      "text": "CI workflow is green on the story's branch (applies once the CI story E01-S02 is done; E01-S01 instead passes the same checks locally) [REQ-064.2]",
+      "checked": false
+    },
+    {
+      "index": 11,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    },
+    {
+      "index": 12,
+      "text": "Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "WON'T DO \u2014 user decision 2026-12-01 (decision-10): the repo will be private and the app is not published. Deployment clauses of REQ-064 (REQ-064.2 deploy on main, REQ-064.3 deploy only when checks pass) are dropped; CI checks on every push remain. Left in To Do only because the project has no Won't-do status; autopilot must not pick it.\n\nClosed as won't do by the user on 2026-12-02 when declaring coding complete. Status set to Done because the project has no Won't-do status; acceptance criteria intentionally left unticked.\n\nREOPENED 2026-12-08 by the user (decision-12 supersedes decision-10): publish to https://gregswhiteaz.github.io/texaslimittrainer/. REQ-064.2/064.3 deploy clauses are back in scope. Depends on TASK-13.18, which makes the build work under the /texaslimittrainer/ base path. The repo must stay public for free GitHub Pages; the Pages source (GitHub Actions) is set in the repo settings.\n\nAC#4-#6 added from TASK-13.18 follow-ups (doc-285): J-1-01 favicon at site root, published-wording in docs, trailing-slash URL.",
+  "comments": [],
+  "finalSummary": null
+}

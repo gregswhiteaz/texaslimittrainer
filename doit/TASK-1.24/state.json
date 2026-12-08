@@ -549,6 +549,12 @@
       "event": "unlock",
       "file": "tests/ci/dependabot.acceptance.test.ts",
       "reason": "TASK-1.43 AC#3 (approved cross-story edit): exact npm groups/ignore tail; strengthen only"
+    },
+    {
+      "t": "2026-12-08T10:54:31",
+      "event": "unlock",
+      "file": "tests/ci/branch-protection.acceptance.test.ts",
+      "reason": "TASK-1.18 Q-1 (auto-accepted): additive edit for the Pages deploy job / favicon link"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.24",
@@ -565,6 +571,7 @@
     "tests/ci/branch-protection.acceptance.test.ts",
     "tests/git/prune-merged-branches.acceptance.test.ts",
     "tests/ci/branch-protection.acceptance.test.ts",
-    "tests/ci/dependabot.acceptance.test.ts"
+    "tests/ci/dependabot.acceptance.test.ts",
+    "tests/ci/branch-protection.acceptance.test.ts"
   ]
 }

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T11:24:00Z'
+updated_date: '2026-12-08T17:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -87,6 +87,8 @@ Judge round 1 FAIL (SPEC-09 only: PR run cancelled by apt mirror stall at 20-min
 Locked test unlocked for TASK-1.50 Q-6 (user-approved CI split).
 
 CI test expected audit level changed critical -> high for TASK-1.25 Q-1 (unlocked, stricter)
+
+Locked test unlocked by TASK-1.18 Q-1 (auto-accepted 2026-12-08) for an additive edit (Pages deploy job / favicon link); no assertion weakened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

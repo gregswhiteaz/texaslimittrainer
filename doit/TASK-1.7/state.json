@@ -129,6 +129,12 @@
       "event": "unlock",
       "file": "tests/ci/workflow.test.ts",
       "reason": "TASK-1.53 Q-2 (user approved): re-pin CI job names/matrices/commands for E2E 4-way and 3 weighted sweep shards; no assertion dropped"
+    },
+    {
+      "t": "2026-12-08T10:54:30",
+      "event": "unlock",
+      "file": "tests/ci/workflow.test.ts",
+      "reason": "TASK-1.18 Q-1 (auto-accepted): additive edit for the Pages deploy job / favicon link"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.7",
@@ -141,5 +147,7 @@
     "2": "PASS"
   },
   "doc_id": "doc-6",
-  "relock_pending": []
+  "relock_pending": [
+    "tests/ci/workflow.test.ts"
+  ]
 }

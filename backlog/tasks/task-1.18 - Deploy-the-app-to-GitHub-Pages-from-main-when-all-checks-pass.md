@@ -1,10 +1,11 @@
 ---
 id: TASK-1.18
 title: Deploy the app to GitHub Pages from main when all checks pass
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-08T17:27:00Z'
+updated_date: '2026-12-08T17:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -65,6 +66,19 @@ Plan key: E01-S18 · Dream: limit-holdem-trainer
 - [ ] #11 Story documentation is written and published to Backlog.md
 - [ ] #12 Stories that add a screen or dialog: once the offline service worker exists (E13-S07), the screen works with the network disabled
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. checks job builds with npm run build:pages and, on push to main only, uploads dist as the Pages artifact
+2. New deploy job (actions/deploy-pages, pinned): needs every CI job, runs only on push to main when all succeeded (tooling may be skipped); pages: write + id-token: write; github-pages environment; pages concurrency group
+3. Acceptance test evaluates the real deploy if: over a truth table (ACs #2/#3); extend pinned job/action/branch-protection tests (Q-1)
+4. Base-aware <link rel=icon> (icons/icon-192.png) via installHeadTags; pages-base e2e checks it
+5. README + docs/ui/install.md give the published URL (Q-2)
+6. Post-merge: verify live site, favicon, no-slash URL (SPEC-07..09)
+
+Full spec: doit/TASK-1.18/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

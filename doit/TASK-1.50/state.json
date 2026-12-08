@@ -1034,6 +1034,12 @@
       "event": "unlock",
       "file": "tests/ci/branch-protection.acceptance.test.ts",
       "reason": "TASK-1.53 Q-2 (user approved): re-pin CI job names/matrices/commands for E2E 4-way and 3 weighted sweep shards; no assertion dropped"
+    },
+    {
+      "t": "2026-12-08T10:54:31",
+      "event": "unlock",
+      "file": "tests/ci/ci-jobs.acceptance.test.ts",
+      "reason": "TASK-1.18 Q-1 (auto-accepted): additive edit for the Pages deploy job / favicon link"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.50",
@@ -1041,7 +1047,8 @@
   "relock_pending": [
     "tests/ci/ci-jobs.acceptance.test.ts",
     "tests/ci/ci-jobs.acceptance.test.ts",
-    "tests/ci/branch-protection.acceptance.test.ts"
+    "tests/ci/branch-protection.acceptance.test.ts",
+    "tests/ci/ci-jobs.acceptance.test.ts"
   ],
   "review_findings": {
     "1": 0
