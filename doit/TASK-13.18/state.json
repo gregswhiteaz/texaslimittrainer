@@ -1,17 +1,26 @@
 {
   "task": "TASK-13.18",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-13.18",
   "base_commit": "8549d5590e7ac7430a1a5a082de4611d636f6880",
   "started": "2026-12-08T09:35:03",
-  "review_round": 0,
-  "judge_round": 0,
+  "review_round": 1,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0
+  },
   "locked_tests": {
     "e2e/pages-base.spec.ts": "ddd7a0b115db81017f52ffa75b84dfbb95d4f25433ae92f5b11a30008cd6d04f",
     "tests/pwa/install-build.acceptance.test.ts": "634030aff77691abb9c44760fbfd813860c2c5a4a3d8e6fa6823356ffdb6616b"
@@ -3575,5 +3584,12 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-13.18",
-  "spec_sha256": "cf37af2cecf7aa6bcf3c8163735b27f21d95f05a0f8f097ec718211f0db7a1a6"
+  "spec_sha256": "cf37af2cecf7aa6bcf3c8163735b27f21d95f05a0f8f097ec718211f0db7a1a6",
+  "review_findings": {
+    "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-285"
 }

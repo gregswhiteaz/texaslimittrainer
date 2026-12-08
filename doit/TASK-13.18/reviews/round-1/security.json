@@ -1,0 +1,3 @@
+{"reviewer":"security","round":1,
+"summary":"No BLOCKER/MAJOR. base comes only from the repo's own build:pages script; manifest via JSON.stringify, tags via Vite serializer; SW scope = /texaslimittrainer/, cache cleanup limited to tlh-precache-*; CSP unchanged. Written by the orchestrator from the reviewer's report (reviewer did not write the file). Correction: the reviewer said src has no indexedDB use; src/storage/hand-store.ts:73 opens IndexedDB 'tlh-trainer', already namespaced, so storage shared across gregswhiteaz.github.io project sites cannot collide by name.",
+"findings":[]}

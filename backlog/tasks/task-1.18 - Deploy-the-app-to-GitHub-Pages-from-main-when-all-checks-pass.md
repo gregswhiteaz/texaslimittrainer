@@ -4,7 +4,7 @@ title: Deploy the app to GitHub Pages from main when all checks pass
 status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-08T16:13:00Z'
+updated_date: '2026-12-08T17:27:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -45,6 +45,9 @@ Plan key: E01-S18 · Dream: limit-holdem-trainer
 - [ ] #1 Given a push to main where lint, typecheck, tests, the 10,000-hand playtest and the build all pass, When the workflow finishes, Then the build is deployed to GitHub Pages [REQ-064.3]
 - [ ] #2 Given a push to main where any check fails, When the workflow finishes, Then no deployment happens [REQ-064.3]
 - [ ] #3 Given a push to another branch or a pull request where all checks pass, When the workflow finishes, Then no deployment happens [REQ-064.3]
+- [ ] #4 Given the deployed site, When https://gregswhiteaz.github.io/texaslimittrainer/ is opened, Then the browser tab shows the TLH Trainer icon and no request goes to https://gregswhiteaz.github.io/favicon.ico (index.html links an icon under the base path)
+- [ ] #5 Given the site is live, When README.md and docs/ui/install.md are read, Then they give the published URL instead of saying the app is not published anywhere
+- [ ] #6 Given the deployed site, When https://gregswhiteaz.github.io/texaslimittrainer (no trailing slash) is opened, Then it reaches the app
 <!-- AC:END -->
 
 ## Definition of Done
@@ -71,4 +74,6 @@ WON'T DO — user decision 2026-12-01 (decision-10): the repo will be private an
 Closed as won't do by the user on 2026-12-02 when declaring coding complete. Status set to Done because the project has no Won't-do status; acceptance criteria intentionally left unticked.
 
 REOPENED 2026-12-08 by the user (decision-12 supersedes decision-10): publish to https://gregswhiteaz.github.io/texaslimittrainer/. REQ-064.2/064.3 deploy clauses are back in scope. Depends on TASK-13.18, which makes the build work under the /texaslimittrainer/ base path. The repo must stay public for free GitHub Pages; the Pages source (GitHub Actions) is set in the repo settings.
+
+AC#4-#6 added from TASK-13.18 follow-ups (doc-285): J-1-01 favicon at site root, published-wording in docs, trailing-slash URL.
 <!-- SECTION:NOTES:END -->

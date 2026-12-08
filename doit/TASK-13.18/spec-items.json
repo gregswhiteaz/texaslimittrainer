@@ -3,48 +3,48 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `e2e/pages-base.spec.ts::the GitHub Pages build loads only from /texaslimittrainer/ and every screen opens offline after one visit`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `e2e/pages-base.spec.ts::the GitHub Pages build loads only from /texaslimittrainer/ and every screen opens offline after one visit`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `e2e/pages-base.spec.ts::the GitHub Pages build loads only from /texaslimittrainer/ and every screen opens offline after one visit`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `e2e/pages-base.spec.ts::Chromium reports the GitHub Pages build installable as TLH Trainer with its icons`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1, AC#2",
     "verification": "unit `tests/pwa/install-plugin.test.ts::the install plugin prefixes the manifest and head links with the resolved base`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#5",
     "verification": "unit `tests/pwa/install-plugin.test.ts::without a base the manifest and head links stay at /`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#5",
     "verification": "acceptance `tests/pwa/install-build.acceptance.test.ts::the built manifest names TLH Trainer, scopes the app to / and lists 192 and 512 px icons`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#5",
     "verification": "command `npm run build && (npm run preview > /dev/null 2>&1 &) && sleep 3 && curl -sf http://localhost:4180/ > /dev/null && curl -sf http://localhost:4180/manifest.webmanifest | node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const m=JSON.parse(s);process.exit(m.scope==='/'&&m.start_url==='/'&&m.id==='/'?0:1)})\"; status=$?; pkill -f 'vite preview' ; exit $status`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

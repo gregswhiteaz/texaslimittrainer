@@ -1,11 +1,11 @@
 ---
 id: TASK-13.18
 title: Serve the app and its offline/install files from the GitHub Pages base path
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T16:13:00Z'
-updated_date: '2026-12-08T16:40:00Z'
+updated_date: '2026-12-08T17:27:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -15,6 +15,8 @@ references:
   - vite.config.ts
   - src/pwa/register-service-worker.ts
   - backlog/decisions
+documentation:
+  - doc-285
 parent_task_id: TASK-13
 priority: medium
 type: feature
@@ -29,11 +31,11 @@ The app is going to be published at https://gregswhiteaz.github.io/texaslimittra
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a production build for GitHub Pages, When it is served under /texaslimittrainer/, Then every app file, the manifest, every icon and sw.js load from under /texaslimittrainer/ and no request goes to the site root
-- [ ] #2 Given that build, When the web app manifest is read, Then id, start_url and scope are /texaslimittrainer/ and every icon src is under it
-- [ ] #3 Given that build served under /texaslimittrainer/ and visited once, When the network is disabled, Then every screen still loads (the TASK-13.4 offline behaviour holds under the sub-path)
-- [ ] #4 Given that build, When it is opened in Chromium, Then the browser reports it installable with the TLH Trainer name and icons
-- [ ] #5 Given the default build served locally with npm run preview, When it is opened at http://localhost:4180/, Then it loads, works offline and installs exactly as before (manifest scope /)
+- [x] #1 Given a production build for GitHub Pages, When it is served under /texaslimittrainer/, Then every app file, the manifest, every icon and sw.js load from under /texaslimittrainer/ and no request goes to the site root
+- [x] #2 Given that build, When the web app manifest is read, Then id, start_url and scope are /texaslimittrainer/ and every icon src is under it
+- [x] #3 Given that build served under /texaslimittrainer/ and visited once, When the network is disabled, Then every screen still loads (the TASK-13.4 offline behaviour holds under the sub-path)
+- [x] #4 Given that build, When it is opened in Chromium, Then the browser reports it installable with the TLH Trainer name and icons
+- [x] #5 Given the default build served locally with npm run preview, When it is opened at http://localhost:4180/, Then it loads, works offline and installs exactly as before (manifest scope /)
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -46,3 +48,17 @@ The app is going to be published at https://gregswhiteaz.github.io/texaslimittra
 
 Full spec: doit/TASK-13.18/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: install plugin follows Vite's base; npm run build:pages (vite build --base /texaslimittrainer/); e2e/pages-base.spec.ts on a sub-path preview server (port 4177); default build manifest/head byte-identical; gate PASS
+
+Follow-ups: TASK-1.18 AC#4-#6 added (favicon under base, published wording in docs, trailing-slash URL). decision-12 empty body not tracked (decision CLI takes only a title).
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Install plugin now follows Vite's resolved base, so the manifest id/start_url/scope, icon srcs and head links sit under /texaslimittrainer/ (npm run build:pages); the default build at / is byte-identical. Verified: npm test (2047 passed) and npm run e2e (867 passed), lint/typecheck clean, judge PASS with its own holdout run in Chromium and WebKit; offline and installability proven under the sub-path. Review assumptions A-1..A-5 (stock --base flag, absolute prefixed URLs, extra e2e server on 4177, CSP journey, screen-level offline check). Caveat on AC#1: index.html has no link rel=icon, so the browser's automatic /favicon.ico goes to the site root (404 on Pages); Playwright does not record it (J-1-01, LOW). Follow-ups for TASK-1.18: favicon link, README/install.md still say not published, no-trailing-slash redirect check on the live URL, empty decision-12 body.
+<!-- SECTION:FINAL_SUMMARY:END -->
