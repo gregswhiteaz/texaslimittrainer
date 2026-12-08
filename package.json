@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:pages": "vite build --base /texaslimittrainer/",
     "preview": "vite preview",
     "test": "vitest run --coverage",
     "test:unit": "vitest run --coverage --exclude 'tests/ci/**' --exclude 'tests/git/**' --exclude 'tests/toolchain/**' --exclude '**/*.acceptance.test.*' --exclude '**/*.perf.test.*' --exclude '**/*.property.test.*'",

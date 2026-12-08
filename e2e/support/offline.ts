@@ -28,15 +28,16 @@ export function waitForServiceWorkerControl(page: Page): Promise<ServiceWorkerCo
   });
 }
 
-/** Takes the context offline, opens a new page in it, runs `setup` on the page, then opens `/`. */
+/** Takes the context offline, opens a new page in it, runs `setup` on the page, then opens `path`. */
 export async function relaunchOffline(
   context: BrowserContext,
   setup: (page: Page) => Promise<void> = async () => undefined,
+  path = '/',
 ): Promise<Page> {
   await context.setOffline(true);
   const page = await context.newPage();
   await setup(page);
-  await page.goto('/');
+  await page.goto(path);
   return page;
 }
 

@@ -19,6 +19,7 @@ export default defineConfig(
       'dist-csp',
       'dist-e2e',
       'dist-update',
+      'dist-pages',
       'coverage',
       'playwright-report',
       'test-results',

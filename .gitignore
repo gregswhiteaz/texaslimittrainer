@@ -3,6 +3,7 @@ dist/
 dist-csp/
 dist-e2e/
 dist-update/
+dist-pages/
 coverage/
 .DS_Store
 *.log

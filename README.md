@@ -38,6 +38,7 @@ Every check runs with one command and exits non-zero on failure.
 | -------------------------- | ----------------------------------------------------------------------------------------------- |
 | `npm run dev`              | Start the Vite dev server                                                                       |
 | `npm run build`            | Build the static app into `dist/`                                                               |
+| `npm run build:pages`      | Build the app for GitHub Pages (base path `/texaslimittrainer/`) into `dist/`                   |
 | `npm run preview`          | Serve the built `dist/` at http://localhost:4180                                                |
 | `npm test`                 | Run unit and property tests (Vitest) with coverage thresholds                                   |
 | `npm run e2e`              | Build, serve and smoke-test the app in Chromium and WebKit, with an axe scan                    |

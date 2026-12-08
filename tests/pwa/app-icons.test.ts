@@ -133,7 +133,10 @@ describe('app icons', () => {
             return file.fileName;
           },
         };
-        (plugin.configResolved as (config: ResolvedConfig) => void)({ root } as ResolvedConfig);
+        (plugin.configResolved as (config: ResolvedConfig) => void)({
+          root,
+          base: '/',
+        } as ResolvedConfig);
         (plugin.generateBundle as unknown as (this: typeof context) => void).call(context);
         return emitted;
       };

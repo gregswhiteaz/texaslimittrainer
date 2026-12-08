@@ -46,12 +46,26 @@ first visit. All install URLs are same-origin, so the CSP (`default-src 'self'`)
 - A Safari Dock app keeps its own website data, separate from Safari: hands played in a Safari tab do not appear
   in the Dock app. Chrome's installed app shares its Chrome profile's data for the same origin.
 
+## GitHub Pages build (TASK-13.18)
+
+`npm run build:pages` runs `vite build --base /texaslimittrainer/` into `dist/` for
+https://gregswhiteaz.github.io/texaslimittrainer/ (decision-12). The install plugin reads Vite's resolved
+`base`, so the manifest `id`, `start_url` and `scope` are `/texaslimittrainer/`, the icons are
+`/texaslimittrainer/icons/…`, and the head links are `/texaslimittrainer/manifest.webmanifest` and
+`/texaslimittrainer/icons/apple-touch-icon-180.png`. The service worker registers at `/texaslimittrainer/sw.js`
+with scope `/texaslimittrainer/`. `npm run build` is unchanged (everything at `/`).
+
+To preview it, run `npm run build:pages && npm run preview -- --base /texaslimittrainer/` and open
+http://localhost:4180/texaslimittrainer/. Use another port (`--port 4178`) if a root service worker from
+http://localhost:4180 is installed in that browser, since it would answer the sub-path's navigations.
+`e2e/pages-base.spec.ts` builds it into the test-only `dist-pages/` and serves it on 4177.
+
 ## The e2e builds and `dist/`
 
 `npm run e2e` builds the CSP-free test build into the test-only `dist-e2e/` (port 4173). The 4174 server builds
 the CSP production build into `dist-csp/` and copies it to `dist/`, so after `npm run e2e` the folder
 `npm run preview` serves always holds the production build with the Content-Security-Policy. The e2e servers use
-4173–4176 and never clash with `npm run preview` on 4180.
+4173–4177 and never clash with `npm run preview` on 4180.
 
 ## Tests
 

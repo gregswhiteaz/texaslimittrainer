@@ -9,19 +9,19 @@ export const MANIFEST_PATH = 'manifest.webmanifest';
 
 const THEME_COLOR = '#0e0f12';
 
-/** The web app manifest; the app is served at `/` on localhost (decision-10). */
-export function appManifest() {
+/** The web app manifest for an app served at `base` (Vite's resolved base: `/` or `/texaslimittrainer/`). */
+export function appManifest(base = '/') {
   return {
-    id: '/',
+    id: base,
     name: 'TLH Trainer',
     short_name: 'TLH Trainer',
-    start_url: '/',
-    scope: '/',
+    start_url: base,
+    scope: base,
     display: 'standalone',
     background_color: THEME_COLOR,
     theme_color: THEME_COLOR,
     icons: ICONS.filter((icon) => icon.purpose !== 'apple').map((icon) => ({
-      src: `/${icon.file}`,
+      src: `${base}${icon.file}`,
       sizes: `${icon.size}x${icon.size}`,
       type: 'image/png',
       purpose: icon.purpose,
@@ -29,27 +29,31 @@ export function appManifest() {
   };
 }
 
-/** Appended to the end of `<head>`, after the CSP meta (D-2). */
-export const INSTALL_HEAD_TAGS: HtmlTagDescriptor[] = [
-  { tag: 'link', attrs: { rel: 'manifest', href: `/${MANIFEST_PATH}` }, injectTo: 'head' },
-  {
-    tag: 'link',
-    attrs: { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon-180.png' },
-    injectTo: 'head',
-  },
-  { tag: 'meta', attrs: { name: 'theme-color', content: THEME_COLOR }, injectTo: 'head' },
-];
+/** Appended to the end of `<head>`, after the CSP meta (D-2); links are under `base`. */
+export function installHeadTags(base = '/'): HtmlTagDescriptor[] {
+  return [
+    { tag: 'link', attrs: { rel: 'manifest', href: `${base}${MANIFEST_PATH}` }, injectTo: 'head' },
+    {
+      tag: 'link',
+      attrs: { rel: 'apple-touch-icon', href: `${base}icons/apple-touch-icon-180.png` },
+      injectTo: 'head',
+    },
+    { tag: 'meta', attrs: { name: 'theme-color', content: THEME_COLOR }, injectTo: 'head' },
+  ];
+}
 
 /** Emits the manifest and the icons generated from the logo, and links them from index.html (build only, A-6). */
 export function installPlugin(): Plugin {
   let root = '';
+  let base = '/';
   return {
     name: 'tlh-install',
     apply: 'build',
     configResolved(config) {
       root = config.root;
+      base = config.base;
     },
-    transformIndexHtml: () => INSTALL_HEAD_TAGS,
+    transformIndexHtml: () => installHeadTags(base),
     generateBundle() {
       const logo = decodeLogo(readFileSync(resolve(root, LOGO_PATH)), LOGO_PATH);
       for (const { file, bytes } of generateIcons(logo)) {
@@ -58,7 +62,7 @@ export function installPlugin(): Plugin {
       this.emitFile({
         type: 'asset',
         fileName: MANIFEST_PATH,
-        source: `${JSON.stringify(appManifest(), null, 2)}\n`,
+        source: `${JSON.stringify(appManifest(base), null, 2)}\n`,
       });
     },
   };
