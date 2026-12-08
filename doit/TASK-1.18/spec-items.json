@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1, AC#2, AC#3, DoD#1",
     "verification": "acceptance `tests/ci/pages-deploy.acceptance.test.ts::deploys to GitHub Pages only from a push to main after every check job succeeds`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, AC#3, AC#6",
     "verification": "acceptance `tests/ci/pages-deploy.acceptance.test.ts::the checks job builds the Pages build and uploads dist as the Pages artifact only on a push to main`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#1, AC#3",
     "verification": "acceptance `tests/ci/pages-deploy.acceptance.test.ts::the deploy job has only the Pages permissions, the github-pages environment and a non-cancelling pages concurrency group`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#8",
     "verification": "acceptance `tests/ci/pages-deploy.acceptance.test.ts::the Pages head links the TLH Trainer tab icon under the base path`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4, DoD#1, DoD#7, DoD#8",
     "verification": "acceptance `e2e/pages-base.spec.ts::the GitHub Pages build links its TLH Trainer tab icon under /texaslimittrainer/`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#5",
     "verification": "acceptance `tests/ci/pages-deploy.acceptance.test.ts::README and the install guide give the published URL`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#1",
     "verification": "command `SHA=$(git rev-parse origin/main); RUN=$(gh run list --workflow CI --branch main --commit \"$SHA\" --event push --limit 1 --json databaseId,conclusion --jq '.[0] | select(.conclusion==\"success\") | .databaseId'); test -n \"$RUN\" && test \"$(gh run view \"$RUN\" --json jobs --jq '.jobs[] | select(.name==\"Deploy to GitHub Pages\") | .conclusion')\" = success && DEP=$(gh api 'repos/gregswhiteaz/texaslimittrainer/deployments?environment=github-pages&per_page=1' --jq '.[0]') && test \"$(echo \"$DEP\" | jq -r .sha)\" = \"$SHA\" && test \"$(gh api \"$(echo \"$DEP\" | jq -r .statuses_url)\" --jq '.[0].state')\" = success && curl -sf https://gregswhiteaz.github.io/texaslimittrainer/ | grep -q '<title>TLH Trainer</title>' && curl -sf https://gregswhiteaz.github.io/texaslimittrainer/ | grep -q 'src=\"/texaslimittrainer/assets/' && curl -sf https://gregswhiteaz.github.io/texaslimittrainer/manifest.webmanifest | jq -e '.scope == \"/texaslimittrainer/\"'` (post-merge, run by the orchestrator; allow up to 10 min after the run for CDN propagation)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#4",
     "verification": "command `H=$(curl -sf https://gregswhiteaz.github.io/texaslimittrainer/) && test \"$(echo \"$H\" | grep -o '<link rel=\"icon\"[^>]*>')\" = '<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/texaslimittrainer/icons/icon-192.png\">' && ! echo \"$H\" | grep -q 'href=\"/favicon' && curl -sfI https://gregswhiteaz.github.io/texaslimittrainer/icons/icon-192.png | grep -qi '^content-type: image/png' && test \"$(curl -sf https://gregswhiteaz.github.io/texaslimittrainer/icons/icon-192.png | od -An -tu1 -j16 -N8 | tr -s ' ' | sed 's/^ //')\" = '0 0 0 192 0 0 0 192'` (post-merge), plus the manual Chrome DevTools check above",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#6",
     "verification": "command `test \"$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://gregswhiteaz.github.io/texaslimittrainer)\" = '301 https://gregswhiteaz.github.io/texaslimittrainer/' && curl -sfL https://gregswhiteaz.github.io/texaslimittrainer | grep -q '<title>TLH Trainer</title>'` (post-merge)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#5",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#6, DoD#7, DoD#9, DoD#12",
     "verification": "command `! git diff --name-only main...HEAD | grep -E '^src/(engine|bots|advice|stats|ui)/|^src/advice/content|\\.golden\\.'`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#10",
     "verification": "command `RUN=$(gh run list --workflow CI --branch doit/TASK-1.18 --commit \"$(git rev-parse HEAD)\" --event push --limit 1 --json databaseId,conclusion --jq '.[0]'); test \"$(echo \"$RUN\" | jq -r .conclusion)\" = success && test \"$(gh run view \"$(echo \"$RUN\" | jq -r .databaseId)\" --json jobs --jq '.jobs[] | select(.name==\"Deploy to GitHub Pages\") | .conclusion')\" = skipped`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#11",
     "verification": "manual `backlog doc list --plain | grep -c 'TASK-1.18'` \u2265 1 (orchestrator finalisation step)",
-    "status": "pending"
+    "status": "pass"
   }
 ]

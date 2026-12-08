@@ -1,0 +1,59 @@
+{
+ "reviewer": "code",
+ "round": 1,
+ "rubric": [
+  {
+   "item": "correctness (deploy if: gate)",
+   "result": "pass"
+  },
+  {
+   "item": "artifact is what passed checks",
+   "result": "pass"
+  },
+  {
+   "item": "test strength (evaluator not vacuous)",
+   "result": "pass"
+  },
+  {
+   "item": "cross-story edits additive only",
+   "result": "pass"
+  },
+  {
+   "item": "scope",
+   "result": "pass"
+  },
+  {
+   "item": "concision",
+   "result": "pass"
+  },
+  {
+   "item": "clarity",
+   "result": "pass"
+  },
+  {
+   "item": "lean CI",
+   "result": "pass"
+  }
+ ],
+ "findings": [
+  {
+   "fingerprint": "tests/ci/pages-deploy.acceptance.test.ts:hand-written-evaluator-size",
+   "severity": "MINOR",
+   "file": "tests/ci/pages-deploy.acceptance.test.ts",
+   "line": 65,
+   "issue": "Hand-written tokenizer + recursive-descent evaluator for the deploy if: is heavier than needed and is the main source of the file's size.",
+   "evidence": "Lines 65-132; it is the only test of the if: semantics (workflow.test.ts pins only the text).",
+   "fix": "Keep; proportionate."
+  },
+  {
+   "fingerprint": "README.md:jobs-table-reflow",
+   "severity": "MINOR",
+   "file": "README.md",
+   "line": 68,
+   "issue": "Prettier re-flowed the whole CI jobs table, making the diff noisy.",
+   "evidence": "Longer checks and Deploy rows widened the columns.",
+   "fix": "Not actionable (formatter side effect)."
+  }
+ ],
+ "summary": "No BLOCKER/MAJOR; all rubric lines pass. Written by the orchestrator from the reviewer's report (reviewer did not write the file). Reviewer ran npx vitest run tests/ci tests/pwa/install-plugin.test.ts: 96 passed, 6 skipped."
+}
