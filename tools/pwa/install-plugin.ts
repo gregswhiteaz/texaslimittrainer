@@ -35,6 +35,16 @@ export function installHeadTags(base = '/'): HtmlTagDescriptor[] {
     { tag: 'link', attrs: { rel: 'manifest', href: `${base}${MANIFEST_PATH}` }, injectTo: 'head' },
     {
       tag: 'link',
+      attrs: {
+        rel: 'icon',
+        type: 'image/png',
+        sizes: '192x192',
+        href: `${base}icons/icon-192.png`,
+      },
+      injectTo: 'head',
+    },
+    {
+      tag: 'link',
       attrs: { rel: 'apple-touch-icon', href: `${base}icons/apple-touch-icon-180.png` },
       injectTo: 'head',
     },

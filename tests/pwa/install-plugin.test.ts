@@ -52,6 +52,7 @@ describe('install plugin base path (TASK-13.18)', () => {
     const tags = installHeadTags(PAGES);
     expect(hrefs(tags)).toEqual([
       '/texaslimittrainer/manifest.webmanifest',
+      '/texaslimittrainer/icons/icon-192.png',
       '/texaslimittrainer/icons/apple-touch-icon-180.png',
     ]);
     expect(tags).toContainEqual(themeColor);
@@ -86,6 +87,7 @@ describe('install plugin base path (TASK-13.18)', () => {
     expect(Object.keys(appManifest())).toEqual(Object.keys(rootManifest));
     expect(hrefs(installHeadTags())).toEqual([
       '/manifest.webmanifest',
+      '/icons/icon-192.png',
       '/icons/apple-touch-icon-180.png',
     ]);
     expect(installHeadTags()).toContainEqual(themeColor);

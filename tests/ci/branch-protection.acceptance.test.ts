@@ -20,9 +20,10 @@ describe('branch protection', () => {
       '  sweeps:',
       '  changes:',
       '  tooling:',
+      '  deploy:',
     ]);
     const contexts = [...jobs.matchAll(/^ {2}([\w-]+):\n {4}name: (.+)$/gm)]
-      .filter((match) => match[1] !== 'changes')
+      .filter((match) => match[1] !== 'changes' && match[1] !== 'deploy')
       .flatMap(([, , name = '']) => expand(name, '${{ matrix.project }}', ['chromium', 'webkit']))
       .flatMap((name) =>
         expand(name, '${{ matrix.shard }}', name.endsWith(' of 3)') ? [1, 2, 3] : [1, 2]),

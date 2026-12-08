@@ -211,3 +211,47 @@ test('Chromium reports the GitHub Pages build installable as TLH Trainer with it
     expect(loaded).toEqual(['192x192', '512x512', '512x512']);
   });
 });
+
+test('the GitHub Pages build links its TLH Trainer tab icon under /texaslimittrainer/', async ({
+  context,
+  page,
+}) => {
+  const requests: Request[] = [];
+  context.on('request', (request) => requests.push(request));
+
+  await page.goto(BASE);
+  await expect(homeHeading(page)).toBeVisible();
+
+  const icon = page.locator('head link[rel="icon"]');
+  await expect(icon).toHaveCount(1);
+  const href = `${BASE}icons/icon-192.png`;
+  await expect(icon).toHaveAttribute('href', href);
+  await expect(icon).toHaveAttribute('type', 'image/png');
+  await expect(icon).toHaveAttribute('sizes', '192x192');
+
+  const loaded = await page.evaluate(async (src) => {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    const response = await fetch(src);
+    return {
+      size: `${image.naturalWidth}x${image.naturalHeight}`,
+      status: response.status,
+      type: response.headers.get('content-type') ?? '',
+    };
+  }, href);
+  expect(loaded.size).toBe('192x192');
+  expect(loaded.status).toBe(200);
+  expect(loaded.type.startsWith('image/png')).toBe(true);
+
+  const iconHrefs = await page
+    .locator('head link[rel~="icon"], head link[rel="shortcut icon"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+  for (const iconHref of iconHrefs) expect(iconHref.startsWith(BASE), iconHref).toBe(true);
+
+  await page.close();
+  expect(requests.length).toBeGreaterThan(0);
+  for (const request of requests) {
+    expect(request.url().startsWith(APP_URL), request.url()).toBe(true);
+  }
+});

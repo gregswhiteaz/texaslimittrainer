@@ -1,7 +1,8 @@
 # Install as an app (TASK-13.12, REQ-060.2, REQ-060.3, REQ-067.3)
 
 TLH Trainer can be installed from Chrome or Safari on macOS and then opens from the Dock in its own window. The
-app is not published: it installs from the production build served locally by `vite preview` at
+app is published at https://gregswhiteaz.github.io/texaslimittrainer/ (the `npm run build:pages` build, deployed
+by CI from `main`). It also installs from the production build served locally by `vite preview` at
 http://localhost:4180 (base path `/`). Browsers treat `localhost` as a secure context, so install and the
 service worker work without HTTPS.
 
@@ -14,8 +15,9 @@ service worker work without HTTPS.
 - `icons/icon-192.png` and `icons/icon-512.png` (`purpose: any`), `icons/icon-maskable-512.png` (`purpose:
 maskable`, the logo at 410 px centred on black, inside the 80 % safe zone) and `icons/apple-touch-icon-180.png`
   (Safari).
-- Three tags at the end of `<head>`, after the Content-Security-Policy meta: `<link rel="manifest">`,
-  `<link rel="apple-touch-icon">` and `<meta name="theme-color">`. `index.html` itself is unchanged.
+- Four tags at the end of `<head>`, after the Content-Security-Policy meta: `<link rel="manifest">`,
+  `<link rel="icon">` (the tab icon, `icons/icon-192.png`, so browsers do not request `/favicon.ico` at the site
+  root), `<link rel="apple-touch-icon">` and `<meta name="theme-color">`. `index.html` itself is unchanged.
 
 The icons are generated at build time from `src/assets/tlh-logo.jpg` and no other image
 (`tools/pwa/app-icons.ts`): the JPEG is decoded with `jpeg-js`, resized with an area-average filter, padded on
@@ -51,14 +53,18 @@ first visit. All install URLs are same-origin, so the CSP (`default-src 'self'`)
 `npm run build:pages` runs `vite build --base /texaslimittrainer/` into `dist/` for
 https://gregswhiteaz.github.io/texaslimittrainer/ (decision-12). The install plugin reads Vite's resolved
 `base`, so the manifest `id`, `start_url` and `scope` are `/texaslimittrainer/`, the icons are
-`/texaslimittrainer/icons/…`, and the head links are `/texaslimittrainer/manifest.webmanifest` and
-`/texaslimittrainer/icons/apple-touch-icon-180.png`. The service worker registers at `/texaslimittrainer/sw.js`
+`/texaslimittrainer/icons/…`, and the head links are `/texaslimittrainer/manifest.webmanifest`,
+`/texaslimittrainer/icons/icon-192.png` and `/texaslimittrainer/icons/apple-touch-icon-180.png`. The service worker registers at `/texaslimittrainer/sw.js`
 with scope `/texaslimittrainer/`. `npm run build` is unchanged (everything at `/`).
 
 To preview it, run `npm run build:pages && npm run preview -- --base /texaslimittrainer/` and open
 http://localhost:4180/texaslimittrainer/. Use another port (`--port 4178`) if a root service worker from
 http://localhost:4180 is installed in that browser, since it would answer the sub-path's navigations.
 `e2e/pages-base.spec.ts` builds it into the test-only `dist-pages/` and serves it on 4177.
+
+Deployment: every push to `main` whose checks all pass is deployed by the `Deploy to GitHub Pages` job in
+`.github/workflows/ci.yml`; pull requests, other branches and the daily schedule never deploy.
+`https://gregswhiteaz.github.io/texaslimittrainer` (no slash) redirects to the app.
 
 ## The e2e builds and `dist/`
 

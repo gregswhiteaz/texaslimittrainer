@@ -86,6 +86,7 @@ const EXPECTED: Record<string, { name: string; steps: string[] }> = {
       'Lint',
       'Typecheck',
       'Build',
+      'Upload Pages artifact',
       'Playtest',
     ],
   },
@@ -111,6 +112,10 @@ const EXPECTED: Record<string, { name: string; steps: string[] }> = {
       'Tooling tests',
     ],
   },
+  deploy: {
+    name: 'Deploy to GitHub Pages',
+    steps: ['Deploy to GitHub Pages'],
+  },
 };
 
 /** `owner/repo[/path]` → the distinct `<sha> # vX.Y.Z` pins used for it in `text`. */
@@ -133,9 +138,16 @@ describe('CI jobs', () => {
         j.id,
       ).toEqual(expected?.steps);
       expect(headerValue(j, 'runs-on'), j.id).toBe('ubuntu-24.04');
-      expect(j.steps[0]?.body.startsWith(CHECKOUT), j.id).toBe(true);
-      expect(j.steps[1]?.body, j.id).toBe(SETUP_NODE);
-      expect(headerValue(j, 'needs'), j.id).toBe(j.id === 'tooling' ? 'changes' : undefined);
+      if (j.id !== 'deploy') {
+        expect(j.steps[0]?.body.startsWith(CHECKOUT), j.id).toBe(true);
+        expect(j.steps[1]?.body, j.id).toBe(SETUP_NODE);
+      }
+      expect(headerValue(j, 'needs'), j.id).toBe(
+        {
+          tooling: 'changes',
+          deploy: '[e2e, checks, coverage, sweeps, changes, tooling]',
+        }[j.id],
+      );
     }
 
     expect(job('sweeps').header).toContain(
@@ -154,7 +166,8 @@ describe('CI jobs', () => {
       'npm audit --audit-level=high',
       'npm run lint',
       'npm run typecheck',
-      'npm run build',
+      'npm run build:pages',
+      undefined,
       'npm run playtest -- --hands 10000 --seed 42',
     ]);
     expect(runs.get('coverage')?.slice(2)).toEqual(['npm ci', 'npm run test:unit']);
@@ -187,8 +200,10 @@ describe('CI jobs', () => {
       'actions/cache/restore',
       'actions/cache/save',
       'actions/checkout',
+      'actions/deploy-pages',
       'actions/setup-node',
       'actions/upload-artifact',
+      'actions/upload-pages-artifact',
     ]);
     for (const [action, set] of ciPins) {
       expect(set.size, action).toBe(1);
@@ -264,7 +279,7 @@ describe('CI jobs', () => {
         expect(Number(minutes), file).toBeLessThan(30);
       }
     }
-    expect(total).toBe(6 + 2 + 1);
+    expect(total).toBe(7 + 2 + 1);
     expect([...ci.matchAll(/^ {8}timeout-minutes: (\d+)$/gm)].map((m) => m[1])).toEqual([
       '13',
       '13',

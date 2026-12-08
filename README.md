@@ -49,7 +49,8 @@ Every check runs with one command and exits non-zero on failure.
 
 ## Install as an app
 
-TLH Trainer installs from the production build served on your Mac. It is not published anywhere.
+TLH Trainer is published at https://gregswhiteaz.github.io/texaslimittrainer/: open it in Chrome or Safari and
+install it the same way as below. It also installs from the production build served on your Mac:
 
 1. Run `npm run build && npm run preview` and keep it running for the first launch.
 2. Chrome: open http://localhost:4180 and click the install icon in the address bar, then Install.
@@ -65,16 +66,18 @@ Dock app keeps its own website data, separate from Safari tabs. See `docs/ui/ins
 
 `.github/workflows/ci.yml` runs on every push and every pull request, on Ubuntu with the Node
 version from `.nvmrc`, as parallel jobs. Each job has a 30-minute limit (as do the jobs in
-`visual.yml` and `million.yml`):
+`visual.yml` and `million.yml`). A push to `main` whose check jobs all pass is then deployed to
+https://gregswhiteaz.github.io/texaslimittrainer/ by the `Deploy to GitHub Pages` job:
 
-| Job (check name)                                              | What it runs                                                                                                                                                                                                                                                |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `E2E (chromium, shard 1 of 2)` … `E2E (webkit, shard 2 of 2)` | 4 jobs (each browser × 2 Playwright shards): `npm ci`, the Playwright browser and system dependency installs, then `npm run e2e -- --project=<browser> --shard=<n>/2` with axe; one job failing does not cancel the others                                  |
-| `Lint, typecheck, build and playtest`                         | `npm ci`, the two audits (shipped dependencies: no high or critical advisory, `npm audit --omit=dev --audit-level=high`; all dependencies: no high or critical advisory, `npm audit --audit-level=high`), lint, typecheck, build and a 10,000-hand playtest |
-| `Unit tests with coverage`                                    | `npm run test:unit`, with the coverage thresholds                                                                                                                                                                                                           |
-| `Sweep tests (shard 1 of 3)` … `(shard 3 of 3)`               | `npm run test:sweeps -- --shard=<n>/3`, without coverage; the files are split into 3 shards of about equal duration (weighted, see below); one shard failing does not cancel the others                                                                     |
-| `Detect tooling changes`                                      | `tools/ci/tooling-changed.js`, which decides whether the tooling tests run                                                                                                                                                                                  |
-| `Tooling tests`                                               | `npm run test:tooling`, only when `Detect tooling changes` says so; otherwise it shows as skipped                                                                                                                                                           |
+| Job (check name)                                              | What it runs                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `E2E (chromium, shard 1 of 2)` … `E2E (webkit, shard 2 of 2)` | 4 jobs (each browser × 2 Playwright shards): `npm ci`, the Playwright browser and system dependency installs, then `npm run e2e -- --project=<browser> --shard=<n>/2` with axe; one job failing does not cancel the others                                                                                                                   |
+| `Lint, typecheck, build and playtest`                         | `npm ci`, the two audits (shipped dependencies: no high or critical advisory, `npm audit --omit=dev --audit-level=high`; all dependencies: no high or critical advisory, `npm audit --audit-level=high`), lint, typecheck, build (`npm run build:pages`; on `main` it also uploads `dist/` as the Pages artifact) and a 10,000-hand playtest |
+| `Unit tests with coverage`                                    | `npm run test:unit`, with the coverage thresholds                                                                                                                                                                                                                                                                                            |
+| `Sweep tests (shard 1 of 3)` … `(shard 3 of 3)`               | `npm run test:sweeps -- --shard=<n>/3`, without coverage; the files are split into 3 shards of about equal duration (weighted, see below); one shard failing does not cancel the others                                                                                                                                                      |
+| `Detect tooling changes`                                      | `tools/ci/tooling-changed.js`, which decides whether the tooling tests run                                                                                                                                                                                                                                                                   |
+| `Tooling tests`                                               | `npm run test:tooling`, only when `Detect tooling changes` says so; otherwise it shows as skipped                                                                                                                                                                                                                                            |
+| `Deploy to GitHub Pages`                                      | only on a push to `main`, after every other job passes: publishes the `checks` job's `npm run build:pages` output with `actions/deploy-pages`; skipped otherwise                                                                                                                                                                             |
 
 The Vitest suite is split into three groups, each with its own command:
 
@@ -230,7 +233,8 @@ stays within the range typescript-eslint supports.
 This rule makes GitHub block merging a pull request into `main` until all ten CI checks have
 passed (`Detect tooling changes` is not required: if it fails, `Tooling tests` is skipped and the
 run still fails), while the admin can still push to `main` directly. A skipped `Tooling tests`
-check counts as passed:
+check counts as passed. `Deploy to GitHub Pages` is not a required check: it is skipped on every pull
+request and runs only after a push to `main`:
 
 ```sh
 gh api -X PUT repos/{owner}/{repo}/branches/main/protection --input - <<'JSON'

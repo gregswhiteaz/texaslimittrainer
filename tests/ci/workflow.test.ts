@@ -55,6 +55,7 @@ describe('CI workflow', () => {
       'sweeps',
       'changes',
       'tooling',
+      'deploy',
     ]);
     expect(jobCommands).toEqual({
       e2e: [
@@ -67,13 +68,14 @@ describe('CI workflow', () => {
         'npm audit --audit-level=high',
         'npm run lint',
         'npm run typecheck',
-        'npm run build',
+        'npm run build:pages',
         'npm run playtest -- --hands 10000 --seed 42',
       ],
       coverage: ['npm ci', 'npm run test:unit'],
       sweeps: ['npm ci', 'npm run test:sweeps -- --shard=${{ matrix.shard }}/3'],
       changes: [],
       tooling: ['npm ci', 'npm run test:tooling'],
+      deploy: [],
     });
   });
 
@@ -104,9 +106,11 @@ describe('CI workflow', () => {
       "if: steps.playwright-cache.outputs.cache-hit == 'true'",
       "if: failure() && steps.e2e.outcome == 'failure'",
       "if: github.event_name != 'schedule'",
+      "if: github.event_name == 'push' && github.ref == 'refs/heads/main'",
       "if: github.event_name != 'schedule'",
       "if: github.event_name != 'schedule'",
       "if: needs.changes.outputs.tooling == 'true'",
+      "if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !cancelled() && needs.e2e.result == 'success' && needs.checks.result == 'success' && needs.coverage.result == 'success' && needs.sweeps.result == 'success' && needs.changes.result == 'success' && (needs.tooling.result == 'success' || needs.tooling.result == 'skipped')",
     ]);
   });
 
@@ -125,7 +129,7 @@ describe('CI workflow', () => {
     const jobTimeouts = [...workflow.matchAll(/^ {4}timeout-minutes: (\d+)$/gm)].map((m) =>
       Number(m[1]),
     );
-    expect(jobTimeouts).toEqual([30, 30, 30, 30, 30, 30]);
+    expect(jobTimeouts).toEqual([30, 30, 30, 30, 30, 30, 30]);
     const jobTimeout = Math.min(...jobTimeouts);
     const steps = [
       ['Install Playwright browsers', 'npx playwright install --with-deps chromium webkit'],
@@ -216,7 +220,7 @@ describe('CI workflow', () => {
   it('has read-only token permissions, a job timeout and the named check steps', () => {
     expect(workflow).toContain('permissions:\n  contents: read');
     expect([...workflow.matchAll(/^ {4}timeout-minutes: (\d+)$/gm)].map((m) => m[1])).toEqual(
-      Array(6).fill('30'),
+      Array(7).fill('30'),
     );
     expect(workflow).toContain('runs-on: ubuntu-24.04');
     for (const step of ['Lint', 'Typecheck', 'Build', 'Test', 'E2E']) {

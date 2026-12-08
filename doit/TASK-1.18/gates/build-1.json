@@ -1,0 +1,66 @@
+{
+  "task": "TASK-1.18",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 444,
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    "README.md",
+    "docs/ui/install.md",
+    "e2e/pages-base.spec.ts",
+    "tests/ci/branch-protection.acceptance.test.ts",
+    "tests/ci/ci-jobs.acceptance.test.ts",
+    "tests/ci/pages-deploy.acceptance.test.ts",
+    "tests/ci/workflow.test.ts",
+    "tests/pwa/install-plugin.test.ts",
+    "tools/pwa/install-plugin.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test && npm run e2e\nexit 0\nit] \u203a e2e/update.spec.ts:262:1 \u203a the next launch runs the new version and says so once (1.8s)\n  \u2713  915 [webkit] \u203a e2e/update.spec.ts:326:1 \u203a a fresh install of the new version shows no update notice (395ms)\n  \u2713  916 [webkit] \u203a e2e/update.spec.ts:353:1 \u203a offline, a newer stored database shows the reload screen (689ms)\n  \u2713  911 [webkit] \u203a e2e/worker-delay.spec.ts:33:1 \u203a with every worker reply 2 s late the bounded advance still reaches my turn (6.8s)\n  \u2713  912 [webkit] \u203a e2e/worker-delay.spec.ts:47:1 \u203a with every worker reply 2 s late a fixed 1,000 ms budget is not enough (6.7s)\n  \u2713  907 [webkit] \u203a e2e/worker-delay-hand.spec.ts:36:1 \u203a with every worker reply 2 s late runUntil plays the hand to its end (12.8s)\n  \u2713  909 [webkit] \u203a e2e/worker-delay-hand.spec.ts:44:1 \u203a with every worker reply 2 s late a 400-slice loop does not reach the end of the hand (12.9s)\n\n  47 skipped\n  869 passed (3.2m)\n[WebServer] [plugin builtin:vite-reporter] \n[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:\n[WebServer] - Using dynamic import() to code-split the application\n[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n[WebServer] [plugin builtin:vite-reporter] \n[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:\n[WebServer] - Using dynamic import() to code-split the application\n[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n[WebServer] [plugin builtin:vite-reporter] \n[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:\n[WebServer] - Using dynamic import() to code-split the application\n[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n[WebServer] [plugin builtin:vite-reporter] \n[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:\n[WebServer] - Using dynamic import() to code-split the application\n[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n[WebServer] [plugin builtin:vite-reporter] \n[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:\n[WebServer] - Using dynamic import() to code-split the application\n[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@1.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@1.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "444 changed lines vs budget 340 (fail above 680)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "10 files vs budget 10"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "2 acceptance test file(s) locked; 712 test files snapshotted"
+    }
+  ]
+}
