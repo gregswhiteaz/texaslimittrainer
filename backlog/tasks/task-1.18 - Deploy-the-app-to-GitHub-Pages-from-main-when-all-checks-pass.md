@@ -1,16 +1,16 @@
 ---
 id: TASK-1.18
 title: Deploy the app to GitHub Pages from main when all checks pass
-status: Done
+status: To Do
 assignee: []
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T20:29:00Z'
+updated_date: '2026-12-08T16:13:00Z'
 labels:
   - dream-limit-holdem-trainer
-  - wont-do
 milestone: m-2
 dependencies:
   - TASK-1.8
+  - TASK-13.18
 references:
   - dreams/limit-holdem-trainer/requirements.md
 documentation:
@@ -69,4 +69,6 @@ Plan key: E01-S18 · Dream: limit-holdem-trainer
 WON'T DO — user decision 2026-12-01 (decision-10): the repo will be private and the app is not published. Deployment clauses of REQ-064 (REQ-064.2 deploy on main, REQ-064.3 deploy only when checks pass) are dropped; CI checks on every push remain. Left in To Do only because the project has no Won't-do status; autopilot must not pick it.
 
 Closed as won't do by the user on 2026-12-02 when declaring coding complete. Status set to Done because the project has no Won't-do status; acceptance criteria intentionally left unticked.
+
+REOPENED 2026-12-08 by the user (decision-12 supersedes decision-10): publish to https://gregswhiteaz.github.io/texaslimittrainer/. REQ-064.2/064.3 deploy clauses are back in scope. Depends on TASK-13.18, which makes the build work under the /texaslimittrainer/ base path. The repo must stay public for free GitHub Pages; the Pages source (GitHub Actions) is set in the repo settings.
 <!-- SECTION:NOTES:END -->
