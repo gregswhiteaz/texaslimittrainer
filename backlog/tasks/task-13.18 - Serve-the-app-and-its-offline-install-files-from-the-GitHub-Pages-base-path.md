@@ -1,9 +1,11 @@
 ---
 id: TASK-13.18
 title: Serve the app and its offline/install files from the GitHub Pages base path
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-08T16:13:00Z'
+updated_date: '2026-12-08T16:40:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -33,3 +35,14 @@ The app is going to be published at https://gregswhiteaz.github.io/texaslimittra
 - [ ] #4 Given that build, When it is opened in Chromium, Then the browser reports it installable with the TLH Trainer name and icons
 - [ ] #5 Given the default build served locally with npm run preview, When it is opened at http://localhost:4180/, Then it loads, works offline and installs exactly as before (manifest scope /)
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. install-plugin follows Vite's resolved base (manifest id/start_url/scope/icons, head links); default build unchanged
+2. npm run build:pages = vite build --base /texaslimittrainer/ (for TASK-1.18)
+3. e2e: one sub-path journey (load, manifest, offline, Chromium install) on a new preview server; offline helper takes a path
+4. Unit tests for the plugin; docs (README, docs/ui/install.md)
+
+Full spec: doit/TASK-13.18/spec.md
+<!-- SECTION:PLAN:END -->
