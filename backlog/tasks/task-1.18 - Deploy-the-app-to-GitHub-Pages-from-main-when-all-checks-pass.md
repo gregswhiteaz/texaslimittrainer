@@ -1,11 +1,11 @@
 ---
 id: TASK-1.18
 title: Deploy the app to GitHub Pages from main when all checks pass
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-08T18:59:00Z'
+updated_date: '2026-12-08T19:07:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -44,12 +44,12 @@ Plan key: E01-S18 · Dream: limit-holdem-trainer
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a push to main where lint, typecheck, tests, the 10,000-hand playtest and the build all pass, When the workflow finishes, Then the build is deployed to GitHub Pages [REQ-064.3]
+- [x] #1 Given a push to main where lint, typecheck, tests, the 10,000-hand playtest and the build all pass, When the workflow finishes, Then the build is deployed to GitHub Pages [REQ-064.3]
 - [x] #2 Given a push to main where any check fails, When the workflow finishes, Then no deployment happens [REQ-064.3]
 - [x] #3 Given a push to another branch or a pull request where all checks pass, When the workflow finishes, Then no deployment happens [REQ-064.3]
 - [ ] #4 Given the deployed site, When https://gregswhiteaz.github.io/texaslimittrainer/ is opened, Then the browser tab shows the TLH Trainer icon and no request goes to https://gregswhiteaz.github.io/favicon.ico (index.html links an icon under the base path)
 - [x] #5 Given the site is live, When README.md and docs/ui/install.md are read, Then they give the published URL instead of saying the app is not published anywhere
-- [ ] #6 Given the deployed site, When https://gregswhiteaz.github.io/texaslimittrainer (no trailing slash) is opened, Then it reaches the app
+- [x] #6 Given the deployed site, When https://gregswhiteaz.github.io/texaslimittrainer (no trailing slash) is opened, Then it reaches the app
 <!-- AC:END -->
 
 ## Definition of Done
@@ -95,6 +95,8 @@ AC#4-#6 added from TASK-13.18 follow-ups (doc-285): J-1-01 favicon at site root,
 Build: checks job builds build:pages and uploads the Pages artifact on main pushes; new deploy job (deploy-pages v5.0.1) needs all jobs, runs only on green main pushes; favicon link under base; README/install.md give the URL; acceptance test evaluates the real deploy if: over a truth table; gate PASS
 
 Follow-ups: decision-12 body still empty (decision CLI takes only a title) — not tracked, recorded in doc-286. ACs #1, #4, #6 pending post-merge live checks (SPEC-07/08/09).
+
+Live verification 2026-12-08 after merge (main 5babd60b, CI run 48136760675 green, Deploy to GitHub Pages success): SPEC-07 PASS (deployment sha = main, site title TLH Trainer, assets and manifest scope under /texaslimittrainer/); SPEC-09 PASS (no-slash URL 301 to /texaslimittrainer/, app loads). SPEC-08 automated part PASS: icon link exactly as specified, no /favicon href, icon-192.png served as image/png with IHDR 192x192 (the spec's one-line command exits 1 on macOS only because od leaves a trailing space; each sub-check passes). AC#4 left unticked pending the user's manual Chrome DevTools check that nothing requests https://gregswhiteaz.github.io/favicon.ico.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
