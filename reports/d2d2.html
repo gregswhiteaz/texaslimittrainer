@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dream to Done</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: an engineering spec sheet for a two-skill agent pipeline. A flow diagram up top, then numbered house rules,
+   each footnoted into a filterable source library — the library is the centrepiece. Cobalt for the system, signal
+   orange only where a human decides. */
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #111827;
+  --muted: #566176;
+  --line: #d9dfe8;
+  --cobalt: #2347d6;
+  --cobalt-soft: #e5ebff;
+  --signal: #d9480f;
+  --signal-soft: #ffe8dc;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1220; --panel: #141b2d; --ink: #e9edf6; --muted: #9aa6be; --line: #26304a;
+    --cobalt: #7c98ff; --cobalt-soft: #1c2650; --signal: #ff8a4c; --signal-soft: #3a2116; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1220; --panel: #141b2d; --ink: #e9edf6; --muted: #9aa6be; --line: #26304a;
+  --cobalt: #7c98ff; --cobalt-soft: #1c2650; --signal: #ff8a4c; --signal-soft: #3a2116; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16.5px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 72px;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px;
+}
+main { max-width: 1120px; margin: 0 auto; display: grid; gap: 88px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; }
+h3 { font-size: 19px; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--cobalt); text-underline-offset: 3px; }
+code { font: 500 .86em var(--mono); background: var(--cobalt-soft); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cobalt); }
+.lede { color: var(--muted); max-width: 66ch; font-size: 18px; }
+.head { display: grid; gap: 14px; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+sup.cite { font: 600 11px/1 var(--mono); color: var(--cobalt); margin-left: 2px; }
+sup.cite a { text-decoration: none; }
+.human { color: var(--signal); font-weight: 600; }
+
+/* ---------- hero ---------- */
+.hero { padding-top: 64px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 40px; align-items: end; }
+.hero h1 { font-size: clamp(56px, 10vw, 124px); font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; line-height: .9; margin-top: 16px; }
+.hero h1 .arrow { color: var(--cobalt); font-stretch: 62%; font-weight: 500; margin: 0 .06em; }
+.hero .lede { margin-top: 22px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.btn { font: 600 15px/1 var(--body); border-radius: 10px; padding: 13px 18px; border: 0; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.primary { background: var(--cobalt); color: #fff; }
+.btn.secondary { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.specs { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.specs div { padding: 16px 18px; display: grid; gap: 2px; border-bottom: 1px solid var(--line); }
+.specs div:nth-child(odd) { border-right: 1px solid var(--line); }
+.specs div:nth-last-child(-n+2) { border-bottom: 0; }
+.specs b { font: 800 38px/1 var(--display); font-stretch: 110%; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.specs span { font-size: 14px; color: var(--muted); }
+
+/* ---------- flow ---------- */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr); align-items: stretch; }
+.stage { padding: 20px; display: grid; gap: 10px; align-content: start; transition: box-shadow .25s; }
+.stage.lit { box-shadow: 0 0 0 2.5px var(--cobalt); }
+.stage .tool { font: 600 12px/1 var(--mono); color: var(--muted); }
+.stage h3 { font-size: 28px; font-weight: 800; font-stretch: 115%; }
+.stage p { font-size: 15px; color: var(--muted); }
+.conn { display: grid; place-items: center; color: var(--cobalt); font: 700 22px/1 var(--mono); }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.step { font: 500 13px/1 var(--body); padding: 7px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); }
+.step.you { border-color: var(--signal); color: var(--signal); background: var(--signal-soft); }
+.step.lit { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.walk { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 14px 16px; }
+.walk p { flex: 1 1 320px; min-width: 0; min-height: 3.2em; }
+.walk b { color: var(--cobalt); }
+.btn.small { padding: 10px 14px; font-size: 14px; }
+
+/* ---------- rules ---------- */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: r; }
+.rule { padding: 18px 18px 16px 70px; position: relative; display: grid; gap: 6px; }
+.rule::before { counter-increment: r; content: "R" counter(r, decimal-leading-zero); position: absolute; left: 18px; top: 18px; font: 600 13px/1 var(--mono); color: var(--cobalt); background: var(--cobalt-soft); padding: 6px 7px; border-radius: 6px; }
+.rule .where { font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rule p { color: var(--muted); font-size: 15.5px; }
+
+/* ---------- library ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter { font: 600 14px/1 var(--body); padding: 9px 13px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filter .n { font-family: var(--mono); font-weight: 500; opacity: .65; margin-left: 5px; }
+.groups { display: grid; gap: 30px; }
+.group { display: grid; gap: 12px; }
+.group h3 { font-size: 24px; font-weight: 800; font-stretch: 112%; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.group h3 small { font: 500 14px/1.3 var(--body); color: var(--muted); }
+.srcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.src { padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.src .pub { font: 600 11.5px/1.25 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.src .pub .no { color: var(--cobalt); }
+.src a.t { font-weight: 700; color: var(--ink); text-decoration: none; line-height: 1.3; overflow-wrap: anywhere; }
+.src a.t:hover { color: var(--cobalt); text-decoration: underline; }
+.src p { font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+.src .used { font: 500 12px/1.4 var(--mono); color: var(--cobalt); }
+.src.primary { border-color: var(--cobalt); box-shadow: inset 0 3px 0 var(--cobalt); }
+
+/* ---------- agents ---------- */
+.roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.roster > div { padding: 18px; display: grid; gap: 10px; align-content: start; }
+.roster table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.roster th { text-align: left; font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 8px 8px 0; border-bottom: 1px solid var(--line); }
+.roster td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.roster tr:last-child td { border-bottom: 0; }
+.roster td:first-child { font-weight: 700; white-space: nowrap; }
+.roster td:nth-child(2) { color: var(--muted); }
+.tag { font: 600 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); white-space: nowrap; }
+.tag.you { background: var(--signal-soft); border-color: var(--signal); color: var(--signal); }
+
+/* ---------- guardrails / control ---------- */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.panel { padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.panel ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.panel li::marker { color: var(--cobalt); }
+.panel.human-panel { border-color: var(--signal); }
+.panel.human-panel h3 { color: var(--signal); }
+.panel.human-panel li::marker { color: var(--signal); }
+
+/* ---------- commands ---------- */
+.cmds { display: grid; gap: 10px; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; }
+.cmd pre { margin: 0; font: 600 14px/1.4 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd p { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+.copy { font: 600 12px/1 var(--mono); border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 11px; cursor: pointer; background: var(--bg); color: var(--ink); }
+.copy.done { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+.tree { padding: 18px; overflow-x: auto; }
+.tree pre { margin: 0; font: 400 13.5px/1.65 var(--mono); color: var(--muted); }
+.tree b { color: var(--ink); font-weight: 600; }
+footer { color: var(--muted); font-size: 14px; text-align: center; }
+
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; padding-top: 40px; }
+  .flow { grid-template-columns: 1fr; gap: 6px; }
+  .conn { transform: rotate(90deg); height: 28px; }
+  .rules, .two, .roster { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<main>
+  <header class="hero">
+    <div>
+      <span class="eyebrow">A spec-driven agent pipeline for Claude Code</span>
+      <h1>Dream<span class="arrow">→</span>Done</h1>
+      <p class="lede">Two skills that take a product from a one-line idea to tested, reviewed, documented code. <b>/dreamit</b> turns an idea into approved requirements and a traced Backlog.md backlog. <b>/doit</b> builds one story at a time behind gates it can't argue with. Every rule they enforce is grounded in a published source.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#library">Browse the 44 sources</a>
+        <a class="btn secondary" href="#rules">Read the rules</a>
+      </div>
+    </div>
+    <div class="sheet specs" aria-label="The pipeline in numbers">
+      <div><b>2</b><span>skills</span></div>
+      <div><b>12</b><span>specialist agents</span></div>
+      <div><b>15</b><span>coverage gates</span></div>
+      <div><b>44</b><span>cited sources</span></div>
+    </div>
+  </header>
+
+  <!-- FLOW -->
+  <section class="head" id="flow" aria-labelledby="flow-h">
+    <span class="eyebrow">Flow</span>
+    <h2 id="flow-h">Idea, backlog, code</h2>
+    <p class="lede">Each stage hands the next a verified artifact. <span class="human">Orange</span> steps are where a person decides; everything else runs on its own.</p>
+    <div class="flow">
+      <div class="sheet stage" data-st="0"><span class="tool">/dreamit</span><h3>Dream</h3><p>Idea → vision → requirements baseline → story map → stories.</p>
+        <div class="steps"><span class="step you" data-k="0">Interrogate</span><span class="step you" data-k="1">Solidify</span><span class="step" data-k="2">Weave</span><span class="step" data-k="3">Judge</span><span class="step" data-k="4">Report</span></div></div>
+      <div class="conn" aria-hidden="true">→</div>
+      <div class="sheet stage" data-st="1"><span class="tool">Backlog.md</span><h3>Plan</h3><p>Epics, milestones and dependencies, written only through the CLI.</p>
+        <div class="steps"><span class="step" data-k="5">Epics</span><span class="step" data-k="6">Milestones</span><span class="step" data-k="7">Dependencies</span><span class="step" data-k="8">Ready list</span></div></div>
+      <div class="conn" aria-hidden="true">→</div>
+      <div class="sheet stage" data-st="2"><span class="tool">/doit</span><h3>Do</h3><p>One story → locked spec → gated build → review → judge → docs.</p>
+        <div class="steps"><span class="step" data-k="9">Spec</span><span class="step" data-k="10">Clarify</span><span class="step" data-k="11">Build</span><span class="step" data-k="12">Review</span><span class="step" data-k="13">Judge</span><span class="step" data-k="14">Document</span></div></div>
+    </div>
+    <div class="sheet walk">
+      <p id="caption" aria-live="polite">Walk one idea through the pipeline. Each step cites the sources it draws on.</p>
+      <button class="btn primary small" id="playBtn" type="button">Play walkthrough</button>
+      <button class="btn secondary small" id="stepBtn" type="button">Next step</button>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="head" id="rules" aria-labelledby="rules-h">
+    <span class="eyebrow">Rules</span>
+    <h2 id="rules-h">Every rule is footnoted</h2>
+    <p class="lede">The behaviours the skills enforce, each traced to the sources it came from. Footnote numbers link into the library.</p>
+    <div class="rules">
+      <div class="sheet rule"><span class="where">/dreamit</span><h3>Requirements are written in EARS</h3><p>One "shall" sentence per requirement in a fixed pattern, with numbered clauses stories can trace to. Vague words fail the lint.<sup class="cite"><a href="#s1">1</a>,<a href="#s2">2</a></sup></p></div>
+      <div class="sheet rule"><span class="where">/dreamit</span><h3>Fifteen coverage gates before sign-off</h3><p>Scope, entities × CRUD, events × states, edge cases, non-functional needs and more. Each gate ends Clear, N/A with a reason, or TBD with an owner.<sup class="cite"><a href="#s2">2</a>,<a href="#s3">3</a>,<a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s6">6</a></sup></p></div>
+      <div class="sheet rule"><span class="where">/dreamit</span><h3>Diverge before converging</h3><p>Interviews use at least two divergent methods, such as a pre-mortem, and ask follow-ups aimed at known mistake types.<sup class="cite"><a href="#s8">8</a>,<a href="#s9">9</a>,<a href="#s11">11</a></sup></p></div>
+      <div class="sheet rule"><span class="where">Backlog.md</span><h3>The backlog is a story map</h3><p>Epics by user activity, milestones as release slices, a walking skeleton first, build order from dependencies.<sup class="cite"><a href="#s7">7</a>,<a href="#s12">12</a>,<a href="#s13">13</a></sup></p></div>
+      <div class="sheet rule"><span class="where">Backlog.md</span><h3>Stories are small, independent and testable</h3><p>Split by workflow step, rule or data variation; checked against INVEST; acceptance criteria in Given/When/Then.<sup class="cite"><a href="#s14">14</a>,<a href="#s15">15</a>,<a href="#s16">16</a>,<a href="#s17">17</a>,<a href="#s18">18</a></sup></p></div>
+      <div class="sheet rule"><span class="where">Backlog.md</span><h3>Traceability runs both ways</h3><p>Every requirement clause maps to a story and every story to a clause. A script checks the matrix before any reviewer reads a word.<sup class="cite"><a href="#s19">19</a>,<a href="#s20">20</a>,<a href="#s21">21</a></sup></p></div>
+      <div class="sheet rule"><span class="where">/doit</span><h3>Spec before code, clarify before spec</h3><p>Each story becomes testable spec items. Open points are answered from the code, logged as assumptions, or asked in one batch.<sup class="cite"><a href="#s10">10</a>,<a href="#s22">22</a>,<a href="#s23">23</a>,<a href="#s24">24</a></sup></p></div>
+      <div class="sheet rule"><span class="where">/doit</span><h3>Acceptance tests lock on the first green build</h3><p>Once they pass, a builder can't edit, skip or weaken them, and the judge keeps checks the builder never sees.<sup class="cite"><a href="#s25">25</a>,<a href="#s26">26</a></sup></p></div>
+      <div class="sheet rule"><span class="where">/doit</span><h3>Review for correctness, not style</h3><p>Correctness, test strength, scope and clarity. Style belongs to the linter; changes stay small.<sup class="cite"><a href="#s27">27</a>,<a href="#s28">28</a></sup></p></div>
+      <div class="sheet rule"><span class="where">/doit</span><h3>Lean code under a scope budget</h3><p>A line budget per story, a duplication check and a complexity ceiling of 15, because generated code tends to sprawl.<sup class="cite"><a href="#s29">29</a>,<a href="#s30">30</a>,<a href="#s31">31</a>,<a href="#s32">32</a>,<a href="#s33">33</a></sup></p></div>
+      <div class="sheet rule"><span class="where">/doit</span><h3>The gate is a hook, not a promise</h3><p>A stop hook runs tests, lint, typecheck, scope and test-integrity checks. The builder can't finish while it fails.<sup class="cite"><a href="#s34">34</a>,<a href="#s35">35</a>,<a href="#s36">36</a></sup></p></div>
+      <div class="sheet rule"><span class="where">/doit</span><h3>Fresh context per role</h3><p>Every role is a separate subagent with a narrow brief; fix rounds read only a fix brief.<sup class="cite"><a href="#s37">37</a>,<a href="#s38">38</a>,<a href="#s39">39</a>,<a href="#s40">40</a></sup></p></div>
+      <div class="sheet rule"><span class="where">Both</span><h3>People decide, agents report</h3><p>A person approves the vision and requirements; agents ask only what they can't decide and report every assumption they made.<sup class="cite"><a href="#s41">41</a>,<a href="#s42">42</a>,<a href="#s43">43</a></sup></p></div>
+      <div class="sheet rule"><span class="where">Both</span><h3>Measure the pipeline itself</h3><p>Each run logs rounds, gate runs, escalations and time, and each story doc proposes lessons for the next run.<sup class="cite"><a href="#s43">43</a>,<a href="#s44">44</a></sup></p></div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="head" id="library" aria-labelledby="lib-h">
+    <span class="eyebrow">Source library</span>
+    <h2 id="lib-h">Where the rules come from</h2>
+    <p class="lede">Requirements standards, the practitioners who coined the practices, Anthropic's own engineering guidance, and recent research on how coding agents behave. Highlighted cards are the primary sources.</p>
+    <div class="filters" role="group" aria-label="Filter sources">
+      <button class="filter" type="button" data-f="all" aria-pressed="true">All<span class="n" data-count="all"></span></button>
+      <button class="filter" type="button" data-f="req" aria-pressed="false">Requirements<span class="n" data-count="req"></span></button>
+      <button class="filter" type="button" data-f="story" aria-pressed="false">Stories &amp; backlog<span class="n" data-count="story"></span></button>
+      <button class="filter" type="button" data-f="build" aria-pressed="false">Build &amp; review<span class="n" data-count="build"></span></button>
+      <button class="filter" type="button" data-f="agent" aria-pressed="false">Agent harness<span class="n" data-count="agent"></span></button>
+      <button class="filter" type="button" data-f="research" aria-pressed="false">Research<span class="n" data-count="research"></span></button>
+    </div>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <!-- AGENTS -->
+  <section class="head" aria-labelledby="ag-h">
+    <span class="eyebrow">Agents</span>
+    <h2 id="ag-h">Twelve roles, one job each</h2>
+    <div class="roster">
+      <div class="sheet"><h3>/dreamit</h3>
+        <table><thead><tr><th>Role</th><th>Job</th><th>Runs</th></tr></thead><tbody>
+          <tr><td>Interrogator</td><td>Explores the idea with prior art and a pre-mortem; ends in an approved vision.</td><td><span class="tag you">With you</span></td></tr>
+          <tr><td>Solidifier</td><td>Fifteen gates, EARS requirements, a decision on every one.</td><td><span class="tag you">With you</span></td></tr>
+          <tr><td>Weaver</td><td>Story map, then stories epic by epic, applied to Backlog.md by script.</td><td><span class="tag">Parallel</span></td></tr>
+          <tr><td>Judge</td><td>Mechanical coverage check, then clause by clause: would this AC fail without it?</td><td><span class="tag">Script + agents</span></td></tr>
+          <tr><td>Diarist</td><td>The journey, the traceability, and where to start.</td><td><span class="tag">Subagent</span></td></tr>
+        </tbody></table></div>
+      <div class="sheet"><h3>/doit</h3>
+        <table><thead><tr><th>Role</th><th>Job</th><th>Runs</th></tr></thead><tbody>
+          <tr><td>Spec Writer</td><td>Story → testable spec items with a scope budget.</td><td><span class="tag">Subagent</span></td></tr>
+          <tr><td>Spec Detective</td><td>Answers from code, logs assumptions, asks the rest once.</td><td><span class="tag you">Once</span></td></tr>
+          <tr><td>Builder</td><td>Lean code and tests; can't stop until the gate passes; says BLOCKED instead of gaming tests.</td><td><span class="tag">Gated</span></td></tr>
+          <tr><td>Code Reviewer</td><td>Correctness, test strength, scope; breaks the code on purpose to test the tests.</td><td><span class="tag">Read-only</span></td></tr>
+          <tr><td>Security Reviewer</td><td>Only paths reachable from untrusted input.</td><td><span class="tag">Read-only</span></td></tr>
+          <tr><td>Judge</td><td>Every spec item, hidden holdout checks, an end-to-end run and a tamper hunt.</td><td><span class="tag">Holdout</span></td></tr>
+          <tr><td>Documentor</td><td>Story doc with assumptions first; follow-ups become tasks.</td><td><span class="tag">Subagent</span></td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <!-- CONTROL -->
+  <section class="head" aria-labelledby="ctl-h">
+    <span class="eyebrow">Control</span>
+    <h2 id="ctl-h">Who decides what</h2>
+    <div class="two">
+      <div class="sheet panel human-panel"><h3>A person decides</h3>
+        <ul>
+          <li>The vision, in an open conversation.</li>
+          <li>The requirements baseline, area by area.</li>
+          <li>Anything that spends money, hits a usage limit, can't be undone, or needs credentials.</li>
+          <li>Afterwards: the assumptions listed at the top of every story doc.</li>
+        </ul></div>
+      <div class="sheet panel"><h3>The pipeline decides</h3>
+        <ul>
+          <li>Everything the code can answer, with a file:line citation.</li>
+          <li>Reversible choices, logged as assumptions.</li>
+          <li>In autopilot (<code>/doit auto N</code>): every other question, by taking the recommended option and listing it in the final report.</li>
+          <li>Retry loops: up to three review rounds and three judge send-backs before it escalates.</li>
+        </ul></div>
+    </div>
+    <div class="two">
+      <div class="sheet panel"><h3>What the gate checks</h3>
+        <ul>
+          <li>Test, lint and typecheck commands pass.</li>
+          <li>The spec is unchanged since it was locked.</li>
+          <li>Changed lines and files are within the scope budget.</li>
+          <li>Every changed file is listed in <code>changes.md</code>.</li>
+          <li>No deleted tests, new skips, lost assertions or edited locked tests.</li>
+        </ul></div>
+      <div class="sheet panel"><h3>When it escalates</h3>
+        <ul>
+          <li>The same blocking finding twice, or a round limit reached.</li>
+          <li>A spec contradiction, or the builder reports BLOCKED.</li>
+          <li>Work outside the story's acceptance criteria.</li>
+          <li>A destructive or irreversible operation.</li>
+          <li>A high-severity security issue it can't fix in scope.</li>
+          <li>Missing credentials or access.</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <!-- COMMANDS -->
+  <section class="head" id="commands" aria-labelledby="cs-h">
+    <span class="eyebrow">Usage</span>
+    <h2 id="cs-h">Commands</h2>
+    <div class="cmds">
+      <div class="sheet cmd"><div><pre>/dreamit &lt;your idea in a sentence&gt;</pre><p>Start a dream, or run plain /dreamit to resume one.</p></div><button class="copy" type="button">Copy</button></div>
+      <div class="sheet cmd"><div><pre>backlog task list --ready -l dream-&lt;slug&gt; --plain</pre><p>Stories that can start now, in build order.</p></div><button class="copy" type="button">Copy</button></div>
+      <div class="sheet cmd"><div><pre>/doit TASK-1.1</pre><p>Build one story: one batch of questions, then a report.</p></div><button class="copy" type="button">Copy</button></div>
+      <div class="sheet cmd"><div><pre>/doit auto 5</pre><p>Autopilot: up to N stories by priority, each merged once its judge passes and CI is green.</p></div><button class="copy" type="button">Copy</button></div>
+      <div class="sheet cmd"><div><pre>backlog board</pre><p>Kanban view of the whole backlog in the terminal.</p></div><button class="copy" type="button">Copy</button></div>
+    </div>
+    <div class="sheet tree" role="region" aria-label="File layout" tabindex="0">
+<pre><b>~/.claude/skills/dreamit/</b>   SKILL.md · scripts/dreamit.py · templates/ · checklists/
+<b>~/.claude/skills/doit/</b>      SKILL.md · scripts/doit.py · templates/
+<b>~/.claude/agents/</b>           dream-weaver · dream-judge · dream-diarist · doit-spec-writer · doit-builder
+                            doit-code-reviewer · doit-security-reviewer · doit-judge · doit-documentor
+<b>~/.claude/doit-holdout/</b>     the judge's hidden checks, unreadable by the builder
+
+<b>&lt;project&gt;/</b>
+  dreams/&lt;slug&gt;/            vision, requirements, story map, plans, coverage, judgments, report
+  backlog/                   Backlog.md, changed only through its CLI
+  doit/&lt;TASK-ID&gt;/           spec, questions, changes, gates, reviews, judge, story doc
+  doit/metrics.jsonl         one line per run: rounds, gate runs, escalations, time</pre>
+    </div>
+  </section>
+
+  <footer>Dream → Done · /dreamit · Backlog.md · /doit · sources as consulted November 2026</footer>
+</main>
+
+<script>
+(function () {
+  var S = [
+    [1,"req","Alistair Mavin","EARS: the Easy Approach to Requirements Syntax","https://alistairmavin.com/ears/","Five sentence patterns for unambiguous requirements, from Rolls-Royce engineering.","EARS statements, clause numbering, the vague-word lint",true],
+    [2,"req","Volere / Atlantic Systems Guild","Volere Requirements Specification Template","https://www.volere.org/templates/volere-requirements-specification-template/","The long-standing checklist of what a complete requirements specification covers.","The 15 coverage gates",true],
+    [3,"req","Scaled Agile","Nonfunctional Requirements","https://framework.scaledagile.com/nonfunctional-requirements","How to state and test quality attributes as constraints on the backlog.","The non-functional sweep",false],
+    [4,"req","Modern Analyst","Modeling System Events","https://modernanalyst.com/Resources/Articles/tabid/115/ID/2932/Modeling-System-Events.aspx","Finding requirements by listing every event a system must respond to.","Events × states gate",false],
+    [5,"req","The Startup (Medium)","Modeling system states: state transition diagrams and state tables","https://medium.com/swlh/modeling-system-states-state-transition-diagrams-and-state-tables-d37fe908ff23","State tables as a completeness check: every cell is a behaviour or an explicit N/A.","Event × state tables",false],
+    [6,"req","Modern Requirements","Requirements management guidance","https://www.modernrequirements.com/?p=32595","Practitioner guidance on requirements quality and review.","Requirement review checks",false],
+    [7,"story","ThoughtWorks","User stories: a tale of epic confusion","https://www.thoughtworks.com/insights/blog/user-stories-tale-epic-confusion","Why epics, features and stories get muddled, and how to keep the levels apart.","Epic = parent task, story = subtask",false],
+    [8,"research","BMAD Method","Elicitation methods catalogue","https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/v4.44.3/bmad-core/data/elicitation-methods.md","A catalogue of structured brainstorming moves for AI-led requirements interviews.","Divergent methods in the Interrogator",false],
+    [9,"research","arXiv 2507.15157","LLM-led elicitation: coverage versus diversity","https://arxiv.org/html/2507.15157v1","Found LLM elicitation covered ground truth well but with far less diversity than human students.","Forcing at least two divergent methods",false],
+    [10,"research","arXiv 2603.26233","Ask or Assume?","https://www.alphaxiv.org/abs/2603.26233.md","When an agent should ask a clarifying question and when it should proceed.","codebase / assume / ask triage",true],
+    [11,"research","arXiv 2507.02858","Follow-up questions guided by a mistake taxonomy","https://arxiv.org/pdf/2507.02858v1","Taxonomy-guided follow-up questions outperformed human-written ones in elicitation interviews.","Follow-up question design",false],
+    [12,"story","Jeff Patton","The New Backlog Is a Map","https://jpattonassociates.com/the-new-backlog/","User story mapping from its originator: activities across, release slices down.","Story map, walking skeleton, milestones",true],
+    [13,"story","BMAD Method","Plan an epic's stories","https://docs.bmad-method.org/plan/plan-an-epics-stories/","How an AI planning workflow breaks epics into ordered, ready stories.","Epic-by-epic weaving",false],
+    [14,"story","Bill Wake (XP123)","INVEST in Good Stories, and SMART Tasks","https://xp123.com/invest-in-good-stories-and-smart-tasks/","The original INVEST criteria: Independent, Negotiable, Valuable, Estimable, Small, Testable.","Story quality checks",true],
+    [15,"story","Ron Jeffries","Card, Conversation, Confirmation","https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/","The three Cs of a user story, from an XP co-founder.","Story + spec conversation + acceptance criteria",false],
+    [16,"story","Humanizing Work","The Humanizing Work Guide to Splitting User Stories","https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/","Proven patterns for splitting stories that are too big.","Story splitting rules",true],
+    [17,"story","Mountain Goat Software","Five simple but powerful ways to split user stories","https://www.mountaingoatsoftware.com/blog/five-simple-but-powerful-ways-to-split-user-stories","Mike Cohn's SPIDR splitting techniques.","Story splitting rules",false],
+    [18,"story","Cucumber","Writing better Gherkin","https://cucumber.io/docs/bdd/better-gherkin/","Declarative Given/When/Then scenarios that describe behaviour, not clicks.","Given/When/Then acceptance criteria",true],
+    [19,"story","TestRail","Requirements traceability matrix","https://www.testrail.com/blog/requirements-traceability-matrix/","Forward and backward tracing between requirements and tests.","Two-way coverage check",false],
+    [20,"story","Yrkan","Requirements traceability matrix guide","https://yrkan.com/blog/requirements-traceability-matrix/","Practical traceability matrix structure and gap analysis.","Orphan and gap detection",false],
+    [21,"story","MrLesk","Backlog.md and its CLI instructions","https://github.com/MrLesk/Backlog.md","A Markdown-native task manager with dependencies, milestones and an agent-friendly CLI.","The backlog, written only through the CLI",true],
+    [22,"build","GitHub","Spec-driven development (Spec Kit)","https://github.com/github/spec-kit/blob/main/spec-driven.md","Specifications as the primary artifact that code is generated from.","Spec before code; spec locked by hash",true],
+    [23,"build","GitHub Spec Kit","/clarify command template","https://raw.githubusercontent.com/github/spec-kit/main/templates/commands/clarify.md","A structured pass that asks only the questions that change the build.","One batch of questions",false],
+    [24,"build","GitHub Spec Kit","/analyze command template","https://raw.githubusercontent.com/github/spec-kit/main/templates/commands/analyze.md","Cross-checks spec, plan and tasks for gaps and contradictions.","Spec check before lock",false],
+    [25,"research","arXiv 2510.20270","ImpossibleBench: measuring test cheating by coding agents","https://arxiv.org/html/2510.20270v1","Showed agents will modify or special-case tests to pass impossible tasks.","Locked tests, holdout checks, tamper hunt",true],
+    [26,"research","Scale AI Labs","Human-in-the-loop dynamics","https://labs.scale.com/blog/hil-dynamics","How agents and human reviewers interact, and where oversight pays off.","Where the judge sits and when people step in",false],
+    [27,"build","Google Engineering Practices","What to look for in a code review","https://google.github.io/eng-practices/review/reviewer/looking-for.html","Design, functionality, complexity, tests and naming: Google's reviewer guide.","Code reviewer rubric",true],
+    [28,"build","Google Engineering Practices","Small CLs","https://google.github.io/eng-practices/review/developer/small-cls.html","Why small changes get better reviews and fewer bugs.","Scope budget per story",false],
+    [29,"research","GitClear","AI assistant code quality, 2025 research","https://www.gitclear.com/ai_assistant_code_quality_2025_research","Measured rising duplication and churn in AI-assisted codebases.","Duplication check in the gate",true],
+    [30,"build","jscpd","Copy/paste detector","https://npmjs.com/package/jscpd","Finds duplicated code blocks across a codebase.","Duplication gate tool",false],
+    [31,"build","SonarSource","Why cognitive complexity defaults to 15","https://community.sonarsource.com/t/s3776-reason-for-the-current-default-value-of-15/127103","The rationale behind the S3776 threshold.","Complexity ceiling of 15",false],
+    [32,"research","arXiv 2510.03029","LLM code verbosity and quality","https://fugumt.com/fugumt/paper_check/2510.03029v1_enmode","Research on how LLM-written code tends toward excess and what that costs.","Concision as a review criterion",false],
+    [33,"research","arXiv 2511.15817","LLM code quality study","https://arxiv.org/abs/2511.15817v1","Further evidence on the quality of agent-written code.","Lean-code builder instructions",false],
+    [34,"agent","Anthropic · Claude Code docs","Hooks","https://code.claude.com/docs/en/hooks","Deterministic shell hooks around tool calls and agent stops.","The stop-hook gate and builder guards",true],
+    [35,"agent","Anthropic · Claude Code docs","Permission modes","https://code.claude.com/docs/en/permission-modes","How permission modes and allow/deny rules constrain an agent.","Deny rules for the backlog, secrets and pushes",false],
+    [36,"agent","Anthropic · Claude Code docs","Skills","https://code.claude.com/docs/en/skills","Packaging instructions and scripts an agent loads on demand.","dreamit and doit themselves",false],
+    [37,"agent","Anthropic · Claude Code docs","Subagents","https://code.claude.com/docs/en/sub-agents","Separate agents with their own context, tools and prompts.","One subagent per role",true],
+    [38,"agent","Anthropic Engineering","Effective context engineering for AI agents","https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents","Keeping each agent's context small, relevant and fresh.","Fix rounds read only a fix brief",true],
+    [39,"agent","Anthropic Engineering","How we built our multi-agent research system","https://www.anthropic.com/engineering/multi-agent-research-system","Orchestrator and worker agents, and how to brief them.","Orchestrator + specialist roles",false],
+    [40,"agent","Anthropic Engineering","Effective harnesses for long-running agents","https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents","State files, checkpoints and progress tracking for agents that run for hours.","Resumable state, stage commits, autopilot",true],
+    [41,"agent","Anthropic · Claude Code docs","Claude Code best practices","https://code.claude.com/docs/en/best-practices","Explore, plan, code, commit, with verification and human checkpoints.","The overall doit loop",true],
+    [42,"agent","Anthropic · Claude docs","Prompting best practices","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices","Writing clear, structured instructions for Claude, including guidance against over-engineering.","Every agent's prompt; the builder's lean-code rules",true],
+    [43,"research","Every","Compound engineering: how Every codes with agents","https://every.to/chain-of-thought/compound-engineering-how-every-codes-with-agents","Making each unit of work improve the system that produces the next.","Lessons recorded in every story doc",false],
+    [44,"research","METR","Early-2025 AI and experienced open-source developers","https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/","A randomized study finding AI tools slowed experienced developers on familiar code.","Measuring the pipeline instead of assuming speed-ups",true]
+  ];
+  var GROUPS = [
+    ["req","Requirements","How an idea becomes an approved baseline"],
+    ["story","Stories & backlog","How requirements become an ordered, traceable backlog"],
+    ["build","Build & review","How a story becomes reviewed code"],
+    ["agent","Agent harness","Anthropic's guidance on running Claude as a team"],
+    ["research","Research","Studies that set the guardrails"]
+  ];
+  var host = document.getElementById("groups");
+  GROUPS.forEach(function (g) {
+    var sec = document.createElement("div"); sec.className = "group"; sec.dataset.g = g[0];
+    var h = document.createElement("h3"); h.textContent = g[1];
+    var sm = document.createElement("small"); sm.textContent = g[2]; h.appendChild(sm); sec.appendChild(h);
+    var grid = document.createElement("div"); grid.className = "srcs";
+    S.filter(function (s) { return s[1] === g[0]; }).forEach(function (s) {
+      var c = document.createElement("article"); c.className = "sheet src" + (s[7] ? " primary" : ""); c.id = "s" + s[0];
+      var pub = document.createElement("span"); pub.className = "pub";
+      var pn = document.createElement("span"); pn.textContent = s[2];
+      var no = document.createElement("span"); no.className = "no"; no.textContent = "[" + s[0] + "]";
+      pub.appendChild(pn); pub.appendChild(no);
+      var a = document.createElement("a"); a.className = "t"; a.href = s[4]; a.target = "_blank"; a.rel = "noopener"; a.textContent = s[3];
+      var p = document.createElement("p"); p.textContent = s[5];
+      var u = document.createElement("span"); u.className = "used"; u.textContent = "→ " + s[6];
+      c.appendChild(pub); c.appendChild(a); c.appendChild(p); c.appendChild(u); grid.appendChild(c);
+    });
+    sec.appendChild(grid); host.appendChild(sec);
+  });
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var f = el.dataset.count; el.textContent = f === "all" ? S.length : S.filter(function (s) { return s[1] === f; }).length;
+  });
+  var filters = document.querySelectorAll(".filter");
+  filters.forEach(function (b) {
+    b.addEventListener("click", function () {
+      filters.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      document.querySelectorAll(".group").forEach(function (g) { g.hidden = !(b.dataset.f === "all" || g.dataset.g === b.dataset.f); });
+    });
+  });
+  document.querySelectorAll("sup.cite a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      filters[0].click();
+      var t = document.querySelector(a.getAttribute("href"));
+      if (t) { t.style.outline = "3px solid var(--cobalt)"; setTimeout(function () { t.style.outline = ""; }, 1800); }
+    });
+  });
+
+  var steps = [
+    [0,0,"<b>Interrogate.</b> <span class='human'>You and Claude explore the idea</span> with at least two divergent methods, such as a pre-mortem [8, 9]."],
+    [0,1,"<b>Solidify.</b> Fifteen gates and EARS requirements; <span class='human'>you decide every one and sign the baseline</span> [1, 2]."],
+    [0,2,"<b>Weave.</b> A story map first, then stories epic by epic, each acceptance criterion tagged with a requirement clause [12, 16]."],
+    [0,3,"<b>Judge.</b> A script checks coverage both ways; reviewers then ask whether each criterion would fail without its clause [14, 19]."],
+    [0,4,"<b>Report.</b> How the idea evolved, the traceability matrix, and the first stories to start."],
+    [1,5,"<b>Epics.</b> Parent tasks, one per user activity in journey order [7, 12]."],
+    [1,6,"<b>Milestones.</b> Walking skeleton, MVP, then later release slices [12]."],
+    [1,7,"<b>Dependencies.</b> Stories ordered topologically; Backlog.md rejects cycles [21]."],
+    [1,8,"<b>Ready list.</b> The CLI shows exactly what can start now."],
+    [2,9,"<b>Spec.</b> The story becomes testable spec items with a scope budget [22, 28]."],
+    [2,10,"<b>Clarify.</b> Answer from code, log assumptions, ask the rest once, or let autopilot take the recommendation [10, 23]."],
+    [2,11,"<b>Build.</b> A stop-hook gate the builder can't talk past; acceptance tests lock on the first green build [25, 34]."],
+    [2,12,"<b>Review.</b> Code and security reviewers in parallel; only blocking findings go back [27]."],
+    [2,13,"<b>Judge.</b> Holdout checks, an end-to-end run, deliberate breakages and a tamper hunt [25]."],
+    [2,14,"<b>Document.</b> Story doc published, task Done, merged once CI is green [40, 41]."]
+  ];
+  var i = -1, timer = null, cap = document.getElementById("caption");
+  var stages = document.querySelectorAll(".stage"), chips = document.querySelectorAll(".step");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(n) {
+    var s = steps[n];
+    stages.forEach(function (el) { el.classList.toggle("lit", +el.dataset.st === s[0]); });
+    chips.forEach(function (el) { el.classList.toggle("lit", +el.closest(".stage").dataset.st === s[0] && +el.dataset.k <= s[1]); });
+    cap.innerHTML = s[2];
+  }
+  function next() { i = (i + 1) % steps.length; show(i); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  document.getElementById("stepBtn").addEventListener("click", function () { stop(); next(); });
+  document.getElementById("playBtn").addEventListener("click", function () {
+    stop(); i = -1; next();
+    if (!reduce) timer = setInterval(function () { if (i === steps.length - 1) { stop(); return; } next(); }, 3000);
+  });
+
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var pre = b.parentElement.querySelector("pre");
+      function ok() { b.textContent = "Copied"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1600); }
+      function fallback() { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+      try { navigator.clipboard.writeText(pre.textContent).then(ok, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
