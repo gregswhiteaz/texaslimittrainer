@@ -1,0 +1,11 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..SPEC-11 correctness","result":"pass"},
+{"item":"SPEC-01..SPEC-11 test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/table/Table.tsx:stale-hand-guard-untested","severity":"MINOR","file":"src/ui/table/Table.tsx","line":816,"issue":"The A-7 guard (handNumber === shownHand.current) has no test; removing it would pass every test.","evidence":"No unit or e2e test resolves a grade for a different hand.","fix":"Optional: a small Table-level test that fires onDecisionGraded for an old hand number and expects no panel. Not required by any SPEC item."},
+{"fingerprint":"tests/table/check-panel.acceptance.test.ts:spec03-b-d-on-userDecisions","severity":"NIT","file":"tests/table/check-panel.acceptance.test.ts","line":121,"issue":"SPEC-03 (b) and (d) are evaluated on table.userDecisions, not on a finished hand.","evidence":"showsCheckPanel reads only index and the worker-graded entry; those are identical whether the hand is finished or not. The deviation does not weaken the test: the cases still assert the exact decision patterns and that the worker grade of the aces fold is not correct.","fix":"None. Accept the deviation."}],
+"summary":"Implementation matches the spec: rule, onGraded hook (new requests only, retries excluded, rejections handled), ref-fed session option, 1.0 s timer hook with cleanup, aria-hidden non-focusable panel, felt-relative CSS, docs. Lean CI holds: one e2e journey, axe via checkState, no new CI or tooling. No BLOCKER or MAJOR."}

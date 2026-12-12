@@ -4,7 +4,7 @@ title: Apply the check panel rule in every mode, after a hint and on Leave table
 status: To Do
 assignee: []
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-12T18:37:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -41,6 +41,7 @@ Plan key: E02-S04 · Dream: tlh-fixes-and-prefs
 - [ ] #1 Given a Correct lone preflop fold, When it is made in a cash game and in a Sit & Go, each at Rapid and at Realistic speed, Then in all four cases the check panel appears before the bots finish the hand and disappears 1.0 s (+/-0.1 s) later [REQ-103.8]
 - [ ] #2 Given the user viewed a hint before acting, When the user makes a Correct lone preflop fold, Then the check panel is shown [REQ-103.9]
 - [ ] #3 Given it is the user's turn preflop, When the user chooses Leave table and the hand is folded for them, Then no check panel is shown [REQ-103.10]
+- [ ] #4 Given the check panel rule from TASK-15.1, When onDecisionGraded arrives for a hand number that is no longer on screen, Then no check panel is shown (pins the stale-hand guard in Table.tsx)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -54,3 +55,9 @@ Plan key: E02-S04 · Dream: tlh-fixes-and-prefs
 - [ ] #7 CI workflow is green on the story's branch
 - [ ] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-15.1 follow-up (A-7 stale-hand guard untested)
+<!-- SECTION:NOTES:END -->

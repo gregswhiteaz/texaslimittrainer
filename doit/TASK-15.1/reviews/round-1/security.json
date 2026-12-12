@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "UI-only change: React component, CSS, a timer hook and an in-memory grade callback; no storage, network, URL parsing, HTML injection, dependencies or CI", "findings": []}
