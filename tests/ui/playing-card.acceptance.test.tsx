@@ -109,8 +109,9 @@ describe('PlayingCard acceptance', () => {
   });
 
   it('card back shows the TLH logo', () => {
-    const markup = renderToStaticMarkup(<CardBack />);
+    const markup = renderToStaticMarkup(<CardBack back="logo" />);
     const root = rootTag(markup);
+    expect(attr(root, 'data-back')).toBe('logo');
     expect(attr(root, 'width')).toBe('60');
     expect(attr(root, 'height')).toBe('84');
     expect(attr(root, 'role')).toBe('img');
@@ -123,5 +124,8 @@ describe('PlayingCard acceptance', () => {
     expect(attr(image, 'href')).toBe(logoUrl);
     expect(markup).not.toContain('data-part="rank"');
     expect(markup).not.toContain('data-part="suit"');
+
+    const byDefault = rootTag(renderToStaticMarkup(<CardBack />));
+    expect(attr(byDefault, 'data-back')).toBe('blue');
   });
 });

@@ -2,6 +2,8 @@ import { createContext, useContext } from 'react';
 import logoUrl from '../../assets/tlh-logo.jpg';
 import { cardRank, cardSuit, formatCard, type Card } from '../../engine/cards';
 import {
+  BACK_BORDER,
+  BACK_FIELD_INSET,
   BACK_FILL,
   BACK_FRAME,
   CARD_HEIGHT,
@@ -9,6 +11,9 @@ import {
   CARD_WIDTH,
   FACE_BORDER,
   FACE_FILL,
+  LATTICE,
+  LATTICE_COLOURS,
+  LATTICE_STROKE_WIDTH,
   RANK_GLYPHS,
   RANK_LABELS,
   RANK_ORIGIN,
@@ -19,12 +24,14 @@ import {
   SUIT_NAMES,
   SUIT_SYMBOLS,
   cardLabel,
+  latticePath,
+  type CardBackChoice,
   type DeckColours,
   type RankLabel,
   type SuitName,
 } from './card-art';
 
-export type { DeckColours } from './card-art';
+export type { CardBackChoice, DeckColours } from './card-art';
 
 /** Default 'two-colour' (REQ-050.4 default off). TASK-12.7 provides the user's setting. */
 export const DeckColoursContext = createContext<DeckColours>('two-colour');
@@ -97,20 +104,15 @@ export function PlayingCard({ card, deck }: PlayingCardProps): React.JSX.Element
 export interface CardBackProps {
   /** 'small' is the half-size seat marker (A-1); the artwork scales with it. */
   size?: 'standard' | 'small';
+  /** Default 'blue'; 'logo' is the v1.0.0 back. */
+  back?: CardBackChoice;
 }
 
-export function CardBack({ size = 'standard' }: CardBackProps): React.JSX.Element {
-  const scale = size === 'small' ? 0.5 : 1;
+const LATTICE_PATH = latticePath(LATTICE.columns, LATTICE.rows);
+
+function LogoBackArt(): React.JSX.Element {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={CARD_WIDTH * scale}
-      height={CARD_HEIGHT * scale}
-      viewBox={VIEW_BOX}
-      role="img"
-      aria-label="Face-down card"
-      data-card="back"
-    >
+    <>
       <rect width={CARD_WIDTH} height={CARD_HEIGHT} rx={CARD_RADIUS} fill={BACK_FILL} />
       <rect
         x={3}
@@ -131,6 +133,53 @@ export function CardBack({ size = 'standard' }: CardBackProps): React.JSX.Elemen
         height={52}
         preserveAspectRatio="xMidYMid meet"
       />
+    </>
+  );
+}
+
+export function CardBack({ size = 'standard', back = 'blue' }: CardBackProps): React.JSX.Element {
+  const scale = size === 'small' ? 0.5 : 1;
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={CARD_WIDTH * scale}
+      height={CARD_HEIGHT * scale}
+      viewBox={VIEW_BOX}
+      role="img"
+      aria-label="Face-down card"
+      data-card="back"
+      data-back={back}
+    >
+      {back === 'logo' ? (
+        <LogoBackArt />
+      ) : (
+        <>
+          <rect
+            data-part="border"
+            width={CARD_WIDTH}
+            height={CARD_HEIGHT}
+            rx={CARD_RADIUS}
+            fill={BACK_BORDER}
+          />
+          <rect
+            data-part="field"
+            x={BACK_FIELD_INSET}
+            y={BACK_FIELD_INSET}
+            width={CARD_WIDTH - 2 * BACK_FIELD_INSET}
+            height={CARD_HEIGHT - 2 * BACK_FIELD_INSET}
+            rx={2}
+            fill={LATTICE_COLOURS[back].field}
+          />
+          <path
+            data-part="lattice"
+            d={LATTICE_PATH}
+            fill="none"
+            stroke={LATTICE_COLOURS[back].line}
+            strokeWidth={LATTICE_STROKE_WIDTH}
+            strokeLinecap="butt"
+          />
+        </>
+      )}
     </svg>
   );
 }

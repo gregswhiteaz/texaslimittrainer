@@ -52,7 +52,15 @@ function CardGallery() {
         data-testid="card-back"
         style={{ ...GRID_STYLE, gridTemplateColumns: '60px' }}
       >
+        <CardBack back="logo" />
+      </section>
+      <section
+        aria-label="Blue card back"
+        data-testid="card-back-blue"
+        style={{ ...GRID_STYLE, gridTemplateColumns: '60px 30px', alignItems: 'start' }}
+      >
         <CardBack />
+        <CardBack size="small" />
       </section>
     </main>
   );

@@ -1,6 +1,5 @@
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import logoUrl from '../../src/assets/tlh-logo.jpg';
 import type { Action, HandState } from '../../src/engine/hand';
 import {
   applyUserAction,
@@ -255,7 +254,7 @@ describe('Table display acceptance', () => {
     }
   });
 
-  it("a bot seat's card back marker is a smaller card back with the logo", () => {
+  it("a bot seat's card back marker is a smaller Blue cross-hatch card back", () => {
     const small = renderToStaticMarkup(<CardBack size="small" />);
     const root = /^<svg[^>]*>/.exec(small)?.[0] ?? '';
     for (const attr of [
@@ -265,12 +264,12 @@ describe('Table display acceptance', () => {
       'role="img"',
       'aria-label="Face-down card"',
       'data-card="back"',
+      'data-back="blue"',
     ]) {
       expect(root).toContain(attr);
     }
-    const image = /<image[^>]*>/.exec(small)?.[0] ?? '';
-    expect(image).toContain('data-part="logo"');
-    expect(image).toContain(`href="${logoUrl}"`);
+    expect(small).toContain('data-part="lattice"');
+    expect(small).not.toContain('<image');
     const standard = /^<svg[^>]*>/.exec(renderToStaticMarkup(<CardBack />))?.[0] ?? '';
     expect(standard).toContain('width="60"');
     expect(standard).toContain('height="84"');

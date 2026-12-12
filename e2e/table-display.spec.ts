@@ -134,31 +134,24 @@ test('the replay code is not in the page text, attributes or accessible names du
   expect([...streets].sort()).toEqual(['flop', 'preflop', 'river', 'turn']);
 });
 
-test("a bot's card back marker is small, shows the logo and passes axe", async ({ page }) => {
+test("a bot's card back marker is a small blue cross-hatch back and passes axe", async ({
+  page,
+}) => {
   await openTableScene(page, scenes, 'flop-bet');
   const back = seat(page, 2).getByRole('img', { name: 'Face-down card' });
   await expect(back).toHaveCount(1);
   const backBox = await box(back);
   expect(Math.abs(backBox.width - 30)).toBeLessThanOrEqual(0.5);
   expect(Math.abs(backBox.height - 42)).toBeLessThanOrEqual(0.5);
-  expect(backBox.width).toBeLessThan(60);
-  expect(backBox.height).toBeLessThan(84);
+  await expect(back).toHaveAttribute('data-back', 'blue');
+  await expect(back.locator('path[data-part="lattice"]')).toHaveCount(1);
+  await expect(back.locator('image')).toHaveCount(0);
 
-  const logo = back.locator('image[data-part="logo"]');
-  const logoBox = await box(logo);
-  expect(logoBox.width).toBeGreaterThanOrEqual(24);
-  expect(logoBox.height).toBeGreaterThanOrEqual(24);
-  expect(logoBox.x).toBeGreaterThanOrEqual(backBox.x);
-  expect(logoBox.y).toBeGreaterThanOrEqual(backBox.y);
-  expect(logoBox.x + logoBox.width).toBeLessThanOrEqual(backBox.x + backBox.width);
-  expect(logoBox.y + logoBox.height).toBeLessThanOrEqual(backBox.y + backBox.height);
-  const decoded = await logo.evaluate(async (node) => {
-    const probe = new Image();
-    probe.src = node.getAttribute('href') ?? '';
-    await probe.decode();
-    return { width: probe.naturalWidth, height: probe.naturalHeight };
-  });
-  expect(decoded).toEqual({ width: 512, height: 512 });
+  const fieldBox = await box(back.locator('[data-part="field"]'));
+  expect(fieldBox.x).toBeGreaterThanOrEqual(backBox.x);
+  expect(fieldBox.y).toBeGreaterThanOrEqual(backBox.y);
+  expect(fieldBox.x + fieldBox.width).toBeLessThanOrEqual(backBox.x + backBox.width);
+  expect(fieldBox.y + fieldBox.height).toBeLessThanOrEqual(backBox.y + backBox.height);
   await expectNoSeriousAxeViolations(page);
 });
 

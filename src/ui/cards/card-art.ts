@@ -11,6 +11,62 @@ export const FACE_BORDER = '#A7AEB8';
 export const BACK_FILL = '#000000';
 export const BACK_FRAME = '#D7262E';
 
+export type LatticeBack = 'blue';
+export type CardBackChoice = 'logo' | LatticeBack;
+
+/** Lattice backs: a white border around a field inset by BACK_FIELD_INSET on every side. */
+export const BACK_BORDER = '#FFFFFF';
+export const BACK_FIELD_INSET = 4;
+export const LATTICE = { columns: 10, rows: 10 } as const;
+export const LATTICE_STROKE_WIDTH = 1.2;
+export const LATTICE_COLOURS: Readonly<Record<LatticeBack, { field: string; line: string }>> = {
+  blue: { field: '#1F4E9C', line: '#8EB0E6' },
+};
+
+export interface Segment {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+/**
+ * Two families of diagonal lines forming `columns` x `rows` diamonds over the field, clipped to it.
+ * Works in grid units (u along x in diamond widths, v along y in diamond heights), so "/" lines are
+ * u = k + v and "\" lines are u = k - v, each kept only where it crosses the field's interior.
+ */
+export function latticeSegments(columns: number, rows: number): Segment[] {
+  if (!Number.isInteger(columns) || !Number.isInteger(rows) || columns < 1 || rows < 1) {
+    throw new RangeError('lattice columns and rows must be positive integers');
+  }
+  const f = BACK_FIELD_INSET;
+  const w = (CARD_WIDTH - 2 * f) / columns;
+  const h = (CARD_HEIGHT - 2 * f) / rows;
+  const point = (u: number, v: number) => ({ x: f + u * w, y: f + v * h });
+  const segments: Segment[] = [];
+  const add = (u: (v: number) => number, vFrom: number, vTo: number): void => {
+    if (vFrom >= vTo) return;
+    const a = point(u(vFrom), vFrom);
+    const b = point(u(vTo), vTo);
+    segments.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+  };
+  for (let k = -rows; k <= columns; k++) {
+    add((v) => k + v, Math.max(0, -k), Math.min(rows, columns - k));
+  }
+  for (let k = 0; k <= columns + rows; k++) {
+    add((v) => k - v, Math.max(0, k - columns), Math.min(rows, k));
+  }
+  return segments;
+}
+
+const round2 = (n: number): number => Number(n.toFixed(2));
+
+export function latticePath(columns: number, rows: number): string {
+  return latticeSegments(columns, rows)
+    .map(({ x1, y1, x2, y2 }) => `M ${round2(x1)} ${round2(y1)} L ${round2(x2)} ${round2(y2)}`)
+    .join(' ');
+}
+
 /** Rank glyphs are drawn in a 28-unit-tall box whose top-left corner sits here. */
 export const RANK_ORIGIN = { x: 6, y: 6 } as const;
 export const RANK_STROKE_WIDTH = 4.5;

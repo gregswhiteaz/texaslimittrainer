@@ -168,6 +168,20 @@ test('felt, rail, chips and dealer button are drawn in code and load no image', 
   await expect(page.locator('[data-part="dealer"] svg')).toHaveCount(1);
   expect(await page.locator('.chip').count()).toBeGreaterThan(0);
 
+  const cardBacks = await page.locator('svg[data-card="back"]').evaluateAll((roots) =>
+    roots.map((root) => ({
+      media: root.querySelectorAll('img, image, picture, object, embed, iframe').length,
+      urls: [root, ...root.querySelectorAll('*')].filter((node) =>
+        (node.getAttribute('style') ?? '').includes('url('),
+      ).length,
+    })),
+  );
+  expect(cardBacks.length).toBeGreaterThan(0);
+  for (const { media, urls } of cardBacks) {
+    expect(media, 'card back: image elements').toBe(0);
+    expect(urls, 'card back: url() in its styles').toBe(0);
+  }
+
   const images = requests.filter((r) => r.type === 'image').map((r) => new URL(r.url).pathname);
   for (const path of images) expect(path).toMatch(/^\/assets\/tlh-logo-[\w-]+\.jpg$/);
   expect(requests.length).toBeGreaterThan(0);
@@ -187,6 +201,20 @@ test('the table with drawn art has no serious axe violations', async ({ page }) 
   await openLiveTable(page);
   await expect(page.locator('[data-part="dealer"] svg')).toHaveCount(1);
   expect(await page.locator('.chip').count()).toBeGreaterThan(0);
+
+  const cardBacks = await page.locator('svg[data-card="back"]').evaluateAll((roots) =>
+    roots.map((root) => ({
+      media: root.querySelectorAll('img, image, picture, object, embed, iframe').length,
+      urls: [root, ...root.querySelectorAll('*')].filter((node) =>
+        (node.getAttribute('style') ?? '').includes('url('),
+      ).length,
+    })),
+  );
+  expect(cardBacks.length).toBeGreaterThan(0);
+  for (const { media, urls } of cardBacks) {
+    expect(media, 'card back: image elements').toBe(0);
+    expect(urls, 'card back: url() in its styles').toBe(0);
+  }
   await axeWithPausedClock(page);
   await expect(page.locator('li[data-user]').getByRole('img')).toHaveCount(2);
 });

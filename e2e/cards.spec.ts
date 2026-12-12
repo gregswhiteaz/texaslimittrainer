@@ -186,7 +186,7 @@ test('colour check fails when a path is painted differently from its group', asy
 
 test('card back shows the decoded TLH logo', async ({ page }) => {
   await openCardGallery(page, bundle);
-  const back = page.getByRole('img', { name: 'Face-down card' });
+  const back = page.getByTestId('card-back').getByRole('img', { name: 'Face-down card' });
   await expect(back).toHaveCount(1);
   const backBox = await back.boundingBox();
   const logo = back.locator('image[data-part="logo"]');
