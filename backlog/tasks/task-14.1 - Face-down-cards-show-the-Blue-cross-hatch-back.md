@@ -1,10 +1,11 @@
 ---
 id: TASK-14.1
 title: Face-down cards show the Blue cross-hatch back
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-12T20:15:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-3
@@ -61,3 +62,15 @@ Plan key: E01-S01 · Dream: tlh-fixes-and-prefs
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure lattice geometry (latticeSegments/latticePath, 10x10) and LATTICE_COLOURS in card-art
+2. CardBack back prop ('logo' | 'blue', default 'blue'); logo art kept behind back='logo'
+3. Gallery: logo section uses back='logo', new card-back-blue section
+4. Update tests that assumed the logo on the table; extend the no-image request test
+5. Regenerate darwin baselines (builder); Linux baselines via the Visual workflow (orchestrator)
+
+Full spec: doit/TASK-14.1/spec.md
+<!-- SECTION:PLAN:END -->

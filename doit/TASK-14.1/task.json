@@ -1,0 +1,230 @@
+{
+  "id": "TASK-14.1",
+  "title": "Face-down cards show the Blue cross-hatch back",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-tlh-fixes-and-prefs"
+  ],
+  "milestone": "m-3",
+  "parentTaskId": "TASK-14",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 7,
+  "references": [
+    "dreams/tlh-fixes-and-prefs/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 2000,
+  "createdAt": "2026-12-12T17:45:00Z",
+  "updatedAt": "2026-12-12T17:49:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-14.1 - Face-down-cards-show-the-Blue-cross-hatch-back.md",
+  "description": "As a player, I want every face-down card drawn with a clear Blue cross-hatch back, so that I can see opponents' cards at table size instead of a tiny logo.\n\nThinnest visible slice of the card-back change: replace the v1.0.0 logo back with the Blue cross-hatch back everywhere a face-down card is drawn (no setting yet). Cross-hatch back = white border on all four sides around a diagonal diamond lattice: lighter lattice lines on a blue field; 8 to 12 diamonds across the card width; left-right and top-bottom symmetrical. Must apply to every face-down card in the app (opponents' hole cards, the half-size seat marker and any other face-down card). The accessible name stays \"Face-down card\". The white border needs at least 3:1 contrast against the table felt. Art is original vector artwork (a generic lattice), not a copy of any commercial deck, and adds no image download. Keep the v1.0.0 logo back drawable (E01-S04 shows it when the stored choice is Logo).\n\n## Requirements covered\n- REQ-102 (Must): Card back art \u2014 TLH Trainer shall draw every face-down card with the chosen card back, where the Blue, Green and Red backs are a white border around a fine diagonal diamond lattice in that colour.\n\nCovers: REQ-102\n\n## Notes\nCard back is drawn by CardBack in src/ui/cards/PlayingCard.tsx (currently BACK_FILL/BACK_FRAME + logo <image>); art constants live in src/ui/cards/card-art.ts. The 'small' size (half-size seat marker) is the smallest card size. Build the lattice parametrised by colour (back-variant prop) so E01-S05 only adds Green/Red colours and E01-S04 can pass the stored back.\n\nPlan key: E01-S01 \u00b7 Dream: tlh-fixes-and-prefs",
+  "dependencies": [],
+  "dependencyGraph": {
+    "root": "TASK-14.1",
+    "nodes": [
+      {
+        "id": "TASK-14.1",
+        "title": "Face-down cards show the Blue cross-hatch back",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-14",
+        "title": "Choose a card back",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-14.2",
+        "title": "Choose Logo, Blue, Green or Red card back in Settings",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-14.3",
+        "title": "Card back defaults to Blue for new and older settings",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-14.4",
+        "title": "Card back swatches work by keyboard and touch and mark the choice without colour",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-14.5",
+        "title": "Green and Red cross-hatch backs stay readable on the felt",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.1"
+      },
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.2"
+      },
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.3"
+      },
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.4"
+      },
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.5"
+      },
+      {
+        "from": "TASK-14.2",
+        "to": "TASK-14.3"
+      },
+      {
+        "from": "TASK-14.2",
+        "to": "TASK-14.5"
+      },
+      {
+        "from": "TASK-14.3",
+        "to": "TASK-14.1"
+      },
+      {
+        "from": "TASK-14.4",
+        "to": "TASK-14.2"
+      },
+      {
+        "from": "TASK-14.5",
+        "to": "TASK-14.3"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-287",
+    "doc-288"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a fresh install, When a hand is dealt, Then every opponent's face-down hole card shows a white border on all four sides around lighter diagonal diamond lattice lines on a blue field [REQ-102.1, REQ-102.5]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the Blue back rendered at the smallest card size used on the table, When its lattice is counted, Then it has between 8 and 12 diamonds across the card's width [REQ-102.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the Blue back, When the drawing is mirrored left-right and mirrored top-bottom, Then each mirror image matches the original [REQ-102.3]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given a fresh install, When every screen that can show a face-down card is visited (table seats, seat markers, showdown and any other face-down card), Then no element draws the old logo back art [REQ-102.5]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given the Blue back on any screen, When its accessible name is read, Then it is \"Face-down card\" [REQ-102.6]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given the Blue back on the table felt, When the white border colour is compared with the felt colour, Then the contrast ratio is at least 3:1 [REQ-102.7]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Given the table is loaded with face-down cards showing the Blue back, When network requests are recorded, Then drawing the back makes no image request (the lattice is inline vector art) [REQ-102.8]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "The lattice is reviewed as an original generic diamond pattern built from simple geometry, not traced from or copying any commercial deck's back design [REQ-102.8]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new network requests beyond the app's own files [REQ-102.8]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}
