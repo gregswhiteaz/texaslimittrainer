@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#8, DoD#1, DoD#4",
+    "verification": "acceptance `e2e/lone-fold-review.spec.ts::a wrong lone preflop fold opens the review and waits for Deal next hand`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, AC#2, AC#8, DoD#1",
+    "verification": "acceptance `tests/table/lone-fold-review.acceptance.test.ts::the pinned replay words deal a Major aces fold and a Minor small-blind twos fold`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, AC#2, AC#4, AC#5, DoD#1",
+    "verification": "unit `tests/table/lone-fold-review.acceptance.test.ts::a lone preflop fold opens the review only when graded Minor or Major`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, AC#6, AC#8, DoD#1",
+    "verification": "acceptance `e2e/lone-fold-review.spec.ts::a wrong lone preflop fold opens the review and waits for Deal next hand`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#3, AC#8, DoD#1",
+    "verification": "acceptance `e2e/lone-fold-review.spec.ts::a wrong lone preflop fold opens the review and waits for Deal next hand`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#4, AC#6, DoD#1",
+    "verification": "acceptance `e2e/lone-fold-review.spec.ts::a wrong lone preflop fold opens the review and waits for Deal next hand`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#5, AC#6, DoD#1",
+    "verification": "acceptance `e2e/review.spec.ts::a preflop fold or a big-blind walk opens no review and the next hand deals after 1.5 s`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#7, DoD#1",
+    "verification": "acceptance `tests/table/lone-fold-stats.acceptance.test.ts::a session with a Minor and a Major lone fold reports the v1.0.0 error counts, rates and leaks`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4, DoD#5",
+    "verification": "acceptance `e2e/lone-fold-review.spec.ts::a wrong lone preflop fold opens the review and waits for Deal next hand`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#6",
+    "verification": "command `npm run e2e:slow -- --project=chromium -g \"200 rapid hands\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#2, DoD#3, DoD#7",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && git diff --quiet main -- src/engine src/bots src/advice src/stats src/storage src/table/decision-grades.ts src/table/hand-record.ts src/table/session-record.ts src/table/session-report.ts src/table/session.ts src/ui/table/useTableSession.ts src/table/check-panel.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#8",
+    "verification": "manual `grep -n \"wrong lone preflop fold\" docs/ui/review.md` finds the section, and `backlog doc list --plain` lists the TASK-15.2 doc.",
+    "status": "pending"
+  }
+]

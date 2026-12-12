@@ -1,10 +1,11 @@
 ---
 id: TASK-15.2
 title: Open the Hand Review after a wrong lone preflop fold
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-12T18:55:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-3
@@ -61,3 +62,14 @@ Plan key: E02-S02 · Dream: tlh-fixes-and-prefs
 - [ ] #7 CI workflow is green on the story's branch
 - [ ] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure rule afterGradedLoneFold / isLonePreflopFold (review.ts unchanged for locked tests)
+2. Table: foldWait hold state until the lone fold's grade lands; Minor/Major opens the review regardless of auto-open, Correct deals on the usual 1.5 s
+3. AC#7 stats fixture captured at 6168bccf + scripted session test
+4. One parameterised e2e journey (4 cases); narrow e2e/offline.spec.ts lone-fold assertion
+
+Full spec: doit/TASK-15.2/spec.md
+<!-- SECTION:PLAN:END -->
