@@ -15,11 +15,13 @@ export const NO_GRADES: DecisionGrades = { handNumber: 0, pending: [] };
  *  afresh when the hand number changes); returns the new tracker (input unchanged if nothing is new). Each new
  *  request promise is marked handled at once (TASK-9.10 D-1), so a grade that fails mid-hand, or in a hand that
  *  never ends, is not an unhandled rejection; the tracker keeps the original promise, so gradedDecisions still
- *  rejects with its error. */
+ *  rejects with its error. `onGraded(i, entry)` is called once when the new request for
+ *  table.userDecisions[i] fulfils, never on rejection (TASK-15.1 D-4). */
 export function requestNewGrades(
   grades: DecisionGrades,
   table: TableState,
   request: (decision: UserDecision) => Promise<HandRecordDecision>,
+  onGraded?: (index: number, entry: HandRecordDecision) => void,
 ): DecisionGrades {
   const current = grades.handNumber === table.handNumber ? grades : null;
   const requested = current?.pending.length ?? 0;
@@ -28,9 +30,9 @@ export function requestNewGrades(
     handNumber: table.handNumber,
     pending: [
       ...(current?.pending ?? []),
-      ...table.userDecisions.slice(requested).map((decision) => {
+      ...table.userDecisions.slice(requested).map((decision, i) => {
         const grade = request(decision);
-        grade.catch(() => undefined);
+        grade.then((entry) => onGraded?.(requested + i, entry)).catch(() => undefined);
         return grade;
       }),
     ],

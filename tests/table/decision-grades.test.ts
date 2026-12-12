@@ -9,6 +9,7 @@ import {
   gradedDecisions,
   NO_GRADES,
   requestNewGrades,
+  retryFailedGrades,
   type DecisionGrades,
 } from '../../src/table/decision-grades';
 import {
@@ -266,5 +267,76 @@ describe('decision grades', () => {
     expect(posted.map((r) => r.kind)).toEqual(Array<string>(8).fill('grade'));
     expect(posted.slice(4).every((r) => r.kind === 'grade' && r.observed !== undefined)).toBe(true);
     expect(posted.slice(0, 4).every((r) => !Object.hasOwn(r, 'observed'))).toBe(true);
+  });
+
+  it('onGraded fires once per new grade with its index and never for a retry', async () => {
+    const tables = STORYBOARD_HISTORY.filter((t, i, all) =>
+      i === 0
+        ? t.userDecisions.length > 0
+        : t.userDecisions.length > (all[i - 1] as TableState).userDecisions.length,
+    ).slice(0, 2);
+    const [table1, table2] = tables as [TableState, TableState];
+    expect([table1.userDecisions.length, table2.userDecisions.length]).toEqual([1, 2]);
+    const e0 = entryFor(table1.userDecisions[0] as UserDecision);
+    const e1 = entryFor(table2.userDecisions[1] as UserDecision);
+    const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+
+    let resolve0: (e: HandRecordDecision) => void = () => undefined;
+    let resolve1: (e: HandRecordDecision) => void = () => undefined;
+    const requested: UserDecision[] = [];
+    const request = (d: UserDecision): Promise<HandRecordDecision> => {
+      requested.push(d);
+      return new Promise((r) => {
+        if (requested.length === 1) resolve0 = r;
+        else resolve1 = r;
+      });
+    };
+    const calls: [number, HandRecordDecision][] = [];
+    const onGraded = (i: number, e: HandRecordDecision): void => {
+      calls.push([i, e]);
+    };
+    let grades = requestNewGrades(NO_GRADES, table1, request, onGraded);
+    expect(requestNewGrades(grades, table1, request, onGraded)).toBe(grades);
+    grades = requestNewGrades(grades, table2, request, onGraded);
+    expect(requested).toEqual(table2.userDecisions);
+    await settle();
+    expect(calls).toEqual([]);
+    resolve0(e0);
+    await settle();
+    expect(calls).toEqual([[0, e0]]);
+    resolve1(e1);
+    await settle();
+    expect(calls).toEqual([
+      [0, e0],
+      [1, e1],
+    ]);
+    await expect(gradedDecisions(grades, table2)).resolves.toEqual([e0, e1]);
+    expect(calls).toHaveLength(2);
+
+    // A rejecting grade: no call, handled at once, and gradedDecisions still rejects with its error.
+    const failure = new Error('Advice worker failed: error');
+    const failingCalls: number[] = [];
+    let attempt = 0;
+    const failing = requestNewGrades(
+      NO_GRADES,
+      table2,
+      (d) => (attempt++ === 1 ? Promise.reject(failure) : Promise.resolve(entryFor(d))),
+      (i) => failingCalls.push(i),
+    );
+    await settle();
+    expect(failingCalls).toEqual([0]);
+    await expect(gradedDecisions(failing, table2)).rejects.toBe(failure);
+
+    // A retried grade resolves but never notifies.
+    const retried = retryFailedGrades(failing, table2, (d) => Promise.resolve(entryFor(d)));
+    await expect(gradedDecisions(retried, table2)).resolves.toEqual([e0, e1]);
+    await settle();
+    expect(failingCalls).toEqual([0]);
+
+    // Without onGraded the tracker is as before.
+    const plain = requestNewGrades(NO_GRADES, table2, (d) => Promise.resolve(entryFor(d)));
+    expect(plain.handNumber).toBe(table2.handNumber);
+    expect(plain.pending).toHaveLength(2);
+    await expect(gradedDecisions(plain, table2)).resolves.toEqual([e0, e1]);
   });
 });

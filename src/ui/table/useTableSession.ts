@@ -55,6 +55,13 @@ export interface TableSessionOptions {
   /** Called once per completed hand with its graded entries, after every grade of the hand has resolved and
    *  before its record is added (TASK-9.3). */
   readonly onHandGraded?: (hand: CompletedHand, decisions: readonly HandRecordDecision[]) => void;
+  /** Called once per user decision when its grade (requested as the decision is made) resolves, with the hand's
+   *  number, the decision's 0-based index in the hand and its stored entry; never for a retried grade (TASK-15.1). */
+  readonly onDecisionGraded?: (
+    handNumber: number,
+    index: number,
+    decision: HandRecordDecision,
+  ) => void;
   /** While true no next hand is dealt; turning it off starts a fresh delay (E09 seam, A-3). */
   readonly holdNextHand?: boolean;
   /**
@@ -193,6 +200,7 @@ export function useTableSession({
   newCode = newReplayCode,
   onHandComplete,
   onHandGraded,
+  onDecisionGraded,
   holdNextHand = false,
   createAdviceWorker = createProductionWorker,
   handStore,
@@ -255,12 +263,14 @@ export function useTableSession({
   // Read through a ref so a new callback each render never restarts the next-hand timer (D-5).
   const callback = useRef(onHandComplete);
   const gradedCallback = useRef(onHandGraded);
+  const decisionGradedRef = useRef(onDecisionGraded);
   const leftCallback = useRef(onLeft);
   const waitNow = useRef(clockNow);
   useEffect(() => {
     waitNow.current = clockNow;
     callback.current = onHandComplete;
     gradedCallback.current = onHandGraded;
+    decisionGradedRef.current = onDecisionGraded;
     leftCallback.current = onLeft;
   });
   const [leaving, setLeaving] = useState(false);
@@ -314,8 +324,11 @@ export function useTableSession({
     [sessionId, startedAt],
   );
   useEffect(() => {
-    grades.current = requestNewGrades(grades.current, table, (d) =>
-      requestDecisionGrade(createAdviceWorker, d),
+    grades.current = requestNewGrades(
+      grades.current,
+      table,
+      (d) => requestDecisionGrade(createAdviceWorker, d),
+      (i, e) => decisionGradedRef.current?.(table.handNumber, i, e),
     );
     const step = nextStep(table);
     if ((paused || frozen) && (step === 'deal' || step === 'bot')) return undefined;

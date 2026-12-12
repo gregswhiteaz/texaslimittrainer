@@ -91,7 +91,7 @@ When a hand ends, `afterHandReview(hand, autoOpen)` (`src/table/review.ts`) deci
 
 | Hand                                                                              | Auto-open on | Auto-open off |
 | --------------------------------------------------------------------------------- | ------------ | ------------- |
-| No user decision, or a lone preflop fold                                          | nothing      | nothing       |
+| No user decision, or a lone preflop fold (the check panel if graded Correct)      | nothing      | nothing       |
 | Any other hand with a user decision (including call or raise, then fold, preflop) | the panel    | the badge     |
 
 The badge is a button in the Deal next hand slot under the table. Its text counts the hand's stored grades
@@ -111,6 +111,35 @@ hand. When the user busts with auto-open off, nothing is held and the bust dialo
 A held review or a badge never outlives its hand number (TASK-12.6). When the shown hand number changes, the
 render-time `scopeToHand` (`src/ui/table/Table.tsx`) drops both, so a badge click that lands while the next hand is being
 dealt cannot hold that hand with the earlier hand's review.
+
+## Check panel (TASK-15.1)
+
+When the user's first decision of a hand is a preflop Fold graded Correct, a check panel flashes over the felt.
+`showsCheckPanel(index, decision)` (`src/table/check-panel.ts`) is true iff the decision is the hand's first (index
+0), its street is preflop, its action is Fold and its stored grade is `correct` (also a Correct fold by the
+alternative rule). Examples: 7-2 offsuit folded first preflop shows it; aces folded preflop (not `correct`) do not;
+call then fold, raise then fold, and call preflop then fold on the flop never show it at either decision.
+
+Where the grade comes from: the advice worker's grade, requested the moment the user acts (TASK-9.3). When that
+grade resolves, `requestNewGrades` calls its `onGraded(index, entry)` hook once (never for a retried grade),
+`useTableSession` passes it on as `onDecisionGraded(handNumber, index, entry)`, and the Table shows the panel if the
+rule holds and the hand is still the one on screen. Nothing is graded on the main thread. A grade that fails shows
+no panel.
+
+Look: a 120 × 120 px black (`#000000`) square with a 20 px corner radius, centred over the felt (`.table-felt`), with
+a 72 px check in `#34c759` (stroke 3 in a 24-unit viewBox, round caps and joins). No animation: it appears and goes
+in one frame.
+
+Timing: visible for `CHECK_PANEL_MS` (1.0 s) from the moment the grade arrives, a worker round trip after the fold,
+while the bots finish the hand. It never holds the deal: the next hand is still dealt 1.5 s after the result, so
+the panel is always gone before it.
+
+It takes no focus and blocks nothing: it is `aria-hidden`, holds no focusable element (the SVG is
+`focusable="false"`), is rendered only while visible, and has `pointer-events: none`, so clicks and taps reach
+whatever is beneath.
+
+Follow-ups: mode, speed, hint and Leave-table checks (TASK-15.3), the "Correct fold" announcement and reduced-motion
+handling (TASK-15.4), and pausing the timer while Settings is open (TASK-15.5).
 
 ## Where it comes from
 

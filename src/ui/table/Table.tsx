@@ -16,6 +16,7 @@ import {
   type HintCardView,
 } from '../../table/hint';
 import type { HandRecordDecision } from '../../table/hand-record';
+import { showsCheckPanel } from '../../table/check-panel';
 import { opponentStats, type OpponentStatsView } from '../../table/opponent-stats';
 import {
   afterHandReview,
@@ -64,6 +65,7 @@ import { ActionBar } from './ActionBar';
 import { ActionLog } from './ActionLog';
 import { AvatarBadge } from './AvatarBadge';
 import { BustDialog } from './BustDialog';
+import { CheckPanel } from './CheckPanel';
 import { HintCard, type HintStatus } from './HintCard';
 import { LeaveDialog } from './LeaveDialog';
 import { SaveFailedDialog } from './SaveFailedDialog';
@@ -71,6 +73,7 @@ import { SessionClock } from './SessionClock';
 import { ReviewPanel } from './ReviewPanel';
 import { DealerButton, SeatChips } from './TableArt';
 import { useBanter, type SeatBubble } from './useBanter';
+import { useCheckPanel } from './useCheckPanel';
 import { useTableMotion } from './useTableMotion';
 import { useTableSession, type TableSessionOptions } from './useTableSession';
 
@@ -142,6 +145,8 @@ export interface TableViewProps {
   readonly bubbles?: readonly SeatBubble[];
   /** The session clock line under the header line (TASK-4.9 D-2); absent: the header line alone, as before. */
   readonly clock?: React.ReactNode;
+  /** The check panel over the felt (TASK-15.1; default hidden). */
+  readonly checkPanel?: boolean;
 }
 
 /** The open seat stats panel: opened by hovering (closes on leave) or by a tap or click (pinned, A-3). */
@@ -471,6 +476,7 @@ export function TableView({
   onLogCollapsedChange,
   bubbles = NO_BUBBLES,
   clock,
+  checkPanel = false,
 }: TableViewProps): React.JSX.Element {
   const [open, setOpen] = useState<OpenStats | null>(null);
   const openSeat = useRef<HTMLLIElement>(null);
@@ -605,6 +611,7 @@ export function TableView({
                     }
                   />
                 )}
+                {checkPanel && <CheckPanel />}
               </div>
               <ul aria-label="Seats" className="table-seats">
                 {model.seats.map((seat) =>
@@ -803,6 +810,16 @@ export function Table({
     },
     [],
   );
+  const check = useCheckPanel();
+  // The hand number last rendered: a grade for another hand shows no panel (A-7).
+  const shownHand = useRef(0);
+  const showCheck = check.show;
+  const onDecisionGraded = useCallback(
+    (handNumber: number, index: number, entry: HandRecordDecision) => {
+      if (handNumber === shownHand.current && showsCheckPanel(index, entry)) showCheck();
+    },
+    [showCheck],
+  );
   const [prompting, setPrompting] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const {
@@ -823,6 +840,7 @@ export function Table({
     ...options,
     onHandComplete,
     onHandGraded,
+    onDecisionGraded,
     holdNextHand: holdNextHand || review !== null,
     paused: prompting,
     frozen: settingsOpen,
@@ -833,6 +851,9 @@ export function Table({
   useEffect(() => {
     unitRef.current = unit;
   }, [unit]);
+  useEffect(() => {
+    shownHand.current = table.handNumber;
+  }, [table.handNumber]);
 
   const [hint, setHint] = useState(NO_HINT);
   const { createAdviceWorker = createProductionWorker } = options;
@@ -977,6 +998,7 @@ export function Table({
           ticking={clockTicking(nextStep(table), prompting, settingsOpen)}
         />
       }
+      checkPanel={check.visible}
     />
   );
 }

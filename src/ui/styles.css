@@ -786,6 +786,32 @@ h1[tabindex='-1']:focus {
   border: 14px solid #24543e;
   border-radius: 200px;
   color: #ffffff;
+  /* TASK-15.1 A-1: the containing block of the check panel. */
+  position: relative;
+}
+
+/* TASK-15.1 D-2: the check panel, centred over the felt above the banter layer; never takes a click or a tap. */
+.check-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  box-sizing: border-box;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.check-panel svg {
+  display: block;
+  width: 72px;
+  height: 72px;
 }
 
 .table-cards {
