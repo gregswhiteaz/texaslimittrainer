@@ -1,0 +1,11 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 test strength","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 test strength","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 test strength (mutation: guard replaced by true makes it fail)","result":"pass"},
+{"item":"SPEC-07","result":"pass"},{"item":"SPEC-09 docs","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/check-panel-modes.spec.ts:leave-check-relies-on-observer","severity":"NIT","file":"e2e/check-panel-modes.spec.ts","line":160,"issue":"The Leave-table no-panel check compares shownAt length once, after the report heading shows.","evidence":"A panel shown and hidden within the window is still recorded by the MutationObserver, so it is sound; only noting it relies on the observer.","fix":"None needed."}],
+"summary":"No BLOCKER or MAJOR. src/ unchanged. I mutated the Table.tsx guard to true, and the stale-hand test failed as the spec requires. I then restored the file. The Vitest and e2e assertions match the spec values, and the docs paragraph is present."}

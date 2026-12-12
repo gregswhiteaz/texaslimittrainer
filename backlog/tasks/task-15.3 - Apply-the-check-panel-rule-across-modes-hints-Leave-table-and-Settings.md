@@ -1,11 +1,11 @@
 ---
 id: TASK-15.3
 title: Apply the check panel rule in every mode, after a hint and on Leave table
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T23:29:00Z'
+updated_date: '2026-12-12T23:54:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-287
   - doc-288
+  - doc-297
 parent_task_id: TASK-15
 priority: high
 type: feature
@@ -39,22 +40,22 @@ Plan key: E02-S04 · Dream: tlh-fixes-and-prefs
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a Correct lone preflop fold, When it is made in a cash game and in a Sit & Go, each at Rapid and at Realistic speed, Then in all four cases the check panel appears before the bots finish the hand and disappears 1.0 s (+/-0.1 s) later [REQ-103.8]
-- [ ] #2 Given the user viewed a hint before acting, When the user makes a Correct lone preflop fold, Then the check panel is shown [REQ-103.9]
-- [ ] #3 Given it is the user's turn preflop, When the user chooses Leave table and the hand is folded for them, Then no check panel is shown [REQ-103.10]
-- [ ] #4 Given the check panel rule from TASK-15.1, When onDecisionGraded arrives for a hand number that is no longer on screen, Then no check panel is shown (pins the stale-hand guard in Table.tsx)
+- [x] #1 Given a Correct lone preflop fold, When it is made in a cash game and in a Sit & Go, each at Rapid and at Realistic speed, Then in all four cases the check panel appears before the bots finish the hand and disappears 1.0 s (+/-0.1 s) later [REQ-103.8]
+- [x] #2 Given the user viewed a hint before acting, When the user makes a Correct lone preflop fold, Then the check panel is shown [REQ-103.9]
+- [x] #3 Given it is the user's turn preflop, When the user chooses Leave table and the hand is folded for them, Then no check panel is shown [REQ-103.10]
+- [x] #4 Given the check panel rule from TASK-15.1, When onDecisionGraded arrives for a hand number that is no longer on screen, Then no check panel is shown (pins the stale-hand guard in Table.tsx)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
-- [ ] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors
-- [ ] #3 Coverage thresholds from the original baseline still hold
-- [ ] #4 Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations
-- [ ] #5 No new network requests beyond the app's own files [REQ-102.8]
-- [ ] #6 Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]
-- [ ] #7 CI workflow is green on the story's branch
-- [ ] #8 Story documentation is written and published to Backlog.md
+- [x] #1 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
+- [x] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors
+- [x] #3 Coverage thresholds from the original baseline still hold
+- [x] #4 Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations
+- [x] #5 No new network requests beyond the app's own files [REQ-102.8]
+- [x] #6 Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]
+- [x] #7 CI workflow is green on the story's branch
+- [x] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -72,4 +73,14 @@ Full spec: doit/TASK-15.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-15.1 follow-up (A-7 stale-hand guard untested)
+
+Build: tests only (4-case e2e journey, hinted/Leave-table acceptance, stale-hand guard test) + docs paragraph; no src change; gate PASS
+
+Follow-ups: none.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added tests proving the check panel rule (1.0 s green check after a Correct lone preflop fold) in cash and Sit & Go at Rapid and Realistic, after a hint, and no panel on Leave table; pinned the Table.tsx stale-hand guard; added a docs paragraph. No src change. Verified: npm test and e2e PASS, judge round 1 PASS 9/9, code review 1 NIT. Assumptions A-1..A-7 to review (paused-clock timing, reused card words, mocked session for stale guard). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
