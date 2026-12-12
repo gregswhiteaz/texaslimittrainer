@@ -142,7 +142,15 @@ It takes no focus and blocks nothing: it is `aria-hidden`, holds no focusable el
 `focusable="false"`), is rendered only while visible, and has `pointer-events: none`, so clicks and taps reach
 whatever is beneath.
 
-Follow-ups: mode, speed, hint and Leave-table checks (TASK-15.3), the "Correct fold" announcement and reduced-motion
+Same rule everywhere (TASK-15.3): the rule and its 1.0 s timer have no game-type or speed branch, so the panel
+behaves the same in a cash game and a Sit & Go, at Rapid and at Realistic speed. Viewing a hint does not change
+it: the grade request never carries `hinted` (only the stored entry does), so a Correct lone fold after a hint
+still shows the panel. A fold forced by Leave table is not a decision: `foldUserToLeave` folds the hand without
+adding to `userDecisions`, so no grade is requested and no panel is shown. A grade that arrives for a hand no
+longer on screen is ignored (the `handNumber` check in `Table.tsx`). Tests: `e2e/check-panel-modes.spec.ts`,
+`tests/table/check-panel-modes.acceptance.test.ts`, `tests/ui/check-panel-stale.acceptance.test.tsx`.
+
+Follow-ups: the "Correct fold" announcement and reduced-motion
 handling (TASK-15.4), and pausing the timer while Settings is open (TASK-15.5).
 
 ## Review after a wrong lone preflop fold (TASK-15.2)
