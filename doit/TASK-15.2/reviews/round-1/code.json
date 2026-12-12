@@ -1,0 +1,9 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC correctness","result":"pass"},
+{"item":"SPEC test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[],
+"summary":"Recorded by the orchestrator from the reviewer's hand-back (the reviewer had no write tool in this run). No findings at any severity. Deviation 1 (advanceToHand clicks Deal next hand) and deviation 2 (all-TAG opponents in the journey) were both accepted on substance."}

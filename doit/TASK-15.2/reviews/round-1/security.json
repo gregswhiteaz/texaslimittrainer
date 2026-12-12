@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "UI state and pure-rule change plus test helpers and a JSON test fixture; no storage writes changed (SPEC-11 git-diff guard), no network, URL parsing, HTML injection, dependencies or CI", "findings": []}
