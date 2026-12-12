@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/ui/card-back-picker.acceptance.test.tsx::the Card back group has four named swatches in order with one checked`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/ui/card-back-picker.acceptance.test.tsx::each swatch is drawn with the table's art for its back`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/ui/card-back-picker.acceptance.test.tsx::Blue is checked on a fresh install and while settings load`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/ui/card-back-picker.acceptance.test.tsx::selecting a swatch hands over the new record at once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#7",
+    "verification": "acceptance `tests/ui/card-back-picker.acceptance.test.tsx::every face-down card follows each back chosen in Settings`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#8",
+    "verification": "acceptance `tests/ui/card-back-picker.acceptance.test.tsx::face-down cards keep their name for every back`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#3, AC#4, AC#5, AC#6, AC#7, AC#8, DoD#4, DoD#5",
+    "verification": "acceptance `e2e/card-back-picker.spec.ts::a chosen card back saves at once, survives a reload and applies from the overlay`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4",
+    "verification": "command `npm run e2e -- e2e/a11y-sweep.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#5, DoD#6",
+    "verification": "command `git diff --stat main -- package.json` (empty output)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#7, DoD#8",
+    "verification": "manual `gh run list --branch doit/TASK-14.2 --limit 5` shows the latest CI run as success; `backlog doc list --plain` lists the TASK-14.2 story doc",
+    "status": "pending"
+  }
+]

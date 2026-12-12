@@ -272,14 +272,8 @@ behaviour for every back.
   "Face-down card" and each swatch only by its colour name.
 
 ## 11. Open questions
-- [NEEDS CLARIFICATION: Q-1 — How is each swatch labelled and laid out? Recommended A: each choice is one row
-  item like the other Settings radios: the native radio circle, then the half-size card back (30 x 42 px), then
-  the visible name (Logo, Blue, Green, Red); the four wrap onto two rows on a phone. B: card back above a visible
-  name, radio circle hidden (custom look, more CSS, and TASK-14.4 must then build the selected marking from
-  scratch). C: swatch only, name as accessible name only (no visible text; less clear for colour-blind users).]
-- [NEEDS CLARIFICATION: Q-2 — Where does Card back go in Settings? Recommended A: Display section, directly after
-  Deck colours (both change how cards look). B: last control of Display, after Bot banter. C: its own new
-  section.]
+- Q-1 answered in qa.md: recommended option A auto-accepted.
+- Q-2 answered in qa.md: recommended option A auto-accepted.
 
 ## 12. Clarifications log
 See `doit/TASK-14.2/qa.md`.
