@@ -1,10 +1,11 @@
 ---
 id: TASK-15.3
 title: Apply the check panel rule in every mode, after a hint and on Leave table
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T18:37:00Z'
+updated_date: '2026-12-12T23:29:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -55,6 +56,17 @@ Plan key: E02-S04 · Dream: tlh-fixes-and-prefs
 - [ ] #7 CI workflow is green on the story's branch
 - [ ] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. One parameterised e2e journey: cash/SnG x Rapid/Realistic (Correct fold, hinted fold, Leave table)
+2. Acceptance tests: hinted fold still Correct + panel; Leave-table fold requests no grade
+3. Stale-hand guard component test (fails if the guard is removed)
+4. Docs paragraph in docs/ui/review.md
+
+Full spec: doit/TASK-15.3/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

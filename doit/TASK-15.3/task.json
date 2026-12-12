@@ -1,0 +1,153 @@
+{
+  "id": "TASK-15.3",
+  "title": "Apply the check panel rule in every mode, after a hint and on Leave table",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-tlh-fixes-and-prefs"
+  ],
+  "milestone": "m-4",
+  "parentTaskId": "TASK-15",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 4,
+  "references": [
+    "dreams/tlh-fixes-and-prefs/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 7000,
+  "createdAt": "2026-12-12T17:45:00Z",
+  "updatedAt": "2026-12-12T18:37:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-15.3 - Apply-the-check-panel-rule-across-modes-hints-Leave-table-and-Settings.md",
+  "description": "As a player, I want the check panel to follow the same fold rule in every game situation, so that the feedback is predictable whatever mode I play.\n\nSame behaviour in cash games and Sit & Go, at Rapid and Realistic speed. A Correct lone preflop fold after viewing a hint still shows the panel. A fold forced by Leave table (original REQ-004.8) is not a decision and shows no panel.\n\n## Requirements covered\n- REQ-103 (Must): Check panel after a correct lone preflop fold \u2014 When the user makes a lone preflop fold that is graded Correct, TLH Trainer shall show the check panel centred over the table for 1.0 s, starting at the moment of the fold.\n\nCovers: REQ-103\n\nPlan key: E02-S04 \u00b7 Dream: tlh-fixes-and-prefs",
+  "dependencies": [
+    "TASK-15.1"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-15.3",
+    "nodes": [
+      {
+        "id": "TASK-15.3",
+        "title": "Apply the check panel rule in every mode, after a hint and on Leave table",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-15",
+        "title": "Fold preflop and get feedback",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-15.1",
+        "title": "Show the check panel after a Correct lone preflop fold",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-15",
+        "to": "TASK-15.3"
+      },
+      {
+        "from": "TASK-15.3",
+        "to": "TASK-15.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-287",
+    "doc-288"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a Correct lone preflop fold, When it is made in a cash game and in a Sit & Go, each at Rapid and at Realistic speed, Then in all four cases the check panel appears before the bots finish the hand and disappears 1.0 s (+/-0.1 s) later [REQ-103.8]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the user viewed a hint before acting, When the user makes a Correct lone preflop fold, Then the check panel is shown [REQ-103.9]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given it is the user's turn preflop, When the user chooses Leave table and the hand is folded for them, Then no check panel is shown [REQ-103.10]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given the check panel rule from TASK-15.1, When onDecisionGraded arrives for a hand number that is no longer on screen, Then no check panel is shown (pins the stale-hand guard in Table.tsx)",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "No new network requests beyond the app's own files [REQ-102.8]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "AC added from TASK-15.1 follow-up (A-7 stale-hand guard untested)",
+  "comments": [],
+  "finalSummary": null
+}
