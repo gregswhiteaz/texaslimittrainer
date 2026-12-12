@@ -1,10 +1,11 @@
 ---
 id: TASK-14.2
 title: Choose Logo, Blue, Green or Red card back in Settings
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-12T22:25:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -64,3 +65,14 @@ Plan key: E01-S02 · Dream: tlh-fixes-and-prefs
 - [ ] #7 CI workflow is green on the story's branch
 - [ ] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. CardBackSwatch (aria-hidden seat-marker art) exported from PlayingCard
+2. Card back radio group (name card-back, CARD_BACKS order) in Settings Display after Deck colours; saves at once via changeSettings
+3. Component tests incl. all-screens sweep per back; one e2e journey (Red from the screen, Green from the overlay, reload)
+4. Docs: navigation order, settings.md (incl. line-50 rewrap)
+
+Full spec: doit/TASK-14.2/spec.md
+<!-- SECTION:PLAN:END -->
