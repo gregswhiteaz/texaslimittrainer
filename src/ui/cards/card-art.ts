@@ -11,7 +11,7 @@ export const FACE_BORDER = '#A7AEB8';
 export const BACK_FILL = '#000000';
 export const BACK_FRAME = '#D7262E';
 
-export type LatticeBack = 'blue';
+export type LatticeBack = 'blue' | 'green' | 'red';
 export type CardBackChoice = 'logo' | LatticeBack;
 
 /** Lattice backs: a white border around a field inset by BACK_FIELD_INSET on every side. */
@@ -21,6 +21,8 @@ export const LATTICE = { columns: 10, rows: 10 } as const;
 export const LATTICE_STROKE_WIDTH = 1.2;
 export const LATTICE_COLOURS: Readonly<Record<LatticeBack, { field: string; line: string }>> = {
   blue: { field: '#1F4E9C', line: '#8EB0E6' },
+  green: { field: '#14532D', line: '#86C99A' },
+  red: { field: '#9E1B24', line: '#EE9AA0' },
 };
 
 export interface Segment {

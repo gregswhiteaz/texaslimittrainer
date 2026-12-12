@@ -62,6 +62,22 @@ function CardGallery() {
         <CardBack />
         <CardBack size="small" />
       </section>
+      <section
+        aria-label="Green card back"
+        data-testid="card-back-green"
+        style={{ ...GRID_STYLE, gridTemplateColumns: '60px 30px', alignItems: 'start' }}
+      >
+        <CardBack back="green" />
+        <CardBack size="small" back="green" />
+      </section>
+      <section
+        aria-label="Red card back"
+        data-testid="card-back-red"
+        style={{ ...GRID_STYLE, gridTemplateColumns: '60px 30px', alignItems: 'start' }}
+      >
+        <CardBack back="red" />
+        <CardBack size="small" back="red" />
+      </section>
     </main>
   );
 }

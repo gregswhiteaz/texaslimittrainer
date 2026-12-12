@@ -26,17 +26,17 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
 
 ## Fields
 
-| Field                | Type                       | Default   | Requirement |
-| -------------------- | -------------------------- | --------- | ----------- |
-| `defaultSpeed`       | `'rapid'` \| `'realistic'` | `'rapid'` | REQ-050.1   |
-| `autoOpenReview`     | boolean                    | `true`    | REQ-050.2   |
-| `showOpponentStyles` | boolean                    | `true`    | REQ-050.3   |
-| `fourColourDeck`     | boolean                    | `false`   | REQ-050.4   |
-| `botBanter`          | boolean                    | `true`    | E12-S07     |
-| `cardBack`           | `'logo'` \| `'blue'`       | `'blue'`  | REQ-101.5   |
+| Field                | Type                                         | Default   | Requirement |
+| -------------------- | -------------------------------------------- | --------- | ----------- |
+| `defaultSpeed`       | `'rapid'` \| `'realistic'`                   | `'rapid'` | REQ-050.1   |
+| `autoOpenReview`     | boolean                                      | `true`    | REQ-050.2   |
+| `showOpponentStyles` | boolean                                      | `true`    | REQ-050.3   |
+| `fourColourDeck`     | boolean                                      | `false`   | REQ-050.4   |
+| `botBanter`          | boolean                                      | `true`    | E12-S07     |
+| `cardBack`           | `'logo'` \| `'blue'` \| `'green'` \| `'red'` | `'blue'`  | REQ-101.5   |
 
-`DEFAULT_SETTINGS` is frozen. `cardBack` (TASK-14.3) is the face-down card back; TASK-14.5 adds `'green'` and
-`'red'` together with their art.
+`DEFAULT_SETTINGS` is frozen. `cardBack` (TASK-14.3) is the face-down card back; `'green'` and `'red'` (TASK-14.5)
+draw the Blue lattice in their own colours. `CARD_BACKS` lists the four values.
 
 ## Reading
 
@@ -46,7 +46,7 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
 - A record: resolves `parseSettings(record)`. The record must be a non-null, non-array object with every
   field of the right type, except that a missing `cardBack` (absent or `undefined`, as in a record saved before
   TASK-14.3) reads as `'blue'` and every other value is kept (REQ-101.6). Any other `cardBack` value (`null`,
-  `'Blue'`, `'green'` …) is invalid. Reading never writes: such a record stays as stored until the next
+  `'Blue'`, `'GREEN'`, `'purple'` …) is invalid. Reading never writes: such a record stays as stored until the next
   `writeSettings`, which stores all six fields. There is no DB version bump for `cardBack`. Extra fields are ignored and left out of the result. Otherwise it rejects with
   `RangeError('Invalid settings: <field>')`, naming the first bad or missing field in the table's order
   (`settings` when the record is not an object). There is no silent fallback; callers decide.

@@ -28,6 +28,8 @@ describe('settings', () => {
     };
     expect(parseSettings(other)).toEqual(other);
     expect(parseSettings({ ...d, cardBack: 'logo' }).cardBack).toBe('logo');
+    expect(parseSettings({ ...d, cardBack: 'green' })).toEqual({ ...d, cardBack: 'green' });
+    expect(parseSettings({ ...d, cardBack: 'red' })).toEqual({ ...d, cardBack: 'red' });
 
     const missingReview: Record<string, unknown> = { ...d };
     delete missingReview.autoOpenReview;
@@ -41,7 +43,7 @@ describe('settings', () => {
       [{ ...d, fourColourDeck: 'no' }, 'fourColourDeck'],
       [{ ...d, botBanter: undefined }, 'botBanter'],
       [{ ...d, defaultSpeed: 'fast', botBanter: 'yes' }, 'defaultSpeed'],
-      ...['green', 'red', 'Blue', '', null, 1, true].map((cardBack): [unknown, string] => [
+      ...['GREEN', 'purple', 'Blue', '', null, 1, true].map((cardBack): [unknown, string] => [
         { ...d, cardBack },
         'cardBack',
       ]),

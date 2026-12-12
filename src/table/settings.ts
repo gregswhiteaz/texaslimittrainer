@@ -5,8 +5,9 @@ import { DEFAULT_SESSION_CONFIG, type CashSessionConfig } from './session';
 
 export type DefaultSpeed = 'rapid' | 'realistic';
 
-/** TASK-14.5 adds 'green' and 'red' with their art. */
-export type CardBackSetting = 'logo' | 'blue';
+export const CARD_BACKS = ['logo', 'blue', 'green', 'red'] as const;
+
+export type CardBackSetting = (typeof CARD_BACKS)[number];
 
 export interface Settings {
   /** REQ-050.1 */
@@ -63,7 +64,7 @@ export function parseSettings(value: unknown): Settings {
     if (typeof record[field] !== 'boolean') throw new RangeError(`Invalid settings: ${field}`);
   }
   const { cardBack = 'blue' } = record;
-  if (cardBack !== 'logo' && cardBack !== 'blue') {
+  if (!(CARD_BACKS as readonly unknown[]).includes(cardBack)) {
     throw new RangeError('Invalid settings: cardBack');
   }
   return {
@@ -72,7 +73,7 @@ export function parseSettings(value: unknown): Settings {
     showOpponentStyles: record.showOpponentStyles as boolean,
     fourColourDeck: record.fourColourDeck as boolean,
     botBanter: record.botBanter as boolean,
-    cardBack,
+    cardBack: cardBack as CardBackSetting,
   };
 }
 
