@@ -1,0 +1,272 @@
+{
+  "scope": "GLOBAL",
+  "round": 1,
+  "clauses": [
+    {
+      "clause": "REQ-101.1",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC1"
+    },
+    {
+      "clause": "REQ-101.2",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC1, E01-S02#AC2"
+    },
+    {
+      "clause": "REQ-101.3",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC1, E01-S03#AC2"
+    },
+    {
+      "clause": "REQ-101.4",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC3"
+    },
+    {
+      "clause": "REQ-101.5",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC1, E01-S04#AC2"
+    },
+    {
+      "clause": "REQ-101.6",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC3"
+    },
+    {
+      "clause": "REQ-101.7",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC4"
+    },
+    {
+      "clause": "REQ-101.8",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC3"
+    },
+    {
+      "clause": "REQ-101.9",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC5"
+    },
+    {
+      "clause": "REQ-101.10",
+      "verdict": "covered",
+      "evidence": "DoD-global#4, E01-S03#AC4"
+    },
+    {
+      "clause": "REQ-102.1",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC1, E01-S02#AC6"
+    },
+    {
+      "clause": "REQ-102.2",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC2, E01-S02#AC6"
+    },
+    {
+      "clause": "REQ-102.3",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC3"
+    },
+    {
+      "clause": "REQ-102.4",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC7"
+    },
+    {
+      "clause": "REQ-102.5",
+      "verdict": "partial",
+      "evidence": "E01-S01#AC1/AC4 only check Blue (default); E01-S02#AC3/AC5/AC7 check only 'table face-down cards'. A seat marker/showdown card ignoring a chosen Red/Green/Logo back would pass every AC"
+    },
+    {
+      "clause": "REQ-102.6",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC5, E01-S03#AC5"
+    },
+    {
+      "clause": "REQ-102.7",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC6, E01-S02#AC8"
+    },
+    {
+      "clause": "REQ-102.8",
+      "verdict": "covered",
+      "evidence": "DoD-global#5, E01-S01#AC7, E01-S01#DoD1"
+    },
+    {
+      "clause": "REQ-103.1",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC1"
+    },
+    {
+      "clause": "REQ-103.2",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC3"
+    },
+    {
+      "clause": "REQ-103.3",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC4"
+    },
+    {
+      "clause": "REQ-103.4",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC5"
+    },
+    {
+      "clause": "REQ-103.5",
+      "verdict": "covered",
+      "evidence": "E02-S03#AC1, E02-S03#AC2"
+    },
+    {
+      "clause": "REQ-103.6",
+      "verdict": "covered",
+      "evidence": "DoD-global#4, E02-S03#AC3"
+    },
+    {
+      "clause": "REQ-103.7",
+      "verdict": "covered",
+      "evidence": "E02-S03#AC4"
+    },
+    {
+      "clause": "REQ-103.8",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC1"
+    },
+    {
+      "clause": "REQ-103.9",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC2"
+    },
+    {
+      "clause": "REQ-103.10",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC3"
+    },
+    {
+      "clause": "REQ-103.11",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC6, E02-S01#AC7"
+    },
+    {
+      "clause": "REQ-103.12",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC4"
+    },
+    {
+      "clause": "REQ-103.13",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC2"
+    },
+    {
+      "clause": "REQ-104.1",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC1, E02-S02#AC2"
+    },
+    {
+      "clause": "REQ-104.2",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC2"
+    },
+    {
+      "clause": "REQ-104.3",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC3"
+    },
+    {
+      "clause": "REQ-104.4",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC4"
+    },
+    {
+      "clause": "REQ-104.5",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC5"
+    },
+    {
+      "clause": "REQ-104.6",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC6"
+    },
+    {
+      "clause": "REQ-104.7",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC7"
+    },
+    {
+      "clause": "REQ-104.8",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC8"
+    },
+    {
+      "clause": "REQ-105.1",
+      "verdict": "covered",
+      "evidence": "DoD-global#6, E02-S01#DoD1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-GLOBAL-REQ-102.5-partial-must",
+      "severity": "CRITICAL",
+      "class": "partial-must",
+      "owner": "weaver",
+      "location": "TASK-14.2 (E01-S02) AC3/AC5/AC7",
+      "evidence": "REQ-102.5 says every face-down card in the app uses the CHOSEN back. The all-screens sweep exists only in TASK-14.1#AC4 (Blue/default). TASK-14.2 ACs check only 'table face-down cards', so non-table or half-size seat-marker/showdown cards could stay Blue and no AC fails.",
+      "fix": "Add AC to TASK-14.2: Given Red (then Green, then Logo) is chosen, When every screen that can show a face-down card is visited (seats, seat marker, showdown, any other), Then every face-down card uses that back and none uses another [REQ-102.5]."
+    },
+    {
+      "id": "J-GLOBAL-TASK-14.2-hidden-dependency",
+      "severity": "HIGH",
+      "class": "hidden-dependency",
+      "owner": "weaver",
+      "location": "TASK-14.2 / TASK-14.3 (E01-S02 / E01-S04)",
+      "evidence": "TASK-14.2 adds the cardBack field to the settings record; its own notes for TASK-14.3 say parseSettings today rejects records with a missing field. TASK-14.3 (ordinal 5000) depends on 14.2 and is ordered after it, yet Pages redeploys on every green main push, so 14.2 alone could wipe or reset an existing user's stored settings.",
+      "fix": "Fold the old-record load (REQ-101.6 AC) into TASK-14.2, or make 14.2 depend on 14.3's migration (invert the dependency and order). Add to 14.2: Given a pre-change stored record, When the app loads, Then other settings keep their values."
+    },
+    {
+      "id": "J-GLOBAL-TASK-15.1-ships-before-nonblocking",
+      "severity": "MEDIUM",
+      "class": "ordering-risk",
+      "owner": "weaver",
+      "location": "TASK-15.1 (M1) vs TASK-15.4 (M2)",
+      "evidence": "The check panel ships in M1 and goes live on Pages before 15.4 guarantees it takes no focus, does not block clicks, announces 'Correct fold' and respects reduce-motion. Skeleton value is real, but a deployed panel could swallow clicks for 1.0 s.",
+      "fix": "Move the non-blocking/no-focus ACs (REQ-103.5) into TASK-15.1, leaving announce and reduce-motion in 15.4, or note the interim risk explicitly."
+    },
+    {
+      "id": "J-GLOBAL-TASK-14.2-multiple-capabilities",
+      "severity": "MEDIUM",
+      "class": "story-too-big",
+      "owner": "weaver",
+      "location": "TASK-14.2 (E01-S02)",
+      "evidence": "One story mixes the picker UI, persistence, mid-session application, Green/Red art, Logo draw and a contrast check (8 ACs, 2 REQs, REQ-102.1/.2/.4/.7). Also the radio-group semantics for the swatches live only in TASK-14.4, so 14.2 can ship an inaccessible picker.",
+      "fix": "Split the Green/Red art + contrast into its own story or move it to TASK-14.1; build the radio-group role in 14.2 and keep 14.4 for keyboard/touch/outline checks."
+    },
+    {
+      "id": "J-GLOBAL-TASK-15.2#AC7-not-testable",
+      "severity": "MEDIUM",
+      "class": "ac-not-implementable",
+      "owner": "weaver",
+      "location": "TASK-15.2#AC7",
+      "evidence": "'Played on v1.0.0 and on this build' cannot be an automated test in CI of the new build only.",
+      "fix": "Rewrite with exact values: Given a scripted session with N wrong lone preflop folds, When the Session Report is opened, Then error counts, rates and leak stats equal the recorded v1.0.0 fixture values [REQ-104.7]."
+    },
+    {
+      "id": "J-GLOBAL-DoD-tags-false-claim",
+      "severity": "LOW",
+      "class": "dod-tag-noise",
+      "owner": "weaver",
+      "location": "DoD item 'Stories that add or change a screen' tagged REQ-101.10, REQ-103.6",
+      "evidence": "Global DoD item carries tags REQ-101.10 and REQ-103.6 on every story (e.g. TASK-14.1, 15.2) though it asserts only axe zero violations, not keyboard use or a 'Correct fold' announcement; the real coverage is TASK-14.4#AC4 and TASK-15.4#AC3.",
+      "fix": "Remove the clause tags from the generic DoD item or split it into clause-specific DoD items on the stories that own them."
+    },
+    {
+      "id": "J-GLOBAL-priority-flat",
+      "severity": "LOW",
+      "class": "priority",
+      "owner": "weaver",
+      "location": "All eight stories",
+      "evidence": "All stories are Priority High, including TASK-15.1 which also covers a Should (REQ-105) and a11y stories; no signal of relative importance beyond milestones.",
+      "fix": "Set M2 polish stories (TASK-14.4, 15.3, 15.4) to Medium if desired."
+    }
+  ],
+  "summary": "Goals G-1..G-3 are reachable and the M1 skeleton (Blue back, correct-fold check panel, wrong-fold review) is a real end-to-end path with sensible order and no cross-epic dependencies. 39 of 40 clauses covered; REQ-102.5 partial (chosen back not verified on all screens). One hidden-dependency risk (settings migration after field added) and a few medium story-quality items."
+}

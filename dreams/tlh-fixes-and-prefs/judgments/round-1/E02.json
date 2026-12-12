@@ -1,0 +1,155 @@
+{
+ "scope": "E02",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-103.1",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC1"
+  },
+  {
+   "clause": "REQ-103.2",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC3"
+  },
+  {
+   "clause": "REQ-103.3",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC4"
+  },
+  {
+   "clause": "REQ-103.4",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC5"
+  },
+  {
+   "clause": "REQ-103.5",
+   "verdict": "covered",
+   "evidence": "E02-S03#AC1, E02-S03#AC2"
+  },
+  {
+   "clause": "REQ-103.6",
+   "verdict": "covered",
+   "evidence": "DoD-global#4, E02-S03#AC3"
+  },
+  {
+   "clause": "REQ-103.7",
+   "verdict": "covered",
+   "evidence": "E02-S03#AC4"
+  },
+  {
+   "clause": "REQ-103.8",
+   "verdict": "covered",
+   "evidence": "E02-S04#AC1"
+  },
+  {
+   "clause": "REQ-103.9",
+   "verdict": "covered",
+   "evidence": "E02-S04#AC2"
+  },
+  {
+   "clause": "REQ-103.10",
+   "verdict": "covered",
+   "evidence": "E02-S04#AC3"
+  },
+  {
+   "clause": "REQ-103.11",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC6, E02-S01#AC7"
+  },
+  {
+   "clause": "REQ-103.12",
+   "verdict": "covered",
+   "evidence": "E02-S04#AC4"
+  },
+  {
+   "clause": "REQ-103.13",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC2"
+  },
+  {
+   "clause": "REQ-104.1",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC1, E02-S02#AC2"
+  },
+  {
+   "clause": "REQ-104.2",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC2"
+  },
+  {
+   "clause": "REQ-104.3",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC3"
+  },
+  {
+   "clause": "REQ-104.4",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC4"
+  },
+  {
+   "clause": "REQ-104.5",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC5"
+  },
+  {
+   "clause": "REQ-104.6",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC6"
+  },
+  {
+   "clause": "REQ-104.7",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC7"
+  },
+  {
+   "clause": "REQ-104.8",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC8"
+  },
+  {
+   "clause": "REQ-105.1",
+   "verdict": "covered",
+   "evidence": "DoD-global#6, E02-S01#DoD1"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E02-E02-S02#AC7-two-builds",
+   "severity": "MEDIUM",
+   "class": "untestable-ac",
+   "owner": "weaver",
+   "location": "E02-S02#AC7",
+   "evidence": "'Played on v1.0.0 and on this build' cannot be an automated test in this repo (DoD requires an automated test).",
+   "fix": "Rewrite: Given a scripted seeded session with a lone wrong fold, When the Session Report is opened, Then error count = N, rate = X%, leak list = [...] (values recorded from v1.0.0) [REQ-104.7]"
+  },
+  {
+   "id": "J-E02-E02-S04#AC4-vague",
+   "severity": "MEDIUM",
+   "class": "imprecise-ac",
+   "owner": "weaver",
+   "location": "E02-S04#AC4",
+   "evidence": "'Disappears about 0.6 s after it closes' has no tolerance, unlike REQ-103.3's +/-0.1 s.",
+   "fix": "State 0.6 s (+/-0.1 s) and that the remaining time is exactly 1.0 s minus time shown before opening."
+  },
+  {
+   "id": "J-E02-E02-S04-multi-capability",
+   "severity": "LOW",
+   "class": "split",
+   "owner": "weaver",
+   "location": "E02-S04",
+   "evidence": "One story bundles four independent behaviours (modes/speeds, hint, Leave table, Settings pause); AC1 largely repeats E02-S01#AC4.",
+   "fix": "Acceptable as hardening; consider splitting Leave table/Settings pause from mode/hint verification."
+  },
+  {
+   "id": "J-E02-E02-S02#AC2-minor-seed",
+   "severity": "LOW",
+   "class": "missing-detail",
+   "owner": "weaver",
+   "location": "E02-S02#AC2",
+   "evidence": "No seeded hand/cards given for a Minor-error lone fold, unlike AC1 (pocket aces).",
+   "fix": "Name the seeded hand that grades Minor."
+  }
+ ],
+ "summary": "All 22 clauses covered; only AC-precision findings."
+}

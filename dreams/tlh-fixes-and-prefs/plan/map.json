@@ -1,0 +1,147 @@
+{
+  "dream": "tlh-fixes-and-prefs",
+  "title": "TLH Trainer \u2014 Fixes & Preferences",
+  "dod_global": [
+    {
+      "text": "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "tags": []
+    },
+    {
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "tags": []
+    },
+    {
+      "text": "Coverage thresholds from the original baseline still hold",
+      "tags": []
+    },
+    {
+      "text": "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "tags": []
+    },
+    {
+      "text": "No new network requests beyond the app's own files",
+      "tags": [
+        "REQ-102.8"
+      ]
+    },
+    {
+      "text": "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push",
+      "tags": [
+        "REQ-105.1"
+      ]
+    },
+    {
+      "text": "CI workflow is green on the story's branch",
+      "tags": []
+    },
+    {
+      "text": "Story documentation is written and published to Backlog.md",
+      "tags": []
+    }
+  ],
+  "milestones": [
+    {
+      "key": "M1",
+      "title": "Fixes & Prefs M1 Visible slice",
+      "description": "Thinnest visible path for both fixes: every face-down card draws the Blue cross-hatch back by default, a Correct lone preflop fold shows the check panel, and a wrong lone preflop fold opens the Hand Review and waits for Deal next hand."
+    },
+    {
+      "key": "M2",
+      "title": "Fixes & Prefs M2 Complete",
+      "description": "Everything else in baseline v1.0: the Settings card-back picker (Logo/Blue/Green/Red, saved and migrated), all back colours and art checks, check-panel accessibility/edge cases/timing, and the opt-in 200-hand Rapid throughput check."
+    }
+  ],
+  "epics": [
+    {
+      "key": "E01",
+      "title": "Choose a card back",
+      "goal": "The player picks Logo, Blue, Green or Red in Settings and every face-down card in the app is drawn with that back, Blue by default.",
+      "outcomes": [
+        {
+          "text": "Settings offers Logo / Blue / Green / Red as an accessible swatch radio group that saves at once and survives reload",
+          "tags": [
+            "G-3"
+          ]
+        },
+        {
+          "text": "Every face-down card uses the chosen back; the cross-hatch backs read clearly at table size, including Green on green felt",
+          "tags": [
+            "G-3"
+          ]
+        }
+      ],
+      "wave": 1,
+      "clauses": [
+        "REQ-101.1",
+        "REQ-101.2",
+        "REQ-101.3",
+        "REQ-101.4",
+        "REQ-101.5",
+        "REQ-101.6",
+        "REQ-101.7",
+        "REQ-101.8",
+        "REQ-101.9",
+        "REQ-101.10",
+        "REQ-102.1",
+        "REQ-102.2",
+        "REQ-102.3",
+        "REQ-102.4",
+        "REQ-102.5",
+        "REQ-102.6",
+        "REQ-102.7",
+        "REQ-102.8"
+      ]
+    },
+    {
+      "key": "E02",
+      "title": "Fold preflop and get feedback",
+      "goal": "Every lone preflop fold gets visible feedback: a Correct fold flashes the check panel for 1.0 s without slowing play, and a wrong fold opens the Hand Review and waits.",
+      "outcomes": [
+        {
+          "text": "A Correct lone preflop fold shows the check panel within 100 ms for 1.0 s, with no extra wait before the auto-deal",
+          "tags": [
+            "G-1",
+            "G-2"
+          ]
+        },
+        {
+          "text": "A Minor or Major lone preflop fold opens the Hand Review and waits for Deal next hand, auto-open on or off",
+          "tags": [
+            "G-1"
+          ]
+        },
+        {
+          "text": "Rapid practice still reaches 200 hands per hour",
+          "tags": [
+            "G-2"
+          ]
+        }
+      ],
+      "wave": 1,
+      "clauses": [
+        "REQ-103.1",
+        "REQ-103.2",
+        "REQ-103.3",
+        "REQ-103.4",
+        "REQ-103.5",
+        "REQ-103.6",
+        "REQ-103.7",
+        "REQ-103.8",
+        "REQ-103.9",
+        "REQ-103.10",
+        "REQ-103.11",
+        "REQ-103.12",
+        "REQ-103.13",
+        "REQ-104.1",
+        "REQ-104.2",
+        "REQ-104.3",
+        "REQ-104.4",
+        "REQ-104.5",
+        "REQ-104.6",
+        "REQ-104.7",
+        "REQ-104.8",
+        "REQ-105.1"
+      ]
+    }
+  ]
+}

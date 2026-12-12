@@ -1,0 +1,133 @@
+{
+  "milestones": {
+    "M1": "m-3",
+    "M2": "m-4"
+  },
+  "epics": {
+    "E01": "TASK-14",
+    "E02": "TASK-15"
+  },
+  "stories": {
+    "E02-S01": "TASK-15.1",
+    "E01-S01": "TASK-14.1",
+    "E02-S02": "TASK-15.2",
+    "E01-S02": "TASK-14.2",
+    "E01-S04": "TASK-14.3",
+    "E02-S04": "TASK-15.3",
+    "E01-S03": "TASK-14.4",
+    "E02-S03": "TASK-15.4",
+    "E01-S05": "TASK-14.5",
+    "E02-S05": "TASK-15.5"
+  },
+  "docs": {
+    "vision": "doc-287",
+    "requirements": "doc-288",
+    "story-map": "doc-289",
+    "report": "doc-290"
+  },
+  "archived": [],
+  "dod": {
+    "E02-S01": [
+      "The opt-in 200-hand Rapid throughput check (original REQ-024.6: scripted user folds every hand, auto-open off, every fold graded Correct) in `npm run test:slow` completes in under 60 minutes with the check panel in place [REQ-105.1]",
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E01-S01": [
+      "The lattice is reviewed as an original generic diamond pattern built from simple geometry, not traced from or copying any commercial deck's back design [REQ-102.8]",
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E02-S02": [
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E01-S02": [
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E01-S04": [
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E02-S04": [
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E01-S03": [
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E02-S03": [
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E01-S05": [
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ],
+    "E02-S05": [
+      "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "Coverage thresholds from the original baseline still hold",
+      "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "No new network requests beyond the app's own files [REQ-102.8]",
+      "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "CI workflow is green on the story's branch",
+      "Story documentation is written and published to Backlog.md"
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "scope": "E01",
+  "round": 2,
+  "clauses": [
+    {
+      "clause": "REQ-101.1",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC1"
+    },
+    {
+      "clause": "REQ-101.2",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC1, E01-S02#AC2"
+    },
+    {
+      "clause": "REQ-101.3",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC1, E01-S03#AC1"
+    },
+    {
+      "clause": "REQ-101.4",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC4"
+    },
+    {
+      "clause": "REQ-101.5",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC1, E01-S04#AC2, E01-S02#AC3"
+    },
+    {
+      "clause": "REQ-101.6",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC3"
+    },
+    {
+      "clause": "REQ-101.7",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC5"
+    },
+    {
+      "clause": "REQ-101.8",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC2"
+    },
+    {
+      "clause": "REQ-101.9",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC6"
+    },
+    {
+      "clause": "REQ-101.10",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC3"
+    },
+    {
+      "clause": "REQ-102.1",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC1, E01-S05#AC1"
+    },
+    {
+      "clause": "REQ-102.2",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC2, E01-S05#AC2"
+    },
+    {
+      "clause": "REQ-102.3",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC3, E01-S05#AC3"
+    },
+    {
+      "clause": "REQ-102.4",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC4"
+    },
+    {
+      "clause": "REQ-102.5",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC1, E01-S01#AC4, E01-S02#AC7"
+    },
+    {
+      "clause": "REQ-102.6",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC5, E01-S02#AC8"
+    },
+    {
+      "clause": "REQ-102.7",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC6, E01-S05#AC4"
+    },
+    {
+      "clause": "REQ-102.8",
+      "verdict": "covered",
+      "evidence": "DoD-global#5, E01-S01#AC7, E01-S01#DoD1, E01-S05#AC5"
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-E01-E01-S01#AC4-overlap",
+      "severity": "LOW",
+      "class": "duplicate-overlap",
+      "owner": "weaver",
+      "location": "E01-S01#AC4 / E01-S02#AC7",
+      "evidence": "Both ACs sweep every screen for face-down cards (REQ-102.5); S01 checks no old logo with Blue, S02 checks chosen back for all four choices",
+      "fix": "Acceptable split; optionally note in S02 that the sweep reuses S01's helper"
+    },
+    {
+      "id": "J-E01-E01-S04#AC1-impl",
+      "severity": "LOW",
+      "class": "wording",
+      "owner": "weaver",
+      "location": "E01-S04#AC1",
+      "evidence": "'the stored Card back is Blue' names storage state rather than a user-observable result (the cross-hatch part is observable)",
+      "fix": "Reword to 'Settings shows Blue selected' once S02 lands, or keep as unit-level check"
+    }
+  ],
+  "summary": "All 18 clauses covered. Round 1 issues (S02 hidden dependency on S04/S05, S03 retrofit duplicate, sweep AC) are fixed: ordering and dependencies are sound and ACs carry exact values."
+}

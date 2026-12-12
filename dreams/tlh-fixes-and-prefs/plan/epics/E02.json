@@ -1,0 +1,245 @@
+{
+  "epic": "E02",
+  "stories": [
+    {
+      "key": "E02-S01",
+      "title": "Show the check panel after a Correct lone preflop fold",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "player",
+      "want": "to see a green check the moment I make a Correct preflop fold",
+      "benefit": "I know my fast fold was right without slowing play",
+      "context": "A lone preflop fold is a hand whose user's first and only decision was Fold, made preflop. Today opensReview / afterHandReview (src/table/review.ts) return 'none' for it, so nothing is shown. When that fold is graded Correct, show the check panel: square (equal width and height), rounded corners, black background, green check centred in it, centred horizontally and vertically over the table. It appears at the moment of the fold (before bots finish the hand), within 100 ms of the Fold click or key press, stays 1.0 s (+/-0.1 s), then disappears. The next hand is never dealt while it is visible; otherwise the auto-deal stays 1.5 s after the result (original REQ-024.3). The panel never takes keyboard focus and never blocks clicks or taps on the controls beneath it (it ships non-blocking from M1). Any other decision pattern (call-then-fold, raise, postflop fold) shows no panel. The 200-hand Rapid throughput check must still pass.",
+      "acs": [
+        {
+          "text": "Given a seeded hand where the user is dealt 7-2 offsuit, When the user folds preflop as the first decision and the fold is graded Correct, Then the check panel is visible before the bots finish the hand",
+          "tags": [
+            "REQ-103.1"
+          ]
+        },
+        {
+          "text": "Given a Correct lone preflop fold, When the user presses Fold by click or by key, Then the check panel is visible within 100 ms of the input",
+          "tags": [
+            "REQ-103.13"
+          ]
+        },
+        {
+          "text": "Given the check panel is shown, When it is measured, Then its width equals its height, it has rounded corners, a black background and a green check mark centred in it, and it is centred horizontally and vertically over the table",
+          "tags": [
+            "REQ-103.2"
+          ]
+        },
+        {
+          "text": "Given the check panel appeared, When 1.0 s (+/-0.1 s) has passed, Then it is no longer visible",
+          "tags": [
+            "REQ-103.3"
+          ]
+        },
+        {
+          "text": "Given a Correct lone preflop fold, When the hand result is shown, Then the next hand is dealt 1.5 s after the result and never while the check panel is visible",
+          "tags": [
+            "REQ-103.4"
+          ]
+        },
+        {
+          "text": "Given seeded hands where the user calls preflop and later folds, folds only on the flop, or raises preflop, When each hand ends, Then no check panel is shown",
+          "tags": [
+            "REQ-103.11"
+          ]
+        },
+        {
+          "text": "Given focus is on a table control, When the check panel appears, Then focus stays on that control and the panel is not in the tab order",
+          "tags": [
+            "REQ-103.5"
+          ]
+        },
+        {
+          "text": "Given the check panel is visible over a table control, When the user clicks or taps that control, Then the control receives the click or tap",
+          "tags": [
+            "REQ-103.5"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The opt-in 200-hand Rapid throughput check (original REQ-024.6: scripted user folds every hand, auto-open off, every fold graded Correct) in `npm run test:slow` completes in under 60 minutes with the check panel in place",
+          "tags": [
+            "REQ-105.1"
+          ]
+        }
+      ],
+      "deps": [],
+      "notes": "Verify assumption A-1 early: Table.tsx receives grades via onHandGraded after onHandComplete, so the fold's grade may need to be computed synchronously at fold time (gradeDecision/gradeView in src/advice/grade.ts) to meet the 100 ms target. Panel timer likely belongs with useTableMotion / the auto-deal timer in useTableSession."
+    },
+    {
+      "key": "E02-S02",
+      "title": "Open the Hand Review after a wrong lone preflop fold",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "the Hand Review held open when my lone preflop fold was a mistake",
+      "benefit": "a costly preflop fold never passes unnoticed",
+      "context": "Amends original REQ-043.11/.12 and REQ-024.3: the review is skipped only after a Correct lone preflop fold. When a lone preflop fold is graded Minor error or Major error, the Hand Review panel opens when the hand ends (even with 'Open the Hand Review panel after every hand' off), with one entry showing the fold's grade, advice and explanation; the next hand waits for Deal next hand (original REQ-024.2) with no auto-deal timer; no check panel and no grade summary badge. Error rates and leak statistics are recorded exactly as in v1.0.0 (verify against expected values captured once from v1.0.0 into a fixture). A Minor lone fold example: six-max, folded to the user in the small blind with pocket twos (chart cell R*/C, borderline, so a fold grades Minor via preflop-borderline). Same in cash games and Sit & Go, Rapid and Realistic.",
+      "acs": [
+        {
+          "text": "Given a seeded hand where the user folds pocket aces preflop as the only decision, When the hand ends, Then the Hand Review panel is open with one entry for the fold showing grade Major error, its advice and its explanation",
+          "tags": [
+            "REQ-104.1"
+          ]
+        },
+        {
+          "text": "Given auto-open review is off and a seeded six-max hand where play is folded to the user in the small blind holding pocket twos (chart: borderline raise, call acceptable), When the user folds as the only decision and the hand ends, Then the Hand Review panel opens with one entry for the fold showing grade Minor error, its advice and its explanation",
+          "tags": [
+            "REQ-104.2",
+            "REQ-104.1"
+          ]
+        },
+        {
+          "text": "Given the review opened after a wrong lone preflop fold, When 5 s pass without input, Then no new hand is dealt, and When the user chooses Deal next hand, Then the next hand is dealt",
+          "tags": [
+            "REQ-104.3"
+          ]
+        },
+        {
+          "text": "Given a lone preflop fold graded Minor error or Major error, When the fold is made and the hand ends, Then no check panel is shown",
+          "tags": [
+            "REQ-104.4"
+          ]
+        },
+        {
+          "text": "Given a Correct lone preflop fold with auto-open review on or off, When the hand ends, Then the Hand Review panel does not open and the next hand auto-deals",
+          "tags": [
+            "REQ-104.5"
+          ]
+        },
+        {
+          "text": "Given auto-open review is off, When a hand ends after a Correct lone preflop fold or after a wrong lone preflop fold, Then no grade summary badge is shown",
+          "tags": [
+            "REQ-104.6"
+          ]
+        },
+        {
+          "text": "Given a scripted seeded session that includes a Minor and a Major lone preflop fold, When the Session Report is opened, Then its error counts, error rates and leak statistics equal the expected values recorded in a test fixture from v1.0.0 for the same script",
+          "tags": [
+            "REQ-104.7"
+          ]
+        },
+        {
+          "text": "Given a wrong lone preflop fold, When it is played in a cash game and in a Sit & Go, each at Rapid and at Realistic speed, Then the Hand Review opens and waits for Deal next hand in all four cases",
+          "tags": [
+            "REQ-104.8"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [],
+      "notes": "Rule change lives in opensReview / afterHandReview (src/table/review.ts); they need the fold's grade, so the decision may move to when grades are known (onHandGraded in Table.tsx). Update the REQ-043.12 doc comment."
+    },
+    {
+      "key": "E02-S03",
+      "title": "Announce the check panel and respect reduced motion",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "player using a screen reader or reduced motion",
+      "want": "the check panel to be announced politely without animating",
+      "benefit": "I get the same feedback without interruption or discomfort",
+      "context": "When the check panel appears, a polite live region announces 'Correct fold'. With the OS reduce-motion setting on, it appears and disappears with no fade or scale animation. Non-blocking/no-focus behaviour (REQ-103.5) already ships with E02-S01.",
+      "acs": [
+        {
+          "text": "Given a screen reader, When the check panel appears, Then \"Correct fold\" is announced through a polite live region",
+          "tags": [
+            "REQ-103.6"
+          ]
+        },
+        {
+          "text": "Given the reduce-motion setting is on, When the check panel appears and disappears, Then no fade or scale animation runs",
+          "tags": [
+            "REQ-103.7"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S01"
+      ]
+    },
+    {
+      "key": "E02-S04",
+      "title": "Apply the check panel rule in every mode, after a hint and on Leave table",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "the check panel to follow the same fold rule in every game situation",
+      "benefit": "the feedback is predictable whatever mode I play",
+      "context": "Same behaviour in cash games and Sit & Go, at Rapid and Realistic speed. A Correct lone preflop fold after viewing a hint still shows the panel. A fold forced by Leave table (original REQ-004.8) is not a decision and shows no panel.",
+      "acs": [
+        {
+          "text": "Given a Correct lone preflop fold, When it is made in a cash game and in a Sit & Go, each at Rapid and at Realistic speed, Then in all four cases the check panel appears before the bots finish the hand and disappears 1.0 s (+/-0.1 s) later",
+          "tags": [
+            "REQ-103.8"
+          ]
+        },
+        {
+          "text": "Given the user viewed a hint before acting, When the user makes a Correct lone preflop fold, Then the check panel is shown",
+          "tags": [
+            "REQ-103.9"
+          ]
+        },
+        {
+          "text": "Given it is the user's turn preflop, When the user chooses Leave table and the hand is folded for them, Then no check panel is shown",
+          "tags": [
+            "REQ-103.10"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S01"
+      ]
+    },
+    {
+      "key": "E02-S05",
+      "title": "Pause the check panel while the Settings overlay is open",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "the check panel's timer to pause while I am in Settings",
+      "benefit": "I still see the full 1.0 s of feedback after closing Settings",
+      "context": "While the Settings overlay is open, the check panel's 1.0 s timer is paused with the rest of play (original REQ-050.8) and resumes with its remaining time when the overlay closes; the remaining time is 1.0 s minus the time already shown.",
+      "acs": [
+        {
+          "text": "Given the check panel has been visible for 0.4 s, When the Settings overlay is opened for 3 s and then closed, Then the panel stays visible while the overlay is open and disappears 0.6 s (+/-0.1 s) after the overlay closes",
+          "tags": [
+            "REQ-103.12"
+          ]
+        },
+        {
+          "text": "Given the Settings overlay was opened and closed while the check panel was visible, When the panel disappears, Then the next hand is dealt 1.5 s after the result counting only time outside the overlay, and never while the panel is visible",
+          "tags": [
+            "REQ-103.12",
+            "REQ-103.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S01"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "tlh-fixes-and-prefs",
+ "title": "TLH Trainer \u2014 Fixes & Preferences",
+ "stage": "done",
+ "g1_vision_approved": "2026-12-12",
+ "g2_baseline_approved": "2026-12-12",
+ "baseline_version": "1.0",
+ "judge_round": 2,
+ "waves_done": [
+  1
+ ],
+ "notes": "Done 2026-12-12. Baseline v1.0 (5 REQs, 40 clauses); 10 stories TASK-14.x/15.x in m-3/m-4; judge round 1 FAIL, round 2 PASS. Report: report.md."
+}

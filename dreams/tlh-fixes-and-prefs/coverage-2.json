@@ -1,0 +1,389 @@
+{
+  "mode": "live",
+  "summary": {
+    "epics": 2,
+    "stories": 10,
+    "milestones": 2,
+    "active_clauses": 40,
+    "covered_clauses": 40,
+    "errors": 0,
+    "warnings": 0
+  },
+  "rtm": {
+    "REQ-101.1": {
+      "req": "REQ-101",
+      "text": "Settings shows a Card back setting with exactly four choices, in this order: Logo, Blue, Green, Red.",
+      "covered_by": [
+        "E01-S02#AC1"
+      ]
+    },
+    "REQ-101.2": {
+      "req": "REQ-101",
+      "text": "Each choice is shown as a small swatch drawn with the same art the table uses for that back, with its name (Logo, Blue, Green, Red) as visible text or accessible name.",
+      "covered_by": [
+        "E01-S02#AC1",
+        "E01-S02#AC2"
+      ]
+    },
+    "REQ-101.3": {
+      "req": "REQ-101",
+      "text": "The swatches form one radio group named \"Card back\"; exactly one is selected, and the selected one is marked by an outline and a check mark, not by colour alone.",
+      "covered_by": [
+        "E01-S02#AC1",
+        "E01-S03#AC1"
+      ]
+    },
+    "REQ-101.4": {
+      "req": "REQ-101",
+      "text": "Selecting a swatch saves the choice immediately, with no separate Save step, like the other settings (original REQ-050).",
+      "covered_by": [
+        "E01-S02#AC4"
+      ]
+    },
+    "REQ-101.5": {
+      "req": "REQ-101",
+      "text": "On a fresh install or after the user's data is cleared, the Card back is Blue.",
+      "covered_by": [
+        "E01-S04#AC1",
+        "E01-S04#AC2",
+        "E01-S02#AC3"
+      ]
+    },
+    "REQ-101.6": {
+      "req": "REQ-101",
+      "text": "A stored settings record saved before this change (no card back field) loads with Card back Blue, and its other settings keep their stored values.",
+      "covered_by": [
+        "E01-S04#AC3"
+      ]
+    },
+    "REQ-101.7": {
+      "req": "REQ-101",
+      "text": "The chosen Card back survives closing and reopening the app.",
+      "covered_by": [
+        "E01-S02#AC5"
+      ]
+    },
+    "REQ-101.8": {
+      "req": "REQ-101",
+      "text": "Each swatch's touch target is at least 44 \u00d7 44 CSS px.",
+      "covered_by": [
+        "E01-S03#AC2"
+      ]
+    },
+    "REQ-101.9": {
+      "req": "REQ-101",
+      "text": "A Card back change made from the Settings overlay during a session applies to face-down cards from the next screen update (original REQ-050.5).",
+      "covered_by": [
+        "E01-S02#AC6"
+      ]
+    },
+    "REQ-101.10": {
+      "req": "REQ-101",
+      "text": "The swatches can be reached and selected with the keyboard alone (Tab into the group, arrow keys to move, Space to select).",
+      "covered_by": [
+        "E01-S03#AC3"
+      ]
+    },
+    "REQ-102.1": {
+      "req": "REQ-102",
+      "text": "The Blue, Green and Red backs each have a white border on all four sides and, inside it, a diagonal diamond lattice: lighter lattice lines on a field of the chosen colour.",
+      "covered_by": [
+        "E01-S01#AC1",
+        "E01-S05#AC1"
+      ]
+    },
+    "REQ-102.2": {
+      "req": "REQ-102",
+      "text": "The lattice has 8 to 12 diamonds across the card's width and is the same pattern for all three colours; only the colour changes.",
+      "covered_by": [
+        "E01-S01#AC2",
+        "E01-S05#AC2"
+      ]
+    },
+    "REQ-102.3": {
+      "req": "REQ-102",
+      "text": "The pattern is left-right and top-bottom symmetrical.",
+      "covered_by": [
+        "E01-S01#AC3",
+        "E01-S05#AC3"
+      ]
+    },
+    "REQ-102.4": {
+      "req": "REQ-102",
+      "text": "The Logo choice draws the v1.0.0 logo back unchanged.",
+      "covered_by": [
+        "E01-S04#AC4"
+      ]
+    },
+    "REQ-102.5": {
+      "req": "REQ-102",
+      "text": "Every face-down card in the app (opponents' hole cards and any other face-down card) uses the chosen back; no screen keeps the old back.",
+      "covered_by": [
+        "E01-S01#AC1",
+        "E01-S01#AC4",
+        "E01-S02#AC7"
+      ]
+    },
+    "REQ-102.6": {
+      "req": "REQ-102",
+      "text": "A face-down card's accessible name stays \"Face-down card\" for every back.",
+      "covered_by": [
+        "E01-S01#AC5",
+        "E01-S02#AC8"
+      ]
+    },
+    "REQ-102.7": {
+      "req": "REQ-102",
+      "text": "The white border's contrast against the table felt is at least 3:1, so a Green back on green felt still shows a clear card edge.",
+      "covered_by": [
+        "E01-S01#AC6",
+        "E01-S05#AC4"
+      ]
+    },
+    "REQ-102.8": {
+      "req": "REQ-102",
+      "text": "The back art is original vector artwork (a generic lattice), not a copy of any commercial deck's back design, and adds no image download.",
+      "covered_by": [
+        "DoD-global#5",
+        "E01-S01#AC7",
+        "E01-S01#DoD1",
+        "E01-S05#AC5"
+      ]
+    },
+    "REQ-103.1": {
+      "req": "REQ-103",
+      "text": "When the user's first decision of a hand is Fold, made preflop, and its grade is Correct, the check panel appears at the moment of the fold, before the bots finish the hand.",
+      "covered_by": [
+        "E02-S01#AC1"
+      ]
+    },
+    "REQ-103.2": {
+      "req": "REQ-103",
+      "text": "The check panel is square (equal width and height) with rounded corners, a black background, and a green check mark centred in it; it is centred horizontally and vertically over the table.",
+      "covered_by": [
+        "E02-S01#AC3"
+      ]
+    },
+    "REQ-103.3": {
+      "req": "REQ-103",
+      "text": "The check panel stays visible for 1.0 s (\u00b10.1 s), then disappears.",
+      "covered_by": [
+        "E02-S01#AC4"
+      ]
+    },
+    "REQ-103.4": {
+      "req": "REQ-103",
+      "text": "The next hand is never dealt while the check panel is visible; apart from that the auto-deal timing is unchanged (dealt 1.5 s after the result, original REQ-024.3).",
+      "covered_by": [
+        "E02-S01#AC5",
+        "E02-S05#AC2"
+      ]
+    },
+    "REQ-103.5": {
+      "req": "REQ-103",
+      "text": "The check panel does not take keyboard focus and does not block clicks or taps on the controls beneath it.",
+      "covered_by": [
+        "E02-S01#AC7",
+        "E02-S01#AC8"
+      ]
+    },
+    "REQ-103.6": {
+      "req": "REQ-103",
+      "text": "When the check panel appears, a screen reader announces \"Correct fold\" through a polite live region.",
+      "covered_by": [
+        "E02-S03#AC1"
+      ]
+    },
+    "REQ-103.7": {
+      "req": "REQ-103",
+      "text": "When the operating system's reduce-motion setting is on, the check panel appears and disappears with no fade or scale animation.",
+      "covered_by": [
+        "E02-S03#AC2"
+      ]
+    },
+    "REQ-103.8": {
+      "req": "REQ-103",
+      "text": "The check panel behaves the same in cash games and Sit & Go, at Rapid and Realistic speed.",
+      "covered_by": [
+        "E02-S04#AC1"
+      ]
+    },
+    "REQ-103.9": {
+      "req": "REQ-103",
+      "text": "A Correct lone preflop fold made after viewing a hint still shows the check panel.",
+      "covered_by": [
+        "E02-S04#AC2"
+      ]
+    },
+    "REQ-103.10": {
+      "req": "REQ-103",
+      "text": "A fold forced by Leave table (original REQ-004.8) shows no check panel.",
+      "covered_by": [
+        "E02-S04#AC3"
+      ]
+    },
+    "REQ-103.11": {
+      "req": "REQ-103",
+      "text": "A hand in which the user made any decision other than a single preflop Fold shows no check panel.",
+      "covered_by": [
+        "E02-S01#AC6"
+      ]
+    },
+    "REQ-103.12": {
+      "req": "REQ-103",
+      "text": "While the Settings overlay is open, the check panel's 1.0 s timer is paused with the rest of play, and it resumes when the overlay closes (original REQ-050.8).",
+      "covered_by": [
+        "E02-S05#AC1",
+        "E02-S05#AC2"
+      ]
+    },
+    "REQ-103.13": {
+      "req": "REQ-103",
+      "text": "The check panel appears within 100 ms of the user's Fold click or key press.",
+      "covered_by": [
+        "E02-S01#AC2"
+      ]
+    },
+    "REQ-104.1": {
+      "req": "REQ-104",
+      "text": "When a lone preflop fold is graded Minor error or Major error, the Hand Review panel opens when the hand ends, with one entry for the fold showing its grade, advice and explanation.",
+      "covered_by": [
+        "E02-S02#AC1",
+        "E02-S02#AC2"
+      ]
+    },
+    "REQ-104.2": {
+      "req": "REQ-104",
+      "text": "The panel opens even when the \"Open the Hand Review panel after every hand\" setting is off.",
+      "covered_by": [
+        "E02-S02#AC2"
+      ]
+    },
+    "REQ-104.3": {
+      "req": "REQ-104",
+      "text": "The next hand waits for Deal next hand (original REQ-024.2); no auto-deal timer runs.",
+      "covered_by": [
+        "E02-S02#AC3"
+      ]
+    },
+    "REQ-104.4": {
+      "req": "REQ-104",
+      "text": "No check panel is shown for a Minor or Major lone preflop fold.",
+      "covered_by": [
+        "E02-S02#AC4"
+      ]
+    },
+    "REQ-104.5": {
+      "req": "REQ-104",
+      "text": "This amends original REQ-043.12 and REQ-024.3: the Hand Review is skipped only after a Correct lone preflop fold.",
+      "covered_by": [
+        "E02-S02#AC5"
+      ]
+    },
+    "REQ-104.6": {
+      "req": "REQ-104",
+      "text": "This amends original REQ-043.11: no grade summary badge is shown after a Correct lone preflop fold; after a wrong lone preflop fold the panel is open, so no badge is shown either.",
+      "covered_by": [
+        "E02-S02#AC6"
+      ]
+    },
+    "REQ-104.7": {
+      "req": "REQ-104",
+      "text": "A wrong lone preflop fold is counted in the session's error rates and leak statistics exactly as before; only what the table shows changes.",
+      "covered_by": [
+        "E02-S02#AC7"
+      ]
+    },
+    "REQ-104.8": {
+      "req": "REQ-104",
+      "text": "The same rule applies in cash games and Sit & Go, at Rapid and Realistic speed.",
+      "covered_by": [
+        "E02-S02#AC8"
+      ]
+    },
+    "REQ-105.1": {
+      "req": "REQ-105",
+      "text": "The existing opt-in throughput check (original REQ-024.6: 200 hands at Rapid with a scripted user folding every hand in under 60 minutes, auto-open off, every fold graded Correct) still passes.",
+      "covered_by": [
+        "DoD-global#6",
+        "E02-S01#DoD1"
+      ]
+    }
+  },
+  "per_epic": {
+    "E02": {
+      "stories": 5,
+      "clauses": [
+        "REQ-103.1",
+        "REQ-103.10",
+        "REQ-103.11",
+        "REQ-103.12",
+        "REQ-103.13",
+        "REQ-103.2",
+        "REQ-103.3",
+        "REQ-103.4",
+        "REQ-103.5",
+        "REQ-103.6",
+        "REQ-103.7",
+        "REQ-103.8",
+        "REQ-103.9",
+        "REQ-104.1",
+        "REQ-104.2",
+        "REQ-104.3",
+        "REQ-104.4",
+        "REQ-104.5",
+        "REQ-104.6",
+        "REQ-104.7",
+        "REQ-104.8",
+        "REQ-105.1"
+      ]
+    },
+    "E01": {
+      "stories": 5,
+      "clauses": [
+        "REQ-101.1",
+        "REQ-101.10",
+        "REQ-101.2",
+        "REQ-101.3",
+        "REQ-101.4",
+        "REQ-101.5",
+        "REQ-101.6",
+        "REQ-101.7",
+        "REQ-101.8",
+        "REQ-101.9",
+        "REQ-102.1",
+        "REQ-102.2",
+        "REQ-102.3",
+        "REQ-102.4",
+        "REQ-102.5",
+        "REQ-102.6",
+        "REQ-102.7",
+        "REQ-102.8"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "id_map": {
+    "epics": {
+      "E01": "TASK-14",
+      "E02": "TASK-15"
+    },
+    "stories": {
+      "E02-S01": "TASK-15.1",
+      "E01-S01": "TASK-14.1",
+      "E02-S02": "TASK-15.2",
+      "E01-S02": "TASK-14.2",
+      "E01-S04": "TASK-14.3",
+      "E02-S04": "TASK-15.3",
+      "E01-S03": "TASK-14.4",
+      "E02-S03": "TASK-15.4",
+      "E01-S05": "TASK-14.5",
+      "E02-S05": "TASK-15.5"
+    },
+    "milestones": {
+      "M1": "m-3",
+      "M2": "m-4"
+    }
+  }
+}

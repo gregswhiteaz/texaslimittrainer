@@ -1,0 +1,137 @@
+{
+  "scope": "E02",
+  "round": 2,
+  "clauses": [
+    {
+      "clause": "REQ-103.1",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC1"
+    },
+    {
+      "clause": "REQ-103.2",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC3"
+    },
+    {
+      "clause": "REQ-103.3",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC4"
+    },
+    {
+      "clause": "REQ-103.4",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC5, E02-S05#AC2"
+    },
+    {
+      "clause": "REQ-103.5",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC7, E02-S01#AC8"
+    },
+    {
+      "clause": "REQ-103.6",
+      "verdict": "covered",
+      "evidence": "E02-S03#AC1"
+    },
+    {
+      "clause": "REQ-103.7",
+      "verdict": "covered",
+      "evidence": "E02-S03#AC2"
+    },
+    {
+      "clause": "REQ-103.8",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC1"
+    },
+    {
+      "clause": "REQ-103.9",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC2"
+    },
+    {
+      "clause": "REQ-103.10",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC3"
+    },
+    {
+      "clause": "REQ-103.11",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC6"
+    },
+    {
+      "clause": "REQ-103.12",
+      "verdict": "covered",
+      "evidence": "E02-S05#AC1, E02-S05#AC2"
+    },
+    {
+      "clause": "REQ-103.13",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC2"
+    },
+    {
+      "clause": "REQ-104.1",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC1, E02-S02#AC2"
+    },
+    {
+      "clause": "REQ-104.2",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC2"
+    },
+    {
+      "clause": "REQ-104.3",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC3"
+    },
+    {
+      "clause": "REQ-104.4",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC4"
+    },
+    {
+      "clause": "REQ-104.5",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC5"
+    },
+    {
+      "clause": "REQ-104.6",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC6"
+    },
+    {
+      "clause": "REQ-104.7",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC7"
+    },
+    {
+      "clause": "REQ-104.8",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC8"
+    },
+    {
+      "clause": "REQ-105.1",
+      "verdict": "covered",
+      "evidence": "DoD-global#6, E02-S01#DoD1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-E02-E02-S01-size",
+      "severity": "LOW",
+      "class": "story-size",
+      "owner": "weaver",
+      "location": "E02-S01",
+      "evidence": "8 ACs cover show, timing, shape, deal gate, focus and click-through plus the throughput DoD; large but one capability (the panel)",
+      "fix": "Split non-blocking ACs #7-#8 only if the build proves too big"
+    },
+    {
+      "id": "J-E02-E02-S02#AC1-values",
+      "severity": "LOW",
+      "class": "ac-exactness",
+      "owner": "weaver",
+      "location": "E02-S02#AC1, #AC2",
+      "evidence": "'its advice and its explanation' has no exact values to assert",
+      "fix": "State that advice and explanation text must be non-empty and match the grading engine's output for that fold"
+    }
+  ],
+  "summary": "All 22 clauses covered. Round 1 issues (S02 AC seeds, S04 split into S03/S05, vague AC) are fixed: ACs are declarative with exact values and the unhappy paths (Leave table, call-then-fold, wrong folds) are tested."
+}

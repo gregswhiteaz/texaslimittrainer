@@ -1,0 +1,694 @@
+{
+  "dream": "tlh-fixes-and-prefs",
+  "title": "TLH Trainer \u2014 Fixes & Preferences",
+  "milestones": [
+    {
+      "key": "M1",
+      "title": "Fixes & Prefs M1 Visible slice",
+      "description": "Thinnest visible path for both fixes: every face-down card draws the Blue cross-hatch back by default, a Correct lone preflop fold shows the check panel, and a wrong lone preflop fold opens the Hand Review and waits for Deal next hand."
+    },
+    {
+      "key": "M2",
+      "title": "Fixes & Prefs M2 Complete",
+      "description": "Everything else in baseline v1.0: the Settings card-back picker (Logo/Blue/Green/Red, saved and migrated), all back colours and art checks, check-panel accessibility/edge cases/timing, and the opt-in 200-hand Rapid throughput check."
+    }
+  ],
+  "epics": [
+    {
+      "key": "E01",
+      "title": "Choose a card back",
+      "goal": "The player picks Logo, Blue, Green or Red in Settings and every face-down card in the app is drawn with that back, Blue by default.",
+      "outcomes": [
+        {
+          "text": "Settings offers Logo / Blue / Green / Red as an accessible swatch radio group that saves at once and survives reload",
+          "tags": [
+            "G-3"
+          ]
+        },
+        {
+          "text": "Every face-down card uses the chosen back; the cross-hatch backs read clearly at table size, including Green on green felt",
+          "tags": [
+            "G-3"
+          ]
+        }
+      ],
+      "wave": 1,
+      "order": 0,
+      "clauses": [
+        "REQ-101.1",
+        "REQ-101.2",
+        "REQ-101.3",
+        "REQ-101.4",
+        "REQ-101.5",
+        "REQ-101.6",
+        "REQ-101.7",
+        "REQ-101.8",
+        "REQ-101.9",
+        "REQ-101.10",
+        "REQ-102.1",
+        "REQ-102.2",
+        "REQ-102.3",
+        "REQ-102.4",
+        "REQ-102.5",
+        "REQ-102.6",
+        "REQ-102.7",
+        "REQ-102.8"
+      ],
+      "ordinal": 10
+    },
+    {
+      "key": "E02",
+      "title": "Fold preflop and get feedback",
+      "goal": "Every lone preflop fold gets visible feedback: a Correct fold flashes the check panel for 1.0 s without slowing play, and a wrong fold opens the Hand Review and waits.",
+      "outcomes": [
+        {
+          "text": "A Correct lone preflop fold shows the check panel within 100 ms for 1.0 s, with no extra wait before the auto-deal",
+          "tags": [
+            "G-1",
+            "G-2"
+          ]
+        },
+        {
+          "text": "A Minor or Major lone preflop fold opens the Hand Review and waits for Deal next hand, auto-open on or off",
+          "tags": [
+            "G-1"
+          ]
+        },
+        {
+          "text": "Rapid practice still reaches 200 hands per hour",
+          "tags": [
+            "G-2"
+          ]
+        }
+      ],
+      "wave": 1,
+      "order": 1,
+      "clauses": [
+        "REQ-103.1",
+        "REQ-103.2",
+        "REQ-103.3",
+        "REQ-103.4",
+        "REQ-103.5",
+        "REQ-103.6",
+        "REQ-103.7",
+        "REQ-103.8",
+        "REQ-103.9",
+        "REQ-103.10",
+        "REQ-103.11",
+        "REQ-103.12",
+        "REQ-103.13",
+        "REQ-104.1",
+        "REQ-104.2",
+        "REQ-104.3",
+        "REQ-104.4",
+        "REQ-104.5",
+        "REQ-104.6",
+        "REQ-104.7",
+        "REQ-104.8",
+        "REQ-105.1"
+      ],
+      "ordinal": 20
+    }
+  ],
+  "stories": [
+    {
+      "key": "E02-S01",
+      "title": "Show the check panel after a Correct lone preflop fold",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "player",
+      "want": "to see a green check the moment I make a Correct preflop fold",
+      "benefit": "I know my fast fold was right without slowing play",
+      "context": "A lone preflop fold is a hand whose user's first and only decision was Fold, made preflop. Today opensReview / afterHandReview (src/table/review.ts) return 'none' for it, so nothing is shown. When that fold is graded Correct, show the check panel: square (equal width and height), rounded corners, black background, green check centred in it, centred horizontally and vertically over the table. It appears at the moment of the fold (before bots finish the hand), within 100 ms of the Fold click or key press, stays 1.0 s (+/-0.1 s), then disappears. The next hand is never dealt while it is visible; otherwise the auto-deal stays 1.5 s after the result (original REQ-024.3). The panel never takes keyboard focus and never blocks clicks or taps on the controls beneath it (it ships non-blocking from M1). Any other decision pattern (call-then-fold, raise, postflop fold) shows no panel. The 200-hand Rapid throughput check must still pass.",
+      "acs": [
+        {
+          "text": "Given a seeded hand where the user is dealt 7-2 offsuit, When the user folds preflop as the first decision and the fold is graded Correct, Then the check panel is visible before the bots finish the hand",
+          "tags": [
+            "REQ-103.1"
+          ]
+        },
+        {
+          "text": "Given a Correct lone preflop fold, When the user presses Fold by click or by key, Then the check panel is visible within 100 ms of the input",
+          "tags": [
+            "REQ-103.13"
+          ]
+        },
+        {
+          "text": "Given the check panel is shown, When it is measured, Then its width equals its height, it has rounded corners, a black background and a green check mark centred in it, and it is centred horizontally and vertically over the table",
+          "tags": [
+            "REQ-103.2"
+          ]
+        },
+        {
+          "text": "Given the check panel appeared, When 1.0 s (+/-0.1 s) has passed, Then it is no longer visible",
+          "tags": [
+            "REQ-103.3"
+          ]
+        },
+        {
+          "text": "Given a Correct lone preflop fold, When the hand result is shown, Then the next hand is dealt 1.5 s after the result and never while the check panel is visible",
+          "tags": [
+            "REQ-103.4"
+          ]
+        },
+        {
+          "text": "Given seeded hands where the user calls preflop and later folds, folds only on the flop, or raises preflop, When each hand ends, Then no check panel is shown",
+          "tags": [
+            "REQ-103.11"
+          ]
+        },
+        {
+          "text": "Given focus is on a table control, When the check panel appears, Then focus stays on that control and the panel is not in the tab order",
+          "tags": [
+            "REQ-103.5"
+          ]
+        },
+        {
+          "text": "Given the check panel is visible over a table control, When the user clicks or taps that control, Then the control receives the click or tap",
+          "tags": [
+            "REQ-103.5"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The opt-in 200-hand Rapid throughput check (original REQ-024.6: scripted user folds every hand, auto-open off, every fold graded Correct) in `npm run test:slow` completes in under 60 minutes with the check panel in place",
+          "tags": [
+            "REQ-105.1"
+          ]
+        }
+      ],
+      "deps": [],
+      "notes": "Verify assumption A-1 early: Table.tsx receives grades via onHandGraded after onHandComplete, so the fold's grade may need to be computed synchronously at fold time (gradeDecision/gradeView in src/advice/grade.ts) to meet the 100 ms target. Panel timer likely belongs with useTableMotion / the auto-deal timer in useTableSession.",
+      "epic": "E02",
+      "_index": 0,
+      "ordinal": 1000
+    },
+    {
+      "key": "E01-S01",
+      "title": "Face-down cards show the Blue cross-hatch back",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": true,
+      "role": "player",
+      "want": "every face-down card drawn with a clear Blue cross-hatch back",
+      "benefit": "I can see opponents' cards at table size instead of a tiny logo",
+      "context": "Thinnest visible slice of the card-back change: replace the v1.0.0 logo back with the Blue cross-hatch back everywhere a face-down card is drawn (no setting yet). Cross-hatch back = white border on all four sides around a diagonal diamond lattice: lighter lattice lines on a blue field; 8 to 12 diamonds across the card width; left-right and top-bottom symmetrical. Must apply to every face-down card in the app (opponents' hole cards, the half-size seat marker and any other face-down card). The accessible name stays \"Face-down card\". The white border needs at least 3:1 contrast against the table felt. Art is original vector artwork (a generic lattice), not a copy of any commercial deck, and adds no image download. Keep the v1.0.0 logo back drawable (E01-S04 shows it when the stored choice is Logo).",
+      "acs": [
+        {
+          "text": "Given a fresh install, When a hand is dealt, Then every opponent's face-down hole card shows a white border on all four sides around lighter diagonal diamond lattice lines on a blue field",
+          "tags": [
+            "REQ-102.1",
+            "REQ-102.5"
+          ]
+        },
+        {
+          "text": "Given the Blue back rendered at the smallest card size used on the table, When its lattice is counted, Then it has between 8 and 12 diamonds across the card's width",
+          "tags": [
+            "REQ-102.2"
+          ]
+        },
+        {
+          "text": "Given the Blue back, When the drawing is mirrored left-right and mirrored top-bottom, Then each mirror image matches the original",
+          "tags": [
+            "REQ-102.3"
+          ]
+        },
+        {
+          "text": "Given a fresh install, When every screen that can show a face-down card is visited (table seats, seat markers, showdown and any other face-down card), Then no element draws the old logo back art",
+          "tags": [
+            "REQ-102.5"
+          ]
+        },
+        {
+          "text": "Given the Blue back on any screen, When its accessible name is read, Then it is \"Face-down card\"",
+          "tags": [
+            "REQ-102.6"
+          ]
+        },
+        {
+          "text": "Given the Blue back on the table felt, When the white border colour is compared with the felt colour, Then the contrast ratio is at least 3:1",
+          "tags": [
+            "REQ-102.7"
+          ]
+        },
+        {
+          "text": "Given the table is loaded with face-down cards showing the Blue back, When network requests are recorded, Then drawing the back makes no image request (the lattice is inline vector art)",
+          "tags": [
+            "REQ-102.8"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The lattice is reviewed as an original generic diamond pattern built from simple geometry, not traced from or copying any commercial deck's back design",
+          "tags": [
+            "REQ-102.8"
+          ]
+        }
+      ],
+      "deps": [],
+      "notes": "Card back is drawn by CardBack in src/ui/cards/PlayingCard.tsx (currently BACK_FILL/BACK_FRAME + logo <image>); art constants live in src/ui/cards/card-art.ts. The 'small' size (half-size seat marker) is the smallest card size. Build the lattice parametrised by colour (back-variant prop) so E01-S05 only adds Green/Red colours and E01-S04 can pass the stored back.",
+      "epic": "E01",
+      "_index": 0,
+      "ordinal": 2000
+    },
+    {
+      "key": "E02-S02",
+      "title": "Open the Hand Review after a wrong lone preflop fold",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "the Hand Review held open when my lone preflop fold was a mistake",
+      "benefit": "a costly preflop fold never passes unnoticed",
+      "context": "Amends original REQ-043.11/.12 and REQ-024.3: the review is skipped only after a Correct lone preflop fold. When a lone preflop fold is graded Minor error or Major error, the Hand Review panel opens when the hand ends (even with 'Open the Hand Review panel after every hand' off), with one entry showing the fold's grade, advice and explanation; the next hand waits for Deal next hand (original REQ-024.2) with no auto-deal timer; no check panel and no grade summary badge. Error rates and leak statistics are recorded exactly as in v1.0.0 (verify against expected values captured once from v1.0.0 into a fixture). A Minor lone fold example: six-max, folded to the user in the small blind with pocket twos (chart cell R*/C, borderline, so a fold grades Minor via preflop-borderline). Same in cash games and Sit & Go, Rapid and Realistic.",
+      "acs": [
+        {
+          "text": "Given a seeded hand where the user folds pocket aces preflop as the only decision, When the hand ends, Then the Hand Review panel is open with one entry for the fold showing grade Major error, its advice and its explanation",
+          "tags": [
+            "REQ-104.1"
+          ]
+        },
+        {
+          "text": "Given auto-open review is off and a seeded six-max hand where play is folded to the user in the small blind holding pocket twos (chart: borderline raise, call acceptable), When the user folds as the only decision and the hand ends, Then the Hand Review panel opens with one entry for the fold showing grade Minor error, its advice and its explanation",
+          "tags": [
+            "REQ-104.2",
+            "REQ-104.1"
+          ]
+        },
+        {
+          "text": "Given the review opened after a wrong lone preflop fold, When 5 s pass without input, Then no new hand is dealt, and When the user chooses Deal next hand, Then the next hand is dealt",
+          "tags": [
+            "REQ-104.3"
+          ]
+        },
+        {
+          "text": "Given a lone preflop fold graded Minor error or Major error, When the fold is made and the hand ends, Then no check panel is shown",
+          "tags": [
+            "REQ-104.4"
+          ]
+        },
+        {
+          "text": "Given a Correct lone preflop fold with auto-open review on or off, When the hand ends, Then the Hand Review panel does not open and the next hand auto-deals",
+          "tags": [
+            "REQ-104.5"
+          ]
+        },
+        {
+          "text": "Given auto-open review is off, When a hand ends after a Correct lone preflop fold or after a wrong lone preflop fold, Then no grade summary badge is shown",
+          "tags": [
+            "REQ-104.6"
+          ]
+        },
+        {
+          "text": "Given a scripted seeded session that includes a Minor and a Major lone preflop fold, When the Session Report is opened, Then its error counts, error rates and leak statistics equal the expected values recorded in a test fixture from v1.0.0 for the same script",
+          "tags": [
+            "REQ-104.7"
+          ]
+        },
+        {
+          "text": "Given a wrong lone preflop fold, When it is played in a cash game and in a Sit & Go, each at Rapid and at Realistic speed, Then the Hand Review opens and waits for Deal next hand in all four cases",
+          "tags": [
+            "REQ-104.8"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [],
+      "notes": "Rule change lives in opensReview / afterHandReview (src/table/review.ts); they need the fold's grade, so the decision may move to when grades are known (onHandGraded in Table.tsx). Update the REQ-043.12 doc comment.",
+      "epic": "E02",
+      "_index": 1,
+      "ordinal": 3000
+    },
+    {
+      "key": "E01-S04",
+      "title": "Card back defaults to Blue for new and older settings",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "player",
+      "want": "my stored settings to carry a card back that defaults to Blue",
+      "benefit": "the update never resets my preferences or breaks the app, and face-down cards follow my stored choice",
+      "context": "Foundation of the card-back setting, shipped before any picker so a redeploy never breaks existing users. The settings record gains a card back value (Logo, Blue, Green, Red); face-down cards are drawn with the stored back. On a fresh install or after the user's data is cleared (Reset data), the Card back is Blue. A stored settings record saved before this change has no card back field; it must load with Card back Blue and keep every other stored setting value (today parseSettings rejects records with missing fields, so the missing field must read as the default instead of failing). The Logo choice draws the v1.0.0 logo back unchanged.",
+      "acs": [
+        {
+          "text": "Given a fresh install, When a hand is dealt, Then the stored Card back is Blue and every face-down card shows the Blue cross-hatch back",
+          "tags": [
+            "REQ-101.5"
+          ]
+        },
+        {
+          "text": "Given a stored settings record with Card back Logo, When the user's data is cleared (Reset data) and a hand is dealt, Then the stored Card back is Blue and every face-down card shows the Blue cross-hatch back",
+          "tags": [
+            "REQ-101.5"
+          ]
+        },
+        {
+          "text": "Given a stored settings record without a card back field and with Default speed Realistic, Auto-open review off, Four-colour deck on, When the app starts, Then Card back is Blue and Default speed, Auto-open review, Four-colour deck and every other stored setting keep their stored values",
+          "tags": [
+            "REQ-101.6"
+          ]
+        },
+        {
+          "text": "Given a stored settings record with Card back Logo, When a hand is dealt, Then every face-down card matches the v1.0.0 logo back unchanged",
+          "tags": [
+            "REQ-102.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S01"
+      ],
+      "notes": "src/table/settings.ts parseSettings / DEFAULT_SETTINGS (add cardBack 'logo' | 'blue' | 'green' | 'red', default 'blue'); storage in src/storage/hand-store.ts; docs/storage/settings.md should note the new field and its default. ACs use stored-record fixtures; the Settings picker is E01-S02, which depends on this story.",
+      "epic": "E01",
+      "_index": 1,
+      "ordinal": 4000
+    },
+    {
+      "key": "E01-S05",
+      "title": "Green and Red cross-hatch backs stay readable on the felt",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "the cross-hatch back in a second or third colour",
+      "benefit": "I can pick the colour that is easiest for me to read and still see each card's edge",
+      "context": "Green and Red backs use exactly the Blue lattice pattern (white border on all four sides, diagonal diamond lattice of lighter lines on a field of the colour, 8 to 12 diamonds across, left-right and top-bottom symmetrical); only the colour changes. The white border must keep at least 3:1 contrast against the felt, including Green on green felt. Original inline vector art, no image download. Shown on the table when the stored Card back is Green or Red (field from E01-S04); the Settings picker is E01-S02.",
+      "acs": [
+        {
+          "text": "Given the stored Card back is Green (then Red), When a hand is dealt, Then every opponent's face-down card shows a white border on all four sides around lighter diagonal diamond lattice lines on a green (then red) field",
+          "tags": [
+            "REQ-102.1"
+          ]
+        },
+        {
+          "text": "Given the Blue, Green and Red backs at the same card size, When their lattices are compared, Then each has the same diamond pattern with 8 to 12 diamonds across the card's width and only the colours differ",
+          "tags": [
+            "REQ-102.2"
+          ]
+        },
+        {
+          "text": "Given the Green and the Red back, When each drawing is mirrored left-right and mirrored top-bottom, Then each mirror image matches the original",
+          "tags": [
+            "REQ-102.3"
+          ]
+        },
+        {
+          "text": "Given the Green and the Red back on the table felt, When the white border colour is compared with the felt colour, Then the contrast ratio is at least 3:1 (including Green on green felt)",
+          "tags": [
+            "REQ-102.7"
+          ]
+        },
+        {
+          "text": "Given the stored Card back is Green or Red, When the table is loaded and network requests are recorded, Then drawing the back makes no image request",
+          "tags": [
+            "REQ-102.8"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S04"
+      ],
+      "notes": "Reuse the colour-parametrised lattice from E01-S01 (src/ui/cards/PlayingCard.tsx, card-art.ts); only add the two colour sets.",
+      "epic": "E01",
+      "_index": 2,
+      "ordinal": 5000
+    },
+    {
+      "key": "E01-S02",
+      "title": "Choose Logo, Blue, Green or Red card back in Settings",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "to pick the card back from swatches in Settings",
+      "benefit": "face-down cards look the way that is easiest for me to read",
+      "context": "Settings gets a Card back setting: one radio group named \"Card back\" with exactly four swatches in this order: Logo, Blue, Green, Red. Each swatch is drawn with the same art the table uses for that back and named Logo/Blue/Green/Red (visible text or accessible name). Build the swatches as a real radio group here (role, name, one checked); E01-S03 adds the visible outline/check mark, touch size and keyboard checks. Selecting a swatch saves at once, no Save step, like the other settings (REQ-050). The choice survives closing and reopening the app. A change made from the in-session Settings overlay applies to face-down cards from the next screen update (REQ-050.5). Every face-down card on every screen (table seats, half-size seat marker, showdown, any other) must use the chosen back, and its accessible name stays \"Face-down card\" for every back. The stored field, Blue default and old-record loading come from E01-S04; Green/Red art from E01-S05.",
+      "acs": [
+        {
+          "text": "Given the Settings screen, When the Card back setting is shown, Then it is one radio group named \"Card back\" with exactly four swatches in the order Logo, Blue, Green, Red, each named with its choice name, and exactly one is checked",
+          "tags": [
+            "REQ-101.1",
+            "REQ-101.2",
+            "REQ-101.3"
+          ]
+        },
+        {
+          "text": "Given the Card back swatches, When each swatch is compared with the table's face-down card for the same choice, Then it is drawn with the same art",
+          "tags": [
+            "REQ-101.2"
+          ]
+        },
+        {
+          "text": "Given a fresh install, When Settings is opened, Then the Card back swatch Blue is the one checked",
+          "tags": [
+            "REQ-101.5"
+          ]
+        },
+        {
+          "text": "Given Blue is selected, When I select the Red swatch, Then Red is saved immediately with no separate Save step and face-down cards show the red cross-hatch back",
+          "tags": [
+            "REQ-101.4"
+          ]
+        },
+        {
+          "text": "Given I selected Red, When the app is closed and reopened, Then Settings shows Red selected and face-down cards show the red cross-hatch back",
+          "tags": [
+            "REQ-101.7"
+          ]
+        },
+        {
+          "text": "Given a hand in progress with face-down cards, When I change the Card back to Green from the Settings overlay and close it, Then face-down cards show the green cross-hatch back from the next screen update",
+          "tags": [
+            "REQ-101.9"
+          ]
+        },
+        {
+          "text": "Given each of Logo, Blue, Green and Red chosen in Settings in turn, When every screen that can show a face-down card is visited (table seats, half-size seat marker, showdown and any other face-down card), Then every face-down card uses the chosen back and none uses another back",
+          "tags": [
+            "REQ-102.5"
+          ]
+        },
+        {
+          "text": "Given each of Logo, Blue, Green and Red chosen in Settings in turn, When a face-down card's accessible name is read, Then it is \"Face-down card\"",
+          "tags": [
+            "REQ-102.6"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S04",
+        "E01-S05"
+      ],
+      "notes": "Settings UI: src/ui/settings/ (SettingsScreen, SettingsDialog, settings-save.ts). Use a native radio input group (or role=radiogroup/radio) so E01-S03 only adds the outline/check mark, touch sizing and keyboard verification.",
+      "epic": "E01",
+      "_index": 3,
+      "ordinal": 6000
+    },
+    {
+      "key": "E02-S04",
+      "title": "Apply the check panel rule in every mode, after a hint and on Leave table",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "the check panel to follow the same fold rule in every game situation",
+      "benefit": "the feedback is predictable whatever mode I play",
+      "context": "Same behaviour in cash games and Sit & Go, at Rapid and Realistic speed. A Correct lone preflop fold after viewing a hint still shows the panel. A fold forced by Leave table (original REQ-004.8) is not a decision and shows no panel.",
+      "acs": [
+        {
+          "text": "Given a Correct lone preflop fold, When it is made in a cash game and in a Sit & Go, each at Rapid and at Realistic speed, Then in all four cases the check panel appears before the bots finish the hand and disappears 1.0 s (+/-0.1 s) later",
+          "tags": [
+            "REQ-103.8"
+          ]
+        },
+        {
+          "text": "Given the user viewed a hint before acting, When the user makes a Correct lone preflop fold, Then the check panel is shown",
+          "tags": [
+            "REQ-103.9"
+          ]
+        },
+        {
+          "text": "Given it is the user's turn preflop, When the user chooses Leave table and the hand is folded for them, Then no check panel is shown",
+          "tags": [
+            "REQ-103.10"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S01"
+      ],
+      "epic": "E02",
+      "_index": 3,
+      "ordinal": 7000
+    },
+    {
+      "key": "E02-S05",
+      "title": "Pause the check panel while the Settings overlay is open",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "the check panel's timer to pause while I am in Settings",
+      "benefit": "I still see the full 1.0 s of feedback after closing Settings",
+      "context": "While the Settings overlay is open, the check panel's 1.0 s timer is paused with the rest of play (original REQ-050.8) and resumes with its remaining time when the overlay closes; the remaining time is 1.0 s minus the time already shown.",
+      "acs": [
+        {
+          "text": "Given the check panel has been visible for 0.4 s, When the Settings overlay is opened for 3 s and then closed, Then the panel stays visible while the overlay is open and disappears 0.6 s (+/-0.1 s) after the overlay closes",
+          "tags": [
+            "REQ-103.12"
+          ]
+        },
+        {
+          "text": "Given the Settings overlay was opened and closed while the check panel was visible, When the panel disappears, Then the next hand is dealt 1.5 s after the result counting only time outside the overlay, and never while the panel is visible",
+          "tags": [
+            "REQ-103.12",
+            "REQ-103.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S01"
+      ],
+      "epic": "E02",
+      "_index": 4,
+      "ordinal": 8000
+    },
+    {
+      "key": "E01-S03",
+      "title": "Card back swatches work by keyboard and touch and mark the choice without colour",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "player using keyboard, touch or without colour vision",
+      "want": "to select a card back swatch without a mouse or colour vision",
+      "benefit": "I can change the card back whatever way I use the app",
+      "context": "The Card back radio group exists from E01-S02. This story makes the selected swatch visibly marked by an outline and a check mark (not colour alone), gives each swatch a touch target of at least 44 x 44 CSS px, and verifies keyboard-only use: Tab into the group, arrow keys move, Space selects.",
+      "acs": [
+        {
+          "text": "Given any swatch is selected, When the group is viewed with colour removed (greyscale), Then the selected swatch alone shows an outline and a check mark",
+          "tags": [
+            "REQ-101.3"
+          ]
+        },
+        {
+          "text": "Given the Settings screen on desktop and phone layouts, When each swatch's touch target is measured, Then it is at least 44 x 44 CSS px",
+          "tags": [
+            "REQ-101.8"
+          ]
+        },
+        {
+          "text": "Given keyboard-only use with Blue selected, When I Tab into the Card back group, press Right Arrow to reach Green and press Space, Then Green is selected and saved",
+          "tags": [
+            "REQ-101.10"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S02"
+      ],
+      "notes": "Global DoD covers the Playwright Chromium + WebKit flow and axe zero serious/critical for this screen. Face-down card accessible names are checked in E01-S02.",
+      "epic": "E01",
+      "_index": 4,
+      "ordinal": 9000
+    },
+    {
+      "key": "E02-S03",
+      "title": "Announce the check panel and respect reduced motion",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "player using a screen reader or reduced motion",
+      "want": "the check panel to be announced politely without animating",
+      "benefit": "I get the same feedback without interruption or discomfort",
+      "context": "When the check panel appears, a polite live region announces 'Correct fold'. With the OS reduce-motion setting on, it appears and disappears with no fade or scale animation. Non-blocking/no-focus behaviour (REQ-103.5) already ships with E02-S01.",
+      "acs": [
+        {
+          "text": "Given a screen reader, When the check panel appears, Then \"Correct fold\" is announced through a polite live region",
+          "tags": [
+            "REQ-103.6"
+          ]
+        },
+        {
+          "text": "Given the reduce-motion setting is on, When the check panel appears and disappears, Then no fade or scale animation runs",
+          "tags": [
+            "REQ-103.7"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S01"
+      ],
+      "epic": "E02",
+      "_index": 2,
+      "ordinal": 10000
+    }
+  ],
+  "dod_global": [
+    {
+      "text": "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "tags": []
+    },
+    {
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "tags": []
+    },
+    {
+      "text": "Coverage thresholds from the original baseline still hold",
+      "tags": []
+    },
+    {
+      "text": "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "tags": []
+    },
+    {
+      "text": "No new network requests beyond the app's own files",
+      "tags": [
+        "REQ-102.8"
+      ]
+    },
+    {
+      "text": "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push",
+      "tags": [
+        "REQ-105.1"
+      ]
+    },
+    {
+      "text": "CI workflow is green on the story's branch",
+      "tags": []
+    },
+    {
+      "text": "Story documentation is written and published to Backlog.md",
+      "tags": []
+    }
+  ]
+}

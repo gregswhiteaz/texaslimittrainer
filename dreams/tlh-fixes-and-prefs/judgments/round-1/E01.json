@@ -1,0 +1,135 @@
+{
+ "scope": "E01",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-101.1",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC1"
+  },
+  {
+   "clause": "REQ-101.2",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC1, E01-S02#AC2"
+  },
+  {
+   "clause": "REQ-101.3",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC1, E01-S03#AC2"
+  },
+  {
+   "clause": "REQ-101.4",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC3"
+  },
+  {
+   "clause": "REQ-101.5",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC1, E01-S04#AC2"
+  },
+  {
+   "clause": "REQ-101.6",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC3"
+  },
+  {
+   "clause": "REQ-101.7",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC4"
+  },
+  {
+   "clause": "REQ-101.8",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC3"
+  },
+  {
+   "clause": "REQ-101.9",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC5"
+  },
+  {
+   "clause": "REQ-101.10",
+   "verdict": "covered",
+   "evidence": "DoD-global#4, E01-S03#AC4"
+  },
+  {
+   "clause": "REQ-102.1",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC1, E01-S02#AC6"
+  },
+  {
+   "clause": "REQ-102.2",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC2, E01-S02#AC6"
+  },
+  {
+   "clause": "REQ-102.3",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC3"
+  },
+  {
+   "clause": "REQ-102.4",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC7"
+  },
+  {
+   "clause": "REQ-102.5",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC1, E01-S01#AC4"
+  },
+  {
+   "clause": "REQ-102.6",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC5, E01-S03#AC5"
+  },
+  {
+   "clause": "REQ-102.7",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC6, E01-S02#AC8"
+  },
+  {
+   "clause": "REQ-102.8",
+   "verdict": "covered",
+   "evidence": "DoD-global#5, E01-S01#AC7, E01-S01#DoD1"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E01-E01-S02-hidden-dependency",
+   "severity": "HIGH",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "E01-S02 / E01-S04",
+   "evidence": "E01-S02 adds the cardBack field to the settings record, but REQ-101.5/.6 (default Blue, old records load) live only in E01-S04, ordered after it (ordinal 5000). S04's own note says parseSettings rejects records with missing fields today, and green main pushes redeploy to Pages, so shipping S02 alone makes existing users' stored settings fail to load. S02 AC3 also assumes Blue is already selected.",
+   "fix": "Move the default and old-record migration (AC1-AC3 of E01-S04) into E01-S02, or order E01-S04 (field, default, tolerant parse) before E01-S02 and make S02 depend on it."
+  },
+  {
+   "id": "J-E01-E01-S02#AC-REQ-102.5-sweep",
+   "severity": "MEDIUM",
+   "class": "weak-coverage",
+   "owner": "weaver",
+   "location": "E01-S02#AC3-AC5",
+   "evidence": "REQ-102.5 (no screen keeps the old back) is checked only for Blue (E01-S01#AC4). S02 checks 'table face-down cards' for Red/Green but no AC sweeps seat markers/other face-down cards for a non-Blue choice.",
+   "fix": "Add to S02: Given Green chosen, When every screen that can show a face-down card is visited, Then none draws the Blue or logo back [REQ-102.5]"
+  },
+  {
+   "id": "J-E01-E01-S03#AC5-duplicate",
+   "severity": "MEDIUM",
+   "class": "duplicate",
+   "owner": "weaver",
+   "location": "E01-S03#AC5 vs E01-S01#AC5",
+   "evidence": "Both ACs check the face-down card accessible name (REQ-102.6); S03 is a settings-accessibility story and this AC is about table cards.",
+   "fix": "Keep one check in S01 for Blue and extend S02 to cover all four backs; drop from S03."
+  },
+  {
+   "id": "J-E01-E01-S03-retrofit",
+   "severity": "LOW",
+   "class": "invest-valuable",
+   "owner": "weaver",
+   "location": "E01-S03",
+   "evidence": "Radio-group semantics, check mark and keyboard use are split from S02 as a retrofit; S02 swatches ship without them (milestone m-4 both, so tolerable).",
+   "fix": "Optionally note in S02 that swatches are built as a radio group so S03 only verifies; or merge."
+  }
+ ],
+ "summary": "All 18 clauses covered; one hidden-dependency HIGH (default/migration after the story that adds the field)."
+}
