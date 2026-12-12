@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { SPEEDS } from '../../table/session';
 import { DEFAULT_SETTINGS, type DefaultSpeed, type Settings } from '../../table/settings';
 import { APP_VERSION, versionText } from '../app-version';
-import type { DeckColours } from '../cards/card-art';
+import type { CardBackChoice, DeckColours } from '../cards/card-art';
 import { SPEED_LABELS } from '../speed-labels';
 import { useHeadingFocus } from '../useHeadingFocus';
 import { ResetDataDialog } from './ResetDataDialog';
@@ -67,6 +67,11 @@ export function withDefaultSpeed(
 /** The deck mode the saved settings ask for; two-colour while settings are still loading. */
 export function deckColoursOf(settings: Settings | undefined): DeckColours {
   return (settings ?? DEFAULT_SETTINGS).fourColourDeck ? 'four-colour' : 'two-colour';
+}
+
+/** The card back the saved settings ask for; Blue while settings are still loading (REQ-101.5). */
+export function cardBackOf(settings: Settings | undefined): CardBackChoice {
+  return (settings ?? DEFAULT_SETTINGS).cardBack;
 }
 
 /** The record after Deck colours changes; undefined (no change) while settings are still loading. */

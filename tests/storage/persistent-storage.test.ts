@@ -255,7 +255,7 @@ describe('meta store', () => {
 
     const upgraded = openHandStore(old);
     expect(await upgraded.readPersistentStorage()).toBeNull();
-    expect(await upgraded.readSettings()).toEqual(settings);
+    expect(await upgraded.readSettings()).toEqual({ ...settings, cardBack: 'blue' });
     const stored = await withDb(old, async (db) => {
       const transaction = db.transaction(
         [HANDS_STORE, SESSIONS_STORE, REPORTS_STORE, SETTINGS_STORE, META_STORE],

@@ -5,6 +5,9 @@ import { DEFAULT_SESSION_CONFIG, type CashSessionConfig } from './session';
 
 export type DefaultSpeed = 'rapid' | 'realistic';
 
+/** TASK-14.5 adds 'green' and 'red' with their art. */
+export type CardBackSetting = 'logo' | 'blue';
+
 export interface Settings {
   /** REQ-050.1 */
   readonly defaultSpeed: DefaultSpeed;
@@ -16,6 +19,8 @@ export interface Settings {
   readonly fourColourDeck: boolean;
   /** E12-S07 */
   readonly botBanter: boolean;
+  /** REQ-101 */
+  readonly cardBack: CardBackSetting;
 }
 
 export const DEFAULT_SETTINGS: Settings = Object.freeze({
@@ -24,6 +29,7 @@ export const DEFAULT_SETTINGS: Settings = Object.freeze({
   showOpponentStyles: true,
   fourColourDeck: false,
   botBanter: true,
+  cardBack: 'blue',
 });
 
 export interface SettingsReader {
@@ -43,7 +49,7 @@ const BOOLEAN_FIELDS = [
   'botBanter',
 ] as const;
 
-/** A copy of `value`'s five settings fields; throws RangeError('Invalid settings: <first bad field>'). */
+/** A copy of `value`'s settings fields (a missing cardBack reads as 'blue', REQ-101.6); throws RangeError('Invalid settings: <first bad field>'). */
 export function parseSettings(value: unknown): Settings {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     throw new RangeError('Invalid settings: settings');
@@ -56,12 +62,17 @@ export function parseSettings(value: unknown): Settings {
   for (const field of BOOLEAN_FIELDS) {
     if (typeof record[field] !== 'boolean') throw new RangeError(`Invalid settings: ${field}`);
   }
+  const { cardBack = 'blue' } = record;
+  if (cardBack !== 'logo' && cardBack !== 'blue') {
+    throw new RangeError('Invalid settings: cardBack');
+  }
   return {
     defaultSpeed,
     autoOpenReview: record.autoOpenReview as boolean,
     showOpponentStyles: record.showOpponentStyles as boolean,
     fourColourDeck: record.fourColourDeck as boolean,
     botBanter: record.botBanter as boolean,
+    cardBack,
   };
 }
 

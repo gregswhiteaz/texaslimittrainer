@@ -11,6 +11,7 @@ const DEFAULTS = {
   showOpponentStyles: true,
   fourColourDeck: false,
   botBanter: true,
+  cardBack: 'blue',
 };
 /** Forced wide fonts stand in for Linux's wider system fonts (copied from e2e/hint-labels.spec.ts). */
 const FONTS: readonly (readonly [string, string | null])[] = [

@@ -32,6 +32,7 @@ const S: Settings = {
   showOpponentStyles: false,
   fourColourDeck: true,
   botBanter: false,
+  cardBack: 'blue',
 };
 
 const roots: { root: Root; container: HTMLElement }[] = [];

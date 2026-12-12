@@ -78,6 +78,7 @@ describe('Default speed', () => {
       showOpponentStyles: false,
       fourColourDeck: true,
       botBanter: false,
+      cardBack: 'blue',
     };
     const copy = { ...S };
     const next = withDefaultSpeed(S, 'realistic');

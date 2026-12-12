@@ -22,6 +22,7 @@ export function readStore(store: string): Promise<unknown[]> {
             showOpponentStyles: true,
             fourColourDeck: false,
             botBanter: true,
+            cardBack: 'blue',
           },
           'settings',
         );
@@ -59,6 +60,7 @@ export function seedStoredRecords(records: unknown[]): Promise<void> {
             showOpponentStyles: true,
             fourColourDeck: false,
             botBanter: true,
+            cardBack: 'blue',
           },
           'settings',
         );
@@ -98,6 +100,7 @@ export function seedStoredSessions(records: unknown[]): Promise<void> {
             showOpponentStyles: true,
             fourColourDeck: false,
             botBanter: true,
+            cardBack: 'blue',
           },
           'settings',
         );
@@ -137,6 +140,7 @@ export function seedStoredReports(records: unknown[]): Promise<void> {
             showOpponentStyles: true,
             fourColourDeck: false,
             botBanter: true,
+            cardBack: 'blue',
           },
           'settings',
         );
@@ -177,6 +181,7 @@ export function readAllStores(): Promise<Record<string, [IDBValidKey, unknown][]
             showOpponentStyles: true,
             fourColourDeck: false,
             botBanter: true,
+            cardBack: 'blue',
           },
           'settings',
         );
@@ -228,6 +233,7 @@ export function seedStoredEntries(entries: [string, IDBValidKey | null, unknown]
             showOpponentStyles: true,
             fourColourDeck: false,
             botBanter: true,
+            cardBack: 'blue',
           },
           'settings',
         );

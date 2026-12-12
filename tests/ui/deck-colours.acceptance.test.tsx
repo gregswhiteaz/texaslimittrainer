@@ -139,6 +139,7 @@ const S: Settings = {
   showOpponentStyles: false,
   fourColourDeck: false,
   botBanter: false,
+  cardBack: 'blue',
 };
 
 it('choosing a deck sends the whole record with only fourColourDeck changed and nothing while loading', () => {

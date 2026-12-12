@@ -11,6 +11,7 @@ const DEFAULTS = {
   showOpponentStyles: true,
   fourColourDeck: false,
   botBanter: true,
+  cardBack: 'blue',
 };
 
 const menu = (page: Page) => page.getByRole('navigation', { name: 'Main menu' });

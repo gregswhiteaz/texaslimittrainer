@@ -101,6 +101,7 @@ describe('Bot banter in Settings', () => {
       showOpponentStyles: false,
       fourColourDeck: true,
       botBanter: true,
+      cardBack: 'blue',
     };
     expect(withBotBanter(undefined, false)).toBeUndefined();
     expect(withBotBanter(undefined, true)).toBeUndefined();

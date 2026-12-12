@@ -11,6 +11,7 @@ const DEFAULTS = {
   showOpponentStyles: true,
   fourColourDeck: false,
   botBanter: true,
+  cardBack: 'blue',
 };
 const MESSAGE = 'Your change could not be saved, so the setting is unchanged.';
 

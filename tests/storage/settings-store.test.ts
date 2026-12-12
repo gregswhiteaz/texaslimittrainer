@@ -19,6 +19,7 @@ const DEFAULTS = {
   showOpponentStyles: true,
   fourColourDeck: false,
   botBanter: true,
+  cardBack: 'blue',
 };
 
 /** Opens `DB_NAME` at its current version, runs `body` and closes it. */

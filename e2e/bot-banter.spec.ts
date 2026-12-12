@@ -12,6 +12,7 @@ const DEFAULTS = {
   showOpponentStyles: true,
   fourColourDeck: false,
   botBanter: true,
+  cardBack: 'blue',
 };
 /** Forced wide fonts stand in for Linux's wider system fonts (e2e/crowded-result.spec.ts). */
 const FONTS: readonly (readonly [string, string | null])[] = [

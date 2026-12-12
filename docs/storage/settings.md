@@ -33,16 +33,21 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
 | `showOpponentStyles` | boolean                    | `true`    | REQ-050.3   |
 | `fourColourDeck`     | boolean                    | `false`   | REQ-050.4   |
 | `botBanter`          | boolean                    | `true`    | E12-S07     |
+| `cardBack`           | `'logo'` \| `'blue'`       | `'blue'`  | REQ-101.5   |
 
-`DEFAULT_SETTINGS` is frozen.
+`DEFAULT_SETTINGS` is frozen. `cardBack` (TASK-14.3) is the face-down card back; TASK-14.5 adds `'green'` and
+`'red'` together with their art.
 
 ## Reading
 
 `readSettings()` reads the key `'settings'` in a read-only transaction:
 
 - No record: resolves `DEFAULT_SETTINGS`.
-- A record: resolves `parseSettings(record)`. The record must be a non-null, non-array object with all five
-  fields of the right type. Extra fields are ignored and left out of the result. Otherwise it rejects with
+- A record: resolves `parseSettings(record)`. The record must be a non-null, non-array object with every
+  field of the right type, except that a missing `cardBack` (absent or `undefined`, as in a record saved before
+  TASK-14.3) reads as `'blue'` and every other value is kept (REQ-101.6). Any other `cardBack` value (`null`,
+  `'Blue'`, `'green'` …) is invalid. Reading never writes: such a record stays as stored until the next
+  `writeSettings`, which stores all six fields. There is no DB version bump for `cardBack`. Extra fields are ignored and left out of the result. Otherwise it rejects with
   `RangeError('Invalid settings: <field>')`, naming the first bad or missing field in the table's order
   (`settings` when the record is not an object). There is no silent fallback; callers decide.
 - If the database cannot be opened (for example `VersionError`), it rejects with that error, like every other
@@ -83,6 +88,10 @@ adds the `meta` store for the persistent-storage record (TASK-13.2, see `persist
   Speed choice starts there and Game Config mounts only after the launch read settles. The Default speed
   radios in the Settings Play section (Rapid, Realistic; TASK-12.5) write `defaultSpeed`. A running or paused
   session keeps the speed in its own config.
+- App wraps every screen in `DeckColoursContext.Provider value={deckColoursOf(settings)}` and
+  `CardBackContext.Provider value={cardBackOf(settings)}` (`src/ui/cards/PlayingCard.tsx`). Every `CardBack`
+  without a `back` prop draws the stored card back; while the launch read is pending, and after Reset data, it
+  is `'blue'` (`DEFAULT_SETTINGS`). The card gallery passes `back="logo"` explicitly.
 
 ## Reset all data (TASK-12.4)
 
@@ -101,7 +110,13 @@ may write its session again.
 
 ## Tests
 
-- `tests/table/settings.test.ts`: `parseSettings` and the defaults.
+- `tests/table/settings.test.ts`: `parseSettings` and the defaults, including a missing or invalid `cardBack`.
+- `tests/storage/settings-card-back.test.ts`: a fresh install stores `cardBack: 'blue'`, an old record without it
+  loads as Blue and is left unchanged on disk, and Reset data turns Logo back into Blue.
+- `tests/ui/card-back-setting.acceptance.test.tsx`: every face-down card follows `CardBackContext`, the Logo
+  choice draws the v1.0.0 logo back unchanged, and App provides the context.
+- `e2e/card-back-setting.spec.ts`: an old record loads with every value kept and Blue face-down cards (Chromium
+  and WebKit, axe, same-origin).
 - `tests/storage/settings-store.test.ts` (Vitest with `fake-indexeddb`): a new database stores the defaults, a
   missing or invalid record, and an upgrade from a version 3 database with data.
 - `tests/storage/settings-write.test.ts`: `writeSettings` replaces, validates, strips extra fields and keeps the

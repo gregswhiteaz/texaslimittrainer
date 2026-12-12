@@ -22,6 +22,7 @@ const DEFAULTS = {
   showOpponentStyles: true,
   fourColourDeck: false,
   botBanter: true,
+  cardBack: 'blue',
 };
 const LABEL = 'Open the hand review panel after every hand';
 /** The hands searched for a hand with a user decision. */

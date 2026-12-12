@@ -47,6 +47,7 @@ async function seeded(): Promise<{ factory: IDBFactory; store: Store }> {
     showOpponentStyles: false,
     fourColourDeck: true,
     botBanter: false,
+    cardBack: 'blue',
   });
   await store.writePersistentStorage(true);
   await store.writeLastConfig({

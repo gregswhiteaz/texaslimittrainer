@@ -18,14 +18,19 @@ import { restoreObserved, restoreSession, type SessionRecord } from '../table/se
 import type { SessionReport } from '../table/session-report';
 import { DEFAULT_SETTINGS, gameConfigDefaults, type Settings } from '../table/settings';
 import { resumeSummary } from '../table/table-view';
-import { DeckColoursContext } from './cards/PlayingCard';
+import { CardBackContext, DeckColoursContext } from './cards/PlayingCard';
 import { GameConfigScreen } from './config/GameConfigScreen';
 import { endLeftSession, type EndOutcome } from './end-left-session';
 import { EndFailedScreen } from './error/EndFailedScreen';
 import { HomeScreen } from './home/HomeScreen';
 import { ReportScreen } from './report/ReportScreen';
 import { createSettingsSaver } from './settings/settings-save';
-import { deckColoursOf, SettingsScreen, showsStorageWarning } from './settings/SettingsScreen';
+import {
+  cardBackOf,
+  deckColoursOf,
+  SettingsScreen,
+  showsStorageWarning,
+} from './settings/SettingsScreen';
 import { StatisticsScreen } from './stats/StatisticsScreen';
 import { TableScreen } from './table/TableScreen';
 import { tableWritesSettled, type ResumedSession } from './table/useTableSession';
@@ -700,7 +705,7 @@ export default function App({
 
   return (
     <DeckColoursContext.Provider value={deckColoursOf(settings)}>
-      {content}
+      <CardBackContext.Provider value={cardBackOf(settings)}>{content}</CardBackContext.Provider>
     </DeckColoursContext.Provider>
   );
 }

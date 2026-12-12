@@ -36,6 +36,9 @@ export type { CardBackChoice, DeckColours } from './card-art';
 /** Default 'two-colour' (REQ-050.4 default off). TASK-12.7 provides the user's setting. */
 export const DeckColoursContext = createContext<DeckColours>('two-colour');
 
+/** Default 'blue' (REQ-101.5). App provides the stored Settings.cardBack. */
+export const CardBackContext = createContext<CardBackChoice>('blue');
+
 export interface PlayingCardProps {
   card: Card;
   /** Overrides DeckColoursContext. */
@@ -104,7 +107,7 @@ export function PlayingCard({ card, deck }: PlayingCardProps): React.JSX.Element
 export interface CardBackProps {
   /** 'small' is the half-size seat marker (A-1); the artwork scales with it. */
   size?: 'standard' | 'small';
-  /** Default 'blue'; 'logo' is the v1.0.0 back. */
+  /** Overrides CardBackContext; 'logo' is the v1.0.0 back. */
   back?: CardBackChoice;
 }
 
@@ -137,7 +140,9 @@ function LogoBackArt(): React.JSX.Element {
   );
 }
 
-export function CardBack({ size = 'standard', back = 'blue' }: CardBackProps): React.JSX.Element {
+export function CardBack({ size = 'standard', back }: CardBackProps): React.JSX.Element {
+  const contextBack = useContext(CardBackContext);
+  const choice = back ?? contextBack;
   const scale = size === 'small' ? 0.5 : 1;
   return (
     <svg
@@ -148,9 +153,9 @@ export function CardBack({ size = 'standard', back = 'blue' }: CardBackProps): R
       role="img"
       aria-label="Face-down card"
       data-card="back"
-      data-back={back}
+      data-back={choice}
     >
-      {back === 'logo' ? (
+      {choice === 'logo' ? (
         <LogoBackArt />
       ) : (
         <>
@@ -168,13 +173,13 @@ export function CardBack({ size = 'standard', back = 'blue' }: CardBackProps): R
             width={CARD_WIDTH - 2 * BACK_FIELD_INSET}
             height={CARD_HEIGHT - 2 * BACK_FIELD_INSET}
             rx={2}
-            fill={LATTICE_COLOURS[back].field}
+            fill={LATTICE_COLOURS[choice].field}
           />
           <path
             data-part="lattice"
             d={LATTICE_PATH}
             fill="none"
-            stroke={LATTICE_COLOURS[back].line}
+            stroke={LATTICE_COLOURS[choice].line}
             strokeWidth={LATTICE_STROKE_WIDTH}
             strokeLinecap="butt"
           />

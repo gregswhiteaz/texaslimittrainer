@@ -24,6 +24,7 @@ const DEFAULTS = {
   showOpponentStyles: true,
   fourColourDeck: false,
   botBanter: true,
+  cardBack: 'blue',
 };
 const FOUR_COLOUR = { ...DEFAULTS, fourColourDeck: true };
 /** The hands searched for a decided hand or a flop. */
