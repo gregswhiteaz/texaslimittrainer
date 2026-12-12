@@ -3,66 +3,66 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/ui/card-back-colours.acceptance.test.tsx::green and red backs are white-bordered lattices on every face-down card`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `tests/ui/card-back-colours.acceptance.test.tsx::blue green and red share one lattice and differ only in colour`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `tests/ui/card-back-colours.acceptance.test.tsx::green and red backs are mirror symmetric`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `tests/ui/card-back-colours.acceptance.test.tsx::the white border contrasts 3 to 1 with the felt for green and red`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5, DoD#5",
     "verification": "acceptance `tests/ui/card-back-colours.acceptance.test.tsx::green and red backs load no image and keep the face-down name`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#1, AC#5, DoD#4, DoD#5",
     "verification": "acceptance `e2e/card-back-colours.spec.ts::a stored Green card back draws on every opponent and loads no image`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#1",
     "verification": "unit `tests/table/settings.test.ts::parseSettings accepts valid settings and names the first bad field`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#2, AC#3",
     "verification": "command `npm run e2e -- e2e/cards.visual.spec.ts` (macOS, darwin baselines)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#6",
     "verification": "command `git diff --stat main -- package.json` (empty output)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#7, DoD#8",
     "verification": "manual `gh run list --branch doit/TASK-14.5 --limit 5` shows the latest CI and Visual runs as success; `backlog doc list --plain` lists the TASK-14.5 story doc",
-    "status": "pending"
+    "status": "pass"
   }
 ]
