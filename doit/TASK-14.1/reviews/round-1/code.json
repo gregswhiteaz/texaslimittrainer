@@ -1,0 +1,11 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..10 correctness","result":"pass"},
+{"item":"SPEC-01..10 test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/table-art.spec.ts:duplicated-card-back-check","severity":"MINOR","file":"e2e/table-art.spec.ts","line":204,"issue":"The same 14-line card-back media/url() check is pasted into a second test (axe test); spec only asked to extend the 'load no image' test.","evidence":"Identical evaluateAll block at lines ~171-183 and ~205-217.","fix":"Drop the copy in 'the table with drawn art has no serious axe violations' (or extract one helper)."},
+{"fingerprint":"e2e/cards.spec.ts:locator-narrowing-deviation","severity":"NIT","file":"e2e/cards.spec.ts","line":189,"issue":"Recorded deviation judged acceptable: scoping to the card-back testid keeps toHaveCount(1) and the logo assertions unchanged; it would still fail if the logo back broke.","evidence":"Only the locator changed.","fix":"None needed."}],
+"summary":"Lattice math verified (19+19 segments, clipped, symmetric); CardBack blue/logo split matches spec; tests assert specified values and would fail on broken geometry/colours. No package.json or slow-test changes (Lean CI ok). Changed lines (530) marginally exceed the 520 budget; no scope creep. Linux baselines absent as expected."}

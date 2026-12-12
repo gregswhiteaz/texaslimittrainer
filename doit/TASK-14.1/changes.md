@@ -17,3 +17,4 @@
 - `e2e/table.visual.spec.ts-snapshots/table-preflop-webkit-darwin.png` — regenerated (Blue seat markers).
 
 No new dependencies. Linux baselines (`*-linux.png`) untouched; the orchestrator adds them (A-5).
+- e2e/*-snapshots/{table-preflop,card-back-blue}-{chromium,webkit}-linux.png — Linux baselines from Visual run 49022501153 (update=true), added by the orchestrator (A-5)

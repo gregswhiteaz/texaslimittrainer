@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "Static SVG art and a React prop, plus tests and PNG baselines; no storage, network, URL parsing, HTML injection, dependencies or CI changes", "findings": []}
