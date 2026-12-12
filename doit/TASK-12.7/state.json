@@ -3286,7 +3286,20 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-12T14:05:21",
+      "event": "unlock",
+      "file": "tests/ui/deck-colours.acceptance.test.tsx",
+      "reason": "TASK-14.3 Q-1: add cardBack: 'blue' to typed Settings literals / expected stored records; no assertion removed"
+    },
+    {
+      "t": "2026-12-12T14:05:21",
+      "event": "unlock",
+      "file": "e2e/deck-colours.spec.ts",
+      "reason": "TASK-14.3 Q-1: add cardBack: 'blue' to typed Settings literals / expected stored records; no assertion removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.7",
   "spec_sha256": "a74fad300683faaaa4dbe5085d4175bc154599e489bad1f7b47cdae3b6af8798",
   "review_findings": {
@@ -3295,5 +3308,9 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-266"
+  "doc_id": "doc-266",
+  "relock_pending": [
+    "tests/ui/deck-colours.acceptance.test.tsx",
+    "e2e/deck-colours.spec.ts"
+  ]
 }

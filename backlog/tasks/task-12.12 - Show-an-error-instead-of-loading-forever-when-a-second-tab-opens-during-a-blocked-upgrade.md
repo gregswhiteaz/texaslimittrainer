@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T11:43:00Z'
-updated_date: '2026-12-01T01:36:00Z'
+updated_date: '2026-12-12T21:05:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -56,6 +56,8 @@ Build: OPEN_TIMEOUT_MS 10 s to first open event (A-1) via blocked-open path; tid
 Step 6a: none created (docs rewrap NIT has no behaviour change; slowed-upgrade test MINOR is covered by design per spec D-2).
 
 Locked test unlocked by TASK-13.6 Q-4 (DB_VERSION 5 -> 6 re-pin only; every check kept).
+
+TASK-14.3 (Q-1, autopilot): locked tests unlocked to add cardBack: 'blue' to Settings literals / expected records; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

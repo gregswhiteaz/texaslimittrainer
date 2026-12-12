@@ -1,10 +1,11 @@
 ---
 id: TASK-14.3
 title: Card back defaults to Blue for new and older settings
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-12T21:05:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -59,3 +60,14 @@ Plan key: E01-S04 · Dream: tlh-fixes-and-prefs
 - [ ] #7 CI workflow is green on the story's branch
 - [ ] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Settings gains cardBack ('logo'|'blue'), default 'blue'; parseSettings reads a missing field as 'blue', rejects other values
+2. CardBackContext at the App root feeds CardBack's default; explicit back prop overrides
+3. Fixture updates: add cardBack: 'blue' to typed literals / expected records (owners' locked tests unlocked, Q-1)
+4. Tests: settings-card-back unit, parseSettings rules, card-back-setting component, one e2e journey (old record loads as Blue)
+
+Full spec: doit/TASK-14.3/spec.md
+<!-- SECTION:PLAN:END -->

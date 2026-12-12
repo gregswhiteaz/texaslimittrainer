@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T18:13:00Z'
+updated_date: '2026-12-12T21:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -83,6 +83,8 @@ AC added from TASK-9.7 follow-up (code review MINOR badge-click-races-auto-deal-
 Build: Settings > Play checkbox 'Open the hand review panel after every hand' (default on); off = review opens only from the badge, scoped to that hand. Locked edits D-5 + Q-2 (settings-overlay count 3->4, owner TASK-12.3). Gate PASS (13 files, budget warn).
 
 Step 6a: no follow-up tasks. Suggested happy-dom Table test for the render-time review drop is a minor test-quality gap (line is covered via pure scopeToHand tests, A-3) and no planned story touches that Table code — recorded as below the value bar.
+
+TASK-14.3 (Q-1, autopilot): locked tests unlocked to add cardBack: 'blue' to Settings literals / expected records; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

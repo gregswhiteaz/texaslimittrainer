@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-01T19:00:00Z'
+updated_date: '2026-12-12T21:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -86,6 +86,8 @@ Deviation Q-2 (auto-accepted): D-5(2) locked edit counts 'name="default-speed"' 
 Build: Deck colours radios (Two-colour default / Four-colour) first in Settings Display; App provides DeckColoursContext so table + Hand Review cards follow it, overlay change redraws current hand. Locked edits Q-1 (3) + Q-2 wording deviation. Gate PASS (8 files; 871 lines vs 560 budget warn — mostly App.tsx re-indent).
 
 Step 6a: no follow-up tasks. deck= scan / faces() regex hardening is a minor test-quality gap (guard works for every current call site) — below the value bar.
+
+TASK-14.3 (Q-1, autopilot): locked tests unlocked to add cardBack: 'blue' to Settings literals / expected records; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

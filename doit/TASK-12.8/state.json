@@ -3394,6 +3394,24 @@
       "event": "unlock",
       "file": "e2e/bot-banter-replay.spec.ts",
       "reason": "review r1 MAJOR: move replay check back to every-push suite (A-6 reversed), extend to H+5 hands \u2014 strengthen only"
+    },
+    {
+      "t": "2026-12-12T14:05:21",
+      "event": "unlock",
+      "file": "tests/ui/bot-banter.acceptance.test.tsx",
+      "reason": "TASK-14.3 Q-1: add cardBack: 'blue' to typed Settings literals / expected stored records; no assertion removed"
+    },
+    {
+      "t": "2026-12-12T14:05:21",
+      "event": "unlock",
+      "file": "e2e/bot-banter.spec.ts",
+      "reason": "TASK-14.3 Q-1: add cardBack: 'blue' to typed Settings literals / expected stored records; no assertion removed"
+    },
+    {
+      "t": "2026-12-12T14:05:21",
+      "event": "unlock",
+      "file": "e2e/bot-banter-replay.spec.ts",
+      "reason": "TASK-14.3 Q-1: add cardBack: 'blue' to typed Settings literals / expected stored records; no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.8",
@@ -3402,7 +3420,11 @@
     "1": 1,
     "2": 0
   },
-  "relock_pending": [],
+  "relock_pending": [
+    "tests/ui/bot-banter.acceptance.test.tsx",
+    "e2e/bot-banter.spec.ts",
+    "e2e/bot-banter-replay.spec.ts"
+  ],
   "brief_history": {
     "e2e/bot-banter-replay.spec.ts:wiring-only-covered-by-opt-in-slow-test": [
       "review r1"

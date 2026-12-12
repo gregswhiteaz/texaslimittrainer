@@ -3277,11 +3277,28 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-12T14:05:21",
+      "event": "unlock",
+      "file": "tests/ui/auto-open-review.acceptance.test.tsx",
+      "reason": "TASK-14.3 Q-1: add cardBack: 'blue' to typed Settings literals / expected stored records; no assertion removed"
+    },
+    {
+      "t": "2026-12-12T14:05:21",
+      "event": "unlock",
+      "file": "e2e/auto-open-review.spec.ts",
+      "reason": "TASK-14.3 Q-1: add cardBack: 'blue' to typed Settings literals / expected stored records; no assertion removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.6",
   "spec_sha256": "11ab55e0423c9837c9e995faf6fb7bd78846c2b92eced379547c8936fd081251",
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-265"
+  "doc_id": "doc-265",
+  "relock_pending": [
+    "tests/ui/auto-open-review.acceptance.test.tsx",
+    "e2e/auto-open-review.spec.ts"
+  ]
 }

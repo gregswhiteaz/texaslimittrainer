@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-25T17:01:00Z'
-updated_date: '2026-11-27T12:12:00Z'
+updated_date: '2026-12-12T21:05:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -49,6 +49,8 @@ Full spec: doit/TASK-12.11/spec.md
 Build: createSettingsSaver (latest save wins, revert on failure); role=alert message after Settings header; unit/acceptance/e2e tests; docs; gate PASS
 
 Step 6a: TASK-12.12 AC added (clear-on-next-change e2e).
+
+TASK-14.3 (Q-1, autopilot): locked tests unlocked to add cardBack: 'blue' to Settings literals / expected records; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

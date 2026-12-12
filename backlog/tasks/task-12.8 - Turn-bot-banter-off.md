@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:47:00Z'
-updated_date: '2026-12-02T00:12:00Z'
+updated_date: '2026-12-12T21:05:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -81,6 +81,8 @@ Full spec: doit/TASK-12.8/spec.md
 Build: 'Bot banter' checkbox last in Settings Display (screen + overlay); useBanter(enabled) shows/logs nothing when off, decisions untouched. Locked edits Q-1 (3). Slow opt-in replay spec. Gate PASS (14 files; 709 lines vs 620 warn, mostly tests).
 
 Deviation Q-2: A-6 reversed — bot-banter replay e2e back in every-push suite (runs ~4 s), extended to H+5 hands (review r1 MAJOR).
+
+TASK-14.3 (Q-1, autopilot): locked tests unlocked to add cardBack: 'blue' to Settings literals / expected records; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
