@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-25T14:22:00Z'
-updated_date: '2026-12-02T02:48:00Z'
+updated_date: '2026-12-12T22:43:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -59,6 +59,8 @@ Build: buttonTabKey helper (Tab first, Alt+Tab fallback, probe page); four e2e f
 Step 6a: none (optional manual off-setting run is the user's choice; tabOrder merge is a tidy-up below the bar).
 
 Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
+
+TASK-14.2 (autopilot): e2e/settings.spec.ts unlocked to add the Card back radios to the pinned control list and Tab order.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

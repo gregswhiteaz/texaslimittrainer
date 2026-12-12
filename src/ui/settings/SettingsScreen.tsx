@@ -1,8 +1,15 @@
 import { useRef, useState } from 'react';
 import { SPEEDS } from '../../table/session';
-import { DEFAULT_SETTINGS, type DefaultSpeed, type Settings } from '../../table/settings';
+import {
+  CARD_BACKS,
+  DEFAULT_SETTINGS,
+  type CardBackSetting,
+  type DefaultSpeed,
+  type Settings,
+} from '../../table/settings';
 import { APP_VERSION, versionText } from '../app-version';
 import type { CardBackChoice, DeckColours } from '../cards/card-art';
+import { CardBackSwatch } from '../cards/PlayingCard';
 import { SPEED_LABELS } from '../speed-labels';
 import { useHeadingFocus } from '../useHeadingFocus';
 import { ResetDataDialog } from './ResetDataDialog';
@@ -81,6 +88,21 @@ export function withDeckColours(
 ): Settings | undefined {
   return settings && { ...settings, fourColourDeck: deck === 'four-colour' };
 }
+
+/** The record after Card back changes; undefined (no change) while settings are still loading. */
+export function withCardBack(
+  settings: Settings | undefined,
+  cardBack: CardBackSetting,
+): Settings | undefined {
+  return settings && { ...settings, cardBack };
+}
+
+export const CARD_BACK_LABELS: Readonly<Record<CardBackSetting, string>> = {
+  logo: 'Logo',
+  blue: 'Blue',
+  green: 'Green',
+  red: 'Red',
+};
 
 const DECK_COLOURS = [
   ['two-colour', 'Two-colour'],
@@ -181,6 +203,26 @@ export function SettingsContent({
                 }}
               />
               {label}
+            </label>
+          ))}
+        </fieldset>
+        <fieldset className="settings-choice card-back-choice">
+          <legend>Card back</legend>
+          {CARD_BACKS.map((value) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="card-back"
+                value={value}
+                checked={cardBackOf(settings) === value}
+                disabled={settings === undefined || onSettingsChange === undefined}
+                onChange={() => {
+                  const next = withCardBack(settings, value);
+                  if (next !== undefined) onSettingsChange?.(next);
+                }}
+              />
+              <CardBackSwatch back={value} />
+              {CARD_BACK_LABELS[value]}
             </label>
           ))}
         </fieldset>

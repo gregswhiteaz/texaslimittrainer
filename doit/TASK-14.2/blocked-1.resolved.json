@@ -1,0 +1,9 @@
+{
+  "spec": "SPEC-01",
+  "reason": "Spec §2 'Not doing' forbids editing any locked acceptance test from earlier stories, but adding the four Card back radios required by SPEC-01 (and §5) necessarily fails tests/ui/settings-overlay.acceptance.test.tsx, which hard-codes the overlay's input count.",
+  "evidence": "npm test: 1 failed / 2085 passed. tests/ui/settings-overlay.acceptance.test.tsx:163 `expect(inputs).toHaveLength(7)` in 'the overlay shows the save-failed alert and disables controls while settings load' now gets 11 (7 + 4 card-back radios). The test's real check (every input disabled while loading, line 164) still holds for all 11. Earlier builds updated this same count when adding controls (git log: TASK-12.6, 12.7, 12.8 build commits).",
+  "options": [
+    "Recommended: unlock tests/ui/settings-overlay.acceptance.test.tsx and change the count on line 163 from 7 to 11 (a one-line update that keeps the 'all disabled while loading' assertion intact). This adds an 8th file to the files=7 scope budget.",
+    "Amend the spec to list that test as an expected one-line edit and raise the scope budget to files=8."
+  ]
+}

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T02:48:00Z'
+updated_date: '2026-12-12T22:31:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -104,6 +104,8 @@ Locked test edit approved under TASK-12.7 Q-1 (Deck colours radios).
 Locked test edit approved under TASK-12.8 Q-1 (Bot banter toggle).
 
 Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
+
+TASK-14.2 (autopilot): settings-overlay acceptance test unlocked to re-pin the loading-input count 7 -> 11 for the Card back radios.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

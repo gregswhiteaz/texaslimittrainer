@@ -47,9 +47,10 @@ draw the Blue lattice in their own colours. `CARD_BACKS` lists the four values.
   field of the right type, except that a missing `cardBack` (absent or `undefined`, as in a record saved before
   TASK-14.3) reads as `'blue'` and every other value is kept (REQ-101.6). Any other `cardBack` value (`null`,
   `'Blue'`, `'GREEN'`, `'purple'` …) is invalid. Reading never writes: such a record stays as stored until the next
-  `writeSettings`, which stores all six fields. There is no DB version bump for `cardBack`. Extra fields are ignored and left out of the result. Otherwise it rejects with
-  `RangeError('Invalid settings: <field>')`, naming the first bad or missing field in the table's order
-  (`settings` when the record is not an object). There is no silent fallback; callers decide.
+  `writeSettings`, which stores all six fields. There is no DB version bump for `cardBack`. Extra fields are
+  ignored and left out of the result. Otherwise it rejects with `RangeError('Invalid settings: <field>')`, naming
+  the first bad or missing field in the table's order (`settings` when the record is not an object). There is no
+  silent fallback; callers decide.
 - If the database cannot be opened (for example `VersionError`), it rejects with that error, like every other
   store call.
 
@@ -86,7 +87,8 @@ draw the Blue lattice in their own colours. `CARD_BACKS` lists the four values.
   Table receives `showOpponentStyles` (REQ-050.3: bot seats show no style label when it is `false`), and Game
   Config reads `defaultSpeed` each time it opens (TASK-2.11): App passes `gameConfigDefaults(settings)`, so the
   Speed choice starts there and Game Config mounts only after the launch read settles. The Default speed
-  radios in the Settings Play section (Rapid, Realistic; TASK-12.5) write `defaultSpeed`. A running or paused
+  radios in the Settings Play section (Rapid, Realistic; TASK-12.5) write `defaultSpeed`. The Card back radios in the
+  Settings Display section (Logo, Blue, Green, Red; TASK-14.2) write `cardBack`. A running or paused
   session keeps the speed in its own config.
 - App wraps every screen in `DeckColoursContext.Provider value={deckColoursOf(settings)}` and
   `CardBackContext.Provider value={cardBackOf(settings)}` (`src/ui/cards/PlayingCard.tsx`). Every `CardBack`

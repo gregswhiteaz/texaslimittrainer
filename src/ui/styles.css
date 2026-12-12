@@ -2285,6 +2285,16 @@ h1[tabindex='-1']:focus {
   accent-color: #d7262e;
 }
 
+/* TASK-14.2: the Card back swatch sits between the radio and its name. */
+.card-back-swatch {
+  display: inline-flex;
+  flex: none;
+}
+
+.card-back-swatch svg {
+  display: block;
+}
+
 .settings-version {
   margin: 0;
   font-size: 14px;

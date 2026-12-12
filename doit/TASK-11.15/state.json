@@ -2328,6 +2328,12 @@
       "event": "unlock",
       "file": "e2e/settings.spec.ts",
       "reason": "TASK-12.4 Q-n (D-7): add Reset all data button/dialog; re-pin only, no assertion removed"
+    },
+    {
+      "t": "2026-12-12T15:43:22",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-14.2 blocked-2: add the four Card back radios to the pinned control list and Tab order (re-pin; no assertion dropped)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-11.15",
@@ -2340,6 +2346,7 @@
   },
   "doc_id": "doc-200",
   "relock_pending": [
+    "e2e/settings.spec.ts",
     "e2e/settings.spec.ts"
   ]
 }

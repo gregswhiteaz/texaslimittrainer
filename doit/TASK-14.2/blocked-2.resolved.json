@@ -1,0 +1,9 @@
+{
+  "spec": "SPEC-01",
+  "reason": "Full `npm run e2e` fails 2 tests (chromium + webkit) in e2e/settings.spec.ts:62 'every Settings control is reachable by Tab, native, keyboard-operable and at least 44x44'. That locked e2e test from an earlier story (TASK-12.x; last touched by TASK-12.4) hard-codes the exact list of Settings controls and the Tab order. SPEC-01 adds the four Card back radios, which the list does not include. The fix brief unlocked only tests/ui/settings-overlay.acceptance.test.tsx.",
+  "evidence": "npm run e2e: 883 passed, 47 skipped, 2 failed. Failure at e2e/settings.spec.ts:77 `expect(expected).toEqual([... 'Two-colour', 'Four-colour', 'Show opponent styles at the table', ...])`. The DOM now has Logo/Blue/Green/Red radios between 'Four-colour' and 'Show opponent styles at the table'. The Tab-order assertion at line ~92 will also need the checked Card back radio ('Logo' on a fresh install) after 'Two-colour'. The 44x44 loop after it has not run yet against the new radios. npm test is green after the overlay re-pin (exit 0).",
+  "options": [
+    "Unlock e2e/settings.spec.ts under its owner and re-pin both arrays: add 'Logo','Blue','Green','Red' after 'Four-colour' in `expected`, and 'Logo' after 'Two-colour' in `order`. Change nothing else, then re-run the full e2e (this also checks the 44x44 loop on the new radios).",
+    "Change SPEC-01 so the Card back group is placed somewhere that doesn't break the list (it still breaks, because any new input changes the list)."
+  ]
+}

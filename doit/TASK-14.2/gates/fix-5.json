@@ -1,0 +1,65 @@
+{
+  "task": "TASK-14.2",
+  "phase": "fix",
+  "run": 5,
+  "result": "PASS",
+  "changed_lines": 470,
+  "changed_files": [
+    "docs/storage/settings.md",
+    "docs/ui/navigation.md",
+    "e2e/card-back-picker.spec.ts",
+    "e2e/settings.spec.ts",
+    "src/ui/cards/PlayingCard.tsx",
+    "src/ui/settings/SettingsScreen.tsx",
+    "src/ui/styles.css",
+    "tests/ui/card-back-picker.acceptance.test.tsx",
+    "tests/ui/settings-overlay.acceptance.test.tsx"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n                   \n  App.tsx          |   17.75 |     9.67 |    2.29 |   20.07 | ...46-564,575-695 \n  AppRoot.tsx      |   50.81 |    44.44 |      50 |    54.9 | ...,69-78,101-118 \n  ...adingFocus.ts |    87.5 |       75 |     100 |     100 | 11                \n ui/advice         |   94.91 |    96.42 |   94.11 |      96 |                   \n  advice-client.ts |   96.42 |    96.29 |   93.33 |   97.91 | 145               \n  advice.worker.ts |       0 |      100 |     100 |       0 | 3                 \n ui/config         |    59.3 |    44.73 |   45.16 |      64 |                   \n  ...ionDialog.tsx |   30.76 |    16.66 |      20 |      40 | 26-28,36-58       \n  ...figScreen.tsx |   64.38 |    57.69 |      50 |   67.69 | ...73-274,301-312 \n ui/error          |   88.88 |    33.33 |    87.5 |    92.3 |                   \n  ...ledScreen.tsx |      70 |        0 |      50 |   77.77 | 26-27             \n ui/settings       |      57 |    66.01 |   65.85 |    59.3 |                   \n  ...ataDialog.tsx |      25 |    14.28 |   14.28 |   31.25 | 25-27,31,40-69    \n  ...ngsDialog.tsx |   18.18 |    17.64 |      25 |   22.22 | 31-43,60-62,81-82 \n  ...ngsScreen.tsx |   79.59 |    86.76 |      80 |   76.74 | 141-149,269-281   \n ui/splash         |   88.88 |    76.19 |   72.72 |   91.17 |                   \n  SplashScreen.tsx |      90 |       75 |     100 |     100 | 21                \n  launch.ts        |   85.71 |    84.61 |   33.33 |   84.61 | 11-12             \n  strategy-load.ts |   91.66 |       50 |   83.33 |   91.66 | 9                 \n ui/stats          |   89.47 |      100 |      84 |   88.23 |                   \n  ...icsScreen.tsx |   89.47 |      100 |      84 |   88.23 | 231,250,269,287   \n ui/table          |   50.07 |    59.95 |      50 |   53.34 |                   \n  ActionBar.tsx    |      75 |       50 |     100 |     100 | 19                \n  ActionLog.tsx    |   77.27 |    63.63 |   77.77 |   88.23 | 32,45             \n  BustDialog.tsx   |   33.33 |        0 |      25 |   42.85 | 15-16,23-26       \n  HintCard.tsx     |     100 |    93.75 |     100 |     100 | 23                \n  LeaveDialog.tsx  |   44.44 |        0 |   33.33 |      50 | 15-17,32          \n  ...ledDialog.tsx |   47.05 |        0 |      20 |   57.14 | 25-26,30-31,38-41 \n  Table.tsx        |   49.22 |    71.11 |   39.13 |   53.29 | ...5,976-978,1001 \n  TableArt.tsx     |   85.71 |       50 |     100 |     100 | 21                \n  ...ableMotion.ts |   39.21 |     37.5 |   56.25 |   43.47 | 69-82,110-174,191 \n  ...bleSession.ts |   26.66 |    24.77 |   20.31 |   28.74 | ...90-491,495-503 \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 90.64% ( 7281/8032 )\nBranches     : 90.95% ( 5298/5825 )\nFunctions    : 86.94% ( 1652/1900 )\nLines        : 91.07% ( 6165/6769 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@1.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@1.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "470 changed lines vs budget 430 (fail above 860)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "warn",
+      "detail": "9 files vs budget 7"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

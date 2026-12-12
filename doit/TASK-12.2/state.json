@@ -2047,6 +2047,12 @@
       "event": "unlock",
       "file": "e2e/opponent-styles.spec.ts",
       "reason": "TASK-14.3 Q-1: add cardBack: 'blue' to typed Settings literals / expected stored records; no assertion removed"
+    },
+    {
+      "t": "2026-12-12T15:43:22",
+      "event": "unlock",
+      "file": "e2e/settings.spec.ts",
+      "reason": "TASK-14.2 blocked-2: add the four Card back radios to the pinned control list and Tab order (re-pin; no assertion dropped)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-12.2",
@@ -2062,7 +2068,8 @@
     "tests/ui/opponent-styles.acceptance.test.tsx",
     "tests/ui/opponent-styles.acceptance.test.tsx",
     "e2e/settings.spec.ts",
-    "e2e/opponent-styles.spec.ts"
+    "e2e/opponent-styles.spec.ts",
+    "e2e/settings.spec.ts"
   ],
   "brief_history": {
     "tests/ui/opponent-styles.acceptance.test.tsx:disabled-until-loaded-guard-untested": [

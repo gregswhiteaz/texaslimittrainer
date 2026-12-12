@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-25T15:55:00Z'
-updated_date: '2026-12-02T02:48:00Z'
+updated_date: '2026-12-12T22:43:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -57,6 +57,8 @@ Step 6a: created follow-up (second tab during blocked upgrade + small cleanups).
 TASK-12.5 Q-4: locked Settings test(s) re-pinned for the Default speed radios (no assertion dropped).
 
 Locked test(s) unlocked for TASK-12.4 D-7 (Q-4..Q-8, auto-accepted): Reset all data button/dialog re-pins, no assertion removed.
+
+TASK-14.2 (autopilot): e2e/settings.spec.ts unlocked to add the Card back radios to the pinned control list and Tab order.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

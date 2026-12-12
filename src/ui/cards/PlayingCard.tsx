@@ -188,3 +188,12 @@ export function CardBack({ size = 'standard', back }: CardBackProps): React.JSX.
     </svg>
   );
 }
+
+/** TASK-14.2: a Settings preview of a card back, the table's half-size art; hidden from assistive tech (A-2). */
+export function CardBackSwatch({ back }: { back: CardBackChoice }): React.JSX.Element {
+  return (
+    <span className="card-back-swatch" aria-hidden="true">
+      <CardBack size="small" back={back} />
+    </span>
+  );
+}

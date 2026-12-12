@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T22:25:00Z'
+updated_date: '2026-12-12T22:43:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -76,3 +76,11 @@ Plan key: E01-S02 · Dream: tlh-fixes-and-prefs
 
 Full spec: doit/TASK-14.2/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build blocked-1: settings-overlay locked test counts 7 inputs; unlocked under TASK-12.3 to re-pin to 11 (recorded deviation).
+
+Build blocked-2: e2e/settings.spec.ts pins the control list/Tab order; unlocked under its owners to add the Card back radios (recorded deviation).
+<!-- SECTION:NOTES:END -->
