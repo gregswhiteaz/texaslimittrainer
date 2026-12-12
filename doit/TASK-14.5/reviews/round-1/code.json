@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 to SPEC-05 correctness","result":"pass"},
+{"item":"SPEC-01 to SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness and test strength","result":"pass"},
+{"item":"SPEC-07 correctness and test strength","result":"pass"},
+{"item":"SPEC-08 to SPEC-10","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[],
+"summary":"Colours match approved Q-1/Q-2; CARD_BACKS per D-3; tests pin hex values, markup identity, symmetry, contrast, no-image. Lean CI respected (one e2e, Green only). Linux baselines absent as expected. No findings."}

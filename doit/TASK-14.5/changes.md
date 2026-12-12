@@ -17,3 +17,4 @@
 - `e2e/cards.visual.spec.ts-snapshots/card-back-red-webkit-darwin.png` — new baseline.
 
 No new dependencies.
+- e2e/cards.visual.spec.ts-snapshots/card-back-{green,red}-{chromium,webkit}-linux.png — Linux baselines from Visual run 49031883291 (update=true), added by the orchestrator (A-4); all other baselines unchanged

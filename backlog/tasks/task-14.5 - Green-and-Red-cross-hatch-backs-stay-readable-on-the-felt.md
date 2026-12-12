@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-12T17:49:00Z'
-updated_date: '2026-12-12T21:49:00Z'
+updated_date: '2026-12-12T22:02:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -72,3 +72,9 @@ Plan key: E01-S05 · Dream: tlh-fixes-and-prefs
 
 Full spec: doit/TASK-14.5/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: CARD_BACKS list, Green #14532D/#86C99A and Red #9E1B24/#EE9AA0 lattice colours, gallery sections, one e2e journey; gate PASS
+<!-- SECTION:NOTES:END -->
