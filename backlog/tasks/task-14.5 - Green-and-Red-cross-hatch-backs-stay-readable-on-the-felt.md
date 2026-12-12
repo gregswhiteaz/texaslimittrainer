@@ -1,9 +1,11 @@
 ---
 id: TASK-14.5
 title: Green and Red cross-hatch backs stay readable on the felt
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-12T21:49:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -59,3 +61,14 @@ Plan key: E01-S05 · Dream: tlh-fixes-and-prefs
 - [ ] #7 CI workflow is green on the story's branch
 - [ ] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. CARD_BACKS const list drives CardBackSetting and parseSettings (accept green, red)
+2. LATTICE_COLOURS gains green #14532D/#86C99A and red #9E1B24/#EE9AA0
+3. Gallery sections card-back-green/red + darwin baselines; Linux baselines via the Visual workflow
+4. Component acceptance tests (identical markup apart from colours, contrast), one e2e journey (Green on felt)
+
+Full spec: doit/TASK-14.5/spec.md
+<!-- SECTION:PLAN:END -->

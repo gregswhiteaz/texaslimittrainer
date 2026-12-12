@@ -1,0 +1,206 @@
+{
+  "id": "TASK-14.5",
+  "title": "Green and Red cross-hatch backs stay readable on the felt",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-tlh-fixes-and-prefs"
+  ],
+  "milestone": "m-4",
+  "parentTaskId": "TASK-14",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 5,
+  "references": [
+    "dreams/tlh-fixes-and-prefs/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 5000,
+  "createdAt": "2026-12-12T17:49:00Z",
+  "updatedAt": null,
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-14.5 - Green-and-Red-cross-hatch-backs-stay-readable-on-the-felt.md",
+  "description": "As a player, I want the cross-hatch back in a second or third colour, so that I can pick the colour that is easiest for me to read and still see each card's edge.\n\nGreen and Red backs use exactly the Blue lattice pattern (white border on all four sides, diagonal diamond lattice of lighter lines on a field of the colour, 8 to 12 diamonds across, left-right and top-bottom symmetrical); only the colour changes. The white border must keep at least 3:1 contrast against the felt, including Green on green felt. Original inline vector art, no image download. Shown on the table when the stored Card back is Green or Red (field from E01-S04); the Settings picker is E01-S02.\n\n## Requirements covered\n- REQ-102 (Must): Card back art \u2014 TLH Trainer shall draw every face-down card with the chosen card back, where the Blue, Green and Red backs are a white border around a fine diagonal diamond lattice in that colour.\n\nCovers: REQ-102\n\n## Notes\nReuse the colour-parametrised lattice from E01-S01 (src/ui/cards/PlayingCard.tsx, card-art.ts); only add the two colour sets.\n\nPlan key: E01-S05 \u00b7 Dream: tlh-fixes-and-prefs",
+  "dependencies": [
+    "TASK-14.3"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-14.5",
+    "nodes": [
+      {
+        "id": "TASK-14.5",
+        "title": "Green and Red cross-hatch backs stay readable on the felt",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-14",
+        "title": "Choose a card back",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-14.1",
+        "title": "Face-down cards show the Blue cross-hatch back",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-14.2",
+        "title": "Choose Logo, Blue, Green or Red card back in Settings",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-14.3",
+        "title": "Card back defaults to Blue for new and older settings",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-14.4",
+        "title": "Card back swatches work by keyboard and touch and mark the choice without colour",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.2"
+      },
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.4"
+      },
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.5"
+      },
+      {
+        "from": "TASK-14.2",
+        "to": "TASK-14.5"
+      },
+      {
+        "from": "TASK-14.3",
+        "to": "TASK-14.1"
+      },
+      {
+        "from": "TASK-14.4",
+        "to": "TASK-14.2"
+      },
+      {
+        "from": "TASK-14.5",
+        "to": "TASK-14.3"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-287",
+    "doc-288",
+    "doc-289"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the stored Card back is Green (then Red), When a hand is dealt, Then every opponent's face-down card shows a white border on all four sides around lighter diagonal diamond lattice lines on a green (then red) field [REQ-102.1]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the Blue, Green and Red backs at the same card size, When their lattices are compared, Then each has the same diamond pattern with 8 to 12 diamonds across the card's width and only the colours differ [REQ-102.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the Green and the Red back, When each drawing is mirrored left-right and mirrored top-bottom, Then each mirror image matches the original [REQ-102.3]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given the Green and the Red back on the table felt, When the white border colour is compared with the felt colour, Then the contrast ratio is at least 3:1 (including Green on green felt) [REQ-102.7]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given the stored Card back is Green or Red, When the table is loaded and network requests are recorded, Then drawing the back makes no image request [REQ-102.8]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "No new network requests beyond the app's own files [REQ-102.8]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}
