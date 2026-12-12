@@ -1,0 +1,4 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01..06 correctness","result":"pass"},{"item":"SPEC-01..07 test strength","result":"pass"},{"item":"SPEC-08..11 gates/docs","result":"pass"},{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"src/ui/settings/SettingsScreen.tsx:unused-export-card-back-labels","severity":"NIT","file":"src/ui/settings/SettingsScreen.tsx","line":99,"issue":"CARD_BACK_LABELS is exported but only used in this file.","evidence":"grep finds no other import.","fix":"Drop the export (optional)."}],
+"summary":"Deviations are legitimate and no assertion was dropped. (1) The overlay loading count 7 to 11 is exactly the four new disabled radios. (2) The settings.spec Tab list only adds Logo/Blue/Green/Red in order, and the settings-loaded Tab list gains only Blue, the checked radio and the sole Tab stop of a native group. Gates pass: tests, lint, typecheck."}

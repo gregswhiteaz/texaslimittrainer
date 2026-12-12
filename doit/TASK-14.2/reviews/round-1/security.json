@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "Settings UI radios writing an already-validated field through the existing changeSettings/save path (parseSettings allow-list unchanged); static SVG swatches; no new storage format, network, URL parsing, HTML injection, dependencies or CI", "findings": []}
