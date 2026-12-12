@@ -1,0 +1,115 @@
+{
+ "round": 2,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 2068,
+  "failed": 0,
+  "notes": "528 files passed / 12 skipped; 2068 tests passed, 69 skipped; coverage 90.45% statements / 90.85% lines, thresholds hold. Exit 0."
+ },
+ "end_to_end": {
+  "command": "npm run e2e -- e2e/table-display.spec.ts e2e/table-art.spec.ts e2e/cards.visual.spec.ts e2e/table.visual.spec.ts e2e/cards.spec.ts e2e/card-gallery-open.spec.ts e2e/home.spec.ts; then npm run dev (vite) and a real browser: Home > New game > Start game",
+  "result": "PASS",
+  "expected": "Every bot seat's face-down marker is a white-bordered blue diamond lattice, 30x42 px, named 'Face-down card', no logo, no image element.",
+  "actual": "Playwright 70/70 passed in Chromium and WebKit (darwin baselines match). Dev server, default 6-player cash table hand 1: 4 face-down markers (Cal, Ben, Dee, Ava), each data-back=blue, 30x42, aria-label 'Face-down card', lattice path present, 0 image elements, border #FFFFFF, field #1F4E9C; 0 data-part=logo on the table; screenshot shows white-bordered blue cross-hatch backs on all bot seats. The only image request in the session is the same-origin tlh-logo.jpg used by Home.",
+  "notes": "Carried from round 1; product code unchanged since (HEAD fa710008, empty diff). CI e2e in Chromium and WebKit now green on run 49022653605 attempt 2."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity TASK-14.1 exit 0, no output. git diff fa710008 HEAD is empty (HEAD is fa710008); working tree changes only under doit/TASK-14.1/judge/. Round 1 diff review stands."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: card-back.acceptance 'seat backs are white-bordered blue lattice' passes; test asserts data-back, border 0/0/60/84 #FFFFFF, field 4/4/52/76 #1F4E9C, lattice stroke #8EB0E6 and luminance, >=1 back per scene. Holdout: every back in 19+ table states (storyboard history, ten/nine/six seat, sit-and-go and cash flop) is a 30-px Blue back with exactly border/field/path children in that order, rx 5, stroke-width 1.2, d equal to latticePath(10,10) -> pass. Dev-server run confirms in browser."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: 'small back has 8 to 12 diamonds across' passes (asserts width 30, count in [8,12] and =10, endpoints in field). Holdout: counting rule on y=42 gives 8/10/12 for 8x8/10x10/12x12; all endpoints within [4,56]x[4,80] -> pass."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: 'blue back is mirror symmetric' passes. Holdout: x- and y-mirror symmetry and no duplicate segments for 1x1, 2x2, 4x6, 8x8, 8x12, 9x9, 10x10, 11x11, 12x8, 12x12 -> pass; rects centred at (30,42)."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: 'no table state draws the logo back' passes (storyboard history + 4 scenes, plus src scan for back=\"logo\"). Holdout: wider set of table states contains no data-part=logo, no <image, all backs blue, no duplicate id attributes -> pass. Browser run: 0 logo parts on the live table."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: 'every back is named Face-down card' passes for size standard|small x back blue|logo. Holdout: Blue back has no title/desc/text, empty text content, role=img, aria-label 'Face-down card'; browser getByRole name found the seat marker (SPEC-08 e2e) -> pass."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: 'white border contrasts 3:1 with the felt' passes, parses #2f6b4f from .table-felt. Holdout: contrast #FFFFFF vs #2f6b4f > 6, vs #24543e and #1a1d22 >= 3 -> pass."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: e2e table-art 'felt, rail, chips and dealer button are drawn in code and load no image' passes in Chromium and WebKit; it asserts >=1 back, 0 img/image/picture/object/embed/iframe, 0 url( styles, image requests only /assets/tlh-logo-*.jpg. Holdout: Blue markup has no <image, href, url(, <pattern, <clipPath or id -> pass."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: e2e table-display 'a bot's card back marker is a small blue cross-hatch back and passes axe' passes in Chromium and WebKit (30x42 +-0.5, data-back=blue, 1 lattice path, 0 image, field box inside, axe clean). Dev-server browser run: all 4 seat markers 30x42, blue, lattice, no image."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: playing-card.acceptance 'card back shows the TLH logo' passes (back=logo markup + default data-back=blue). Holdout: <CardBack back=\"logo\"/> markup equals the base-commit logo markup byte for byte apart from the added data-back=\"logo\"; small logo back 30 wide -> pass."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: card-back-lattice 'lattice segments are clipped, symmetric and counted' passes (38 segments, bounds, symmetry, 8/10/12 across, RangeError for (0,10) and (10,2.5), path 2-decimal format). Holdout: segment count 2(c+r-1) for square and non-square grids, every endpoint on the field boundary, every line through an anchor F+k*w at the diamond slope; RangeError with the specified message for 0, negative, NaN, Infinity, 1.5, 2.5 in either argument, and from latticePath too; path is 38 'M x y L x y' groups -> pass."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: npm run e2e -- e2e/cards.visual.spec.ts e2e/table.visual.spec.ts (inside the 70-test run) -> 'cards match visual snapshots' and 'the table matches its approved visual snapshot' pass in Chromium and WebKit on macOS. New card-back-blue-*-darwin and regenerated table-preflop-*-darwin are committed; logo card-back-* baselines unchanged in git diff."
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: Manual review: latticeSegments computes two families of straight lines (u = k + v, u = k - v) from columns, rows and the field rect; CardBack Blue branch renders two <rect>s and one computed <path>; no traced paths, no imported asset, no embedded art."
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: npm run lint && npm run typecheck && npm test -> exit 0; 2068 passed, 0 failed; coverage 90.85% lines overall, per-folder thresholds held."
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (code unchanged: HEAD = fa710008, git diff fa710008 HEAD empty). Round 2 re-check: npm test exit 0, 2068 passed / 0 failed, coverage 90.85% lines; holdout checks 8/8 pass. Round 1 evidence: git diff main -- package.json -> empty output (0 bytes). New tests contain no timing checks."
+  },
+  {
+   "spec": "SPEC-15",
+   "result": "PASS",
+   "evidence": "gh run view 49022653605 --json headSha,conclusion,attempt -> attempt 2, conclusion success, headSha fa7100085bf659d6fa57b9947a8a0bbf79fb8514; all 11 jobs green incl. E2E (webkit, shard 1 of 2), which failed on attempt 1 with the unrelated last-config.spec.ts:345 flake. gh run view 49022653508 (Visual) -> attempt 1, success, same headSha. Both workflows green at the branch head."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-2-01",
+   "severity": "LOW",
+   "spec": "SPEC-07",
+   "expected_vs_actual": "Carried from J-1-02: the card-back media/url() check is duplicated in the table-art axe test as well as the 'load no image' test.",
+   "fix": "Optional: remove the duplicate or extract a helper."
+  },
+  {
+   "id": "J-2-02",
+   "severity": "LOW",
+   "spec": "SPEC-15",
+   "expected_vs_actual": "WebKit e2e last-config.spec.ts:345 failed once on CI (2 console errors vs 1 expected) and passed on re-run; flaky test outside this change.",
+   "fix": "Optional: track the flake separately if it recurs."
+  }
+ ],
+ "summary": "All 15 SPEC items PASS. Code unchanged since round 1; npm test green (2068 passed, 0 failed) and holdout checks 8/8. J-1-01 resolved: CI run 49022653605 attempt 2 and Visual run 49022653508 both success at head fa710008. Integrity clean. No blocking findings; two LOW notes."
+}
