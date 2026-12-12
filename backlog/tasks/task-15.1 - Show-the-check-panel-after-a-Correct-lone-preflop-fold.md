@@ -1,10 +1,11 @@
 ---
 id: TASK-15.1
 title: Show the check panel after a Correct lone preflop fold
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-12T18:05:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-3
@@ -63,3 +64,16 @@ Plan key: E02-S01 · Dream: tlh-fixes-and-prefs
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Surface the advice worker's grade per decision (requestNewGrades onGraded -> useTableSession onDecisionGraded)
+2. Pure rule showsCheckPanel(index, entry): first decision, preflop, fold, Correct
+3. CheckPanel component: 120 px square, black, green check, pointer-events none, not focusable, 1.0 s
+4. Table wires the panel; deal timing unchanged (1.0 s < 1.5 s auto-deal)
+5. Unit + component tests, one e2e journey (seeded 7-2 offsuit), axe via the shared helper
+6. Opt-in 200-hand Rapid check under npm run e2e:slow
+
+Full spec: doit/TASK-15.1/spec.md
+<!-- SECTION:PLAN:END -->
