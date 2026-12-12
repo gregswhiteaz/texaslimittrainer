@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `tests/storage/settings-card-back.test.ts::a fresh install stores Card back Blue`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#3",
     "verification": "unit `tests/table/settings.test.ts::parseSettings reads a missing cardBack as blue and keeps every other value`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "unit `tests/table/settings.test.ts::parseSettings accepts valid settings and names the first bad field`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "acceptance `tests/storage/settings-card-back.test.ts::an old record without a card back loads as Blue and keeps its values`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#2",
     "verification": "acceptance `tests/storage/settings-card-back.test.ts::Reset data turns a Logo card back into Blue`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#1, AC#2",
     "verification": "acceptance `tests/ui/card-back-setting.acceptance.test.tsx::every face-down card draws the stored card back`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#4",
     "verification": "acceptance `tests/ui/card-back-setting.acceptance.test.tsx::a Logo setting draws the v1.0.0 logo back unchanged`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, AC#2, AC#4",
     "verification": "acceptance `tests/ui/card-back-setting.acceptance.test.tsx::every CardBack in the app reads the App root context`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1, AC#3, DoD#4",
     "verification": "acceptance `e2e/card-back-setting.spec.ts::an old settings record loads with Card back Blue and keeps its values`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#5",
     "verification": "acceptance `e2e/card-back-setting.spec.ts::an old settings record loads with Card back Blue and keeps its values`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#6",
     "verification": "command `git diff --stat main -- package.json` (empty output)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#7, DoD#8",
     "verification": "manual `gh run list --branch doit/TASK-14.3 --limit 5` shows the latest CI and Visual runs as success; `backlog doc list --plain` lists the TASK-14.3 story doc",
-    "status": "pending"
+    "status": "pass"
   }
 ]

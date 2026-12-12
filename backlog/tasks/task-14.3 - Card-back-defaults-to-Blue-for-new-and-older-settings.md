@@ -1,11 +1,11 @@
 ---
 id: TASK-14.3
 title: Card back defaults to Blue for new and older settings
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T21:05:00Z'
+updated_date: '2026-12-12T21:37:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-287
   - doc-288
+  - doc-294
 parent_task_id: TASK-14
 priority: high
 type: feature
@@ -43,22 +44,22 @@ Plan key: E01-S04 · Dream: tlh-fixes-and-prefs
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install, When a hand is dealt, Then the stored Card back is Blue and every face-down card shows the Blue cross-hatch back [REQ-101.5]
-- [ ] #2 Given a stored settings record with Card back Logo, When the user's data is cleared (Reset data) and a hand is dealt, Then the stored Card back is Blue and every face-down card shows the Blue cross-hatch back [REQ-101.5]
-- [ ] #3 Given a stored settings record without a card back field and with Default speed Realistic, Auto-open review off, Four-colour deck on, When the app starts, Then Card back is Blue and Default speed, Auto-open review, Four-colour deck and every other stored setting keep their stored values [REQ-101.6]
-- [ ] #4 Given a stored settings record with Card back Logo, When a hand is dealt, Then every face-down card matches the v1.0.0 logo back unchanged [REQ-102.4]
+- [x] #1 Given a fresh install, When a hand is dealt, Then the stored Card back is Blue and every face-down card shows the Blue cross-hatch back [REQ-101.5]
+- [x] #2 Given a stored settings record with Card back Logo, When the user's data is cleared (Reset data) and a hand is dealt, Then the stored Card back is Blue and every face-down card shows the Blue cross-hatch back [REQ-101.5]
+- [x] #3 Given a stored settings record without a card back field and with Default speed Realistic, Auto-open review off, Four-colour deck on, When the app starts, Then Card back is Blue and Default speed, Auto-open review, Four-colour deck and every other stored setting keep their stored values [REQ-101.6]
+- [x] #4 Given a stored settings record with Card back Logo, When a hand is dealt, Then every face-down card matches the v1.0.0 logo back unchanged [REQ-102.4]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
-- [ ] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors
-- [ ] #3 Coverage thresholds from the original baseline still hold
-- [ ] #4 Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations
-- [ ] #5 No new network requests beyond the app's own files [REQ-102.8]
-- [ ] #6 Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]
-- [ ] #7 CI workflow is green on the story's branch
-- [ ] #8 Story documentation is written and published to Backlog.md
+- [x] #1 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
+- [x] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors
+- [x] #3 Coverage thresholds from the original baseline still hold
+- [x] #4 Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations
+- [x] #5 No new network requests beyond the app's own files [REQ-102.8]
+- [x] #6 Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]
+- [x] #7 CI workflow is green on the story's branch
+- [x] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +72,17 @@ Plan key: E01-S04 · Dream: tlh-fixes-and-prefs
 
 Full spec: doit/TASK-14.3/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: Settings.cardBack ('logo'|'blue', default blue, missing reads as blue), CardBackContext at App root, fixture updates, one e2e journey; gate PASS
+
+Follow-ups: none tracked (docs wrap NIT left for TASK-14.2, which edits docs/storage/settings.md).
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Card back is now a stored setting (cardBack: 'logo'|'blue', default Blue). Records saved before it (no field) load as Blue and keep all other values; no DB version bump or migration. Face-down cards read it through a new App-root CardBackContext, so Logo still draws the unchanged v1.0.0 back. Verified: all 13 SPEC items pass at judge round 1; npm test 2075 passed; typecheck/lint clean; branch CI and Visual green; 13 earlier-story locked tests only gained cardBack:'blue'. Review: 1 NIT (docs line wrap), no security findings. Assumptions to review: A-1 (other bad values still reset to defaults), A-3 (context, not prop). Follow-ups: no Settings control until TASK-14.2; Green/Red in TASK-14.5.
+<!-- SECTION:FINAL_SUMMARY:END -->
