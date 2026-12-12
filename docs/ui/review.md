@@ -91,8 +91,12 @@ When a hand ends, `afterHandReview(hand, autoOpen)` (`src/table/review.ts`) deci
 
 | Hand                                                                              | Auto-open on | Auto-open off |
 | --------------------------------------------------------------------------------- | ------------ | ------------- |
-| No user decision, or a lone preflop fold (the check panel if graded Correct)      | nothing      | nothing       |
+| No user decision                                                                  | nothing      | nothing       |
+| A lone preflop fold graded Correct (the check panel)                              | nothing      | nothing       |
+| A lone preflop fold graded Minor or Major error (TASK-15.2)                       | the panel    | the panel     |
 | Any other hand with a user decision (including call or raise, then fold, preflop) | the panel    | the badge     |
+
+A lone preflop fold is decided by its grade, once it is known: see "Review after a wrong lone preflop fold" below.
 
 The badge is a button in the Deal next hand slot under the table. Its text counts the hand's stored grades
 (`reviewBadge`): `"<n> Major"` and `"<m> Minor"`, zero counts left out, joined by `", "`; with no errors it reads
@@ -140,6 +144,32 @@ whatever is beneath.
 
 Follow-ups: mode, speed, hint and Leave-table checks (TASK-15.3), the "Correct fold" announcement and reduced-motion
 handling (TASK-15.4), and pausing the timer while Settings is open (TASK-15.5).
+
+## Review after a wrong lone preflop fold (TASK-15.2)
+
+A lone preflop fold is a hand whose only user decision is a preflop Fold (`isLonePreflopFold`,
+`src/table/review.ts`). At hand end `afterHandReview` still returns `'none'` for it, because its grade may not be
+known yet. Instead the Table holds the deal in a `foldWait` state (`src/ui/table/Table.tsx`) that shows nothing: no
+panel, no badge and no Deal next hand. When the hand's grades arrive (`onHandGraded`),
+`afterGradedLoneFold(hand, decisions)` decides:
+
+- `'deal'` (graded Correct): the hold is released and the next hand is dealt 1.5 s later, as before. The check
+  panel flashes as described above. The grade usually lands before the result, so no delay is visible.
+- `'panel'` (graded Minor or Major error): the Hand Review opens with one entry for the fold (street, You Fold, the
+  advice, the grade and the explanation), whatever the auto-open setting. Nothing is dealt until the user chooses
+  Deal next hand. No check panel and no badge appear.
+
+Example: pocket aces folded in the cutoff (Major error, advice Raise), or pocket twos folded in the small blind when
+everyone has folded to the user (Minor error: "Calling is also fine, because this hand is close to the line").
+
+The deal waits for the grade rather than racing a timer, so a slow worker can never let a wrong fold pass. If
+grading fails, the save-failed dialog applies and nothing is dealt; a successful Retry applies the rule once. A
+repeated grading of the same hand (a retried save) never re-opens a review the user closed. Leave table works as
+before.
+
+Statistics do not change: grading, the stored hand and session records, error counts and rates, and leak
+statistics are exactly as in v1.0.0. `tests/table/lone-fold-stats.acceptance.test.ts` checks this against a fixture
+captured at v1.0.0.
 
 ## Where it comes from
 

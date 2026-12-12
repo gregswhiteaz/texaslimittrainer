@@ -148,7 +148,7 @@ test.describe('with the service worker', () => {
       await expect(header(offline)).toHaveText(`Cash · 6 players · $4/$8 · Hand #${hand}`);
       const played = await playHand(offline, hand, 'fold');
       if (played.reviewed) await expect(reviewPanel(offline, hand)).toBeVisible();
-      else await expect(dealNext(offline)).toHaveCount(0);
+      else if (!played.acted) await expect(dealNext(offline)).toHaveCount(0);
       if (hand === HANDS) break;
       // A held review waits for Deal next hand; otherwise the next hand deals by itself.
       await runUntil(

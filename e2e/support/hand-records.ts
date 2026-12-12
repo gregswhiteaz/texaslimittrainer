@@ -360,15 +360,18 @@ export async function playToResult(
   throw new Error(`playToResult: hand ${handNumber} has no result after ${maxSlices} slices`);
 }
 
-/** Advances until the header shows hand `handNumber`. */
+/** Advances until the header shows hand `handNumber`, clicking Deal next hand whenever a hand holds for it
+ *  (a graded lone preflop fold holds since TASK-15.2). */
 export async function advanceToHand(
   page: Page,
   handNumber: number,
   advance: () => Promise<void>,
   maxSlices = 400,
 ): Promise<void> {
+  const dealNext = page.getByRole('button', { name: 'Deal next hand', exact: true });
   for (let slice = 0; slice < maxSlices; slice++) {
     if ((await headerHand(page)) === handNumber) return;
+    if (await dealNext.isVisible()) await dealNext.click();
     await advance();
   }
   throw new Error(`advanceToHand: hand ${handNumber} not dealt after ${maxSlices} slices`);

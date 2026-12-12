@@ -1,0 +1,66 @@
+{
+  "capturedAt": "6168bccf",
+  "errors": {
+    "major": 3,
+    "minor": 1
+  },
+  "rateTiles": [
+    {
+      "key": "hands",
+      "label": "Hands played",
+      "value": "3"
+    },
+    {
+      "key": "major",
+      "label": "Major errors /100",
+      "value": "100.0"
+    },
+    {
+      "key": "minor",
+      "label": "Minor errors /100",
+      "value": "33.3"
+    }
+  ],
+  "leakCounts": [
+    {
+      "category": "flop-not-facing-a-bet-check",
+      "decisions": 1,
+      "errors": 0,
+      "major": 0
+    },
+    {
+      "category": "turn-not-facing-a-bet-check",
+      "decisions": 1,
+      "errors": 0,
+      "major": 0
+    },
+    {
+      "category": "river-facing-a-bet-call",
+      "decisions": 1,
+      "errors": 1,
+      "major": 1
+    },
+    {
+      "category": "late-fold",
+      "decisions": 1,
+      "errors": 1,
+      "major": 1
+    },
+    {
+      "category": "late-call",
+      "decisions": 1,
+      "errors": 1,
+      "major": 1
+    },
+    {
+      "category": "blinds-fold",
+      "decisions": 1,
+      "errors": 1,
+      "major": 0
+    }
+  ],
+  "hints": {
+    "hinted": 0,
+    "decisions": 6
+  }
+}

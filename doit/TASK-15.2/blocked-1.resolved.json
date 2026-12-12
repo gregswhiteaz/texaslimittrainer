@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-11",
+  "reason": "`npm run e2e` fails on a locked acceptance test that the spec did not plan for. e2e/save-failed.spec.ts:81 ('a quota error saving hand 9 stops dealing ...', TASK-13.3, sha-baselined in doit/*/state.json) folds hands 1-8 with the pinned words [0x9e3779b9,1,2,3] through e2e/support/hand-records.ts advanceToHand/playToResult. Hand 5 is the J♠9♠ small-blind lone fold graded Major (spec §3, A-4), which under REQ-104 now opens the review and waits for Deal next hand; advanceToHand never clicks it, so hand 6 is never dealt. The spec's A-4 handled only e2e/offline.spec.ts. The opt-in slow specs e2e/session-kill.spec.ts (hand 11) and e2e/hand-records-kill.spec.ts (hand 12) fail the same way.",
+  "evidence": "Full `npm run e2e`: 877 passed, 47 skipped, 2 failed: [chromium] and [webkit] e2e/save-failed.spec.ts:81 with 'advanceToHand: hand 6 not dealt after 400 slices' (e2e/support/hand-records.ts:374). `TLH_SLOW_TESTS=1 npx playwright test e2e/session-kill.spec.ts e2e/hand-records-kill.spec.ts --project=chromium`: 2 failed, same error. Trial (then reverted): adding to advanceToHand's loop `const dealNext = page.getByRole('button', { name: 'Deal next hand', exact: true }); if ((await dealNext.count()) > 0) await dealNext.click();` before `await advance()` made e2e/save-failed.spec.ts pass 16/16 (Chromium + WebKit) and both slow kill specs pass 2/2. No test asserts that advanceToHand throws on a held hand (grep for advanceToHand with rejects/toThrow: none).",
+  "options": [
+    "Recommended: amend the spec to allow a 3-line edit to the unlocked shared helper e2e/support/hand-records.ts advanceToHand, clicking Deal next hand when it is shown (as e2e/rapid-pace.spec.ts toNextHand already does, A-5). One more file (9 of the 9-file budget); no locked test changes; fixes save-failed:81 and the two opt-in kill specs.",
+    "Unlock e2e/save-failed.spec.ts and click Deal next hand in its failHand loop (locked-test edit); the slow kill specs would still need the same change.",
+    "Pin different replay words in those specs so no wrong lone fold occurs before the target hand (locked-test edits in three files)."
+  ]
+}

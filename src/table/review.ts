@@ -43,7 +43,19 @@ export interface ReviewEntry {
   readonly result: GradeResult;
 }
 
-/** False iff the user made no decision, or exactly one decision that was a preflop fold (REQ-043.12). */
+/** REQ-043.12 as amended by REQ-104.5: true iff the user's only decision in the hand was a preflop fold. */
+export function isLonePreflopFold(hand: CompletedHand): boolean {
+  const [first, ...rest] = hand.userDecisions;
+  return (
+    first !== undefined &&
+    rest.length === 0 &&
+    first.action.type === 'fold' &&
+    first.view.street === 'preflop'
+  );
+}
+
+/** The hand-end rule, before grades are known: false iff the user made no decision or a lone preflop fold
+ *  (REQ-043.12). For a lone preflop fold the table then waits for its grade: afterGradedLoneFold (REQ-104). */
 export function opensReview(hand: CompletedHand): boolean {
   const [first, ...rest] = hand.userDecisions;
   if (first === undefined) return false;
@@ -52,10 +64,27 @@ export function opensReview(hand: CompletedHand): boolean {
 
 export type AfterHandReview = 'panel' | 'badge' | 'none';
 
-/** What the table shows when `hand` ends (REQ-043.8/.11/.12/.13): the panel only with auto-open on. */
+/** What the table shows when `hand` ends, before grades are known (REQ-043.8/.11/.12/.13): the panel only with
+ *  auto-open on. 'none' for a lone preflop fold, which afterGradedLoneFold decides once graded (REQ-104.5). */
 export function afterHandReview(hand: CompletedHand, autoOpen: boolean): AfterHandReview {
   if (!opensReview(hand)) return 'none';
   return autoOpen ? 'panel' : 'badge';
+}
+
+/** REQ-104.1/.2/.5: once a hand's stored entries are known. For a lone preflop fold: 'panel' if its grade is
+ *  'minor' or 'major' (whatever auto-open), 'deal' if 'correct'. null for any other hand (decided at hand end
+ *  by afterHandReview). RangeError('Review needs one stored decision per user decision') if a lone fold's
+ *  decisions do not have length 1. */
+export function afterGradedLoneFold(
+  hand: CompletedHand,
+  decisions: readonly HandRecordDecision[],
+): 'panel' | 'deal' | null {
+  if (!isLonePreflopFold(hand)) return null;
+  const [only, ...rest] = decisions;
+  if (only === undefined || rest.length > 0) {
+    throw new RangeError('Review needs one stored decision per user decision');
+  }
+  return only.grade.grade === 'correct' ? 'deal' : 'panel';
 }
 
 /** The grade summary badge shown instead of the panel when auto-open is off (TASK-9.7). */

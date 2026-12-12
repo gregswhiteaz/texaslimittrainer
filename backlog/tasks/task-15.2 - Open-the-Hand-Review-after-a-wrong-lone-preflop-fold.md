@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T18:55:00Z'
+updated_date: '2026-12-12T19:09:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-3
@@ -73,3 +73,9 @@ Plan key: E02-S02 · Dream: tlh-fixes-and-prefs
 
 Full spec: doit/TASK-15.2/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build blocked-1: wrong lone fold (hand 5 of pinned words) now waits for Deal next hand, which broke e2e/save-failed:81 via the shared advanceToHand helper. Autopilot approved a recorded deviation: advanceToHand clicks Deal next hand when shown (no locked test edits).
+<!-- SECTION:NOTES:END -->

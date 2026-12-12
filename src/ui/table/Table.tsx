@@ -19,7 +19,9 @@ import type { HandRecordDecision } from '../../table/hand-record';
 import { showsCheckPanel } from '../../table/check-panel';
 import { opponentStats, type OpponentStatsView } from '../../table/opponent-stats';
 import {
+  afterGradedLoneFold,
   afterHandReview,
+  isLonePreflopFold,
   reviewBadge as summaryBadge,
   reviewSummary,
   shownOpponents,
@@ -787,6 +789,14 @@ export function Table({
 }: TableProps): React.JSX.Element {
   const [review, setReview] = useState<HeldReview | null>(null);
   const [badge, setBadge] = useState<BadgeState | null>(null);
+  // REQ-104: a lone preflop fold awaiting its grade holds the deal and shows nothing (D-2); the ref is read in
+  // onHandGraded so a retried save never re-opens a closed review (A-7).
+  const [foldWait, setFoldWait] = useState<CompletedHand | null>(null);
+  const foldWaitRef = useRef<CompletedHand | null>(null);
+  const holdForGrade = useCallback((hand: CompletedHand | null) => {
+    foldWaitRef.current = hand;
+    setFoldWait(hand);
+  }, []);
   // Read through refs so onHandComplete stays stable and never restarts the next-hand timer.
   const externalRef = useRef(external);
   const autoOpenRef = useRef(autoOpenReview);
@@ -796,19 +806,27 @@ export function Table({
     externalRef.current = external;
     autoOpenRef.current = autoOpenReview;
   }, [external, autoOpenReview]);
-  const onHandComplete = useCallback((hand: CompletedHand) => {
-    externalRef.current?.(hand);
-    const mode = afterHandReview(hand, autoOpenRef.current);
-    if (mode === 'panel') setReview({ hand, entries: null, open: true });
-    setBadge(mode === 'badge' ? { hand, entries: null } : null);
-  }, []);
+  const onHandComplete = useCallback(
+    (hand: CompletedHand) => {
+      externalRef.current?.(hand);
+      const mode = afterHandReview(hand, autoOpenRef.current);
+      if (mode === 'panel') setReview({ hand, entries: null, open: true });
+      setBadge(mode === 'badge' ? { hand, entries: null } : null);
+      holdForGrade(isLonePreflopFold(hand) ? hand : null);
+    },
+    [holdForGrade],
+  );
   const onHandGraded = useCallback(
     (hand: CompletedHand, decisions: readonly HandRecordDecision[]) => {
       const entries = storedReviewEntries(hand, decisions, unitRef.current);
       setReview((r) => reviewGraded(r, hand, entries));
       setBadge((b) => (b?.hand === hand ? { ...b, entries } : b));
+      const after = afterGradedLoneFold(hand, decisions);
+      if (after === null || foldWaitRef.current !== hand) return;
+      holdForGrade(null);
+      if (after === 'panel') setReview({ hand, entries, open: true });
     },
-    [],
+    [holdForGrade],
   );
   const check = useCheckPanel();
   // The hand number last rendered: a grade for another hand shows no panel (A-7).
@@ -841,7 +859,7 @@ export function Table({
     onHandComplete,
     onHandGraded,
     onDecisionGraded,
-    holdNextHand: holdNextHand || review !== null,
+    holdNextHand: holdNextHand || review !== null || foldWait !== null,
     paused: prompting,
     frozen: settingsOpen,
     onLeft: () => onLeave(sessionId),
@@ -898,8 +916,9 @@ export function Table({
   const onDealNext = useCallback(() => {
     setReview(null);
     setBadge(null);
+    holdForGrade(null);
     dealNext();
-  }, [dealNext]);
+  }, [dealNext, holdForGrade]);
   // Neither the badge (A-6) nor a held review outlives its hand: both are dropped while rendering the next hand
   // number, so a badge click racing the deal can't hold the next hand (TASK-12.6 AC#5).
   const [shownHandNumber, setShownHandNumber] = useState(table.handNumber);
@@ -908,6 +927,7 @@ export function Table({
     setShownHandNumber(next.handNumber);
     setBadge(next.badge);
     setReview(next.review);
+    setFoldWait(null);
   }
   const openReview = useCallback(() => {
     const r = reviewFromBadge(badge);
