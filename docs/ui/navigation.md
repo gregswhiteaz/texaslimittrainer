@@ -75,8 +75,12 @@ half-size `<CardBack size="small" />` art for that back inside an `aria-hidden` 
 only by its choice name and a swatch is not announced as a face-down card. Selecting one saves `cardBack` at once
 (no storage change); the radios are disabled, with Blue checked, until App has read the settings at launch. App
 wraps every screen in `CardBackContext.Provider` with the saved choice, so every face-down card follows it, and a
-change in the overlay over the Table redraws the face-down cards of the hand in progress at once. The selected
-outline or check mark, touch sizing and keyboard checks come with TASK-14.4.
+change in the overlay over the Table redraws the face-down cards of the hand in progress at once. The chosen
+swatch is marked without colour (TASK-14.4): a 3px light outline around its art (CSS on the checked radio's next
+sibling, `.card-back-preview`) and a round black badge with a green check mark on its top-right corner, which
+`CardBackSwatch` renders only when `selected`. The badge is `aria-hidden`, takes no focus and lets clicks through,
+so names, Tab order and the 44 x 44 radios are unchanged; Tab reaches the checked radio, the arrow keys move and
+select, and each choice saves at once.
 
 **Display: Show opponent styles at the table (TASK-12.2).** After the Card back group the Display section has
 one native checkbox, `Show opponent styles at the table`, checked by default. It is disabled until App has read the settings at launch.
@@ -348,6 +352,10 @@ message with Retry for a failed write.
 - `tests/ui/card-back-picker.acceptance.test.tsx`, `e2e/card-back-picker.spec.ts` (every push): the Card back
   radios and swatches, the default and loading states, the save at once and after a reload, every face-down card
   following each back with the name `Face-down card`, and a change from the overlay mid-hand.
+- `tests/ui/card-back-marking.acceptance.test.tsx`, `e2e/card-back-marking.spec.ts` (every push): only the
+  chosen Card back swatch has the outline and check mark (also while loading, in the overlay and in greyscale with
+  3:1 contrast), the badge adds no name or Tab stop, every label and radio is at least 44 x 44 at 1280, 375 and
+  320 px wide, and Tab, Right Arrow and Space choose and save Green.
 - `tests/ui/error-screen.acceptance.test.tsx`, `tests/ui/unexpected-error.test.ts`,
   `tests/ui/advice-client-recovery.test.ts`: the error screen markup, which window events count, and the
   replacement of a failed advice client.

@@ -1,0 +1,57 @@
+{
+  "task": "TASK-14.4",
+  "phase": "build",
+  "run": 2,
+  "result": "FAIL",
+  "changed_lines": 362,
+  "changed_files": [
+    "docs/ui/navigation.md",
+    "e2e/card-back-marking.spec.ts",
+    "src/ui/cards/PlayingCard.tsx",
+    "src/ui/settings/SettingsScreen.tsx",
+    "src/ui/styles.css",
+    "tests/ui/card-back-marking.acceptance.test.tsx"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "fail",
+      "detail": "$ npm test\nexit 1\neads-up and full-ring ranges in play (TASK-7.26) > heads-up and 9-max all-TAG stats with authored ranges (100,000 hands, seed 42)\n \u2193 tests/advice/small-table-ranges-playtest.acceptance.test.ts > all-TAG stats at 3, 4, 5 and 7 seats with 6-max ranges (100,000 hands, seed 42) > 3 seats\n \u2193 tests/advice/small-table-ranges-playtest.acceptance.test.ts > all-TAG stats at 3, 4, 5 and 7 seats with 6-max ranges (100,000 hands, seed 42) > 4 seats\n \u2193 tests/advice/small-table-ranges-playtest.acceptance.test.ts > all-TAG stats at 3, 4, 5 and 7 seats with 6-max ranges (100,000 hands, seed 42) > 5 seats\n \u2193 tests/advice/small-table-ranges-playtest.acceptance.test.ts > all-TAG stats at 3, 4, 5 and 7 seats with 6-max ranges (100,000 hands, seed 42) > 7 seats\n \u2193 tests/playtest/throughput.acceptance.test.ts > Playtest throughput > 100,000 6-max hands finish within 60 minutes with zero violations\n \u2193 tests/playtest/check-styles-three-seats.acceptance.test.ts > TAG style band at 3 seats (TASK-7.46) > all-TAG 3-seat cash play passes --check-styles over 100,000 hands\n \u2193 tests/storage/trend-data-3000.acceptance.test.ts > AC#2 3,000 stored hands over 9 sessions give 6 points recomputed from the stored records\n \u2193 tests/storage/trend-summary-100k.acceptance.test.ts > AC#2 100,000 stored hands plot the values recomputed from the full records\n \u2193 tests/stats/healthy-ranges-tag.acceptance.test.ts > AC#2 TAG 6-max VPIP, PFR, Aggression and W$SD are inside the 6-max healthy ranges (100,000 hands, seed 42)\n \u2713 tests/table/banter-cap.acceptance.test.ts > banter cap acceptance > in a 1,000-hand seeded 6-max session no bot shows more than one bubble in any 10 consecutive hands 86ms\n \u2713 tests/table/banter-cap.acceptance.test.ts > banter cap acceptance > a bot that spoke in hand 40 shows no bubble after a trigger in hand 45 1ms\n \u2713 tests/table/banter-cap.acceptance.test.ts > banter cap acceptance > a line naming a card, a hand or what the bot holds or will do fails the content check naming the line 2ms\n \u2713 tests/table/banter-cap.acceptance.test.ts > banter cap acceptance > banter is the same when only the bots' hidden hole cards differ 103ms\n \u2713 tests/bots/maniac.acceptance.test.ts > Maniac from its style file > a Maniac seat in the worker plays the Maniac decision 53847ms\n\n Test Files  1 failed | 534 passed | 12 skipped (547)\n      Tests  2089 passed | 71 skipped (2160)\n   Start at  17:17:41\n   Duration  223.47s (tests 92%, import 7%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af Failed Suites 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/ui/bot-banter.acceptance.test.tsx > Bot banter off at the table\nError: Hook timed out in 60000ms.\nIf this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".\n \u276f tests/ui/bot-banter.acceptance.test.tsx:204:3\n    202|   let off: BanterRun;\n    203|   // Each run plays its own session. Fake timers: a shown bubble's tim\u2026\n    204|   beforeAll(() => {\n       |   ^\n    205|     vi.useFakeTimers();\n    206|     on = mixedRun(true);\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@1.0.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@1.0.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "362 changed lines vs budget 360 (fail above 720)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "6 files vs budget 6"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

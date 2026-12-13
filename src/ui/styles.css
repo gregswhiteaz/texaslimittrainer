@@ -2289,10 +2289,42 @@ h1[tabindex='-1']:focus {
 .card-back-swatch {
   display: inline-flex;
   flex: none;
+  border-radius: 3px;
 }
 
 .card-back-swatch svg {
   display: block;
+}
+
+/* TASK-14.4: the chosen swatch has an outline and a check mark badge, so the choice shows without colour. */
+.card-back-preview {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.settings-choice input:checked + .card-back-preview .card-back-swatch {
+  outline: 3px solid #f2f3f5;
+  outline-offset: 2px;
+}
+
+.card-back-check {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #f2f3f5;
+  border-radius: 50%;
+  background: #000000;
+  pointer-events: none;
+}
+
+.card-back-check svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .settings-version {

@@ -189,11 +189,34 @@ export function CardBack({ size = 'standard', back }: CardBackProps): React.JSX.
   );
 }
 
-/** TASK-14.2: a Settings preview of a card back, the table's half-size art; hidden from assistive tech (A-2). */
-export function CardBackSwatch({ back }: { back: CardBackChoice }): React.JSX.Element {
+/** TASK-14.2: a Settings preview of a card back, the table's half-size art; hidden from assistive tech (A-2).
+ *  TASK-14.4: the selected one also carries a check mark badge (the outline comes from CSS on `:checked`). */
+export function CardBackSwatch({
+  back,
+  selected,
+}: {
+  back: CardBackChoice;
+  selected: boolean;
+}): React.JSX.Element {
   return (
-    <span className="card-back-swatch" aria-hidden="true">
-      <CardBack size="small" back={back} />
+    <span className="card-back-preview">
+      <span className="card-back-swatch" aria-hidden="true">
+        <CardBack size="small" back={back} />
+      </span>
+      {selected && (
+        <span className="card-back-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path
+              d="M5 12.5 L10 17.5 L19 7"
+              fill="none"
+              stroke="#34c759"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      )}
     </span>
   );
 }

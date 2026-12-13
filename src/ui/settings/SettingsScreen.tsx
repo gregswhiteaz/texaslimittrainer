@@ -221,7 +221,7 @@ export function SettingsContent({
                   if (next !== undefined) onSettingsChange?.(next);
                 }}
               />
-              <CardBackSwatch back={value} />
+              <CardBackSwatch back={value} selected={cardBackOf(settings) === value} />
               {CARD_BACK_LABELS[value]}
             </label>
           ))}
