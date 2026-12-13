@@ -1,9 +1,11 @@
 ---
 id: TASK-15.5
 title: Pause the check panel while the Settings overlay is open
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-13T01:26:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -53,3 +55,13 @@ Plan key: E02-S05 · Dream: tlh-fixes-and-prefs
 - [ ] #7 CI workflow is green on the story's branch
 - [ ] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. useCheckPanel(paused=false, now): hold remaining time while Settings is open (holdWait), resume on close
+2. Table passes settingsOpen
+3. Fake-timer component test; one e2e journey (paused clock): 0.4 s + 3 s Settings, then hidden 0.6 s after close; deal 1.5 s outside the overlay; axe
+
+Full spec: doit/TASK-15.5/spec.md
+<!-- SECTION:PLAN:END -->
