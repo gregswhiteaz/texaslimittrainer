@@ -831,7 +831,8 @@ export function Table({
     },
     [holdForGrade],
   );
-  const check = useCheckPanel();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const check = useCheckPanel(settingsOpen, options.clockNow);
   // The hand number last rendered: a grade for another hand shows no panel (A-7).
   const shownHand = useRef(0);
   const showCheck = check.show;
@@ -842,7 +843,6 @@ export function Table({
     [showCheck],
   );
   const [prompting, setPrompting] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const {
     table,
     sessionId,

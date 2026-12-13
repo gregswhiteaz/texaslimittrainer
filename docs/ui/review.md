@@ -142,6 +142,14 @@ Timing: visible for `CHECK_PANEL_MS` (1.0 s) from the moment the grade arrives, 
 while the bots finish the hand. It never holds the deal: the next hand is still dealt 1.5 s after the result, so
 the panel is always gone before it.
 
+Settings pause (TASK-15.5): while the Settings overlay is open, the panel's 1.0 s is paused with the rest of play.
+`useCheckPanel(paused, now)` gets the Table's `settingsOpen` flag (the one that sets `frozen`) and `clockNow`; on
+pause it keeps the time left (`holdWait` from `src/table/frozen-wait.ts`) and runs no timer, and on Close it hides
+after exactly that time left (shown 0.4 s, then Settings: gone 0.6 s after Close). A grade that lands with the
+overlay already open shows the panel at once and starts its full 1.0 s at Close. The deal is unchanged: TASK-12.3's
+frozen wait holds it across the overlay, so it still comes 1.5 s of outside-overlay time after the result, after the
+panel has gone. A hidden tab and the rebuy/leave prompts do not pause the panel.
+
 It takes no focus and blocks nothing: it is `aria-hidden`, holds no focusable element (the SVG is
 `focusable="false"`), is rendered only while visible, and has `pointer-events: none`, so clicks and taps reach
 whatever is beneath.
