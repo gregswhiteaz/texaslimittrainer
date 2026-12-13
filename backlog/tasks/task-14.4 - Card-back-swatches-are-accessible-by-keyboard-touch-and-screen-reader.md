@@ -3,10 +3,11 @@ id: TASK-14.4
 title: >-
   Card back swatches work by keyboard and touch and mark the choice without
   colour
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T17:49:00Z'
+updated_date: '2026-12-13T00:07:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -59,3 +60,13 @@ Plan key: E01-S03 · Dream: tlh-fixes-and-prefs
 - [ ] #7 CI workflow is green on the story's branch
 - [ ] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. CardBackSwatch selected prop: card-back-preview wrapper + check badge (aria-hidden); swatch span unchanged
+2. CSS: 3px #f2f3f5 outline on the checked swatch
+3. Component test (marking only on selected); one e2e journey: greyscale marking, 44x44 at 3 widths, keyboard select+save, axe
+
+Full spec: doit/TASK-14.4/spec.md
+<!-- SECTION:PLAN:END -->

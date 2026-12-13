@@ -1,0 +1,191 @@
+{
+  "id": "TASK-14.4",
+  "title": "Card back swatches work by keyboard and touch and mark the choice without colour",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-tlh-fixes-and-prefs"
+  ],
+  "milestone": "m-4",
+  "parentTaskId": "TASK-14",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 3,
+  "references": [
+    "dreams/tlh-fixes-and-prefs/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 9000,
+  "createdAt": "2026-12-12T17:45:00Z",
+  "updatedAt": "2026-12-12T17:49:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-14.4 - Card-back-swatches-are-accessible-by-keyboard-touch-and-screen-reader.md",
+  "description": "As a player using keyboard, touch or without colour vision, I want to select a card back swatch without a mouse or colour vision, so that I can change the card back whatever way I use the app.\n\nThe Card back radio group exists from E01-S02. This story makes the selected swatch visibly marked by an outline and a check mark (not colour alone), gives each swatch a touch target of at least 44 x 44 CSS px, and verifies keyboard-only use: Tab into the group, arrow keys move, Space selects.\n\n## Requirements covered\n- REQ-101 (Must): Card back setting \u2014 The Settings screen shall offer a Card back choice of Logo, Blue, Green or Red, shown as card-back swatches, and shall save the choice as soon as the user selects a swatch.\n\nCovers: REQ-101\n\n## Notes\nGlobal DoD covers the Playwright Chromium + WebKit flow and axe zero serious/critical for this screen. Face-down card accessible names are checked in E01-S02.\n\nPlan key: E01-S03 \u00b7 Dream: tlh-fixes-and-prefs",
+  "dependencies": [
+    "TASK-14.2"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-14.4",
+    "nodes": [
+      {
+        "id": "TASK-14.4",
+        "title": "Card back swatches work by keyboard and touch and mark the choice without colour",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-14",
+        "title": "Choose a card back",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-14.1",
+        "title": "Face-down cards show the Blue cross-hatch back",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-14.2",
+        "title": "Choose Logo, Blue, Green or Red card back in Settings",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-14.3",
+        "title": "Card back defaults to Blue for new and older settings",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-14.5",
+        "title": "Green and Red cross-hatch backs stay readable on the felt",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-14",
+        "to": "TASK-14.4"
+      },
+      {
+        "from": "TASK-14.2",
+        "to": "TASK-14.3"
+      },
+      {
+        "from": "TASK-14.2",
+        "to": "TASK-14.5"
+      },
+      {
+        "from": "TASK-14.3",
+        "to": "TASK-14.1"
+      },
+      {
+        "from": "TASK-14.4",
+        "to": "TASK-14.2"
+      },
+      {
+        "from": "TASK-14.5",
+        "to": "TASK-14.3"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-287",
+    "doc-288"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given any swatch is selected, When the group is viewed with colour removed (greyscale), Then the selected swatch alone shows an outline and a check mark [REQ-101.3]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the Settings screen on desktop and phone layouts, When each swatch's touch target is measured, Then it is at least 44 x 44 CSS px [REQ-101.8]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given keyboard-only use with Blue selected, When I Tab into the Card back group, press Right Arrow to reach Green and press Space, Then Green is selected and saved [REQ-101.10]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "No new network requests beyond the app's own files [REQ-102.8]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}
