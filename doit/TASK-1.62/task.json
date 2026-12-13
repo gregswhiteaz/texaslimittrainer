@@ -1,0 +1,93 @@
+{
+  "id": "TASK-1.62",
+  "title": "Stabilise the WebKit last-config invalid-record e2e test",
+  "status": "To Do",
+  "archived": false,
+  "type": null,
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "follow-up",
+    "dream-tlh-fixes-and-prefs",
+    "ci"
+  ],
+  "milestone": "m-4",
+  "parentTaskId": "TASK-1",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 3,
+  "references": [
+    "doc-293"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 295000,
+  "createdAt": "2026-12-12T20:52:00Z",
+  "updatedAt": null,
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-1.62 - Stabilise-the-WebKit-last-config-invalid-record-e2e-test.md",
+  "description": "e2e/last-config.spec.ts:345 ('an invalid stored last configuration shows the defaults\u2026') failed on WebKit in CI run 49022653605 (branch doit/TASK-14.1): it expected one 'Last configuration could not be read' console error and got two. It passed on a re-run and 5/5 locally, so it is a flake in a code check \u2014 it can turn main red.",
+  "dependencies": [
+    "TASK-14.1"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-1.62",
+    "nodes": [
+      {
+        "id": "TASK-1.62",
+        "title": "Stabilise the WebKit last-config invalid-record e2e test",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-14.1",
+        "title": "Face-down cards show the Blue cross-hatch back",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.62",
+        "to": "TASK-14.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the invalid-stored-last-configuration journey, When it runs 20 times in WebKit (--repeat-each=20), Then it passes every time",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the journey's console-error assertion, When the fix is made, Then it still fails if no 'Last configuration could not be read' error is logged (no assertion weakened to 'any number')",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the cause of the second error, When investigated, Then it is either fixed in the app (one read, one error) or the test explains why two reads are correct and asserts the exact count",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

@@ -2418,6 +2418,12 @@
       "event": "unlock",
       "file": "e2e/last-config.spec.ts",
       "reason": "TASK-13.8 Q-5 (D-7): skip new meta appVersion record in the Cancel loop; no assertion removed"
+    },
+    {
+      "t": "2026-12-12T21:45:44",
+      "event": "unlock",
+      "file": "e2e/last-config.spec.ts",
+      "reason": "TASK-1.62 Q-1: flush before seeding; exact count 1 kept"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-2.10",
@@ -2436,6 +2442,7 @@
   },
   "doc_id": "doc-208",
   "relock_pending": [
+    "e2e/last-config.spec.ts",
     "e2e/last-config.spec.ts",
     "e2e/last-config.spec.ts",
     "e2e/last-config.spec.ts"
