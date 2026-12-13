@@ -3,42 +3,42 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/ui/card-back-marking.acceptance.test.tsx::only the selected swatch has a check mark`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, AC#3",
     "verification": "acceptance `tests/ui/card-back-marking.acceptance.test.tsx::the check mark adds no name, text or Tab stop`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#1, AC#2, AC#3, DoD#1, DoD#4, DoD#5",
     "verification": "acceptance `e2e/card-back-marking.spec.ts::card back swatches are marked without colour, are 44x44 on desktop and phone, and work by keyboard`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "DoD#4",
     "verification": "command `npm run e2e -- e2e/settings.spec.ts e2e/card-back-picker.spec.ts e2e/a11y-sweep.spec.ts e2e/card-back-marking.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "DoD#5, DoD#6",
     "verification": "command `git diff --stat main -- package.json` (empty output)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "DoD#7, DoD#8",
     "verification": "manual `gh run list --branch doit/TASK-14.4 --limit 5` shows the latest CI run as success; `backlog doc list --plain` lists the TASK-14.4 story doc",
-    "status": "pending"
+    "status": "pass"
   }
 ]

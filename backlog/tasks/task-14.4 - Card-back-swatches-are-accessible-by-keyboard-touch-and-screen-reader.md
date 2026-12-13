@@ -3,11 +3,11 @@ id: TASK-14.4
 title: >-
   Card back swatches work by keyboard and touch and mark the choice without
   colour
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-13T00:07:00Z'
+updated_date: '2026-12-13T00:35:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-4
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-287
   - doc-288
+  - doc-298
 parent_task_id: TASK-14
 priority: high
 type: feature
@@ -44,21 +45,21 @@ Plan key: E01-S03 · Dream: tlh-fixes-and-prefs
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given any swatch is selected, When the group is viewed with colour removed (greyscale), Then the selected swatch alone shows an outline and a check mark [REQ-101.3]
-- [ ] #2 Given the Settings screen on desktop and phone layouts, When each swatch's touch target is measured, Then it is at least 44 x 44 CSS px [REQ-101.8]
-- [ ] #3 Given keyboard-only use with Blue selected, When I Tab into the Card back group, press Right Arrow to reach Green and press Space, Then Green is selected and saved [REQ-101.10]
+- [x] #1 Given any swatch is selected, When the group is viewed with colour removed (greyscale), Then the selected swatch alone shows an outline and a check mark [REQ-101.3]
+- [x] #2 Given the Settings screen on desktop and phone layouts, When each swatch's touch target is measured, Then it is at least 44 x 44 CSS px [REQ-101.8]
+- [x] #3 Given keyboard-only use with Blue selected, When I Tab into the Card back group, press Right Arrow to reach Green and press Space, Then Green is selected and saved [REQ-101.10]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
-- [ ] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors
-- [ ] #3 Coverage thresholds from the original baseline still hold
-- [ ] #4 Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations
-- [ ] #5 No new network requests beyond the app's own files [REQ-102.8]
-- [ ] #6 Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]
-- [ ] #7 CI workflow is green on the story's branch
-- [ ] #8 Story documentation is written and published to Backlog.md
+- [x] #1 Every acceptance criterion has at least one automated test (unit, property or Playwright) that passes
+- [x] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors
+- [x] #3 Coverage thresholds from the original baseline still hold
+- [x] #4 Stories that add or change a screen: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations
+- [x] #5 No new network requests beyond the app's own files [REQ-102.8]
+- [x] #6 Slow and timing checks stay opt-in (`npm run test:slow`), never in every CI push [REQ-105.1]
+- [x] #7 CI workflow is green on the story's branch
+- [x] #8 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -70,3 +71,17 @@ Plan key: E01-S03 · Dream: tlh-fixes-and-prefs
 
 Full spec: doit/TASK-14.4/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: selected swatch outline + green check badge; e2e greyscale/44px/keyboard journey; gate PASS
+
+Follow-ups: none.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Selected Card back swatch now shows a 3px light outline plus a check badge (not colour alone); swatch touch targets verified >= 44x44 at 1280, 375 and 320 px; keyboard Tab/Right Arrow/Space select and save verified. Verified: lint, typecheck, npm test, new acceptance test and Chromium+WebKit e2e pass; judge PASS 7/7; axe clean. Review: 1 MINOR (e2e greyscale check is computed arithmetic, judge confirmed visually), 1 NIT. Assumptions to review: Q-1 selected look (auto-accepted), A-1..A-6. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->

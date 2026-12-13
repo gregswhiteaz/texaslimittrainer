@@ -1,0 +1,16 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},
+{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},
+{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},
+{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04..07 (gates)","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/card-back-marking.spec.ts:grayscale-filter-not-exercised","severity":"MINOR","file":"e2e/card-back-marking.spec.ts","line":126,"issue":"The html grayscale(1) style tag has no effect on any assertion. getComputedStyle returns pre-filter colours, so the 3:1 check is arithmetic on the computed outline and background colours with grey weights (as spec A-3/section 5 defines).","evidence":"It can still fail: a low-contrast outline colour, outline-style none, or a missing/small/non-overlapping badge each break an assertion. It cannot catch a real pixel-level problem such as the badge being clipped by an ancestor overflow, or the outline being hidden behind a neighbour.","fix":"Optional: add a visibility check on the badge, e.g. elementFromPoint at the badge centre is inside .card-back-check, or a screenshot pixel comparison. Otherwise drop the addStyleTag, or say in the comment that the contrast is computed."},
+{"fingerprint":"doit/TASK-14.4/gates:scope-budget-362-vs-360","severity":"NIT","file":"src/ui/styles.css","line":2289,"issue":"Gate warns 362 changed lines against a budget of 360. This is within the fail threshold of 720.","evidence":"gates/build-3.json scope budget (lines) warn.","fix":"None needed."}],
+"summary":"Implementation matches the spec. The markup is the wrapper plus the unchanged swatch span plus an aria-hidden badge only when selected. The outline is CSS on :checked + .card-back-preview. SettingsScreen passes selected with the same expression as checked. Both new tests have real assertions. The acceptance test covers the screen, the overlay, loading and the click-to-move case. The e2e checks the outline, the badge, 44x44 on labels and radios at three widths, and the keyboard flow to the stored 'green' value. Gates pass. The one weakness is that the greyscale filter does not affect the contrast assertion, which is computed from colours."}

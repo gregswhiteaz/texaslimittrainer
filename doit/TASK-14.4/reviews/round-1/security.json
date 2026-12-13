@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "UI marking (static SVG check, CSS outline) on an existing radio group; no storage format, network, URL, HTML injection, dependency or CI change", "findings": []}
