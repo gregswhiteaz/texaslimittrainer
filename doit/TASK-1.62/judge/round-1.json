@@ -1,0 +1,25 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 2095, "failed": 0,
+   "notes": "Test Files 537 passed | 12 skipped (549); Tests 2095 passed | 69 skipped (2164); exit 0. CI run 49068960464 at head 08fb5fc6 completed success (all E2E chromium/webkit shards, unit, sweeps, lint/typecheck/build green); Visual run 49068960500 completed success."},
+ "end_to_end": {"command": "npm run e2e -- e2e/last-config.spec.ts:351 --project=webkit --repeat-each=20",
+   "result": "PASS",
+   "expected": "20 passed, exit 0; each run sees exactly one 'Last configuration could not be read' error, the defaults, then the 4-player record replacing it",
+   "actual": "20 passed (12.1s), exit 0. (:345 now matches no test because 6 lines were added above it; :351 is the same test title.)"},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity TASK-1.62 exit 0, no output. git diff 83842dd2 -- e2e/ src/: only e2e/last-config.spec.ts changes, 8 added lines and 0 removed (import, lag knob in launch(), flush(page) in reloadWithLast(), 2-line comment). No src/ change, no added expect/assertion lines, toHaveLength(1) unchanged, and nothing recognises test inputs or hard-codes results. Code review's NIT (second import line from the same module) is cosmetic."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS",
+   "evidence": "npm run e2e -- e2e/last-config.spec.ts:351 --project=webkit --repeat-each=20 → 20 passed, exit 0. The test still asserts the exact error count (toHaveLength(1)), the defaults, and the stored 4-player record. Holdout: an independent WebKit journey with the flush seeded the invalid record and reloaded. It saw 0 errors before the reload and exactly 1 in total, at lag 0, 50, 300 and 1000 ms."},
+  {"spec": "SPEC-02", "result": "PASS",
+   "evidence": "TLH_E2E_MC_LAG=50 npm run e2e -- e2e/last-config.spec.ts:351 --project=webkit --repeat-each=5 → 5 passed, exit 0. The knob does take effect: at TLH_E2E_MC_LAG=1000 the test takes 9.8 s, against 0.7 s unset. Values 'abc' and -5 are ignored (0.7 s, pass). The builder recorded a non-reproduction of the negative control in build-log.md, which the spec allows. Judge reproduction: the race DID reproduce. In a WebKit journey without the flush that waits briefly between seeding and reloading, the pre-reload page logged the error, giving 2 errors in total, at lag 50, 300 and 1000 ms. With the flush there were 0 errors before the reload and 1 in total at every lag. At lag 0 both variants gave 1. That confirms the spec's root cause and the fix. Why the builder's control passed: the locked test reloads right after seeding, so under forced lag the old page is torn down before its delayed launch read runs. The knob alone cannot show the race in that test (see J-1-01)."},
+  {"spec": "SPEC-03", "result": "PASS",
+   "evidence": "git diff 83842dd2 -- e2e/last-config.spec.ts | grep -E '^-[^-]' → no output (exit 1); grep -c 'toHaveLength(1)' → 1. No added line contains expect/toHave*/toBeGreaterThan. The comment above the assertion explains one read per page load. Holdout: the same journey with a valid record logs 0 errors, so an exact count of 1 would fail on a zero-error regression."},
+  {"spec": "SPEC-04", "result": "PASS",
+   "evidence": "npm run e2e -- e2e/last-config.spec.ts (chromium + webkit) → 10 passed, exit 0; then npm test → 537 files / 2095 tests passed, 0 failed, exit 0. CI run 49068960464 green on all E2E shards."}
+ ],
+ "findings": [
+  {"id": "J-1-01", "severity": "LOW", "spec": "SPEC-02",
+   "expected_vs_actual": "Expected: the opt-in TLH_E2E_MC_LAG run reproduces the race when the flush is removed. Actual: in the locked test, the reload follows the seed at once. Under forced lag, the old page is unloaded before its delayed launch read runs, so the test passes with or without the flush, and the forced-lag command does not show the fix. The race itself is real: it does reproduce when the old page is given time to run its read before the reload.",
+   "fix": "Optional, non-blocking: note in build-log/implementation notes that the lag knob alone cannot surface this race in the invalid-record test, and that the cause was confirmed by the judge's reproduction."}
+ ],
+ "summary": "All four SPEC items PASS. The test-only change adds 8 lines, keeps the exact count of 1 and changes nothing under src/. Locally: 20/20 WebKit repeats, 5/5 forced-lag runs, 10/10 for the whole file in both browsers, unit suite 2095 passed. CI and Visual runs are green at 08fb5fc6. The judge reproduced the race: without the flush, the pre-reload page logs the error and the total becomes 2 at lag 50 ms or more when the reload is not immediate. With the flush it stays at 1. One LOW finding: the forced-lag command cannot show the race in the locked test because it reloads immediately. No blocking findings."}

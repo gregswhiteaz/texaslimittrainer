@@ -3,24 +3,24 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `e2e/last-config.spec.ts::an invalid stored last configuration shows the defaults and the next start replaces it`, run as `npm run e2e -- e2e/last-config.spec.ts:345 --project=webkit --repeat-each=20` (exit 0, \"20 passed\")",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, AC#3",
     "verification": "command `TLH_E2E_MC_LAG=50 npm run e2e -- e2e/last-config.spec.ts:345 --project=webkit --repeat-each=5` (exit 0)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2, AC#3",
     "verification": "command `git diff 83842dd2 -- e2e/last-config.spec.ts | grep -E '^-[^-]' ; test $? -eq 1 && grep -c \"toHaveLength(1)\" e2e/last-config.spec.ts` (no removed lines; the exact-count assertion is present)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1",
     "verification": "command `npm run e2e -- e2e/last-config.spec.ts` then `npm test` (run one after the other, in the foreground)",
-    "status": "pending"
+    "status": "pass"
   }
 ]

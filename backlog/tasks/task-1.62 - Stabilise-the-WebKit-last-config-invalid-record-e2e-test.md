@@ -1,11 +1,11 @@
 ---
 id: TASK-1.62
 title: Stabilise the WebKit last-config invalid-record e2e test
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-12T20:52:00Z'
-updated_date: '2026-12-13T04:45:00Z'
+updated_date: '2026-12-13T05:05:00Z'
 labels:
   - follow-up
   - dream-tlh-fixes-and-prefs
@@ -15,6 +15,8 @@ dependencies:
   - TASK-14.1
 references:
   - doc-293
+documentation:
+  - doc-302
 parent_task_id: TASK-1
 priority: medium
 ordinal: 295000
@@ -28,9 +30,9 @@ e2e/last-config.spec.ts:345 ('an invalid stored last configuration shows the def
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the invalid-stored-last-configuration journey, When it runs 20 times in WebKit (--repeat-each=20), Then it passes every time
-- [ ] #2 Given the journey's console-error assertion, When the fix is made, Then it still fails if no 'Last configuration could not be read' error is logged (no assertion weakened to 'any number')
-- [ ] #3 Given the cause of the second error, When investigated, Then it is either fixed in the app (one read, one error) or the test explains why two reads are correct and asserts the exact count
+- [x] #1 Given the invalid-stored-last-configuration journey, When it runs 20 times in WebKit (--repeat-each=20), Then it passes every time
+- [x] #2 Given the journey's console-error assertion, When the fix is made, Then it still fails if no 'Last configuration could not be read' error is logged (no assertion weakened to 'any number')
+- [x] #3 Given the cause of the second error, When investigated, Then it is either fixed in the app (one read, one error) or the test explains why two reads are correct and asserts the exact count
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -42,3 +44,19 @@ e2e/last-config.spec.ts:345 ('an invalid stored last configuration shows the def
 
 Full spec: doit/TASK-1.62/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: flush before seeding in reloadWithLast, lag knob, comment; exact count 1 kept; 20/20 WebKit; race not reproduced locally (recorded); gate PASS
+
+Judge reproduced the race (old page logs the error when given a pause between seeding and reload; 2 errors without the flush, exactly 1 with it at lag 50/300/1000). The plain TLH_E2E_MC_LAG run of the locked test cannot show it because the test reloads immediately after seeding.
+
+Follow-ups: none.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added 8 test-only lines to e2e/last-config.spec.ts. reloadWithLast now flushes queued React work before seeding the invalid record, which removes a harness race that made the WebKit run see 2 errors instead of 1. toHaveLength(1) is unchanged and nothing under src/ changed. Judge round 1 passed 4/4 and reproduced the race (2 errors without the flush, 1 with it). Branch CI and Visual are green at 08fb5fc6. Review: 1 NIT. For review: Q-1 (unlocking the TASK-2.10 locked spec, auto-accepted) and A-1..A-3. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
