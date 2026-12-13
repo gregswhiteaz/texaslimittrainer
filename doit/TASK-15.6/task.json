@@ -1,0 +1,92 @@
+{
+  "id": "TASK-15.6",
+  "title": "Make advanceToHand's Deal next hand click opt-in",
+  "status": "To Do",
+  "archived": false,
+  "type": null,
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "follow-up",
+    "dream-tlh-fixes-and-prefs"
+  ],
+  "milestone": "m-4",
+  "parentTaskId": "TASK-15",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 3,
+  "references": [
+    "doc-292"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 294000,
+  "createdAt": "2026-12-12T20:01:00Z",
+  "updatedAt": null,
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-15.6 - Make-advanceToHands-Deal-next-hand-click-opt-in.md",
+  "description": "TASK-15.2 (REQ-104) made a wrong lone preflop fold hold the deal, so the shared e2e helper advanceToHand (e2e/support/hand-records.ts) now always clicks Deal next hand when it is shown. Journeys that assert a hand deals on by itself (e.g. the save-failed Retry ones) can therefore no longer fail if a hand is wrongly held. Judge finding J-1-01 in doit/TASK-15.2/judge/round-1.json.",
+  "dependencies": [
+    "TASK-15.2"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-15.6",
+    "nodes": [
+      {
+        "id": "TASK-15.6",
+        "title": "Make advanceToHand's Deal next hand click opt-in",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-15.2",
+        "title": "Open the Hand Review after a wrong lone preflop fold",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-15.6",
+        "to": "TASK-15.2"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given advanceToHand is called without an opt-in, When the next hand is held for Deal next hand, Then the helper fails instead of clicking through",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the save-failed hand-9 journeys and the opt-in kill specs, When they reach a wrong lone fold held for Deal next hand, Then they pass by opting in to the click",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the full npm run e2e and the two kill specs under TLH_SLOW_TESTS=1, When run, Then all pass with no assertion removed",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

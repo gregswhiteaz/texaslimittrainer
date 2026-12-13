@@ -3097,7 +3097,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-12T19:01:33",
+      "event": "unlock",
+      "file": "e2e/save-failed.spec.ts",
+      "reason": "TASK-15.6 Q-1: add the { dealNext: true } opt-in only; no assertion changed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-13.3",
   "spec_sha256": "ddf7d14d7c901e91417b8addfb2792f1ff531e2b4cf7d9ebba9b21b87989bf58",
   "review_findings": {
@@ -3106,5 +3113,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-254"
+  "doc_id": "doc-254",
+  "relock_pending": [
+    "e2e/save-failed.spec.ts"
+  ]
 }

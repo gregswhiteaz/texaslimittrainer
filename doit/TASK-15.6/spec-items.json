@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/advance-to-hand.spec.ts::advanceToHand fails on a hand held for Deal next hand unless the caller opts in`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `e2e/advance-to-hand.spec.ts::advanceToHand fails on a hand held for Deal next hand unless the caller opts in`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/save-failed.spec.ts::a quota error saving hand 9 stops dealing and shows the message with Retry and Leave table`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, AC#3",
+    "verification": "command `npm run e2e:slow -- --project=chromium -g killed`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#3",
+    "verification": "command `npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3",
+    "verification": "command `! git diff 05f4d45c -- e2e/save-failed.spec.ts e2e/session-kill.spec.ts e2e/hand-records-kill.spec.ts | grep -E '^-[^-].*(expect|toBe|toEqual|toHave|toContain|test\\()'`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3",
+    "verification": "command `npm run lint && npm run typecheck`",
+    "status": "pending"
+  }
+]

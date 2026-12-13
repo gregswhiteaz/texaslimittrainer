@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T23:20:00Z'
+updated_date: '2026-12-13T02:01:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -112,6 +112,8 @@ Locked e2e/hand-records.spec.ts unlocked for TASK-3.12 Q-4 (oldRecord fixture ga
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
 
 TASK-13.3 Q-5: locked test(s) re-pinned for the save-failed dialog (no assertion dropped).
+
+TASK-15.6 (autopilot): e2e/hand-records-kill.spec.ts unlocked to add the advanceToHand { dealNext: true } opt-in; no assertion changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

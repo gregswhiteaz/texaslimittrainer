@@ -1,9 +1,11 @@
 ---
 id: TASK-15.6
 title: Make advanceToHand's Deal next hand click opt-in
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-12T20:01:00Z'
+updated_date: '2026-12-13T02:01:00Z'
 labels:
   - follow-up
   - dream-tlh-fixes-and-prefs
@@ -29,3 +31,13 @@ TASK-15.2 (REQ-104) made a wrong lone preflop fold hold the deal, so the shared 
 - [ ] #2 Given the save-failed hand-9 journeys and the opt-in kill specs, When they reach a wrong lone fold held for Deal next hand, Then they pass by opting in to the click
 - [ ] #3 Given the full npm run e2e and the two kill specs under TLH_SLOW_TESTS=1, When run, Then all pass with no assertion removed
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. advanceToHand 4th arg: number | { maxSlices, dealNext }; default throws when Deal next hand shows
+2. Opt in at save-failed hand 9 and the two kill specs (unlocked, Q-1)
+3. Chromium self-test e2e/advance-to-hand.spec.ts; full e2e + kill specs under e2e:slow
+
+Full spec: doit/TASK-15.6/spec.md
+<!-- SECTION:PLAN:END -->

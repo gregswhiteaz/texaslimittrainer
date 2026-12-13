@@ -1347,6 +1347,12 @@
       "event": "unlock",
       "file": "tests/storage/session-records.acceptance.test.ts",
       "reason": "TASK-11.12 Q-2: add() now writes the hand, its trend-summary row (meta) and the session update in one strict transaction; expected store scope re-pinned to include meta; no assertion dropped"
+    },
+    {
+      "t": "2026-12-12T19:01:33",
+      "event": "unlock",
+      "file": "e2e/session-kill.spec.ts",
+      "reason": "TASK-15.6 Q-1: add the { dealNext: true } opt-in only; no assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.10",
@@ -1358,7 +1364,8 @@
     "1": "PASS"
   },
   "relock_pending": [
-    "tests/storage/session-records.acceptance.test.ts"
+    "tests/storage/session-records.acceptance.test.ts",
+    "e2e/session-kill.spec.ts"
   ],
   "doc_id": "doc-105"
 }

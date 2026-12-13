@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T00:09:00Z'
+updated_date: '2026-12-13T02:01:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -89,6 +89,8 @@ AC added from TASK-9.10 follow-up (doc-157)
 Build: failed hand write shows modal 'Last hand not saved' (Retry / Leave table), no deal until saved; retry re-requests only failed grades; bust and sit-and-go end wait for the save; 4 locked re-pins (Q-5) + unlocked play-money.test.ts dialog list; full e2e 659 passed; gate PASS
 
 Follow-ups: TASK-13.14 (Retry hardening: single write, ConstraintError-as-saved, WebKit focus), TASK-13.15 (failed report write on Leave table, Q-3).
+
+TASK-15.6 (autopilot): e2e/save-failed.spec.ts unlocked to add the advanceToHand { dealNext: true } opt-in; no assertion changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

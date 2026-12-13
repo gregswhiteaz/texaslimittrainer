@@ -1335,6 +1335,12 @@
       "event": "unlock",
       "file": "e2e/hand-records.spec.ts",
       "reason": "TASK-13.3 Q-5: Leave table is now also in the save-failed dialog; locate that one"
+    },
+    {
+      "t": "2026-12-12T19:01:33",
+      "event": "unlock",
+      "file": "e2e/hand-records-kill.spec.ts",
+      "reason": "TASK-15.6 Q-1: add the { dealNext: true } opt-in only; no assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-3.9",
@@ -1351,6 +1357,7 @@
     "tests/storage/hand-records.acceptance.test.ts",
     "e2e/hand-records.spec.ts",
     "tests/storage/hand-records.acceptance.test.ts",
-    "e2e/hand-records.spec.ts"
+    "e2e/hand-records.spec.ts",
+    "e2e/hand-records-kill.spec.ts"
   ]
 }

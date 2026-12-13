@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T21:15:00Z'
+updated_date: '2026-12-13T02:01:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -114,6 +114,8 @@ Unparked 2026-11-24: stray doc-100 copy removed (e1d513e), main merged in (packa
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
 
 TASK-11.12 Q-2: session-records.acceptance store-scope expectation re-pinned to include meta (trend summary written in the same transaction).
+
+TASK-15.6 (autopilot): e2e/session-kill.spec.ts unlocked to add the advanceToHand { dealNext: true } opt-in; no assertion changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
