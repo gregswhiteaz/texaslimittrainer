@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-02T20:12:00Z'
+updated_date: '2026-12-13T05:14:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -103,6 +103,8 @@ Deploy dependency on TASK-1.18 removed by user decision (2026-12-01): the app wi
 Build: e2e/a11y-sweep.spec.ts (24 states, every SCREEN_LIST id, both browsers, every push ~13 s; fixtures prove the gate fails); 0 serious/critical violations; no src change; gate PASS
 
 Locked e2e/a11y-sweep.spec.ts unlocked for TASK-13.16 (user decision, version 1.0.0): update-notice text re-pinned 0.0.0 -> 1.0.0; no assertion removed.
+
+Release v1.1.0 (user request 2026-12-12): a11y sweep update-notice text re-pinned to 1.1.0.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
