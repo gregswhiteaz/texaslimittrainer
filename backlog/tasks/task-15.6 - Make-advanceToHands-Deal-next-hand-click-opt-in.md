@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-12T20:01:00Z'
-updated_date: '2026-12-13T02:01:00Z'
+updated_date: '2026-12-13T02:59:00Z'
 labels:
   - follow-up
   - dream-tlh-fixes-and-prefs
@@ -41,3 +41,11 @@ TASK-15.2 (REQ-104) made a wrong lone preflop fold hold the deal, so the shared 
 
 Full spec: doit/TASK-15.6/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build blocked-1: observed-resume locked spec needs the opt-in; unlocked under TASK-8.6/15.2 (recorded deviation).
+
+doit: parked — change done (full e2e 900 passed, kill specs pass), but the build gate's npm test fails 5 times on unrelated CPU-heavy unit tests timing out under heavy machine load (load avg 30-40 from other apps). Resume with /doit TASK-15.6 when the machine is idle; see doit/TASK-15.6/gates/.
+<!-- SECTION:NOTES:END -->

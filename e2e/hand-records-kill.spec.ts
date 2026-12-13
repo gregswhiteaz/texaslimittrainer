@@ -46,7 +46,7 @@ test("hand 12's record survives a killed browser process", async ({ browserName 
     await page.getByRole('button', { name: 'Start game' }).click();
     const slice = () => page.clock.runFor(50);
     for (let hand = 1; hand <= 12; hand++) {
-      await advanceToHand(page, hand, slice);
+      await advanceToHand(page, hand, slice, { dealNext: true });
       await playToResult(page, hand, slice);
     }
     await expect.poll(async () => (await storedRecords(page)).length).toBe(12);

@@ -55,10 +55,10 @@ test('a browser killed mid hand 11 keeps the session as at the end of hand 10', 
     await page.getByRole('button', { name: 'Start game' }).click();
     const slice = () => page.clock.runFor(50);
     for (let hand = 1; hand <= 10; hand++) {
-      await advanceToHand(page, hand, slice);
+      await advanceToHand(page, hand, slice, { dealNext: true });
       await playToResult(page, hand, slice);
     }
-    await advanceToHand(page, 11, slice);
+    await advanceToHand(page, 11, slice, { dealNext: true });
     await expect(header(page)).toHaveText(/Hand #11$/);
     await expect(handOver(page)).toHaveCount(0);
     const [stored] = await storedSessions(page);

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-24T10:52:00Z'
-updated_date: '2026-11-29T09:03:00Z'
+updated_date: '2026-12-13T02:20:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -56,6 +56,8 @@ Judge r1 PASS (9/9 SPEC items)
 Follow-ups: none tracked (duplicated 45-hand setup in locked tests is below the value bar).
 
 Locked test e2e/observed-resume.spec.ts amended by TASK-3.14 Q-1: expected observed entries gain postflopAggressive/postflopCalls (no checks dropped); unlocked under TASK-8.6 with reason logged.
+
+TASK-15.6 (autopilot): e2e/observed-resume.spec.ts unlocked to add the advanceToHand { dealNext: true } opt-in; no assertion changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

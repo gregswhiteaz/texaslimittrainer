@@ -366,18 +366,28 @@ export async function playToResult(
   throw new Error(`playToResult: hand ${handNumber} has no result after ${maxSlices} slices`);
 }
 
-/** Advances until the header shows hand `handNumber`, clicking Deal next hand whenever a hand holds for it
- *  (a graded lone preflop fold holds since TASK-15.2). */
+/** Advances until the header shows hand `handNumber`. A hand held for Deal next hand (a graded lone preflop
+ *  fold holds since TASK-15.2) fails the helper unless the caller passes `{ dealNext: true }` to click it.
+ *  A numeric `options` is `maxSlices`. */
 export async function advanceToHand(
   page: Page,
   handNumber: number,
   advance: () => Promise<void>,
-  maxSlices = 400,
+  options: number | { maxSlices?: number; dealNext?: boolean } = 400,
 ): Promise<void> {
-  const dealNext = page.getByRole('button', { name: 'Deal next hand', exact: true });
+  const { maxSlices = 400, dealNext = false } =
+    typeof options === 'number' ? { maxSlices: options } : options;
+  const dealNextButton = page.getByRole('button', { name: 'Deal next hand', exact: true });
   for (let slice = 0; slice < maxSlices; slice++) {
     if ((await headerHand(page)) === handNumber) return;
-    if (await dealNext.isVisible()) await dealNext.click();
+    if (await dealNextButton.isVisible()) {
+      if (!dealNext) {
+        throw new Error(
+          `advanceToHand: the next hand is held for Deal next hand before hand ${handNumber}; pass { dealNext: true } to click it`,
+        );
+      }
+      await dealNextButton.click();
+    }
     await advance();
   }
   throw new Error(`advanceToHand: hand ${handNumber} not dealt after ${maxSlices} slices`);

@@ -255,7 +255,7 @@ test('observed counts are saved with each hand and carried through Home and Resu
   await expect(header(page)).toHaveText('Cash · 6 players · $4/$8 · Hand #1');
 
   await playToResult(page, 1, slice(page), { play: 'call' });
-  await advanceToHand(page, 2, slice(page));
+  await advanceToHand(page, 2, slice(page), { dealNext: true });
   await playToResult(page, 2, slice(page), { play: 'call' });
   await expect.poll(async () => (await storedSessions(page))[0]?.handsPlayed).toBe(2);
   const [after2] = await storedSessions(page);

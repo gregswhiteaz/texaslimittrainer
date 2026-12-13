@@ -60,12 +60,13 @@ async function failHand(
   hand: number,
   store: WriteFaultStore,
   count: number,
+  { dealNext = false }: { dealNext?: boolean } = {},
 ): Promise<void> {
   for (let n = 1; n < hand; n++) {
-    await advanceToHand(page, n, fakeSlice(page));
+    await advanceToHand(page, n, fakeSlice(page), { dealNext });
     await playToResult(page, n, fakeSlice(page));
   }
-  await advanceToHand(page, hand, fakeSlice(page));
+  await advanceToHand(page, hand, fakeSlice(page), { dealNext });
   await armWriteFault(page, store, count);
   await playToResult(page, hand, fakeSlice(page));
   await slices(page, 60);
@@ -83,7 +84,7 @@ test('a quota error saving hand 9 stops dealing and shows the message with Retry
 }) => {
   test.setTimeout(120_000);
   const errors = await startGame(page);
-  await failHand(page, 9, 'hands', 1);
+  await failHand(page, 9, 'hands', 1, { dealNext: true });
 
   await expect(header(page)).toHaveText(/Hand #9$/);
   await expectDialogShown(page);

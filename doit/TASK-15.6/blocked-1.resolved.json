@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-05",
+  "reason": "A fourth caller deliberately deals through a held hand: e2e/observed-resume.spec.ts:258 (`advanceToHand(page, 2, slice(page))`) uses a local `slice` (lines 66-71) that clicks Deal next hand when a review holds the deal. The old helper checked the button itself before calling advance(); the strict helper now throws first, so this journey fails. A-5's fallback says to opt it in the same way, but the file is locked (owner TASK-8.6; also listed in TASK-15.2) and was not unlocked for this build.",
+  "evidence": "npm run e2e: 898 passed, 48 skipped, 2 failed: [chromium] and [webkit] e2e/observed-resume.spec.ts:247 'observed counts are saved with each hand and carried through Home and Resume' with 'advanceToHand: the next hand is held for Deal next hand before hand 2; pass { dealNext: true } to click it' at observed-resume.spec.ts:258. Hand #1 is over with the review holding the deal (test-results/observed-resume-observed-c-f37a4-ied-through-Home-and-Resume-chromium/error-context.md). Everything else is green: targeted advance-to-hand + save-failed 17 passed / 1 skipped; npm run e2e:slow -- --project=chromium -g killed 2 passed; lint and typecheck clean; SPEC-06 grep empty.",
+  "options": [
+    "(Recommended) Unlock e2e/observed-resume.spec.ts under TASK-8.6 and change only line 258 to `advanceToHand(page, 2, slice(page), { dealNext: true })`, per A-5; no assertion touched. Scope then becomes 6 files.",
+    "Leave observed-resume untouched and accept that its own slice can no longer click through a hold reached inside advanceToHand (gate stays red) - not viable.",
+    "Make the helper call advance() before throwing so a caller-supplied slice that clicks the button still works - weakens AC#1 for any caller whose slice clicks, and departs from spec section 5's slice order."
+  ]
+}
