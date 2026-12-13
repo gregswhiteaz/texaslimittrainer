@@ -814,6 +814,14 @@ h1[tabindex='-1']:focus {
   height: 72px;
 }
 
+/* TASK-15.4 REQ-103.7: with reduce motion the check panel never fades or scales. */
+@media (prefers-reduced-motion: reduce) {
+  .check-panel {
+    animation: none;
+    transition: none;
+  }
+}
+
 .table-cards {
   display: flex;
   gap: 8px;

@@ -134,6 +134,10 @@ Look: a 120 × 120 px black (`#000000`) square with a 20 px corner radius, centr
 a 72 px check in `#34c759` (stroke 3 in a 24-unit viewBox, round caps and joins). No animation: it appears and goes
 in one frame.
 
+Announcement (TASK-15.4): the panel itself is `aria-hidden`, so the Table keeps one always-mounted, visually hidden
+`aria-live="polite"` region (`.check-announcement`, no `role`) that reads "Correct fold" while the panel is up and is
+empty otherwise; a reduce-motion CSS guard keeps any `animation` or `transition` off `.check-panel`.
+
 Timing: visible for `CHECK_PANEL_MS` (1.0 s) from the moment the grade arrives, a worker round trip after the fold,
 while the bots finish the hand. It never holds the deal: the next hand is still dealt 1.5 s after the result, so
 the panel is always gone before it.

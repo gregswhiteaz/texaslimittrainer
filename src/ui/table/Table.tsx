@@ -774,6 +774,9 @@ export function reviewFromBadge(badge: BadgeState | null): HeldReview | null {
   return badge?.entries ? { hand: badge.hand, entries: badge.entries, open: true } : null;
 }
 
+/** REQ-103.6: what the polite live region reads while the check panel is up. */
+export const CHECK_ANNOUNCEMENT = 'Correct fold';
+
 export function Table({
   onLeave = () => undefined,
   onHome,
@@ -981,44 +984,50 @@ export function Table({
       : null;
 
   return (
-    <TableView
-      table={table}
-      onAct={onAct}
-      onLeave={onLeaveClick}
-      onHome={onHome}
-      onSettings={openSettings}
-      settingsRef={settingsButton}
-      settingsDialog={settingsDialog}
-      onSpeedChange={setSpeed}
-      review={review}
-      onDealNext={onDealNext}
-      onSeeResults={seeResults}
-      onCloseReview={closeReview}
-      dealNextRef={dealNextButton}
-      onRebuy={rebuy}
-      hint={status === 'none' ? null : { status, card: hint.card }}
-      onHint={onHint}
-      reviewBadge={badge?.entries ? summaryBadge(badge.entries.map((e) => e.grade)) : null}
-      onOpenReview={openReview}
-      leavePrompt={leavePrompt}
-      saveFailed={
-        handSave === 'saved' ? null : { retrying: handSave === 'retrying', onRetry: retrySave }
-      }
-      leaving={leaving}
-      leaveRef={leaveButton}
-      showOpponentStyles={showOpponentStyles}
-      observed={observed}
-      logCollapsed={logCollapsed}
-      onLogCollapsedChange={onLogCollapsedChange}
-      bubbles={bubbles}
-      clock={
-        <SessionClock
-          elapsedMs={elapsedMs}
-          hands={handsCompleted(table)}
-          ticking={clockTicking(nextStep(table), prompting, settingsOpen)}
-        />
-      }
-      checkPanel={check.visible}
-    />
+    <>
+      <TableView
+        table={table}
+        onAct={onAct}
+        onLeave={onLeaveClick}
+        onHome={onHome}
+        onSettings={openSettings}
+        settingsRef={settingsButton}
+        settingsDialog={settingsDialog}
+        onSpeedChange={setSpeed}
+        review={review}
+        onDealNext={onDealNext}
+        onSeeResults={seeResults}
+        onCloseReview={closeReview}
+        dealNextRef={dealNextButton}
+        onRebuy={rebuy}
+        hint={status === 'none' ? null : { status, card: hint.card }}
+        onHint={onHint}
+        reviewBadge={badge?.entries ? summaryBadge(badge.entries.map((e) => e.grade)) : null}
+        onOpenReview={openReview}
+        leavePrompt={leavePrompt}
+        saveFailed={
+          handSave === 'saved' ? null : { retrying: handSave === 'retrying', onRetry: retrySave }
+        }
+        leaving={leaving}
+        leaveRef={leaveButton}
+        showOpponentStyles={showOpponentStyles}
+        observed={observed}
+        logCollapsed={logCollapsed}
+        onLogCollapsedChange={onLogCollapsedChange}
+        bubbles={bubbles}
+        clock={
+          <SessionClock
+            elapsedMs={elapsedMs}
+            hands={handsCompleted(table)}
+            ticking={clockTicking(nextStep(table), prompting, settingsOpen)}
+          />
+        }
+        checkPanel={check.visible}
+      />
+      {/* TASK-15.4 A-1: always mounted (the panel is aria-hidden); only its text changes. */}
+      <div className="visually-hidden check-announcement" aria-live="polite">
+        {check.visible ? CHECK_ANNOUNCEMENT : ''}
+      </div>
+    </>
   );
 }
