@@ -1,0 +1,10 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 gates","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"src/ui/table/Table.tsx:exported-const-single-use","severity":"NIT","file":"src/ui/table/Table.tsx","line":778,"issue":"CHECK_ANNOUNCEMENT is exported but only used once in the same file; tests use the literal.","evidence":"grep CHECK_ANNOUNCEMENT shows only lines 778 and 1029.","fix":"Optionally drop 'export'. Harmless."}],
+"summary":"Region is always mounted after TableView, polite, no role, text driven by check.visible. CSS guard added. Tests assert literal text, aria-live, presence, identity, 999/1000 ms boundary, so a missing region, wrong text or non-polite region would fail them. e2e checks computed animation state and axe. Gates pass. No blockers."}

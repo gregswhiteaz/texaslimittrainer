@@ -1,0 +1,29 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 2093, "failed": 0,
+   "notes": "Test Files 536 passed / 12 skipped; Tests 2093 passed / 69 skipped; coverage Lines 91.22%, thresholds unchanged (vite.config.ts not in diff). npm run lint exit 0, npm run typecheck exit 0. Run at head 71f59c4c."},
+ "end_to_end": {"command": "npm run e2e -- e2e/check-panel-a11y.spec.ts e2e/check-panel.spec.ts e2e/check-panel-modes.spec.ts e2e/next-hand.spec.ts",
+   "result": "PASS",
+   "expected": "All four specs pass in Chromium and WebKit; folding 7-2 offsuit on hand #1 shows the panel and the polite region reads 'Correct fold' for 1 s, then empties, with no animation under reduce motion",
+   "actual": "18 passed (Chromium + WebKit). Independent browser journey (both engines, reduce motion on and off): region present before the fold, 1x1 clipped, inside main, not under aria-hidden, aria-live=polite, empty; after Fold it reads 'Correct fold' with no fake time advanced and appears in main's accessibility snapshot; still 'Correct fold' at 950 ms; panel gone and text empty after 1050 ms; region persists and stays empty through the hand end and next deal; a MutationObserver over the whole run saw the text and the panel change strictly together; focus never moves to the panel or region."},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity exit 0 (locked hashes intact). Diff from 5b65c429 touches only Table.tsx (constant + always-mounted region driven by check.visible), styles.css (reduce-motion guard), docs, and the two new tests. No test-input recognition, hard-coded results, mocks of the unit under test, or skipped checks. Unit test mocks only useTableSession (the session), not Table."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS",
+   "evidence": "npm test -> 'the announcement region is polite, present and empty before any check panel' passed; the test asserts count 1, aria-live polite, no role, visually-hidden class, no aria-hidden ancestor, not inside .check-panel, empty text. Holdout component checks: no tabindex, no child elements, no role=status added, region empty initially -> pass."},
+  {"spec": "SPEC-02", "result": "PASS",
+   "evidence": "npm test -> 'a Correct lone fold puts Correct fold in the polite region for the panel's 1000 ms' passed; asserts same-act text, element identity, 999 ms still set, 1000 ms cleared with region kept, second fold re-announces. Holdout: no text for mistake grade, non-first decision, flop fold, preflop call, stale hand 132, future hand 134; text and panel in lockstep across the 1000 ms; re-show mid-panel keeps text until the panel goes; unmount while visible throws nothing -> 11/11 pass."},
+  {"spec": "SPEC-03", "result": "PASS",
+   "evidence": "e2e/check-panel-a11y.spec.ts passed in Chromium and WebKit. Holdout browser journey (reduce on/off, both engines) confirmed the region is announced-ready before the fold, reads 'Correct fold' at once after Fold, at 950 ms, empty after the 1000-1050 ms slice -> pass."},
+  {"spec": "SPEC-04", "result": "PASS",
+   "evidence": "Locked e2e asserts getAnimations 0, animation-name none, transition-duration 0s, opacity 1, scale a=d=1 at first show and 950 ms, removed with no document animations after 1000 ms -> passed both engines. Holdout: injected a hypothetical fade/scale keyframe animation and opacity transition on .check-panel declared before app CSS; with reduce motion the panel's computed animation-name is none, getAnimations() is 0 and transition-duration 0s (both engines), while without reduce motion the injected animation does apply, proving the guard is what removes it."},
+  {"spec": "SPEC-05", "result": "PASS",
+   "evidence": "checkState('table:check-panel-announced','paused') in the new e2e resolved (axe + play-money) with the region filled; all request origins were http://localhost:4173 -> passed Chromium and WebKit. Regression: e2e/a11y-sweep, side-pots, crowded-result, result-lines, table-motion -> 44 passed."},
+  {"spec": "SPEC-06", "result": "PASS",
+   "evidence": "npm run lint && npm run typecheck && npm test -> all exit 0; coverage thresholds unchanged; new e2e file not in e2e:slow and uses installPausedClock only; CI run 49049047890 completed success at 71f59c4c (all E2E shards, unit, sweep, lint jobs green), Visual run 49049047909 success. DoD#8 story-doc publish happens at the docs stage after the judge."}
+ ],
+ "findings": [
+  {"id": "J-1-01", "severity": "LOW", "spec": "SPEC-06",
+   "expected_vs_actual": "Spec scope budget 260 lines; the change is 337 lines, mostly the re-indentation of the existing TableView JSX inside the new fragment. Within the 520 hard limit.",
+   "fix": "None required."}
+ ],
+ "summary": "All six SPEC items PASS. npm test 2093 passed / 0 failed, lint and typecheck clean, spec e2e scenario 18/18 in Chromium and WebKit, related regressions 44/44, holdout component (11) and browser (8) checks all pass, CI and Visual green at 71f59c4c. Integrity clean. No blocking findings."}
