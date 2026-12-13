@@ -3,6 +3,7 @@ import { configForLineUp, DEFAULT_SESSION_CONFIG, seatSession } from '../src/tab
 import { sessionRecord } from '../src/table/session-record';
 import { header, readStore, seedStoredSessions, storedSessions } from './support/hand-records';
 import { axeWithPausedClock } from './support/paused-clock';
+import { delayMessageChannels, flush } from './support/paused-clock';
 
 // TASK-2.10: Game Config pre-fills the last started session's values (REQ-012.1, REQ-012.2).
 
@@ -109,6 +110,9 @@ function seedMeta([key, value]: [string, unknown]): Promise<void> {
 const storedLast = (page: Page) => page.evaluate(readMeta, 'lastConfig');
 
 async function launch(page: Page): Promise<void> {
+  // Opt-in forced lag (`TLH_E2E_MC_LAG=<ms>`), as in installPausedClock, to reproduce a slow page.
+  const lag = Number(process.env.TLH_E2E_MC_LAG);
+  if (Number.isInteger(lag) && lag > 0) await page.addInitScript(delayMessageChannels, lag);
   await page.clock.install({ time: NOW });
   await page.clock.pauseAt(NOW + 1000);
   await page.goto('/');
@@ -117,6 +121,8 @@ async function launch(page: Page): Promise<void> {
 
 /** From a loaded app: stores `value` as the last configuration and reloads. */
 async function reloadWithLast(page: Page, value: unknown): Promise<void> {
+  // Lets the loaded page's launch read of the store run before the seed write lands.
+  await flush(page);
   await page.evaluate(seedMeta, ['lastConfig', value] as [string, unknown]);
   await page.reload();
   await expect(homeHeading(page)).toBeVisible();
@@ -353,6 +359,8 @@ test('an invalid stored last configuration shows the defaults and the next start
   await reloadWithLast(page, { gameType: 'cash', players: 6, preset: 'Mixed', styles: ['TAG'] });
   await openGameConfig(page);
   await expectDefaults(page);
+  // The app reads the last configuration once per page load. The flush in reloadWithLast lets the first
+  // page's read finish before the invalid record is written, so only the reloaded page logs the error.
   expect(errors.filter((e) => e.startsWith(LAST_READ_ERROR))).toHaveLength(1);
 
   await playersSelect(page).selectOption({ label: '4' });
