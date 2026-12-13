@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "Timer pause logic in a UI hook; no storage, network, URL, HTML injection, dependency or CI change", "findings": []}
