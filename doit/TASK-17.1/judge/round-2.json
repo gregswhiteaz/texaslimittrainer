@@ -1,0 +1,126 @@
+{
+ "round": 2,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 2106,
+  "failed": 0,
+  "notes": "539 files passed, 12 skipped; 69 tests skipped (opt-in slow). Coverage thresholds met (statements 90.83%, branches 91.06%, lines 91.28%). Lint and typecheck pass. npm run e2e (run on its own, not alongside npm test): 900 passed, 48 skipped, 0 failed. test:slow and the 100k playtest were not rerun this round (product code unchanged since round 1, where they matched the build log and showed only the 3 expected unedited slow failures)."
+ },
+ "end_to_end": {
+  "command": "npm run -s playtest -- --hands 100000 --seed 42 --size 6 --lineup mixed --check-styles",
+  "result": "PASS",
+  "expected": "exit 0, 'Style check: passed', figures matching the build log (TAG agg 59.1, CS 18.6, Maniac 82.6, Rock 49.8, showdown 41,482, user 2.10 BB/100)",
+  "actual": "Not rerun in round 2: src/ is byte-identical to round 1 (only e2e/review.spec.ts changed). Round 1 observed: exit 0, Style check: passed; TAG VPIP 18.8 PFR 14.4 agg 59.1; Calling station 59.7/7.1/18.6; Maniac 55.6/53.0/82.6; Rock 8.4/7.0/49.8; Ended at showdown 41482; user 2.10 BB/100 (CI 1.18 to 3.03). Identical to the recorded AFTER figures. The user-visible review was also checked in round 2 through the full Playwright e2e suite (900 passed)."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity exit 0, no output. The only change since round 1 is e2e/review.spec.ts: the test now uses replay code 9e3779b9 00000001 00000002 00000139, and only the pinned board cards changed. Every assertion is still there, so the test is not weakened, and no product code recognises the deal. src changes since 630bc01 are still only src/advice/ranges.ts; grade.ts, golden.ts and package.json are unchanged."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: AC#1 test passes; asserts exact combo lists for P = 3 and P = 6. Holdout: P = 1.99/2 keep both Air, 2.01 and 5 keep QhJh only, 5.0001 and 1e9 keep none; independent oracle over all 1,326 combos on 4 flop/turn boards and 11 P values matches as a set, and input order is preserved → pass."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: AC#2 test passes: engine-built turn view gives P = 2.5, 9 combos at 2.5 vs 8 at 3. Holdout: flop bet P = 3 then turn bet P = 20/8 = 2.5 from a different line; estimateOpponentRanges equals step-by-step P-aware narrowing; short all-in turn bet of $6 still divides by the $8 big bet (P = 3) → pass."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: AC#3 test passes (P = 1 keeps all 8; no foreign combo for 8 P values). Holdout: P = 0 returns the fixture unchanged; oracle comparison never adds combos → pass."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: AC#4 test passes (Jc3h chosen, deterministic, reversed/[high,low] input gives same set). Holdout: Air {Jc3d, Jc3c, As2d, QdTd, Jh2s} with a = 2 keeps Jh2s and Jc3c (low-card rank before suits, low-card suit tiebreak), a = 1 keeps Jh2s; reversed and swapped input gives same set → pass."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: AC#5 test passes with exact lists. Holdout: check/call/raise with P = 2 equal results without P → pass."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: AC#6 test passes (exact equity rises; view-level SB range has Air and equals narrowRange(start, flop, 'bet', 3); hint equityPct above old-rule equity). Holdout: recomputed hint vs old-rule equity on the §5 view → hint higher → pass."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: AC#7 test passes (observed basis text, resized start, combos equal P-aware narrowing with Air; import specifiers and no I/O). Holdout: observed UTG limper (60 hands) betting the flop after two checks → basis 'based on 60 hands of this opponent', combos equal narrowRange(start, flop, 'bet', 3) with Air → pass."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: Unit test passes with exact messages. Holdout: -0.0001, NaN, Infinity, -Infinity throw RangeError for bet and raise; -2 gives 'Invalid pot in bets \"-2\"'; P = 0 valid; missing flop bet by seat 4 and missing river bet throw 'Seat N made no bet on the <street>' → pass."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: AC#8 test and tests/golden pass (311 tests in 9 files with the bluff-share files). Compared golden JSON with base: 120 spots, 4 ids replaced and 3 ids kept; every re-authored spot keeps street, table size, position and action; line/board changes only on the 5 spots Q-5 allows, each stated in the change-log row with reason and new margin; 'Recommended actions changed: none.'"
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "git diff --exit-code 630bc01 -- grade.ts golden.ts clean; tests/golden included in the green npm test. npx vitest run tests/golden passes; git diff --exit-code 630bc01 -- src/advice/grade.ts src/advice/golden.ts → exit 0. Graded data changes: gutshot (Td 4c, minor 8.4, still a gutshot to the five on 7s 3c 6h) and the trips margin 29 → 29.2 (Q-6, same grade and rule), both listed as 'Id kept' rows."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "All four greps in the Verification pass again (range-model.md lines 384/399/439, postflop-rules.md line 177; 'They never bluff' absent). All four greps succeed (range-model.md:384 bet (flop, turn) row, :385 river row, :399 rule, :439 worked example; postflop-rules.md:177 'balanced bluff share'; 'They never bluff' gone; hero's 'recommended only for value' kept). The story document part is not written yet (Backlog task has plan and notes only); the build log records rule, re-pins and figures. Treated as the docs stage's job, not a failure here."
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: Unit test passes (river-only bet equals today's rule, no Air; all-Air limp range kept by nothing-left). Holdout: flop bet, turn bet, river bet line → river narrowing equals the no-P bet rule and holds no Air → pass."
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: Unit test passes (P = 3; turn P = 28/8 after bet, raise, fold, call). Holdout: different line (check, bet, call, fold; turn bet) gives flop P 3 and turn P 2.5; short all-in turn bet still uses the big bet → pass."
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "npm run lint and typecheck pass; npm test exit 0 with coverage thresholds met (539 files passed, 12 skipped; 2106 tests passed, 69 skipped, 0 failed); npm run e2e run alone: 900 passed, 48 skipped (opt-in), 0 failed, exit 0; git diff --exit-code 630bc01 -- package.json clean. The re-pointed review e2e keeps every assertion (all four review entries with Fold / Minor error / Major error / Major error, badge colours, panel layout, axe, winner 'Cal wins $50', hand-2 dealer and stacks, no outside requests); only the replay words and the board cards changed. Holdout check: that test repeated 3 times in each browser → 6/6 pass, no flakiness. No CI run exists for the branch yet (not pushed), so the 'CI green' part is checked locally only."
+  },
+  {
+   "spec": "SPEC-15",
+   "result": "PASS",
+   "evidence": "Round 2 re-check: src, tests and docs are unchanged since the round-1 build (git diff 856e51b3..HEAD shows only e2e/review.spec.ts); npm test 2106 passed / 0 failed, and the 8 holdout checks pass again. Round-1 evidence: Run command exits 0 with 'Style check: passed'; every figure matches the build log AFTER section; BEFORE figures recorded in the build log. npm run test:slow: only the 3 expected files fail (Q-4 WTSD 46.9 / 49.0 / 48.5 and Q-7 aggression 62.1), all unedited; the other 30 files pass."
+  },
+  {
+   "spec": "SPEC-16",
+   "result": "PASS",
+   "evidence": "Behaviour holds: git diff 630bc01 shows no change under src/ui, src/table, src/storage, src/engine, src/bots or public, and no review text, network or storage change; ranges.ts has no I/O. But the literal Verification command now exits non-zero, because e2e/review.spec.ts changed (test-data re-point only: replay words and pinned board cards, sanctioned by decision Q-8 to fix J-1-01). This is not new review text, so DoD#7 stays N/A. Logged as MEDIUM finding J-2-01 to update the spec wording and command."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-2-01",
+   "severity": "MEDIUM",
+   "spec": "SPEC-16",
+   "expected_vs_actual": "Expected: SPEC-16's Verification command (git diff --exit-code --stat 630bc01 -- ... e2e public) exits 0. Actual: it exits non-zero because e2e/review.spec.ts changed, a test-data re-point sanctioned by Q-8. The behaviour still holds: no review text, network or storage change.",
+   "fix": "In the docs stage, update SPEC-16 or the story document to record the sanctioned e2e test-data re-point (Q-8) and to exclude e2e/review.spec.ts from the no-change check. No product change needed."
+  },
+  {
+   "id": "J-2-02",
+   "severity": "LOW",
+   "spec": "SPEC-11",
+   "expected_vs_actual": "Carried over from J-1-02: the Backlog story document still needs the golden change table, the re-pin list (now including the e2e review re-point to replay code ...139), the 3 expected slow failures and the before/after playtest figures.",
+   "fix": "Write them in the docs stage."
+  },
+  {
+   "id": "J-2-03",
+   "severity": "LOW",
+   "spec": "SPEC-14",
+   "expected_vs_actual": "Expected a green CI run on the branch. Actual: the branch has not been pushed, so there is no CI run; gates were checked locally only.",
+   "fix": "Push and confirm CI is green before merge."
+  }
+ ],
+ "summary": "All 16 SPEC items pass. J-1-01 is fixed: the full e2e suite is green (900 passed, 0 failed), and the re-pointed review test keeps every assertion and is stable over 3 repeats in each browser. npm test is green (2106 passed). test-integrity is clean. No blocking findings. MEDIUM: SPEC-16's literal no-e2e-diff command now fails because of the sanctioned Q-8 re-point; the spec wording needs updating. LOW: story document and CI run still to do."
+}

@@ -81,7 +81,7 @@
     "id": "SPEC-14",
     "verifies": "DoD#3, DoD#4, DoD#5, DoD#9",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && git diff --exit-code 630bc01 -- package.json`",
-    "status": "fail"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
