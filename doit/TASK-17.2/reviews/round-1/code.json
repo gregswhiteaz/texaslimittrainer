@@ -1,0 +1,11 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..07 correctness","result":"pass"},
+{"item":"SPEC-01..07 test strength","result":"pass"},
+{"item":"SPEC-08..13 correctness and re-pins (no assertion removed or loosened)","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"fail"}],
+"findings":[
+{"fingerprint":"e2e/review.spec.ts:stale-review-words-comment","severity":"MINOR","file":"e2e/review.spec.ts","line":28,"issue":"The REVIEW_WORDS doc comment still says the check/call hand grades 'turn and river Major error', but the River entry is now 'Minor error' (and the 4th badge is Minor colour).","evidence":"PINNED_ENTRIES river grade is 'Minor error' with a TASK-17.2 comment; line 28 says 'turn and river Major error'.","fix":"Reword to '(flop Fold graded Minor error, turn Major error, river Minor error since TASK-17.2)'. Comment-only; it does not affect any assertion."}],
+"summary":"ranges.ts change is minimal and correct: river (5-card) Draw joins the bluff pool, k counts Strong and Pair only, same airKey order and floor rule, and the river guard in estimateOpponentRanges is dropped. The new acceptance tests assert exact combo lists, so they would fail if the rule broke. The re-pins only change pinned values and add history comments, and I found no removed or loosened assertion. The e2e River grade re-pin follows D-6. The only finding is the stale REVIEW_WORDS comment, a MINOR comment-only fix that is worth making because it contradicts the pins below it."}
