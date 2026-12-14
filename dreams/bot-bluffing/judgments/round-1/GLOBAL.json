@@ -1,0 +1,318 @@
+{
+ "scope": "GLOBAL",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-110.1",
+   "verdict": "covered",
+   "evidence": "TASK-16.1#AC1-3, 16.3#AC1-4, 16.4#AC1-4"
+  },
+  {
+   "clause": "REQ-110.2",
+   "verdict": "covered",
+   "evidence": "TASK-16.4#AC6; audit 16.10#AC4"
+  },
+  {
+   "clause": "REQ-110.3",
+   "verdict": "covered",
+   "evidence": "TASK-16.1#AC4, 16.3#AC6, 16.4#AC7, 16.8#AC2"
+  },
+  {
+   "clause": "REQ-110.4",
+   "verdict": "covered",
+   "evidence": "TASK-16.1#AC5, 16.3#AC5, 16.4#AC5"
+  },
+  {
+   "clause": "REQ-110.5",
+   "verdict": "covered",
+   "evidence": "TASK-16.1#AC6, 16.10#AC5"
+  },
+  {
+   "clause": "REQ-110.6",
+   "verdict": "covered",
+   "evidence": "TASK-16.1#AC7, 16.3#AC7, 16.4#AC8, 16.5#AC5"
+  },
+  {
+   "clause": "REQ-110.7",
+   "verdict": "partial",
+   "evidence": "TASK-16.5#AC1-5 apply acting-last only to a river-bluff spot where all others checked; the clause covers acting last on any street and any rule (flop c-bet, semi-bluff raise after a bet). Scare-card factor covered (AC1-3), cap at 1 covered (AC4)."
+  },
+  {
+   "clause": "REQ-110.8",
+   "verdict": "covered",
+   "evidence": "TASK-16.1#AC8, 16.11#AC1"
+  },
+  {
+   "clause": "REQ-110.9",
+   "verdict": "covered",
+   "evidence": "TASK-16.1#AC8 (no statistics/session imports)"
+  },
+  {
+   "clause": "REQ-110.10",
+   "verdict": "covered",
+   "evidence": "TASK-16.16#AC1-3"
+  },
+  {
+   "clause": "REQ-110.11",
+   "verdict": "covered",
+   "evidence": "TASK-16.2#AC1-3"
+  },
+  {
+   "clause": "REQ-110.12",
+   "verdict": "covered",
+   "evidence": "TASK-16.11#AC2-3, 16.2#AC4"
+  },
+  {
+   "clause": "REQ-111.1",
+   "verdict": "covered",
+   "evidence": "TASK-16.7#AC1-2"
+  },
+  {
+   "clause": "REQ-111.2",
+   "verdict": "covered",
+   "evidence": "TASK-16.9#AC1-3,6"
+  },
+  {
+   "clause": "REQ-111.3",
+   "verdict": "covered",
+   "evidence": "TASK-16.8#AC2,4"
+  },
+  {
+   "clause": "REQ-111.4",
+   "verdict": "covered",
+   "evidence": "TASK-16.8#AC1"
+  },
+  {
+   "clause": "REQ-111.5",
+   "verdict": "covered",
+   "evidence": "TASK-16.14#AC1-3"
+  },
+  {
+   "clause": "REQ-111.6",
+   "verdict": "covered",
+   "evidence": "TASK-16.7#AC4, 16.8#AC6, 16.9#AC6, 16.14#AC3"
+  },
+  {
+   "clause": "REQ-111.7",
+   "verdict": "covered",
+   "evidence": "TASK-16.7#AC5"
+  },
+  {
+   "clause": "REQ-111.8",
+   "verdict": "covered",
+   "evidence": "TASK-16.6#AC1-5, 16.7#AC3, 16.8#AC5, 16.14#AC4"
+  },
+  {
+   "clause": "REQ-112.1",
+   "verdict": "covered",
+   "evidence": "TASK-16.12#AC1-2"
+  },
+  {
+   "clause": "REQ-112.2",
+   "verdict": "covered",
+   "evidence": "TASK-16.6#AC6, 16.12#AC3"
+  },
+  {
+   "clause": "REQ-113.1",
+   "verdict": "covered",
+   "evidence": "TASK-17.1#AC1-2"
+  },
+  {
+   "clause": "REQ-113.2",
+   "verdict": "covered",
+   "evidence": "TASK-17.2#AC1-2"
+  },
+  {
+   "clause": "REQ-113.3",
+   "verdict": "covered",
+   "evidence": "TASK-17.1#AC4, 17.2#AC2"
+  },
+  {
+   "clause": "REQ-113.4",
+   "verdict": "covered",
+   "evidence": "TASK-17.1#AC3, 17.2#AC3"
+  },
+  {
+   "clause": "REQ-113.5",
+   "verdict": "covered",
+   "evidence": "TASK-17.1#AC5, 17.2#AC4"
+  },
+  {
+   "clause": "REQ-113.6",
+   "verdict": "covered",
+   "evidence": "TASK-17.1#AC6"
+  },
+  {
+   "clause": "REQ-113.7",
+   "verdict": "covered",
+   "evidence": "TASK-17.2#AC5-6"
+  },
+  {
+   "clause": "REQ-113.8",
+   "verdict": "covered",
+   "evidence": "TASK-17.1 DoD#1, 17.2 DoD#1"
+  },
+  {
+   "clause": "REQ-114.1",
+   "verdict": "covered",
+   "evidence": "TASK-17.1#AC7, 17.2#AC7"
+  },
+  {
+   "clause": "REQ-114.2",
+   "verdict": "covered",
+   "evidence": "TASK-17.1#AC8, 17.2#AC8"
+  },
+  {
+   "clause": "REQ-114.3",
+   "verdict": "covered",
+   "evidence": "TASK-16.15#AC1-4"
+  },
+  {
+   "clause": "REQ-115.1",
+   "verdict": "covered",
+   "evidence": "TASK-18.1#AC6"
+  },
+  {
+   "clause": "REQ-115.2",
+   "verdict": "covered",
+   "evidence": "TASK-18.2#AC3,6,7"
+  },
+  {
+   "clause": "REQ-115.3",
+   "verdict": "covered",
+   "evidence": "TASK-18.1#AC1-2, 18.2#AC1,3-5"
+  },
+  {
+   "clause": "REQ-115.4",
+   "verdict": "covered",
+   "evidence": "TASK-18.2#AC1-2,4-5"
+  },
+  {
+   "clause": "REQ-115.5",
+   "verdict": "covered",
+   "evidence": "TASK-18.1#AC4-5"
+  },
+  {
+   "clause": "REQ-115.6",
+   "verdict": "covered",
+   "evidence": "TASK-18.1#AC7 + DoD#1"
+  },
+  {
+   "clause": "REQ-115.7",
+   "verdict": "covered",
+   "evidence": "TASK-18.1#AC3, 18.2#AC8"
+  },
+  {
+   "clause": "REQ-116.1",
+   "verdict": "covered",
+   "evidence": "TASK-18.3#AC1, 18.4#AC1-2"
+  },
+  {
+   "clause": "REQ-116.2",
+   "verdict": "covered",
+   "evidence": "TASK-18.3#AC1,3"
+  },
+  {
+   "clause": "REQ-116.3",
+   "verdict": "covered",
+   "evidence": "TASK-18.3#AC1-3, 18.4#AC3-5"
+  },
+  {
+   "clause": "REQ-116.4",
+   "verdict": "covered",
+   "evidence": "TASK-18.4#AC3-5"
+  },
+  {
+   "clause": "REQ-116.5",
+   "verdict": "covered",
+   "evidence": "TASK-18.3#AC4-5, 18.4#AC4"
+  },
+  {
+   "clause": "REQ-116.6",
+   "verdict": "covered",
+   "evidence": "TASK-18.3#AC6"
+  },
+  {
+   "clause": "REQ-116.7",
+   "verdict": "covered",
+   "evidence": "TASK-18.3#AC7"
+  },
+  {
+   "clause": "REQ-117.1",
+   "verdict": "covered",
+   "evidence": "TASK-16.13#AC1"
+  },
+  {
+   "clause": "REQ-117.2",
+   "verdict": "covered",
+   "evidence": "TASK-17.3#AC1"
+  },
+  {
+   "clause": "REQ-117.3",
+   "verdict": "covered",
+   "evidence": "TASK-16.13#AC2 (baseline method unstated, see finding)"
+  },
+  {
+   "clause": "REQ-117.4",
+   "verdict": "covered",
+   "evidence": "TASK-16.13#AC3, 17.3#AC2, DoD"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-GLOBAL-REQ-110.7-partial",
+   "severity": "CRITICAL",
+   "class": "partial-must",
+   "owner": "weaver",
+   "location": "TASK-16.5#AC4",
+   "evidence": "REQ-110.7 (Must): 'acting last on the street' raises a rule's probability. Story description says acting last applies to every street, but AC4 only tests a river-bluff spot where every other live player checked. No AC fails if acting-last is ignored on the flop (c-bet), the turn (semi-bluff), or when the bot acts last facing a bet (semi-bluff raise).",
+   "fix": "Add ACs: Given a flop c-bet spot and a turn semi-bluff spot with the TAG last to act, the probability is multiplied by the acting-last factor; define 'last to act on the street' (including after a bet or call) in the story and test a semi-bluff raise as last actor."
+  },
+  {
+   "id": "J-GLOBAL-REQ-110.7-ambiguous",
+   "severity": "MEDIUM",
+   "class": "requirement-ambiguity",
+   "owner": "user",
+   "location": "REQ-110.7",
+   "evidence": "'Acting last on the street' is undefined when a bet is faced (a player may be last to act yet others have not 'checked to' the bot). TASK-16.5 had to choose 'every other live player has checked to the TAG'.",
+   "fix": "Confirm definition: last live player in action order on this street yet to act, regardless of bets faced."
+  },
+  {
+   "id": "J-GLOBAL-TASK-16.10-hidden-data",
+   "severity": "MEDIUM",
+   "class": "story-incomplete",
+   "owner": "weaver",
+   "location": "TASK-16.2#AC2 / TASK-16.10",
+   "evidence": "TASK-16.10 audit must check live-opponent count, hand class, fold chance vs break-even, earlier check on the street and value decision per recorded bluff. TASK-16.2 only requires a rule label per bet/raise; no AC says the record keeps these inputs, so the audit cannot be implemented as written (or re-derives value decision without a stated source).",
+   "fix": "Add to TASK-16.2 an AC that each harness record holds street, hand class, live opponents, fold chance, break-even rate, checked-earlier flag and the value decision; or state in TASK-16.10 how it recomputes them."
+  },
+  {
+   "id": "J-GLOBAL-TASK-16.13-baseline",
+   "severity": "MEDIUM",
+   "class": "story-incomplete",
+   "owner": "weaver",
+   "location": "TASK-16.13#AC2",
+   "evidence": "REQ-117.3 needs a runtime on v1.1.0 on the same machine. AC2 says 'timed on v1.1.0' but gives no way to obtain it (tag checkout, stored baseline), so an implementer must ask.",
+   "fix": "Specify the baseline method, e.g. run the v1.1.0 git tag in a temporary worktree in the same slow run, or a stored same-machine timing file."
+  },
+  {
+   "id": "J-GLOBAL-TASK-16.9-opponent-limit",
+   "severity": "LOW",
+   "class": "weak-coverage",
+   "owner": "weaver",
+   "location": "TASK-16.9",
+   "evidence": "REQ-110.3 limit of 2 live opponents applies to every bot, but Rock and Calling-station stories have no 3-opponent check; only TAG (16.1,16.3,16.4) and Maniac (16.8) do. The Mixed audit (16.10#AC1) would catch it only by chance.",
+   "fix": "Add one AC to 16.9: Rock semi-bluff with 3 live opponents makes its value decision."
+  },
+  {
+   "id": "J-GLOBAL-vision-G4-bands",
+   "severity": "LOW",
+   "class": "requirement-drift",
+   "owner": "user",
+   "location": "vision G-4 vs requirements G-4/REQ-111.6",
+   "evidence": "Vision G-4 lists VPIP, PFR, aggression, WTSD and W$SD; requirements and stories check only VPIP, PFR and aggression (REQ-027). Vision also says Rock semi-bluffs 'strong draws only' while requirements use hand class Draw.",
+   "fix": "Confirm WTSD/W$SD are not required, or add them to REQ-111.6."
+  }
+ ],
+ "summary": "M1 skeleton (17.1 -> 17.2 -> 16.1 -> 16.2, 18.1, plus 16.3/16.4) forms a working end-to-end path: TAG bluffs the river on the shared narrowing, harness records it, review labels a missed-draw bluff. Dependencies, ordinals and milestones are consistent with no hidden later work. 50 of 51 clauses covered with exact-value ACs (money arithmetic in 18.3/18.4 and range math in 17.1/17.2 verified by hand). One Must clause partial (REQ-110.7 acting-last); three MEDIUM implementability gaps; two LOW. All vision goals G-1..G-6 reachable."
+}

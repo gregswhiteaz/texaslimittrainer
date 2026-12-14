@@ -1,0 +1,44 @@
+{
+  "scope": "GLOBAL",
+  "round": 2,
+  "clauses": [],
+  "findings": [
+    {
+      "id": "J-GLOBAL-TASK-16.13-hidden-dependency",
+      "severity": "MEDIUM",
+      "class": "hidden-dependency",
+      "owner": "weaver",
+      "location": "TASK-16.13#AC1-AC2",
+      "evidence": "AC1 times every style and AC2 times the full Mixed 100,000-hand playtest, but TASK-16.13 depends only on TASK-16.8; the Rock (16.9) and TAG tuning (16.7) are not ancestors, so the timing can be run and passed before all bluff rules exist.",
+      "fix": "Add dependencies TASK-16.9 and TASK-16.7 (or TASK-16.15) to TASK-16.13."
+    },
+    {
+      "id": "J-GLOBAL-TASK-16.15-hidden-dependency",
+      "severity": "MEDIUM",
+      "class": "hidden-dependency",
+      "owner": "weaver",
+      "location": "TASK-16.15#AC1",
+      "evidence": "AC1 measures river-call results against the final Mixed bots, but TASK-16.15 does not depend on TASK-16.7 (TAG profile tuning); retuning TAG bluff probabilities after 16.15 passes changes the figure it checked.",
+      "fix": "Add dependency TASK-16.7 to TASK-16.15."
+    },
+    {
+      "id": "J-GLOBAL-TASK-17.1-too-big",
+      "severity": "MEDIUM",
+      "class": "story-too-big",
+      "owner": "weaver",
+      "location": "TASK-17.1 (mechanical C5-MANYAC)",
+      "evidence": "9 ACs mixing range narrowing, tie-break order, observed basis, hint change and golden-spot/grading re-pin; it is the M1 foundation, so its size is a schedule risk.",
+      "fix": "Split golden-spot and grading regression (AC8, AC9) into their own story, or accept with a note; not blocking."
+    },
+    {
+      "id": "J-GLOBAL-TASK-16.15-no-remedy-story",
+      "severity": "LOW",
+      "class": "risk-without-story",
+      "owner": "weaver",
+      "location": "TASK-16.15 notes",
+      "evidence": "If the mean river-call result is below 0 the fix is said to belong in advice or bluff tuning, but no story or AC owns that rework (G-5 depends on it).",
+      "fix": "State in 16.15 that a failing figure reopens TASK-17.1/17.2 or 16.7 tuning before 16.15 is done."
+    }
+  ],
+  "summary": "Round-1 CRITICAL/GLOBAL findings are fixed in the live backlog: acting-last ACs on flop, turn and raise (16.5#AC4-6), harness record fields (16.2#AC3), v1.1.0 baseline method (16.13#AC2), Rock 3-opponent AC (16.9#AC3), added dependencies for 16.8 and 16.14, user decisions Q-22/23/24 reflected. M1 (17.1, 17.2, 18.1, 16.1-16.4) forms an end-to-end path: range narrowing, TAG river bluff with harness record, c-bet, semi-bluff, showdown label. Order and milestones are sound. Every vision goal G-1..G-6 is reachable (G-1 16.1/16.7, G-2 16.10, G-3 16.12, G-4 16.7-16.9/16.14, G-5 17.x/16.15, G-6 18.x). The one mechanical warning (17.1 with 9 ACs) is MEDIUM. No CRITICAL or HIGH."
+}

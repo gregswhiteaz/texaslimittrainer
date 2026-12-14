@@ -1,0 +1,64 @@
+---
+id: TASK-16.7
+title: TAG meets its bluff profile and keeps its bands and strength
+status: To Do
+assignee: []
+created_date: '2026-12-14T16:22:00Z'
+updated_date: '2026-12-14T16:32:00Z'
+labels:
+  - dream-bot-bluffing
+milestone: m-6
+dependencies:
+  - TASK-16.3
+  - TASK-16.5
+  - TASK-16.6
+references:
+  - dreams/bot-bluffing/requirements.md
+documentation:
+  - doc-303
+  - doc-304
+parent_task_id: TASK-16
+priority: high
+type: feature
+ordinal: 10000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a player, I want TAG bots whose bluffing stays balanced while they keep their tight-aggressive style, so that TAG remains the strong, honest benchmark I learn from.
+
+REQ-111.1: TAG uses all three bluff types; in a 100,000-hand all-TAG 6-max playtest its river bluffs are 8-20% of its river bets and its heads-up continuation-bet rate (value and bluff, over flops where it made the last preflop raise, has exactly one live opponent and no one has bet the flop before its turn; the E01-S06 definition) is 60-80%. Tune tag.json probabilities and factors (each with an updated justification). REQ-111.8: --check-styles exits with failure when a REQ-111 band is missed. REQ-111.6: every REQ-027 band (VPIP, PFR, aggression) still holds in the Mixed 6-max 100,000-hand playtest. REQ-111.7: TAG strength still holds (REQ-030.1, REQ-030.3 via the shards --strength run). 100,000-hand runs are opt-in (playtest CLI / test:slow).
+
+## Requirements covered
+- REQ-111 (Must): Style bluff profiles — In seeded headless playtests, each bot style shall bluff according to its profile, measured against the bands below.
+
+Covers: REQ-111
+
+## Notes
+The c-bet band counts value c-bets too, so the c-bet probability is tuned against TAG's value betting frequency.
+
+Plan key: E01-S07 · Dream: bot-bluffing
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given `npm run playtest -- --hands 100000 --size 6 --check-styles` (all TAG), When it finishes, Then TAG's river bluff share is within 8.0-20.0%, its heads-up continuation-bet rate (flops where it made the last preflop raise, had exactly one live opponent and no one bet before its turn) is within 60.0-80.0%, both are printed with their bands, and it exits 0 [REQ-111.1]
+- [ ] #2 Given the same all-TAG run, When its bluff counts print, Then TAG's continuation-bet bluff, semi-bluff and river bluff counts are each above 0 [REQ-111.1]
+- [ ] #3 Given TAG bluff figures with a river bluff share of 7.9% or a heads-up continuation-bet rate of 80.1%, When --check-styles judges them, Then it prints an 'Outside band' line for that figure and exits 1 [REQ-111.8]
+- [ ] #4 Given `npm run playtest -- --hands 100000 --lineup mixed --size 6 --check-styles`, When it finishes, Then every style's VPIP, PFR and aggression is inside its REQ-027 band [REQ-111.6]
+- [ ] #5 Given the shards --strength run, When it finishes, Then the REQ-030.1 and REQ-030.3 checks pass [REQ-111.7]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes
+- [ ] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]
+- [ ] #3 Coverage thresholds from the original baseline still hold
+- [ ] #4 100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]
+- [ ] #5 Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]
+- [ ] #6 Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]
+- [ ] #7 No new network requests and no stored data format change [REQ-110.12]
+- [ ] #8 CI workflow is green on the story's branch
+- [ ] #9 Story documentation is written and published to Backlog.md
+<!-- DOD:END -->

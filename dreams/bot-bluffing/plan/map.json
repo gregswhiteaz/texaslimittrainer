@@ -1,0 +1,202 @@
+{
+  "dream": "bot-bluffing",
+  "title": "TLH Trainer — Bot Bluffing",
+  "dod_global": [
+    {
+      "text": "Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes",
+      "tags": []
+    },
+    {
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite",
+      "tags": [
+        "REQ-114.1"
+      ]
+    },
+    {
+      "text": "Coverage thresholds from the original baseline still hold",
+      "tags": []
+    },
+    {
+      "text": "100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push",
+      "tags": [
+        "REQ-117.4"
+      ]
+    },
+    {
+      "text": "Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document",
+      "tags": [
+        "REQ-111.6"
+      ]
+    },
+    {
+      "text": "Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "tags": [
+        "REQ-115.6"
+      ]
+    },
+    {
+      "text": "No new network requests and no stored data format change",
+      "tags": [
+        "REQ-110.12"
+      ]
+    },
+    {
+      "text": "CI workflow is green on the story's branch",
+      "tags": []
+    },
+    {
+      "text": "Story documentation is written and published to Backlog.md",
+      "tags": []
+    }
+  ],
+  "milestones": [
+    {
+      "key": "M1",
+      "title": "Bluffing M1 Visible slice",
+      "description": "Thinnest visible path: bet ranges in the range model keep the balanced bluff share (golden spots re-pinned), the TAG makes chosen river bluffs (and its other bluff types) under the opponent-count and fold-chance conditions with a harness record, and a bot bluff shown at showdown gets its label in the Hand Review."
+    },
+    {
+      "key": "M2",
+      "title": "Bluffing M2 Complete",
+      "description": "Everything else in baseline v1.0: Rock, Maniac and Calling station bluff profiles, scare-card and position factors, playtest bluff reporting and band checks, bluff profitability, the advice-following river-call check, replay and all-format coverage, the full bluff label texts, the river bluff-catching tip, range-model docs, and the speed checks."
+    }
+  ],
+  "epics": [
+    {
+      "key": "E01",
+      "title": "Play against bots that bluff",
+      "goal": "Bots bluff by style through three chosen, math-based bluff rules, keeping their style identity, and the advice still holds up against them.",
+      "outcomes": [
+        {
+          "text": "TAG river bluffs are 8–20% of its river bets in a seeded all-TAG playtest",
+          "tags": [
+            "G-1"
+          ]
+        },
+        {
+          "text": "100% of audited bluffs meet the opponent-count, hand-class and bluff-type conditions",
+          "tags": [
+            "G-2"
+          ]
+        },
+        {
+          "text": "TAG pure bluffs win without showdown at least as often as their break-even fold rate",
+          "tags": [
+            "G-3"
+          ]
+        },
+        {
+          "text": "Every style band holds and each style meets its bluff profile",
+          "tags": [
+            "G-4"
+          ]
+        },
+        {
+          "text": "An advice-following seat's river calls against bot bets break even or better",
+          "tags": [
+            "G-5"
+          ]
+        }
+      ],
+      "wave": 2,
+      "clauses": [
+        "REQ-110.1",
+        "REQ-110.2",
+        "REQ-110.3",
+        "REQ-110.4",
+        "REQ-110.5",
+        "REQ-110.6",
+        "REQ-110.7",
+        "REQ-110.8",
+        "REQ-110.9",
+        "REQ-110.10",
+        "REQ-110.11",
+        "REQ-110.12",
+        "REQ-111.1",
+        "REQ-111.2",
+        "REQ-111.3",
+        "REQ-111.4",
+        "REQ-111.5",
+        "REQ-111.6",
+        "REQ-111.7",
+        "REQ-111.8",
+        "REQ-112.1",
+        "REQ-112.2",
+        "REQ-114.3",
+        "REQ-117.1",
+        "REQ-117.3",
+        "REQ-117.4"
+      ]
+    },
+    {
+      "key": "E02",
+      "title": "Get hints and grades that account for bluffs",
+      "goal": "Hints and grades count the balanced bluff share when an opponent bets, with every moved golden spot justified.",
+      "outcomes": [
+        {
+          "text": "Bet ranges keep the balanced bluff share of Air (river: Air and Draw) hands, deterministically",
+          "tags": [
+            "G-5"
+          ]
+        },
+        {
+          "text": "The golden-spot suite passes at 100% with every re-pinned spot justified and grading rules unchanged",
+          "tags": [
+            "G-5"
+          ]
+        }
+      ],
+      "wave": 1,
+      "clauses": [
+        "REQ-113.1",
+        "REQ-113.2",
+        "REQ-113.3",
+        "REQ-113.4",
+        "REQ-113.5",
+        "REQ-113.6",
+        "REQ-113.7",
+        "REQ-113.8",
+        "REQ-114.1",
+        "REQ-114.2",
+        "REQ-117.2"
+      ]
+    },
+    {
+      "key": "E03",
+      "title": "Review the hand",
+      "goal": "The Hand Review labels bot bluffs shown at showdown and gives the bluff-catching odds on every river decision where the user faced a bet.",
+      "outcomes": [
+        {
+          "text": "Every bot bluff shown at showdown is labelled in the review in 100% of scripted cases",
+          "tags": [
+            "G-6"
+          ]
+        },
+        {
+          "text": "Every river decision where the user faced a bet carries the bluff-catching tip in 100% of scripted cases",
+          "tags": [
+            "G-6"
+          ]
+        }
+      ],
+      "wave": 1,
+      "clauses": [
+        "REQ-115.1",
+        "REQ-115.2",
+        "REQ-115.3",
+        "REQ-115.4",
+        "REQ-115.5",
+        "REQ-115.6",
+        "REQ-115.7",
+        "REQ-116.1",
+        "REQ-116.2",
+        "REQ-116.3",
+        "REQ-116.4",
+        "REQ-116.5",
+        "REQ-116.6",
+        "REQ-116.7",
+        "REQ-116.8"
+      ]
+    }
+  ]
+}

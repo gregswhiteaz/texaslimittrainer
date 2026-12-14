@@ -1,0 +1,93 @@
+{
+ "scope": "E03",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-115.1",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC6 same labels for different style/harness record"
+  },
+  {
+   "clause": "REQ-115.2",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC3, AC6 (river after flop semi-bluff), AC7 (flop named when later pairing)"
+  },
+  {
+   "clause": "REQ-115.3",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC1-2, E03-S02#AC1-5 (all three text forms)"
+  },
+  {
+   "clause": "REQ-115.4",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC1-2 (higher hole card even when board is higher), AC4-5, E03-S01#AC2"
+  },
+  {
+   "clause": "REQ-115.5",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC4 (user folded, mucked, no showdown), AC5 (user hand)"
+  },
+  {
+   "clause": "REQ-115.6",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC7 two lines below 'Shown at showdown' in seat order; DoD-global#6 axe"
+  },
+  {
+   "clause": "REQ-115.7",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC3, E03-S02#AC8"
+  },
+  {
+   "clause": "REQ-116.1",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC1, E03-S04#AC1 fold, AC2 raise"
+  },
+  {
+   "clause": "REQ-116.2",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC1 full string"
+  },
+  {
+   "clause": "REQ-116.3",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC1-3 (half-up 4.5->5, 5.5->6 verified), E03-S04#AC3-5 (raise b, P, w, r verified arithmetically)"
+  },
+  {
+   "clause": "REQ-116.4",
+   "verdict": "covered",
+   "evidence": "E03-S04#AC3-5 last bettor/raiser named"
+  },
+  {
+   "clause": "REQ-116.5",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC5, AC6, E03-S04#AC4"
+  },
+  {
+   "clause": "REQ-116.6",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC7"
+  },
+  {
+   "clause": "REQ-116.7",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC8"
+  },
+  {
+   "clause": "REQ-116.8",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC4 chips, no '$', thousands separators"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E03-E03-S01#AC1-board-unspecified",
+   "severity": "LOW",
+   "class": "story-text-insufficient",
+   "owner": "weaver",
+   "location": "E03-S01#AC1-2, E03-S02#AC4-5",
+   "evidence": "Missed-draw and semi-bluff ACs describe boards only as 'exactly two hearts and no completed straight' or 'a four-flush'; with Q9 hole cards a board pairing the queen or nine would be Pair, not Draw, so the example is not fully determined.",
+   "fix": "Give a concrete board, e.g. Kh 7h 2c 4s Jd for Qh9h, in AC1 and similar exact boards for the straight and combined draw cases."
+  }
+ ],
+ "summary": "E03: all clauses covered; round 1 findings resolved; only LOW items remain."
+}

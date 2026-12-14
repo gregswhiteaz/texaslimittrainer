@@ -1,0 +1,247 @@
+{
+ "scope": "E01",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-110.1",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC1-3 (river), E01-S03#AC1-4 (c-bet), E01-S04#AC1-4 (semi-bluff), E01-S11#AC1-2 audit"
+  },
+  {
+   "clause": "REQ-110.2",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC6 (semi-bluff), E01-S11#AC4 (audit of every recorded bluff)"
+  },
+  {
+   "clause": "REQ-110.3",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC4, E01-S03#AC6, E01-S04#AC7, E01-S09#AC2 (3 vs 4 for Maniac)"
+  },
+  {
+   "clause": "REQ-110.4",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC1/AC5 boundary 0.20 vs 0.19, E01-S03#AC1/AC5, E01-S04#AC5, E01-S11#AC3; fold share is stipulated, not derived from the range model (see finding)"
+  },
+  {
+   "clause": "REQ-110.5",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC6 (river), E01-S11#AC5 (audit of all streets)"
+  },
+  {
+   "clause": "REQ-110.6",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC7, S03#AC7, S04#AC8, S05#AC5, S08#AC4, S09#AC3, S10#AC1"
+  },
+  {
+   "clause": "REQ-110.7",
+   "verdict": "covered",
+   "evidence": "E01-S05#AC1-5; acting-last only tested on the river (see finding)"
+  },
+  {
+   "clause": "REQ-110.8",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC8, E01-S08#AC5, E01-S12#AC1"
+  },
+  {
+   "clause": "REQ-110.9",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC8 (no statistics dependence, shared bluff step)"
+  },
+  {
+   "clause": "REQ-110.10",
+   "verdict": "covered",
+   "evidence": "E01-S13#AC1-3"
+  },
+  {
+   "clause": "REQ-110.11",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC1-3"
+  },
+  {
+   "clause": "REQ-110.12",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC4, E01-S12#AC2-3, DoD#7"
+  },
+  {
+   "clause": "REQ-111.1",
+   "verdict": "partial",
+   "evidence": "E01-S06#AC3 and description define the heads-up c-bet rate over flops with last preflop raise and exactly one live opponent, dropping 'no one has bet the flop before its turn'; S07#AC1 relies on that figure"
+  },
+  {
+   "clause": "REQ-111.2",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC1-3, AC6"
+  },
+  {
+   "clause": "REQ-111.3",
+   "verdict": "partial",
+   "evidence": "E01-S09#AC2/AC4 covers 3 live opponents and the bands, but the heads-up c-bet rate inherits the incomplete denominator of E01-S06#AC3"
+  },
+  {
+   "clause": "REQ-111.4",
+   "verdict": "covered",
+   "evidence": "E01-S09#AC1"
+  },
+  {
+   "clause": "REQ-111.5",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC1-3"
+  },
+  {
+   "clause": "REQ-111.6",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC4, S08#AC6, S09#AC6, S10#AC3, DoD#5"
+  },
+  {
+   "clause": "REQ-111.7",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC5"
+  },
+  {
+   "clause": "REQ-111.8",
+   "verdict": "covered",
+   "evidence": "E01-S06#AC1-6 (report), E01-S07#AC3, S08#AC6, S09#AC5, S10#AC4 (exit 1 on missed band); denominator caveat in REQ-111.1 finding"
+  },
+  {
+   "clause": "REQ-112.1",
+   "verdict": "covered",
+   "evidence": "E01-S14#AC1-2"
+  },
+  {
+   "clause": "REQ-112.2",
+   "verdict": "covered",
+   "evidence": "E01-S06#AC6, E01-S14#AC3"
+  },
+  {
+   "clause": "REQ-114.3",
+   "verdict": "partial",
+   "evidence": "E01-S15 description and AC3 count only calls of a 'bot's river bet'; clause says bet or raise; an implementation ignoring calls of bot raises passes every AC"
+  },
+  {
+   "clause": "REQ-117.1",
+   "verdict": "covered",
+   "evidence": "E01-S16#AC1"
+  },
+  {
+   "clause": "REQ-117.3",
+   "verdict": "covered",
+   "evidence": "E01-S16#AC2"
+  },
+  {
+   "clause": "REQ-117.4",
+   "verdict": "covered",
+   "evidence": "E01-S16#AC3, DoD#4"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E01-REQ-111.1-partial",
+   "severity": "CRITICAL",
+   "class": "partial-must",
+   "owner": "weaver",
+   "location": "E01-S06#AC3, E01-S07#AC1, E01-S09#AC4",
+   "evidence": "REQ-111.1 defines the c-bet rate over flops where the bot made the last preflop raise, has exactly one live opponent AND no one has bet the flop before its turn. TASK-16.6 description/AC3 define the denominator without the no-prior-bet condition, so a rate computed over flops where an opponent had already bet passes every AC.",
+   "fix": "Add to S06 description and AC3: Given 50 flops with last preflop raise and one live opponent, 10 of which an opponent bet before the bot acted, and the bot bet 28 of the other 40, Then the rate is 70.0% (28/40) [REQ-111.1, REQ-111.8]"
+  },
+  {
+   "id": "J-E01-REQ-111.3-partial",
+   "severity": "CRITICAL",
+   "class": "partial-must",
+   "owner": "weaver",
+   "location": "E01-S09#AC4",
+   "evidence": "Maniac heads-up c-bet rate 80-95% is measured with the S06 denominator that omits the no-prior-bet condition (see REQ-111.1 finding).",
+   "fix": "Fixed by correcting S06; reference the corrected definition in S09#AC4"
+  },
+  {
+   "id": "J-E01-REQ-114.3-partial",
+   "severity": "CRITICAL",
+   "class": "partial-must",
+   "owner": "weaver",
+   "location": "E01-S15#AC3",
+   "evidence": "REQ-114.3 counts river calls of a bot bet or raise; S15 description says 'river calls of a bot bet' and AC3 counts 'the call of the bot's river bet', with no case where the call faces a raise.",
+   "fix": "Reword description/AC3 to 'bet or raise' and add: Given seat 1 calls a bot's river raise after betting, Then that call counts with result = net chips from the call to the end of the hand [REQ-114.3]"
+  },
+  {
+   "id": "J-E01-E01-S09-hidden-dependency",
+   "severity": "MEDIUM",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "TASK-16.8 (E01-S09)",
+   "evidence": "S09 AC3/AC4 need Maniac continuation-bet bluffs (c-bet probability, c-bet count above 0) but TASK-16.8 does not depend on TASK-16.3 (S03); it relies on ordinal order only (6000 < 11000).",
+   "fix": "Add dependency TASK-16.3 to TASK-16.8"
+  },
+  {
+   "id": "J-E01-E01-S10-hidden-dependency",
+   "severity": "MEDIUM",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "TASK-16.14 (E01-S10)",
+   "evidence": "S10 AC2 requires a spot meeting every condition of each bluff rule and AC1 zero c-bet and semi-bluff probabilities, but TASK-16.14 depends only on TASK-16.6 (ancestors 16.2, 16.1); the c-bet (16.3) and semi-bluff (16.4) rules are not ancestors.",
+   "fix": "Add dependencies TASK-16.3 and TASK-16.4 to TASK-16.14"
+  },
+  {
+   "id": "J-E01-REQ-110.4-fold-share-untested",
+   "severity": "MEDIUM",
+   "class": "weak-ac",
+   "owner": "weaver",
+   "location": "E01-S01#AC1, E01-S03#AC1",
+   "evidence": "Every fold-chance AC stipulates 'fold share 0.20/0.17' as a given; no AC fixes a concrete opponent range and shows how the share is derived (Air on flop/turn, Air or Draw on river, typical-player basis, narrowed by the action). A wrong fold-share computation would still pass.",
+   "fix": "Add an AC with a concrete opponent action history and hand set, giving the expected fold share for a flop and a river spot [REQ-110.4]"
+  },
+  {
+   "id": "J-E01-REQ-110.7-acting-last-untested",
+   "severity": "MEDIUM",
+   "class": "weak-ac",
+   "owner": "weaver",
+   "location": "E01-S05#AC4",
+   "evidence": "S05 states acting last applies to every street, but the only acting-last AC is a river-bluff spot; no AC checks it for the flop c-bet or the flop/turn semi-bluff. S05 also names acting last as 'every other live player has checked to the TAG', which excludes players who folded.",
+   "fix": "Add AC: Given a flop c-bet spot where the TAG acts last, Then the probability is the c-bet probability times the acting-last factor; define acting last as no live player yet to act on the street [REQ-110.7]"
+  },
+  {
+   "id": "J-E01-E01-S03-AC6-non-declarative",
+   "severity": "MEDIUM",
+   "class": "ac-quality",
+   "owner": "weaver",
+   "location": "E01-S03#AC6",
+   "evidence": "'with 2 live opponents ... it may bet' is not pass/fail.",
+   "fix": "Reword: with 2 live opponents whose fold chance meets the break-even rate and a seeded draw below the probability, Then it bets"
+  },
+  {
+   "id": "J-E01-E01-S13-no-hand-count",
+   "severity": "MEDIUM",
+   "class": "estimable",
+   "owner": "weaver",
+   "location": "E01-S13#AC1-2",
+   "evidence": "AC1/AC2 say 'seeded playtests at every table size' and 'at least one bot bluff' with no hand count, seed or lineup, so the story is not estimable and a 1-hand run could be 'enough'.",
+   "fix": "State hands per run (e.g. 5,000), lineup and seed, and the expected minimum bluff count"
+  },
+  {
+   "id": "J-E01-E01-S01-AC8-implementation",
+   "severity": "MEDIUM",
+   "class": "ac-quality",
+   "owner": "weaver",
+   "location": "E01-S01#AC8",
+   "evidence": "AC8 asserts 'the bluff code imports nothing from statistics or session modules', an implementation detail, and bundles determinism (REQ-110.8) with no-statistics (REQ-110.9) in one AC.",
+   "fix": "Split: AC for identical decisions with and without 30+ observed hands; drop the import assertion or move it to a lint rule noted in DoD"
+  },
+  {
+   "id": "J-E01-E01-S15-cli-unspecified",
+   "severity": "LOW",
+   "class": "wording",
+   "owner": "weaver",
+   "location": "E01-S15#AC1",
+   "evidence": "AC1 uses 'with seat 1 following the advice' with no CLI option or default named, so the invocation cannot be run as written.",
+   "fix": "Name the flag or state that the Mixed run always seats one advice-following player"
+  },
+  {
+   "id": "J-E01-E01-draw-terminology",
+   "severity": "LOW",
+   "class": "terminology",
+   "owner": "weaver",
+   "location": "E01-S03#AC2, E01-S01#AC2",
+   "evidence": "'draw' means both a seeded random draw and the Draw hand class ('with any draw'), which is ambiguous in AC2 of S03 and elsewhere.",
+   "fix": "Use 'seeded roll' for the random value and 'Draw hand' for the class"
+  }
+ ],
+ "summary": "26 clauses: 23 covered, 3 partial. Three Must clauses partial (REQ-111.1/111.3 c-bet denominator, REQ-114.3 bet-or-raise), 2 hidden dependency edges, several weak ACs. Stories are otherwise vertical-enough, well-valued ACs with exact values and boundary tests."
+}

@@ -1,0 +1,106 @@
+{
+ "scope": "E03",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-115.1",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC6 (same output for different style/harness record)"
+  },
+  {
+   "clause": "REQ-115.2",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC3, AC6, AC7"
+  },
+  {
+   "clause": "REQ-115.3",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC1-2; E03-S02#AC1-5"
+  },
+  {
+   "clause": "REQ-115.4",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC1-5 (higher hole card, AC2)"
+  },
+  {
+   "clause": "REQ-115.5",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC4, AC5"
+  },
+  {
+   "clause": "REQ-115.6",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC7, DoD1 (placement, seat order, axe)"
+  },
+  {
+   "clause": "REQ-115.7",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC3, E03-S02#AC8"
+  },
+  {
+   "clause": "REQ-116.1",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC1; E03-S04#AC1, AC2 (call, fold, raise)"
+  },
+  {
+   "clause": "REQ-116.2",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC1 exact text"
+  },
+  {
+   "clause": "REQ-116.3",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC1-3; E03-S04#AC3-5 (arithmetic re-checked: all figures correct)"
+  },
+  {
+   "clause": "REQ-116.4",
+   "verdict": "covered",
+   "evidence": "E03-S04#AC3-5"
+  },
+  {
+   "clause": "REQ-116.5",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC4, AC5; E03-S04#AC4"
+  },
+  {
+   "clause": "REQ-116.6",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC6"
+  },
+  {
+   "clause": "REQ-116.7",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC7"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E03-REQ-116.2-dollar-sign-tournament",
+   "severity": "MEDIUM",
+   "class": "requirement-gap",
+   "owner": "user",
+   "location": "E03-S03 / REQ-116.2",
+   "evidence": "REQ-116.2 fixes the text with '$' amounts, but the review already formats amounts by unit (AmountUnit 'dollars'|'chips' in src/table/money.ts, used by storedReviewEntries); tournament hands use chips. No story AC says what the tip shows for chip games.",
+   "fix": "User decision: keep '$' always, or use the hand's unit (chips for tournaments). Then add an AC with a tournament example."
+  },
+  {
+   "id": "J-E03-E03-S04#AC2-incomplete-values",
+   "severity": "LOW",
+   "class": "ac-not-exact",
+   "owner": "weaver",
+   "location": "E03-S04#AC1, AC2 (TASK-18.4)",
+   "evidence": "AC1 says 'the same tip text as a call' and AC2 says 'shows the tip with Ben's $8 bet into $40' without the full string or c, w, r.",
+   "fix": "Write the full expected string, as AC3-5 do (the user's raise of $16 over a $8 bet changes c and w)."
+  },
+  {
+   "id": "J-E03-E03-S01#AC7-ui-detail",
+   "severity": "LOW",
+   "class": "ac-implementation-detail",
+   "owner": "weaver",
+   "location": "E03-S01#AC7 (TASK-18.1)",
+   "evidence": "AC7 says 'plain-text list item', which names markup. REQ-115.6 only requires plain text a screen reader reads.",
+   "fix": "Reword to 'as plain text a screen reader announces' and leave the element to the DoD."
+  }
+ ],
+ "summary": "All 14 clauses covered. The bluff-check arithmetic in S03 and S04 was recomputed and is correct. The one real gap is the fixed '$' text for chip (tournament) games."
+}

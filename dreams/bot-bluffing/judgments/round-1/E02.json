@@ -1,0 +1,91 @@
+{
+ "scope": "E02",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-113.1",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC1, AC2 (exact floor values, unrounded P)"
+  },
+  {
+   "clause": "REQ-113.2",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC1 (floor(8/4)=2), AC3"
+  },
+  {
+   "clause": "REQ-113.3",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC1, AC4; E02-S02#AC1; suit order itself unspecified, see finding"
+  },
+  {
+   "clause": "REQ-113.4",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC3, E02-S02#AC3"
+  },
+  {
+   "clause": "REQ-113.5",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC5, E02-S02#AC4"
+  },
+  {
+   "clause": "REQ-113.6",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC6"
+  },
+  {
+   "clause": "REQ-113.7",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC5, AC6"
+  },
+  {
+   "clause": "REQ-113.8",
+   "verdict": "covered",
+   "evidence": "E02-S01#DoD1, E02-S02#DoD1"
+  },
+  {
+   "clause": "REQ-114.1",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC7, E02-S02#AC7"
+  },
+  {
+   "clause": "REQ-114.2",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC8, E02-S02#AC8"
+  },
+  {
+   "clause": "REQ-117.2",
+   "verdict": "covered",
+   "evidence": "E02-S03#AC1 p95<=1.0s per scenario, AC2 slow group"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E02-E02-S01#AC4-suit-order-undefined",
+   "severity": "MEDIUM",
+   "class": "story-text-insufficient",
+   "owner": "weaver",
+   "location": "E02-S01#AC4 (TASK-17.1)",
+   "evidence": "AC4 expects 'the J-3 that comes first in the fixed suit order' among Jd3s and Jc3h, but neither the story nor REQ-113.3 states the suit order, so the expected combo cannot be derived.",
+   "fix": "State the suit order in the story (e.g. clubs < diamonds < hearts < spades, compared on the first then second card) and use it in AC4 and in E02-S02#AC2."
+  },
+  {
+   "id": "J-E02-E02-S02#AC2-no-exact-values",
+   "severity": "MEDIUM",
+   "class": "ac-not-exact",
+   "owner": "weaver",
+   "location": "E02-S02#AC2 (TASK-17.2)",
+   "evidence": "AC2 gives no concrete combos or P, only the formula 'all but floor(k/(P+1))', so it cannot be run as a test as written.",
+   "fix": "Add a concrete river example: list k, P, missed-draw combos and the exact combos kept."
+  },
+  {
+   "id": "J-E02-E02-S01-hint-not-observed",
+   "severity": "LOW",
+   "class": "observability",
+   "owner": "weaver",
+   "location": "E02-S01 ACs (TASK-17.1)",
+   "evidence": "The story's benefit is that advice stops telling the user to fold to every bet. All ACs test the range function. None shows a hint or grade that changes.",
+   "fix": "Add one AC with a golden spot or a hint where a bet on the flop now gets call (or a different grade) because of the Air share."
+  }
+ ],
+ "summary": "All 11 clauses covered with exact, hand-checked values. Findings are about the undefined suit order, one AC with no concrete values, and no AC that shows a changed hint."
+}

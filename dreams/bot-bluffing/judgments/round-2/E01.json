@@ -1,0 +1,175 @@
+{
+  "scope": "E01",
+  "round": 2,
+  "clauses": [
+    {
+      "clause": "REQ-110.1",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC1-2 (river), S03#AC1-4 (c-bet), S04#AC1-4 (semi-bluff bet/raise, two-bet exclusion)"
+    },
+    {
+      "clause": "REQ-110.2",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC6 (checked then faces bet: no raise bluff; turn resets); S11#AC4. Only the semi-bluff can reach a post-check raise, so one rule-level AC suffices"
+    },
+    {
+      "clause": "REQ-110.3",
+      "verdict": "covered",
+      "evidence": "S01#AC3, S03#AC7, S04#AC7, S08#AC3, S09#AC2 (3 ok, 4 not)"
+    },
+    {
+      "clause": "REQ-110.4",
+      "verdict": "covered",
+      "evidence": "S01#AC1/4/5, S03#AC1/5/6 (flop Air-only share, product, boundary), S04#AC5 (no fold-chance for semi-bluff)"
+    },
+    {
+      "clause": "REQ-110.5",
+      "verdict": "covered",
+      "evidence": "S01#AC6 (river), S11#AC5 (all streets via audit)"
+    },
+    {
+      "clause": "REQ-110.6",
+      "verdict": "covered",
+      "evidence": "S01#AC7, S03#AC8, S04#AC8, S05#AC8, S08#AC5, S09#AC3, S10#AC1"
+    },
+    {
+      "clause": "REQ-110.7",
+      "verdict": "covered",
+      "evidence": "S05#AC1-8 (scare cards, acting last facing/not facing a bet, multiply, cap 1, factor <1 rejected)"
+    },
+    {
+      "clause": "REQ-110.8",
+      "verdict": "covered",
+      "evidence": "S01#AC8, S08#AC6, S12#AC1"
+    },
+    {
+      "clause": "REQ-110.9",
+      "verdict": "covered",
+      "evidence": "S01#AC8 (identical decision with and without 30+ hands of stats)"
+    },
+    {
+      "clause": "REQ-110.10",
+      "verdict": "covered",
+      "evidence": "S16#AC1-3 (2..10 seats, cash and SNG, 5,000 hands each, no setting)"
+    },
+    {
+      "clause": "REQ-110.11",
+      "verdict": "covered",
+      "evidence": "S02#AC1-4"
+    },
+    {
+      "clause": "REQ-110.12",
+      "verdict": "covered",
+      "evidence": "DoD#7, S02#AC5, S12#AC2-3"
+    },
+    {
+      "clause": "REQ-111.1",
+      "verdict": "covered",
+      "evidence": "S07#AC1-3 (river share 8-20%, HU c-bet 60-80%, all three types >0), S06#AC3 definition"
+    },
+    {
+      "clause": "REQ-111.2",
+      "verdict": "covered",
+      "evidence": "S08#AC1-4, AC7 (0 c-bet/river bluffs/semi-bluff raises, exit 1)"
+    },
+    {
+      "clause": "REQ-111.3",
+      "verdict": "covered",
+      "evidence": "S09#AC2, AC4 (25-50%, 80-95%, 3 opponents), AC5"
+    },
+    {
+      "clause": "REQ-111.4",
+      "verdict": "covered",
+      "evidence": "S09#AC1"
+    },
+    {
+      "clause": "REQ-111.5",
+      "verdict": "covered",
+      "evidence": "S10#AC1-3"
+    },
+    {
+      "clause": "REQ-111.6",
+      "verdict": "covered",
+      "evidence": "S07#AC4, S08#AC7, S09#AC6, S10#AC3, DoD#5"
+    },
+    {
+      "clause": "REQ-111.7",
+      "verdict": "covered",
+      "evidence": "S07#AC5"
+    },
+    {
+      "clause": "REQ-111.8",
+      "verdict": "covered",
+      "evidence": "S06#AC1-5, S07#AC3, S09#AC5, S10#AC4"
+    },
+    {
+      "clause": "REQ-112.1",
+      "verdict": "covered",
+      "evidence": "S14#AC1-2 (19.9% vs 20.0% fails)"
+    },
+    {
+      "clause": "REQ-112.2",
+      "verdict": "covered",
+      "evidence": "S06#AC6, S14#AC3"
+    },
+    {
+      "clause": "REQ-114.3",
+      "verdict": "covered",
+      "evidence": "S15#AC1-5 (round 1 definition gap closed: AC3 counting, AC4 +9.0/-1.0, AC5 advice seat)"
+    },
+    {
+      "clause": "REQ-117.1",
+      "verdict": "covered",
+      "evidence": "S16#AC1"
+    },
+    {
+      "clause": "REQ-117.3",
+      "verdict": "covered",
+      "evidence": "S16#AC2 (v1.1.0 worktree baseline, ratio 1.20)"
+    },
+    {
+      "clause": "REQ-117.4",
+      "verdict": "covered",
+      "evidence": "S16#AC3, DoD#4"
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-E01-E01-S08-S09-factor-floor-LOW",
+      "severity": "LOW",
+      "class": "weaker-condition",
+      "owner": "weaver",
+      "location": "E01-S08#AC5, E01-S09#AC3",
+      "evidence": "REQ-110.7 says each factor is at least 1. Only E01-S05#AC8 (TAG) rejects a factor below 1. The Rock and Maniac data ACs check justifications only, so a factor of 0.5 in rock.json or maniac.json would pass.",
+      "fix": "Add to both ACs: 'and a copy with a factor below 1 is rejected' [REQ-110.7]. A shared style-file validator test would also do."
+    },
+    {
+      "id": "J-E01-E01-S07-AC1-lineup-LOW",
+      "severity": "LOW",
+      "class": "ambiguity",
+      "owner": "weaver",
+      "location": "E01-S07#AC1",
+      "evidence": "The command is `npm run playtest -- --hands 100000 --size 6 --check-styles` with '(all TAG)' only in prose. It has no --lineup value, so the all-TAG run is not explicit. E01-S12 and E01-S14 depend on the same command.",
+      "fix": "Name the lineup flag that gives all-TAG, e.g. `--lineup tag`, in S07#AC1 and S14#AC1."
+    },
+    {
+      "id": "J-E01-M1-band-gap-MEDIUM",
+      "severity": "MEDIUM",
+      "class": "milestone-sanity",
+      "owner": "weaver",
+      "location": "E01-S01, E01-S03, E01-S04 (m-5) vs E01-S07 (m-6)",
+      "evidence": "M1 puts TAG bluffing into the product (S01, S03, S04). The ACs that require the REQ-027/REQ-111 bands to hold (S07#AC1, AC4) are in M2. The M1 stories' DoD#5 only 'records' --check-styles figures, so M1 could ship with TAG outside its bands (Must, REQ-111.6) and no story failing.",
+      "fix": "Either add an AC to S01 or S03 that the Mixed 6-max --check-styles REQ-027 bands still hold (the M1 gate), or state in the M1 milestone description that band tuning follows in M2 and M1 is not released on its own."
+    },
+    {
+      "id": "J-E01-E01-S09-size-LOW",
+      "severity": "LOW",
+      "class": "size",
+      "owner": "weaver",
+      "location": "E01-S09",
+      "evidence": "One story removes a deviation, authors three probabilities and two factor sets, and tunes two bands plus the REQ-027 bands. It is the largest tuning story and carries 6 ACs, each needing a 100,000-hand run.",
+      "fix": "Optional: split the deviation removal and data authoring from the band-tuning acceptance. Not blocking."
+    }
+  ],
+  "summary": "All 25 clauses in scope are covered. The round 1 findings are resolved: REQ-111.1/111.3 now have band ACs (S07#AC1, S09#AC4), REQ-114.3 has counting and units ACs (S15#AC3-4), the hidden dependencies for S09 and S10 are fixed, the fold-share, acting-last and hand-count ACs are concrete, and the numeric examples check out. No CRITICAL or HIGH. Remaining: 1 MEDIUM, 3 LOW."
+}

@@ -1,0 +1,87 @@
+{
+ "scope": "E02",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-113.1",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC1 (P=3 gives 1 Air, P=6 gives 0), AC2 (unrounded P 2.5 gives 2 not 1)"
+  },
+  {
+   "clause": "REQ-113.2",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC1 floor(8/4)=2; AC2 concrete river with k=4, P=3 and P=1 verified arithmetically"
+  },
+  {
+   "clause": "REQ-113.3",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC4 suit order stated (c<d<h<s, higher card first) and Jc3h derivable; E02-S02#AC2 lowest-first on missed draws"
+  },
+  {
+   "clause": "REQ-113.4",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC3, E02-S02#AC3"
+  },
+  {
+   "clause": "REQ-113.5",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC5, E02-S02#AC4"
+  },
+  {
+   "clause": "REQ-113.6",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC7 observed basis plus import boundary"
+  },
+  {
+   "clause": "REQ-113.7",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC5, AC6"
+  },
+  {
+   "clause": "REQ-113.8",
+   "verdict": "covered",
+   "evidence": "E02-S01#DoD1, E02-S02#DoD1"
+  },
+  {
+   "clause": "REQ-114.1",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC8, E02-S02#AC7, DoD-global#2"
+  },
+  {
+   "clause": "REQ-114.2",
+   "verdict": "covered",
+   "evidence": "E02-S01#AC9, E02-S02#AC8"
+  },
+  {
+   "clause": "REQ-117.2",
+   "verdict": "covered",
+   "evidence": "E02-S03#AC1 p95<=1.0s for flop/turn/river, 1 and 2 bettors"
+  },
+  {
+   "clause": "REQ-117.4",
+   "verdict": "covered",
+   "evidence": "E02-S03#AC2, DoD#4"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E02-E02-S01-too-many-acs",
+   "severity": "LOW",
+   "class": "story-size",
+   "owner": "weaver",
+   "location": "E02-S01 (TASK-17.1)",
+   "evidence": "Mechanical warning C5-MANYAC: 9 ACs. AC8 and AC9 are regression checks of the same capability, so splitting is optional.",
+   "fix": "Optional: leave as is, or move AC8/AC9 regression to a DoD item."
+  },
+  {
+   "id": "J-E02-E02-S03#AC1-reference-machine",
+   "severity": "LOW",
+   "class": "story-text-insufficient",
+   "owner": "weaver",
+   "location": "E02-S03#AC1 (TASK-17.3)",
+   "evidence": "AC1 says 'on the reference machine' without naming it or pointing to the existing perf harness setting; the note names the test file but the machine is undefined.",
+   "fix": "Say 'under ADVICE_PERF_SCALE=1 in tests/advice/postflop.perf.test.ts, as original REQ-055.1 is measured'."
+  }
+ ],
+ "summary": "E02: all clauses covered; round 1 findings resolved; only LOW items remain."
+}

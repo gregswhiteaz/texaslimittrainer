@@ -1,0 +1,1632 @@
+{
+  "dream": "bot-bluffing",
+  "title": "TLH Trainer \u2014 Bot Bluffing",
+  "milestones": [
+    {
+      "key": "M1",
+      "title": "Bluffing M1 Visible slice",
+      "description": "Thinnest visible path: bet ranges in the range model keep the balanced bluff share (golden spots re-pinned), the TAG makes chosen river bluffs (and its other bluff types) under the opponent-count and fold-chance conditions with a harness record, and a bot bluff shown at showdown gets its label in the Hand Review."
+    },
+    {
+      "key": "M2",
+      "title": "Bluffing M2 Complete",
+      "description": "Everything else in baseline v1.0: Rock, Maniac and Calling station bluff profiles, scare-card and position factors, playtest bluff reporting and band checks, bluff profitability, the advice-following river-call check, replay and all-format coverage, the full bluff label texts, the river bluff-catching tip, range-model docs, and the speed checks."
+    }
+  ],
+  "epics": [
+    {
+      "key": "E01",
+      "title": "Play against bots that bluff",
+      "goal": "Bots bluff by style through three chosen, math-based bluff rules, keeping their style identity, and the advice still holds up against them.",
+      "outcomes": [
+        {
+          "text": "TAG river bluffs are 8\u201320% of its river bets in a seeded all-TAG playtest",
+          "tags": [
+            "G-1"
+          ]
+        },
+        {
+          "text": "100% of audited bluffs meet the opponent-count, hand-class and bluff-type conditions",
+          "tags": [
+            "G-2"
+          ]
+        },
+        {
+          "text": "TAG pure bluffs win without showdown at least as often as their break-even fold rate",
+          "tags": [
+            "G-3"
+          ]
+        },
+        {
+          "text": "Every style band holds and each style meets its bluff profile",
+          "tags": [
+            "G-4"
+          ]
+        },
+        {
+          "text": "An advice-following seat's river calls against bot bets break even or better",
+          "tags": [
+            "G-5"
+          ]
+        }
+      ],
+      "wave": 2,
+      "order": 0,
+      "clauses": [
+        "REQ-110.1",
+        "REQ-110.2",
+        "REQ-110.3",
+        "REQ-110.4",
+        "REQ-110.5",
+        "REQ-110.6",
+        "REQ-110.7",
+        "REQ-110.8",
+        "REQ-110.9",
+        "REQ-110.10",
+        "REQ-110.11",
+        "REQ-110.12",
+        "REQ-111.1",
+        "REQ-111.2",
+        "REQ-111.3",
+        "REQ-111.4",
+        "REQ-111.5",
+        "REQ-111.6",
+        "REQ-111.7",
+        "REQ-111.8",
+        "REQ-112.1",
+        "REQ-112.2",
+        "REQ-114.3",
+        "REQ-117.1",
+        "REQ-117.3",
+        "REQ-117.4"
+      ],
+      "ordinal": 10
+    },
+    {
+      "key": "E02",
+      "title": "Get hints and grades that account for bluffs",
+      "goal": "Hints and grades count the balanced bluff share when an opponent bets, with every moved golden spot justified.",
+      "outcomes": [
+        {
+          "text": "Bet ranges keep the balanced bluff share of Air (river: Air and Draw) hands, deterministically",
+          "tags": [
+            "G-5"
+          ]
+        },
+        {
+          "text": "The golden-spot suite passes at 100% with every re-pinned spot justified and grading rules unchanged",
+          "tags": [
+            "G-5"
+          ]
+        }
+      ],
+      "wave": 1,
+      "order": 1,
+      "clauses": [
+        "REQ-113.1",
+        "REQ-113.2",
+        "REQ-113.3",
+        "REQ-113.4",
+        "REQ-113.5",
+        "REQ-113.6",
+        "REQ-113.7",
+        "REQ-113.8",
+        "REQ-114.1",
+        "REQ-114.2",
+        "REQ-117.2"
+      ],
+      "ordinal": 20
+    },
+    {
+      "key": "E03",
+      "title": "Review the hand",
+      "goal": "The Hand Review labels bot bluffs shown at showdown and gives the bluff-catching odds on every river decision where the user faced a bet.",
+      "outcomes": [
+        {
+          "text": "Every bot bluff shown at showdown is labelled in the review in 100% of scripted cases",
+          "tags": [
+            "G-6"
+          ]
+        },
+        {
+          "text": "Every river decision where the user faced a bet carries the bluff-catching tip in 100% of scripted cases",
+          "tags": [
+            "G-6"
+          ]
+        }
+      ],
+      "wave": 1,
+      "order": 2,
+      "clauses": [
+        "REQ-115.1",
+        "REQ-115.2",
+        "REQ-115.3",
+        "REQ-115.4",
+        "REQ-115.5",
+        "REQ-115.6",
+        "REQ-115.7",
+        "REQ-116.1",
+        "REQ-116.2",
+        "REQ-116.3",
+        "REQ-116.4",
+        "REQ-116.5",
+        "REQ-116.6",
+        "REQ-116.7",
+        "REQ-116.8"
+      ],
+      "ordinal": 30
+    }
+  ],
+  "stories": [
+    {
+      "key": "E02-S01",
+      "title": "Flop and turn bet ranges keep the balanced bluff share",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "player",
+      "want": "advice that treats an opponent's flop or turn bet as possibly a bluff",
+      "benefit": "the advice stops telling me to fold to every bet now that bots bluff",
+      "context": "REQ-113 amends original REQ-035.5 (bet row only). Today KEEP.bet in src/advice/ranges.ts keeps Strong, Pair, Draw and drops all Air. New rule for a flop or turn street whose most aggressive action by the opponent was a bet (AGGRESSION order raise > bet > call > check is unchanged): keep every Strong, Pair and Draw combo (k of them) plus a = floor(k / (P + 1)) Air combos, where P = pot before that bet / that street's bet size (small bet on the flop, big bet on the turn); a fractional P is used as is, with no rounding before the floor (v1.1, Q-20). Air then makes up 1 / (P + 2) of the result. Air combos are chosen in a fixed order, lowest showdown value first: lower high card first, then lower second card, then a fixed suit order (v1.1, Q-20): clubs < diamonds < hearts < spades (the engine's SUIT_CHARS 'cdhs' order in src/engine/cards.ts), compared on the higher card's suit first, then the lower card's suit, so identical views give identical ranges (original REQ-036). If the range has fewer than a Air combos, keep all of them and add nothing else. Check, call and raise narrowing is unchanged; the existing 'nothing left' safety rule is unchanged. The rule applies on both the typical-player and the observed basis and never reads a bot's style or settings (import boundary, original REQ-035.3). Because bots use the same estimateOpponentRanges (BOT_ADVICE, opponentRanges 'actions'), this also changes bot decisions. The golden-spot suite (tests/golden, 120 postflop spots plus preflop and graded examples) must still pass at 100%: every spot whose expected answer moves is re-pinned with a one-line reason and listed in the story document (REQ-114.1). Grading rules (original REQ-038) do not change (REQ-114.2).",
+      "acs": [
+        {
+          "text": "Given the range {KhKd, 8h7h, AhKh, 9h9d, 6h5h, Th9h, QhJh, Ac2c} on the flop Ks 8d 7c, When the opponent bets with P = 3, Then the narrowed range is the 6 Strong, Pair and Draw combos plus QhJh (floor(6 / 4) = 1 Air combo, queen high before ace high), 7 combos; and with P = 6 it keeps no Air (floor(6 / 7) = 0), 6 combos",
+          "tags": [
+            "REQ-113.1",
+            "REQ-113.3"
+          ]
+        },
+        {
+          "text": "Given a turn view where the opponent bet $8 into a $20 pot (P = 2.5 big bets) with 7 Strong, Pair and Draw combos and 4 Air combos in range, When the range is narrowed, Then it keeps the 7 combos plus the 2 Air combos with the lowest showdown value (floor(7 / 3.5) = 2, P used unrounded; rounding P to 3 would wrongly give 1)",
+          "tags": [
+            "REQ-113.1",
+            "REQ-113.3"
+          ]
+        },
+        {
+          "text": "Given the same flop range with P = 1 (a = floor(6 / 2) = 3) but only 2 Air combos, When the opponent bets, Then both Air combos are kept, every Strong, Pair and Draw combo is kept and no other combo is added (8 combos)",
+          "tags": [
+            "REQ-113.4"
+          ]
+        },
+        {
+          "text": "Given a bet that keeps one Air combo from Air combos Jh5c, Jd3s and Jc3h, When the bluff combo is chosen, Then it is Jc3h (same jack high; second card 3 before 5 leaves Jd3s and Jc3h; suit order clubs < diamonds < hearts < spades on the jack gives Jc before Jd), and the same view narrowed twice, or with the range in a different input order, gives an identical range",
+          "tags": [
+            "REQ-113.3"
+          ]
+        },
+        {
+          "text": "Given the worked-example range on Ks 8d 7c, When the opponent checks, calls or raises, Then the result is exactly today's: check keeps Pair, Draw and Air; call keeps Pair and Draw; raise keeps Strong and Draw, with no Air added",
+          "tags": [
+            "REQ-113.5"
+          ]
+        },
+        {
+          "text": "Given the hero holds Ad Qd on Ks 8d 7c and the opponent with the worked-example range bets the flop with P = 3, When the hint is shown, Then its range for that opponent contains QhJh and its equity figure is strictly higher than the same hint computed with every Air combo dropped (today's rule), because Ad Qd is ahead of queen high",
+          "tags": [
+            "REQ-113.1"
+          ]
+        },
+        {
+          "text": "Given an opponent on the observed basis (at least 30 observed hands, resized start range) who bets the flop, When the range is narrowed, Then the same floor(k / (P + 1)) Air rule applies to the resized range, and the ranges module imports nothing from src/bots or style data",
+          "tags": [
+            "REQ-113.6"
+          ]
+        },
+        {
+          "text": "Given the golden-spot suite after the change, When npm test runs, Then it passes at 100%, every spot whose expected answer changed carries a one-line re-pin reason, and the list of changed spots (or 'none') is recorded in the story document",
+          "tags": [
+            "REQ-114.1"
+          ]
+        },
+        {
+          "text": "Given the graded-examples golden file, When it runs after the change, Then every example passes with the grading rules and thresholds (original REQ-038) unchanged, and any grade that moved did so only because the recommended action moved",
+          "tags": [
+            "REQ-114.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "docs/advice/range-model.md: the bet row of the narrowing table and a flop worked example show the balanced Air share; docs/advice/postflop-rules.md 'They never bluff' note amended to say bet ranges include the balanced bluff share",
+          "tags": [
+            "REQ-113.8"
+          ]
+        }
+      ],
+      "deps": [],
+      "notes": "Bot decisions change with the narrowing, so the global DoD's Mixed 6-max --check-styles playtest applies; record its figures. callingRange/CONTINUE_CLASSES (how opponents respond to the hero's bet) are not part of this rule. Pot before the bet can be derived from view.actions on that street plus the pot at street start.",
+      "epic": "E02",
+      "_index": 0,
+      "ordinal": 1000
+    },
+    {
+      "key": "E03-S01",
+      "title": "Bluff label for a bot's missed draw bet on the river and shown at showdown",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "player",
+      "want": "to see a bot's missed-draw river bluff named in the Hand Review when its cards are shown",
+      "benefit": "I learn that bots really bluff and what a river bluff looks like",
+      "context": "REQ-115: when a hand reaches showdown and a bot whose cards are shown bet or raised on the river with a Draw-class hand (range-model hand classes, classifyCombo in src/advice/ranges.ts, on the 5-card board), the Hand Review shows one line: \"<Name> bluffed the river with a missed <flush draw|straight draw|flush and straight draw>.\" The label is computed only from the shown cards (CompletedHand.shown), the board and the public actions (CompletedHand.actions); it never reads the bot's style, bot id or the playtest harness record (REQ-110.11). Only bots whose cards were shown get a label: folded and mucked hands never, the user's own hand never. Lines sit directly below the panel's 'Shown at showdown' list, one per labelled bot, in seat order, as plain text a screen reader reads. A bot whose river bet was made with Strong or Pair gets no label. This slice covers river Draw only; Air texts, flop/turn semi-bluffs and the latest-street rule follow in E03-S02. It does not depend on E01: scripted table scenes produce the hands.",
+      "acs": [
+        {
+          "text": "Given a finished hand in which Ben bet the river holding Q\u26659\u2665 on a board with exactly two hearts and no completed straight, and his cards are shown at showdown, When the Hand Review opens, Then it shows the line \"Ben bluffed the river with a missed flush draw.\"",
+          "tags": [
+            "REQ-115.3"
+          ]
+        },
+        {
+          "text": "Given a shown bot that bet the river holding an open-ended four-card run that did not complete and no four-flush, When the review opens, Then its line reads \"<Name> bluffed the river with a missed straight draw.\", and holding both a four-flush and an open-ended run it reads \"<Name> bluffed the river with a missed flush and straight draw.\"",
+          "tags": [
+            "REQ-115.3"
+          ]
+        },
+        {
+          "text": "Given a shown bot that bet the river with a Pair or Strong hand, When the review opens, Then no bluff label is shown for it",
+          "tags": [
+            "REQ-115.7"
+          ]
+        },
+        {
+          "text": "Given a river missed-draw bet that the user folded to (no showdown), or a missed-draw bettor whose cards were mucked or folded, When the review opens, Then no bluff label is shown for that bot",
+          "tags": [
+            "REQ-115.5"
+          ]
+        },
+        {
+          "text": "Given the user bet the river with a missed flush draw and showed at showdown, When the review opens, Then the user's hand gets no bluff label",
+          "tags": [
+            "REQ-115.5"
+          ]
+        },
+        {
+          "text": "Given two finished hands with identical shown cards, board and public actions but a different bot style (and a different harness record) at the bettor's seat, When the review is built for each, Then both show exactly the same bluff labels",
+          "tags": [
+            "REQ-115.1"
+          ]
+        },
+        {
+          "text": "Given two shown bots at seats 2 and 5 that both bet the river with missed draws, When the review opens, Then two label lines appear directly below the \"Shown at showdown\" list, seat 2's first, each as plain text a screen reader announces",
+          "tags": [
+            "REQ-115.6"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "One Playwright journey (Chromium and WebKit) opens a scripted showdown scene and sees \"Ben bluffed the river with a missed flush draw.\"; the review-with-bluff-label state is registered in the shared a11y sweep (e2e/a11y-sweep.spec.ts) and axe reports zero serious or critical violations",
+          "tags": [
+            "REQ-115.6"
+          ]
+        },
+        {
+          "text": "docs/ui/review.md documents the bluff label: source, who is labelled, placement, text",
+          "tags": []
+        }
+      ],
+      "deps": [],
+      "notes": "Suggested: a pure bluffLabels(hand) in src/table/review.ts next to shownOpponents (same 'reads only hand.shown' rule), classifying with classifyCombo per street board; a flush-vs-straight split needs a draw-kind helper alongside hasFlushDraw/openEnderStart (check that they report the draw on a 5-card board). Pass the lines to ReviewPanel as a prop like `shown`. Detail cases as unit and component tests; one e2e journey only.",
+      "epic": "E03",
+      "_index": 0,
+      "ordinal": 2000
+    },
+    {
+      "key": "E02-S02",
+      "title": "River bet ranges keep the balanced share of Air and missed draws",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "river advice that counts busted hands as possible bluffs when an opponent bets",
+      "benefit": "the advice calls down with bluff-catchers at the right price instead of folding",
+      "context": "REQ-113.2: on the river a bet keeps Strong and Pair (k combos) plus a = floor(k / (P + 1)) combos chosen from Air and Draw together (a Draw on the river is a missed draw), P = pot before the bet / big bet. Fractional P is used unrounded (v1.1, Q-20). Same fixed lowest-showdown-value-first order as E02-S01 (lower high card, then lower second card, then fixed suit order clubs < diamonds < hearts < spades, higher card's suit first), same too-few rule (keep all Air and Draw, add nothing else). Check, call and raise rows unchanged. REQ-113.7: bots (BOT_ADVICE, typical-player basis only, never observed stats) and hints use the same estimateOpponentRanges narrowing; confirm it with a test so they cannot drift. Re-pin any river golden spots that move, with reasons (REQ-114.1); grading rules unchanged (REQ-114.2).",
+      "acs": [
+        {
+          "text": "Given a river view where the opponent bet into a pot of 3 big bets with 8 Strong and Pair combos, 3 Draw combos and 3 Air combos in range, When the range is narrowed, Then it keeps the 8 Strong and Pair combos plus the 2 Air-or-Draw combos with the lowest showdown value (floor(8 / 4) = 2)",
+          "tags": [
+            "REQ-113.2",
+            "REQ-113.3"
+          ]
+        },
+        {
+          "text": "Given the river board Kh 9h 4c 2s Jd and a bettor range of the Strong and Pair combos KsKc, 9s9c, AdKd and QsJs (k = 4) and the missed draws Ah8h, 7h6h and 5h3h, When the opponent bets with P = 3, Then the narrowed range is KsKc, 9s9c, AdKd, QsJs and 5h3h (a = floor(4 / 4) = 1, five high is the lowest showdown value), 5 combos; and with P = 1 (a = floor(4 / 2) = 2) it is those 4 plus 5h3h and 7h6h, 6 combos, with Ah8h dropped in both",
+          "tags": [
+            "REQ-113.2",
+            "REQ-113.3"
+          ]
+        },
+        {
+          "text": "Given a river bet with 8 Strong and Pair combos, P = 1 (a = 4) and only 3 Air and Draw combos, When the range is narrowed, Then all 3 are kept and no other combo is added (11 combos)",
+          "tags": [
+            "REQ-113.4"
+          ]
+        },
+        {
+          "text": "Given a river view where the opponent checked, called or raised, When the range is narrowed, Then the result is exactly today's (Pair, Draw, Air / Pair, Draw / Strong, Draw)",
+          "tags": [
+            "REQ-113.5"
+          ]
+        },
+        {
+          "text": "Given the same flop, turn and river views seen from a bot seat, When the bot's advice and the hint's typical-player advice estimate the opponents' ranges, Then the narrowed combos are identical on every street",
+          "tags": [
+            "REQ-113.7"
+          ]
+        },
+        {
+          "text": "Given a bot decision in a session where the user has 30 or more observed hands, When the bot estimates ranges, Then it uses the typical-player basis only and passes no observed stats",
+          "tags": [
+            "REQ-113.7"
+          ]
+        },
+        {
+          "text": "Given the golden-spot suite after the river change, When npm test runs, Then it passes at 100%, each re-pinned spot has a one-line reason and the changed-spot list (or 'none') is recorded in the story document",
+          "tags": [
+            "REQ-114.1"
+          ]
+        },
+        {
+          "text": "Given the graded-examples golden file, When it runs after the river change, Then every example passes with the grading rules unchanged",
+          "tags": [
+            "REQ-114.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "docs/advice/range-model.md documents the river rule (Air and Draw together, missed draws) with a worked river example and states that bots and hints share the narrowing",
+          "tags": [
+            "REQ-113.8"
+          ]
+        }
+      ],
+      "deps": [
+        "E02-S01"
+      ],
+      "notes": "Bot decisions change again on the river: run and record the Mixed 6-max --check-styles playtest (global DoD).",
+      "epic": "E02",
+      "_index": 1,
+      "ordinal": 3000
+    },
+    {
+      "type": "feature",
+      "skeleton": true,
+      "dod": [],
+      "deps": [
+        "E02-S02"
+      ],
+      "notes": "Likely shape: a bluff step in src/bots after the style's value decision, shared by later rules and styles. Fold shares can reuse estimateOpponentRanges with BOT_ADVICE. Bot behaviour changes: run and record the Mixed 6-max --check-styles playtest (global DoD); TAG bands are tuned in E01-S07. Optionally add a lint/import rule that keeps the bluff code from importing statistics or session modules (REQ-110.9 guard; not an acceptance criterion).",
+      "key": "E01-S01",
+      "title": "TAG bluffs the river with Air or a missed draw when a fold is likely enough",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "role": "player",
+      "want": "TAG bots that sometimes bet the river as a bluff when their opponents are likely enough to fold",
+      "benefit": "I face real, math-based river bluffs and learn when to call them down",
+      "context": "REQ-110 river bluff, first bluff rule, TAG only. The bot's value decision is today's move (advice plus style deviations, v1.1.0). On the river, when the value decision is check (no one has bet the river yet), the hand class (range model, original REQ-035.5) is Air or Draw (a missed draw), the bot has at most 2 live opponents, and the estimated fold chance is at least the bet's break-even fold rate, one seeded roll from the bot's generator (botRandom(botDecisionSeed(code, view)), original REQ-028.1) against the river-bluff probability authored in src/bots/styles/tag.json (with a written justification, like existing deviations) decides whether to bet instead (bet when the roll is below the probability). Fold chance = product over live opponents of their fold share: the share of combos in that opponent's current range, narrowed by the bot's typical-player range model (BOT_ADVICE, the E02-S02 river narrowing), that are Air or Draw on the river. Break-even fold rate = bet / (pot + bet). A bluff never replaces a value bet or raise and a bluff rule only ever produces a bet or raise, never a fold or call. The rule reads only the PlayerView and the typical-player range model: no observed statistics, nothing carried between hands (original REQ-029.2, REQ-029.3). Hand class names (Air, Pair, Draw, Strong) are written 'Draw hand' etc.; the random value is the 'seeded roll'.",
+      "acs": [
+        {
+          "text": "Given a TAG on the river with Kc9d (Air) or Qh9h with two hearts on the board (missed flush draw), no one has bet the river, 1 live opponent whose narrowed range has a fold share of 0.20, a pot of 4 big bets (break-even fold rate 1 / (4 + 1) = 0.20) and a seeded roll below the authored river-bluff probability, When it decides, Then it bets 1 big bet instead of checking",
+          "tags": [
+            "REQ-110.1",
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given the same spot with the seeded roll at or above the authored river-bluff probability, or with a Pair or Strong hand whose value decision is check, or on a river where an opponent has already bet, When the TAG decides, Then its move is its value decision",
+          "tags": [
+            "REQ-110.1"
+          ]
+        },
+        {
+          "text": "Given the bluffing spot with 2 live opponents whose fold shares are 0.5 and 0.4 (fold chance 0.20) and a seeded roll below the probability, When the TAG decides, Then it bets; and with 3 live opponents it makes its value decision whatever the fold shares",
+          "tags": [
+            "REQ-110.3"
+          ]
+        },
+        {
+          "text": "Given one opponent with fold share 0.19 against a break-even fold rate of 0.20 and a seeded roll below the probability, When the TAG decides, Then it checks",
+          "tags": [
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given a river opponent whose range, as the typical-player model narrows it for that opponent's actions this hand, holds 120 combinations (28 Strong, 50 Pair, 12 Draw hands that missed, 30 Air), When the TAG computes that opponent's fold share, Then it is 0.35 ((30 + 12) / 120), and with two such opponents the fold chance is 0.1225 (0.35 x 0.35)",
+          "tags": [
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given river spots whose value decision is bet, raise, call or fold, When the TAG decides with any seeded roll, Then a value bet or raise is unchanged and every move that differs from the value decision is a bet or raise, never a fold or call",
+          "tags": [
+            "REQ-110.5"
+          ]
+        },
+        {
+          "text": "Given tag.json, When it is parsed, Then it holds the river-bluff probability with a justification of at least 10 words, and a copy whose justification is missing is rejected with a StyleValidationError naming the river-bluff rule",
+          "tags": [
+            "REQ-110.6"
+          ]
+        },
+        {
+          "text": "Given the same river view and the same seeded generator, When the TAG decides once in a fresh session and once after 30 or more observed hands of user statistics and other hands were played, Then both decisions are identical",
+          "tags": [
+            "REQ-110.8",
+            "REQ-110.9"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 0,
+      "ordinal": 4000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S01"
+      ],
+      "notes": "One way: decideStyle returns the action plus a reason only on a harness-facing entry point; the app worker calls the action-only entry point.",
+      "key": "E01-S02",
+      "title": "Playtest records whether each bot bet or raise was value or a bluff rule",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "role": "maintainer tuning bot styles",
+      "want": "the playtest harness to record which rule made each bot bet or raise, with the inputs that rule used",
+      "benefit": "bluff counts, shares and audits can be measured without leaking anything to the player",
+      "context": "REQ-110.11: the playtest harness (src/playtest/runner.ts) keeps a record per bot bet and raise: 'value', 'continuation-bet bluff', 'semi-bluff' or 'river bluff'. This record exists only in the harness: it never reaches the advice engine (recommend/PlayerView), the hand record (CompletedHand, stored history) or the user interface (worker messages, screens). REQ-110.12: stored data format unchanged. Each record also carries what the E01-S11 audit needs: hand number, seat, style, street, the bot's hand class, live-opponent count, bets already made on the street, whether the bot had already checked that street, the bot's value decision, and for pure bluffs the estimated fold chance and the break-even fold rate.",
+      "acs": [
+        {
+          "text": "Given a seeded playtest hand in which a TAG bluffs the river and another bot value-bets the flop, When the harness records the hand, Then the river bet is recorded as 'river bluff' and the flop bet as 'value'",
+          "tags": [
+            "REQ-110.11"
+          ]
+        },
+        {
+          "text": "Given a seeded 1,000-hand Mixed 6-max playtest, When it finishes, Then the number of harness records equals the number of bot bets and raises in the played hands, each with exactly one of 'value', 'continuation-bet bluff', 'semi-bluff' or 'river bluff'",
+          "tags": [
+            "REQ-110.11"
+          ]
+        },
+        {
+          "text": "Given a recorded river bluff by a TAG with 2 live opponents, When its harness record is read, Then it holds the hand number, seat, style, street 'river', hand class, live opponents 2, bets already made on the street 0, checked-earlier-this-street false, the value decision 'check', the fold chance and the break-even fold rate; a semi-bluff record holds the same fields with no fold chance",
+          "tags": [
+            "REQ-110.11"
+          ]
+        },
+        {
+          "text": "Given a hand with a bot bluff played through the app's bot worker, When the hand record, the stored history and every worker message are inspected, Then none contains a bluff-rule or value field, and the PlayerView and advice inputs have no such field",
+          "tags": [
+            "REQ-110.11"
+          ]
+        },
+        {
+          "text": "Given a hand record saved from a hand with a bot bluff, When it is compared with the v1.1.0 hand record schema, Then the fields and format are identical",
+          "tags": [
+            "REQ-110.12"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 1,
+      "ordinal": 5000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S01",
+        "E02-S01"
+      ],
+      "notes": "Bot behaviour changes: run and record the Mixed 6-max --check-styles playtest.",
+      "key": "E01-S03",
+      "title": "TAG makes continuation-bet bluffs on the flop with Air",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "role": "player",
+      "want": "TAG bots that sometimes continuation-bet the flop with Air after raising before the flop",
+      "benefit": "I learn to defend against c-bets instead of folding every flop I miss",
+      "context": "REQ-110.1 continuation-bet bluff: flop; the bot made the last preflop raise; no one has bet the flop yet; hand class Air; value decision check. Conditions shared with the river rule: at most 2 live opponents (REQ-110.3), fold chance (product of opponents' fold shares, the share of Air combos in each opponent's range narrowed by the typical-player model; E02-S01 flop narrowing) at least the break-even fold rate bet / (pot + bet) (REQ-110.4), a seeded roll against the c-bet probability authored in tag.json with a justification (REQ-110.6, REQ-110.8).",
+      "acs": [
+        {
+          "text": "Given a TAG that made the last preflop raise, holding Air on the flop with no flop bet yet, 1 live opponent with fold share 0.17, a pot of 5 small bets (break-even fold rate 1 / 6 = 0.167) and a seeded roll below the authored c-bet probability, When it decides, Then it bets instead of checking",
+          "tags": [
+            "REQ-110.1",
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given the same flop but the TAG only called preflop, or another player re-raised after its raise, When it decides with any seeded roll, Then it makes no continuation-bet bluff",
+          "tags": [
+            "REQ-110.1"
+          ]
+        },
+        {
+          "text": "Given the TAG was the last preflop raiser and an opponent has already bet the flop, When it decides with Air, Then the c-bet rule does not apply and its move is its value decision",
+          "tags": [
+            "REQ-110.1"
+          ]
+        },
+        {
+          "text": "Given the c-bet spot with a Draw hand or a Pair hand whose value decision is check, When the TAG decides, Then the c-bet rule is not used",
+          "tags": [
+            "REQ-110.1"
+          ]
+        },
+        {
+          "text": "Given the c-bet spot with fold share 0.16 against a break-even fold rate of 0.167 and a seeded roll below the probability, When the TAG decides, Then it checks",
+          "tags": [
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given a flop opponent whose range, as the typical-player model narrows it for that opponent's actions this hand, holds 100 combinations (15 Strong, 40 Pair, 25 Draw, 20 Air), When the TAG computes that opponent's fold share, Then it is 0.20 (20 / 100): on the flop only Air counts, not Draw",
+          "tags": [
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given the c-bet spot with 3 live opponents, When the TAG decides, Then its move is its value decision; and with 2 live opponents whose fold shares are 0.5 and 0.4 (fold chance 0.20, above the break-even fold rate 0.167) and a seeded roll below the c-bet probability, Then it bets",
+          "tags": [
+            "REQ-110.3"
+          ]
+        },
+        {
+          "text": "Given tag.json, When it is parsed, Then it holds the c-bet probability with a justification of at least 10 words, and a copy without one is rejected",
+          "tags": [
+            "REQ-110.6"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 2,
+      "ordinal": 6000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S01"
+      ],
+      "notes": "Bot behaviour changes: run and record the Mixed 6-max --check-styles playtest.",
+      "key": "E01-S04",
+      "title": "TAG semi-bluffs draws on the flop and turn",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "role": "player",
+      "want": "TAG bots that sometimes semi-bluff their draws before the river",
+      "benefit": "I learn that aggression on draw-heavy boards is not always a made hand",
+      "context": "REQ-110.1 semi-bluff: flop or turn; hand class Draw; a bet when no one has bet the street or a raise of a single bet; value decision check, call or fold. No fold-chance condition (REQ-110.4). At most 2 live opponents (REQ-110.3). REQ-110.2: no check-raise bluffs \u2014 once the bot has checked on a street it never bets or raises as a bluff later on that street (any rule). Probability authored in tag.json with justification (REQ-110.6), decided by a seeded roll from the bot's generator.",
+      "acs": [
+        {
+          "text": "Given a TAG with a flush draw on the flop, no one has bet, value decision check, 1 live opponent and a seeded roll below the authored semi-bluff probability, When it decides, Then it bets",
+          "tags": [
+            "REQ-110.1"
+          ]
+        },
+        {
+          "text": "Given a TAG with an open-ended straight draw on the turn facing a single bet, value decision call or fold, and a seeded roll below the probability, When it decides, Then it raises",
+          "tags": [
+            "REQ-110.1"
+          ]
+        },
+        {
+          "text": "Given a TAG with a Draw hand on the turn facing a bet and a raise (two bets), When it decides with any seeded roll, Then the semi-bluff rule does not apply and its move is its value decision",
+          "tags": [
+            "REQ-110.1"
+          ]
+        },
+        {
+          "text": "Given a TAG with Air facing no bet on the turn, or a Draw hand on the river, When it decides, Then the semi-bluff rule is not used",
+          "tags": [
+            "REQ-110.1"
+          ]
+        },
+        {
+          "text": "Given a semi-bluff spot where every opponent's narrowed range has fold share 0, When the TAG decides with a seeded roll below the probability, Then it still bets or raises",
+          "tags": [
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given a TAG that checked the flop with a Draw hand and an opponent then bets, When it acts again on that flop with any seeded roll, Then it never raises as a bluff, and on the turn the semi-bluff rule applies again",
+          "tags": [
+            "REQ-110.2"
+          ]
+        },
+        {
+          "text": "Given a semi-bluff spot with 3 live opponents, When the TAG decides, Then its move is its value decision",
+          "tags": [
+            "REQ-110.3"
+          ]
+        },
+        {
+          "text": "Given tag.json, When it is parsed, Then it holds the semi-bluff probability with a justification of at least 10 words, and a copy without one is rejected",
+          "tags": [
+            "REQ-110.6"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 3,
+      "ordinal": 7000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S01",
+        "E01-S03",
+        "E01-S04"
+      ],
+      "notes": "Factors multiply, capped at a probability of 1 (REQ-110.7 v1.2). Acting last per REQ-110.7 v1.3 (Q-23).",
+      "key": "E01-S05",
+      "title": "Scare cards and acting last raise bluff probabilities",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "role": "player",
+      "want": "bots to bluff more often in the spots where a bluff is most believable",
+      "benefit": "the bluffs I face come in the spots where real players bluff",
+      "context": "REQ-110.7 (v1.3): a scare card on the turn or river (puts three of one suit on the board; makes four ranks within a five-rank window; or is an ace or king higher than every earlier board card) and acting last on the street each multiply a rule's probability by a factor authored in the style file with a justification (REQ-110.6); each factor is at least 1; when both apply they multiply and the result is capped at a probability of 1. Acting last = no live player acts after the bot on that street, whether the bot is checked to or facing a bet (players who folded do not count). Acting last applies to all three rules on every street (c-bet on the flop, semi-bluff bet or raise on the flop or turn, river bluff); the scare card applies only on the turn and river. This story authors TAG's factors; other styles author theirs in their profile stories.",
+      "acs": [
+        {
+          "text": "Given a turn card that makes three hearts on the board and a TAG semi-bluff spot with a live player still to act after it, When it decides, Then the probability used is the semi-bluff probability times the authored scare-card factor",
+          "tags": [
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given a board 5c 7d 8h and a turn 9s (four ranks within 5-9), and a board Qc 8d 3h with an ace on the turn, When the turn is checked for a scare card, Then both are scare cards; a king on a board that already holds an ace is not",
+          "tags": [
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given a flop board, When the bluff probability is computed, Then no scare-card factor is applied",
+          "tags": [
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given a flop c-bet spot where the TAG is checked to and no live player acts after it on the flop, When it decides, Then the probability is the c-bet probability times the authored acting-last factor; with one live player still to act after it, Then no acting-last factor is applied",
+          "tags": [
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given a turn semi-bluff bet spot on a non-scare turn where the TAG is checked to and the only player after it has folded, When it decides, Then the probability is the semi-bluff probability times the acting-last factor",
+          "tags": [
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given a TAG with a Draw hand on the flop facing a single bet with no live player left to act after it, When it decides, Then the semi-bluff raise probability is multiplied by the acting-last factor; with a live player still to act after it, Then it is not",
+          "tags": [
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given a river-bluff spot with probability 0.3, a scare-card factor 1.5 and an acting-last factor 2.0, When the TAG is last to act on a scare-card river, Then the probability used is 0.9; and with probability 0.4 and the same factors, Then it is capped at 1.0",
+          "tags": [
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given tag.json, When it is parsed, Then it holds the scare-card and acting-last factors each with a justification of at least 10 words, and a copy missing a justification or with a factor below 1 is rejected",
+          "tags": [
+            "REQ-110.6",
+            "REQ-110.7"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 4,
+      "ordinal": 8000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S02"
+      ],
+      "notes": "",
+      "key": "E01-S06",
+      "title": "Playtest CLI reports bluff figures per style",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "role": "maintainer tuning bot styles",
+      "want": "the playtest CLI to print each style's bluff figures",
+      "benefit": "I can see whether each style bluffs as its profile says",
+      "context": "REQ-111.8 (report part): per style, from the E01-S02 harness record: count of continuation-bet bluffs, semi-bluffs and river bluffs; river bluff share = river bluffs / all river bets (value and bluff); heads-up continuation-bet rate = flop bets (value and bluff) on flops where the style made the last preflop raise and has exactly one live opponent and no one has bet the flop before its turn, divided by those flops (flops where an opponent bet first are left out of both counts; REQ-111.1 v1.2); share of pure bluffs (c-bet and river bluffs) whose hand the bluffer won without a showdown; mean break-even fold rate bet / (pot + bet) of those pure bluffs. REQ-112.2: for the Mixed line-up the win-without-showdown share and the mean break-even fold rate are printed with no pass bar.",
+      "acs": [
+        {
+          "text": "Given a seeded playtest, When it finishes, Then the output has one bluff line per seated style with its continuation-bet bluff, semi-bluff and river bluff counts",
+          "tags": [
+            "REQ-111.8"
+          ]
+        },
+        {
+          "text": "Given a style with 10 river bets of which 2 were river bluffs, When the report prints, Then its river bluff share is 20.0%",
+          "tags": [
+            "REQ-111.8"
+          ]
+        },
+        {
+          "text": "Given a style that made the last preflop raise on 50 flops with exactly one live opponent, on 10 of which the opponent bet before the style's turn, and that bet (value or bluff) on 28 of the other 40, When the report prints, Then its heads-up continuation-bet rate is 70.0% (28 / 40)",
+          "tags": [
+            "REQ-111.1",
+            "REQ-111.8"
+          ]
+        },
+        {
+          "text": "Given a style's pure bluffs with break-even fold rates 0.20, 0.25 and 0.15, two of which won the hand without a showdown, When the report prints, Then it shows a win-without-showdown share of 66.7% and a mean break-even fold rate of 20.0%",
+          "tags": [
+            "REQ-111.8"
+          ]
+        },
+        {
+          "text": "Given a style with no river bets, no heads-up raised flops or no pure bluffs, When the report prints, Then the matching figure reads n/a",
+          "tags": [
+            "REQ-111.8"
+          ]
+        },
+        {
+          "text": "Given a Mixed line-up run, When it finishes, Then it prints the pure-bluff win-without-showdown share and mean break-even fold rate marked as reported with no pass bar, and they never change the exit code",
+          "tags": [
+            "REQ-112.2"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 5,
+      "ordinal": 9000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S03",
+        "E01-S05",
+        "E01-S06"
+      ],
+      "notes": "The c-bet band counts value c-bets too, so the c-bet probability is tuned against TAG's value betting frequency.",
+      "key": "E01-S07",
+      "title": "TAG meets its bluff profile and keeps its bands and strength",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "role": "player",
+      "want": "TAG bots whose bluffing stays balanced while they keep their tight-aggressive style",
+      "benefit": "TAG remains the strong, honest benchmark I learn from",
+      "context": "REQ-111.1: TAG uses all three bluff types; in a 100,000-hand all-TAG 6-max playtest its river bluffs are 8-20% of its river bets and its heads-up continuation-bet rate (value and bluff, over flops where it made the last preflop raise, has exactly one live opponent and no one has bet the flop before its turn; the E01-S06 definition) is 60-80%. Tune tag.json probabilities and factors (each with an updated justification). REQ-111.8: --check-styles exits with failure when a REQ-111 band is missed. REQ-111.6: every REQ-027 band (VPIP, PFR, aggression) still holds in the Mixed 6-max 100,000-hand playtest. REQ-111.7: TAG strength still holds (REQ-030.1, REQ-030.3 via the shards --strength run). 100,000-hand runs are opt-in (playtest CLI / test:slow).",
+      "acs": [
+        {
+          "text": "Given `npm run playtest -- --hands 100000 --size 6 --check-styles` (all TAG), When it finishes, Then TAG's river bluff share is within 8.0-20.0%, its heads-up continuation-bet rate (flops where it made the last preflop raise, had exactly one live opponent and no one bet before its turn) is within 60.0-80.0%, both are printed with their bands, and it exits 0",
+          "tags": [
+            "REQ-111.1"
+          ]
+        },
+        {
+          "text": "Given the same all-TAG run, When its bluff counts print, Then TAG's continuation-bet bluff, semi-bluff and river bluff counts are each above 0",
+          "tags": [
+            "REQ-111.1"
+          ]
+        },
+        {
+          "text": "Given TAG bluff figures with a river bluff share of 7.9% or a heads-up continuation-bet rate of 80.1%, When --check-styles judges them, Then it prints an 'Outside band' line for that figure and exits 1",
+          "tags": [
+            "REQ-111.8"
+          ]
+        },
+        {
+          "text": "Given `npm run playtest -- --hands 100000 --lineup mixed --size 6 --check-styles`, When it finishes, Then every style's VPIP, PFR and aggression is inside its REQ-027 band",
+          "tags": [
+            "REQ-111.6"
+          ]
+        },
+        {
+          "text": "Given the shards --strength run, When it finishes, Then the REQ-030.1 and REQ-030.3 checks pass",
+          "tags": [
+            "REQ-111.7"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 6,
+      "ordinal": 10000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S03",
+        "E01-S05",
+        "E01-S06"
+      ],
+      "notes": "Update maniac.json's description if it still says the Maniac bets most of the time whatever it holds.",
+      "key": "E01-S09",
+      "title": "The Maniac bluffs with up to 3 opponents instead of betting any hand",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "role": "player",
+      "want": "Maniac bots whose wild betting comes from frequent chosen bluffs",
+      "benefit": "I learn to call down a Maniac lighter for a reason I can see",
+      "context": "REQ-111.4: remove the Maniac's postflop 'check, bet instead' deviation (probability 0.6, any hand) from maniac.json; its other five deviations are unchanged. REQ-111.3 / REQ-110.3: the Maniac uses all three bluff types with up to 3 live opponents; in the 100,000-hand Mixed 6-max playtest its river bluffs are 25-50% of its river bets and its heads-up continuation-bet rate (E01-S06 definition: flops where it made the last preflop raise, has exactly one live opponent and no one has bet the flop before its turn) is 80-95%. Probabilities and factors authored in maniac.json with justifications (REQ-110.6, REQ-110.7). REQ-111.6: the Maniac's REQ-027 bands (aggression 65-85%) still hold, which the removed deviation used to support. REQ-111.8: --check-styles fails when a Maniac band is missed.",
+      "acs": [
+        {
+          "text": "Given maniac.json, When it is parsed, Then it has no postflop check-to-bet deviation and its other five deviations keep their streets, actions, probabilities and justifications",
+          "tags": [
+            "REQ-111.4"
+          ]
+        },
+        {
+          "text": "Given a Maniac river-bluff spot with 3 live opponents whose fold chance meets the break-even fold rate and a seeded roll below its probability, When it decides, Then it bets; with 4 live opponents it makes no bluff",
+          "tags": [
+            "REQ-110.3",
+            "REQ-111.3"
+          ]
+        },
+        {
+          "text": "Given maniac.json, When it is parsed, Then it holds continuation-bet, semi-bluff and river-bluff probabilities and scare-card and acting-last factors, each with a justification of at least 10 words",
+          "tags": [
+            "REQ-110.6",
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given the Mixed 6-max 100,000-hand --check-styles playtest, When it finishes, Then the Maniac's continuation-bet bluff, semi-bluff and river bluff counts are each above 0, its river bluff share is within 25.0-50.0% and its heads-up continuation-bet rate (the E01-S06 definition, flops where an opponent bet before its turn excluded) within 80.0-95.0%",
+          "tags": [
+            "REQ-111.3"
+          ]
+        },
+        {
+          "text": "Given Maniac figures with a river bluff share of 24.9% or a heads-up continuation-bet rate of 95.1%, When --check-styles judges them, Then it prints an 'Outside band' line and exits 1",
+          "tags": [
+            "REQ-111.8"
+          ]
+        },
+        {
+          "text": "Given the same Mixed run, When it finishes, Then the Maniac's VPIP, PFR and aggression are inside their REQ-027 bands",
+          "tags": [
+            "REQ-111.6"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 8,
+      "ordinal": 11000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S05",
+        "E01-S06"
+      ],
+      "notes": "",
+      "key": "E01-S08",
+      "title": "The Rock semi-bluffs only by betting",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "role": "player",
+      "want": "Rock bots that bluff only by betting their draws",
+      "benefit": "I learn that even a Rock's bet is not always a made hand, while its raises still mean strength",
+      "context": "REQ-111.2: the Rock makes only semi-bluffs, and only by betting (never by raising); no continuation-bet or river bluffs. rock.json authors the semi-bluff probability and its factors, and zero c-bet and river-bluff probabilities, each with a justification (REQ-110.6, REQ-110.7). The Rock currently draws nothing from the generator (decide.ts); it now takes the seeded generator for its bluff roll (REQ-110.8). REQ-111.6: Rock's REQ-027 bands still hold. REQ-110.3: at most 2 live opponents, as for every non-Maniac style.",
+      "acs": [
+        {
+          "text": "Given a Rock with a flush draw on the flop, no one has bet, value decision check and a seeded roll below its semi-bluff probability, When it decides, Then it bets",
+          "tags": [
+            "REQ-111.2"
+          ]
+        },
+        {
+          "text": "Given a Rock with a Draw hand facing a single bet on the flop or turn, When it decides with any seeded roll, Then it never raises as a bluff",
+          "tags": [
+            "REQ-111.2"
+          ]
+        },
+        {
+          "text": "Given a Rock semi-bluff bet spot (flush draw, unbet flop, value decision check, seeded roll below its probability) with 3 live opponents, When it decides, Then its move is its value decision; with 2 live opponents, Then it bets",
+          "tags": [
+            "REQ-110.3",
+            "REQ-111.2"
+          ]
+        },
+        {
+          "text": "Given a Rock that made the last preflop raise holding Air on an unbet flop, or holding Air or a missed draw on an unbet river, When it decides with any seeded roll, Then it makes no bluff",
+          "tags": [
+            "REQ-111.2"
+          ]
+        },
+        {
+          "text": "Given rock.json, When it is parsed, Then it holds the semi-bluff probability, its scare-card and acting-last factors, and zero continuation-bet and river-bluff probabilities, each with a justification of at least 10 words",
+          "tags": [
+            "REQ-110.6",
+            "REQ-110.7"
+          ]
+        },
+        {
+          "text": "Given the same Rock view and seeded generator, When it decides twice, Then the decisions are identical",
+          "tags": [
+            "REQ-110.8"
+          ]
+        },
+        {
+          "text": "Given the Mixed 6-max 100,000-hand --check-styles playtest, When it finishes, Then the Rock shows 0 continuation-bet bluffs, 0 river bluffs and 0 semi-bluff raises, its VPIP, PFR and aggression are inside their REQ-027 bands, and any Rock c-bet or river bluff or semi-bluff raise makes the run exit 1",
+          "tags": [
+            "REQ-111.2",
+            "REQ-111.6",
+            "REQ-111.8"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 7,
+      "ordinal": 12000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S02",
+        "E01-S09"
+      ],
+      "notes": "",
+      "key": "E01-S11",
+      "title": "Playtest audit checks every recorded bluff against the bluff rules",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "role": "maintainer tuning bot styles",
+      "want": "the playtest to audit every recorded bluff against the bluff-rule conditions",
+      "benefit": "I can prove bots bluff only where the rules allow",
+      "context": "REQ-110 fit criterion / G-2: a seeded 100,000-hand Mixed 6-max playtest audit finds 100% of recorded bluffs meeting REQ-110.1-.5. For each recorded bluff the audit reads the E01-S02 harness record (hand class, live opponents, bets on the street, checked-earlier flag, value decision, fold chance, break-even fold rate) and recomputes from the hand log what it can (street and bluff type, last preflop raiser, bets already made on the street, live opponents, whether the bot had already checked that street, hand class from the bot's cards and board), failing on any mismatch. It then checks: live opponents at most 2 (3 for the Maniac), the rule's street and hand-class conditions, no earlier check on the street, fold chance at least the break-even fold rate for pure bluffs, and a value decision of check, call or fold. It fails with the hand number and the broken condition.",
+      "acs": [
+        {
+          "text": "Given the Mixed 6-max 100,000-hand playtest with the audit, When it finishes, Then it reports the number of audited bluffs and 0 violations, and exits 0",
+          "tags": [
+            "REQ-110.1",
+            "REQ-110.3",
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given an injected recorded river bluff by a TAG with 3 live opponents, or a c-bet bluff with a Pair hand, When the audit runs, Then it exits 1 naming the hand number and the broken condition",
+          "tags": [
+            "REQ-110.1",
+            "REQ-110.3"
+          ]
+        },
+        {
+          "text": "Given an injected recorded pure bluff whose fold chance was below its break-even fold rate, When the audit runs, Then it exits 1 naming the fold-chance condition",
+          "tags": [
+            "REQ-110.4"
+          ]
+        },
+        {
+          "text": "Given an injected recorded bluff on a street where the bot had already checked, When the audit runs, Then it exits 1 naming the check-raise condition",
+          "tags": [
+            "REQ-110.2"
+          ]
+        },
+        {
+          "text": "Given an injected recorded bluff whose value decision was a bet, or a bluff-rule decision that was a fold or call, When the audit runs, Then it exits 1 naming the value-decision condition",
+          "tags": [
+            "REQ-110.5"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 10,
+      "ordinal": 13000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S03",
+        "E01-S04"
+      ],
+      "notes": "Keep the 1,000-hand replay inside the normal suite's time budget, or move it to the slow group if it is not.",
+      "key": "E01-S12",
+      "title": "Replays reproduce every bot bluff",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "role": "player",
+      "want": "a replayed hand to reproduce every bot bluff",
+      "benefit": "I can replay a hand and study the exact bluff I faced",
+      "context": "REQ-110.8: whether a bot bluffs is drawn from its seeded generator (original REQ-028.1), so replaying with the same replay code and user actions reproduces every bluff (REQ-028.2). REQ-110.12: a replay code from v1.1.0 or earlier deals the same cards; bot actions may differ; stored hand records and statistics are unchanged.",
+      "acs": [
+        {
+          "text": "Given 1,000 seeded Mixed 6-max hands with their replay codes and recorded user actions, When each hand is replayed, Then every bot action, bluffs included, is identical to the original",
+          "tags": [
+            "REQ-110.8"
+          ]
+        },
+        {
+          "text": "Given replay codes captured from v1.1.0 with their dealt hole cards and boards as fixtures, When they are replayed now, Then every seat's hole cards and the board are identical",
+          "tags": [
+            "REQ-110.12"
+          ]
+        },
+        {
+          "text": "Given hand history and statistics stored by v1.1.0, When the app loads them, Then they load without migration and every stored hand and statistic shows the same values",
+          "tags": [
+            "REQ-110.12"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 11,
+      "ordinal": 14000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S07"
+      ],
+      "notes": "",
+      "key": "E01-S14",
+      "title": "TAG pure bluffs pay for themselves",
+      "milestone": "M2",
+      "priority": "Medium",
+      "risk": "medium",
+      "role": "maintainer tuning bot styles",
+      "want": "the all-TAG playtest to fail when TAG's pure bluffs win less often than their break-even fold rate",
+      "benefit": "the bluffs the player learns from are profitable, as real limit bluffs are",
+      "context": "REQ-112.1: in a seeded 100,000-hand all-TAG 6-max playtest, TAG's pure bluffs' win-without-showdown share is at least the mean break-even fold rate of those bets; the run prints both figures and exits 0 only when this holds. REQ-112.2 (Mixed, no pass bar) is printed by E01-S06.",
+      "acs": [
+        {
+          "text": "Given `npm run playtest -- --hands 100000 --size 6 --check-styles` (all TAG), When it finishes, Then it prints TAG's pure-bluff win-without-showdown share and mean break-even fold rate, the share is at least the mean, and it exits 0",
+          "tags": [
+            "REQ-112.1"
+          ]
+        },
+        {
+          "text": "Given all-TAG figures with a win-without-showdown share of 19.9% and a mean break-even fold rate of 20.0%, When the check judges them, Then it prints a REQ-112.1 failure line and exits 1",
+          "tags": [
+            "REQ-112.1"
+          ]
+        },
+        {
+          "text": "Given a Mixed line-up run with the share below the mean, When it finishes, Then the figures print as reported only and do not cause exit 1",
+          "tags": [
+            "REQ-112.2"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 13,
+      "ordinal": 15000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S09",
+        "E01-S07",
+        "E01-S08"
+      ],
+      "notes": "Baseline: check out the v1.1.0 git tag into a temporary worktree, install and run it in the same slow run, then remove the worktree.",
+      "key": "E01-S16",
+      "title": "Bot decisions and playtests stay fast with bluff rules",
+      "milestone": "M2",
+      "priority": "Medium",
+      "risk": "medium",
+      "role": "player",
+      "want": "bots to keep answering quickly now that they weigh bluffs",
+      "benefit": "hands keep flowing and practice volume stays high",
+      "context": "REQ-117.1: a bot decision including the bluff rules (fold-chance range work) takes at most 100 ms at p95 (original REQ-055.3; tests/support/bot-speed.ts, BOT_DECISION_LIMIT_MS). REQ-117.3: the 100,000-hand Mixed 6-max playtest takes at most 20% longer than on v1.1.0 on the same machine. REQ-117.4: these checks run only in the opt-in slow group, never in every CI push.",
+      "acs": [
+        {
+          "text": "Given bot-speed scenarios for every style including river and flop spots with 2 live opponents where the fold chance is computed, When they run in the slow group, Then each style's p95 is at most 100 ms and the run prints each p95 against the limit",
+          "tags": [
+            "REQ-117.1"
+          ]
+        },
+        {
+          "text": "Given the v1.1.0 git tag checked out in a temporary worktree and the current build, each running the 100,000-hand Mixed 6-max playtest with seed 42 on the same machine in the same slow run, When the slow timing check finishes, Then it prints both runtimes and their ratio and fails when the ratio is above 1.20",
+          "tags": [
+            "REQ-117.3"
+          ]
+        },
+        {
+          "text": "Given a plain npm test or a CI push, When the suite runs, Then these timing checks are skipped, and they run under npm run test:slow",
+          "tags": [
+            "REQ-117.4"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 15,
+      "ordinal": 16000
+    },
+    {
+      "key": "E02-S03",
+      "title": "Hints stay within 1 second with bluff-aware ranges",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "Medium",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "the hint card to keep appearing within a second now that bet ranges include bluffs",
+      "benefit": "practice stays quick",
+      "context": "REQ-117.2 keeps original REQ-055.1: the hint card is shown within 1.0 s at the 95th percentile with the new narrowing (E02-S01, E02-S02). The timing lives in the opt-in slow group (tests/advice/postflop.perf.test.ts under npm run test:slow / ADVICE_PERF_SCALE=1), never in every CI push (REQ-117.4). Add scenarios where opponents bet on the flop, turn and river so the bluff-share narrowing is exercised, multiway included.",
+      "acs": [
+        {
+          "text": "Given timing scenarios where one and two opponents bet on the flop, turn and river, When the hint's advice is timed at scale 1 on the reference machine, Then the p95 is at most 1.0 s for every scenario and the run prints each p95 against its bound",
+          "tags": [
+            "REQ-117.2"
+          ]
+        },
+        {
+          "text": "Given a plain npm test or CI push, When the suite runs, Then the bluff-narrowing timing scenarios are skipped, and they run under npm run test:slow",
+          "tags": [
+            "REQ-117.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S02"
+      ],
+      "notes": "If narrowing is slow, memoise the per-combo class per board as callingRange already does.",
+      "epic": "E02",
+      "_index": 2,
+      "ordinal": 17000
+    },
+    {
+      "key": "E03-S02",
+      "title": "Bluff labels for Air bluffs and flop/turn semi-bluffs, naming the latest street",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "to see every kind of shown bot bluff named with the street it happened on",
+      "benefit": "I recognise air bluffs and semi-bluffs on any street, not only missed river draws",
+      "context": "REQ-115.2\u2013.4, .7: one label per shown bot, naming the latest street on which it bet or raised while its hand was Air or Draw on that street's board (flop 3 cards, turn 4, river 5). Texts: Air on any street: \"<Name> bluffed the <street> with <rank> high.\" (rank as a word, e.g. \"queen high\", and always the higher of the bot's two hole cards, even when a board card is higher); Draw on flop or turn: \"<Name> semi-bluffed the <street> with a flush draw|a straight draw|a flush and straight draw.\"; Draw on the river: the missed-draw text of E03-S01. Bets and raises both count; preflop raises have no board and never make a label. A bot that bet or raised only with Strong or Pair hands gets no label. Builds on the label pipeline of E03-S01.",
+      "acs": [
+        {
+          "text": "Given a shown bot that bet the river holding K\u26638\u2666 classed Air on a board whose highest card is a jack, When the review opens, Then its line reads \"<Name> bluffed the river with king high.\"",
+          "tags": [
+            "REQ-115.3",
+            "REQ-115.4"
+          ]
+        },
+        {
+          "text": "Given a shown bot that bet the river holding J\u26607\u2666 classed Air on a board that holds an ace, When the review opens, Then its line reads \"<Name> bluffed the river with jack high.\" (the higher hole card, not the board's ace)",
+          "tags": [
+            "REQ-115.4"
+          ]
+        },
+        {
+          "text": "Given a shown bot that bet the flop with an Air hand whose highest card is a queen, then only checked or called on the turn and river, When the review opens, Then its line reads \"<Name> bluffed the flop with queen high.\"",
+          "tags": [
+            "REQ-115.2",
+            "REQ-115.3",
+            "REQ-115.4"
+          ]
+        },
+        {
+          "text": "Given a shown bot that raised the turn holding a four-flush, When the review opens, Then its line reads \"<Name> semi-bluffed the turn with a flush draw.\"",
+          "tags": [
+            "REQ-115.3",
+            "REQ-115.4"
+          ]
+        },
+        {
+          "text": "Given a shown bot that bet the flop with an open-ended straight draw, or with a flush and straight draw, When the review opens, Then its line reads \"<Name> semi-bluffed the flop with a straight draw.\" or \"<Name> semi-bluffed the flop with a flush and straight draw.\" respectively",
+          "tags": [
+            "REQ-115.3",
+            "REQ-115.4"
+          ]
+        },
+        {
+          "text": "Given a shown bot that semi-bluffed the flop with a draw and then bet the river with Air, When the review opens, Then exactly one line is shown for it and it names the river",
+          "tags": [
+            "REQ-115.2"
+          ]
+        },
+        {
+          "text": "Given a shown bot that bet the flop with Air and then bet the turn and river after pairing, When the review opens, Then its one line names the flop",
+          "tags": [
+            "REQ-115.2"
+          ]
+        },
+        {
+          "text": "Given a shown bot that raised preflop and bet or raised on the flop, turn and river only with Strong or Pair hands, When the review opens, Then no bluff label is shown for it",
+          "tags": [
+            "REQ-115.7"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "Label cases are unit/component tests; any e2e change stays within the E03-S01 journey (at most one new e2e journey)",
+          "tags": []
+        },
+        {
+          "text": "docs/ui/review.md lists every label text with an example",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E03-S01"
+      ],
+      "notes": "Rank words for 2..A: two, three, four, five, six, seven, eight, nine, ten, jack, queen, king, ace.",
+      "epic": "E03",
+      "_index": 1,
+      "ordinal": 18000
+    },
+    {
+      "key": "E03-S03",
+      "title": "Bluff-catching tip on a river call against a single bet",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "Medium",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "player",
+      "want": "to see the bluff-catching odds on a river decision where I called a bet",
+      "benefit": "I learn how often a bettor must be bluffing for my river call to pay",
+      "context": "REQ-116: on the review entry of a river decision where the user owed chips, a separate line after the explanation reads \"Bluff check: <Name>'s $<b> <bet|raise> into $<P> must make you fold <f>% of the time (1 in <n>). Calling $<c> to win $<w> pays if <Name> is bluffing at least <r>% of the time (1 in <m>).\" f = b \u00f7 (P + b) with b the chips the bettor put in with that bet or raise and P the pot before that action (earlier river bets included); w is the pot when the user acts, the bet or raise included, and r = c \u00f7 (w + c), the required equity the entry already shows (original REQ-033), c the amount owed; percentages one decimal, \"1 in n\" rounded to the nearest whole number, halves up. Amounts use the review's unit (REQ-116.8, v1.3 Q-22): dollars ('$8') in cash games and plain chips with thousands separators ('40', '1,600') in Sit & Go, via amountText/amountUnit in src/table/money.ts like other review amounts; the '$' in the template marks the cash form. Uses only public amounts and never says whether the bettor was bluffing. No tip on flop or turn entries or on river decisions where the user owed nothing. The explanation keeps its three-sentence limit (original REQ-037.1). Computed at display time from the decision's view and the hand's public actions: no stored hand-record change. This story covers the call against a single river bet; fold, raise and bet-then-raise follow in E03-S04.",
+      "acs": [
+        {
+          "text": "Given a river where Ben bet $8 into a $40 pot and the user called $8, When the review opens, Then that entry shows \"Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays if Ben is bluffing at least 14.3% of the time (1 in 7).\"",
+          "tags": [
+            "REQ-116.1",
+            "REQ-116.2",
+            "REQ-116.3"
+          ]
+        },
+        {
+          "text": "Given a river call of Ava's $8 bet into $56, When the review opens, Then the tip reads fold 12.5% (1 in 8), and its bluffing share equals the entry's Required equity value",
+          "tags": [
+            "REQ-116.3"
+          ]
+        },
+        {
+          "text": "Given a river where Ava bet $8 into a $28 pot and the user called $8, When the review opens, Then the tip reads \"Bluff check: Ava's $8 bet into $28 must make you fold 22.2% of the time (1 in 5). Calling $8 to win $36 pays if Ava is bluffing at least 18.2% of the time (1 in 6).\" (4.5 and 5.5 round half up)",
+          "tags": [
+            "REQ-116.3"
+          ]
+        },
+        {
+          "text": "Given a Sit & Go river where Ben bet 40 into a 200 pot and the user called 40, When the review opens, Then the tip reads \"Bluff check: Ben's 40 bet into 200 must make you fold 16.7% of the time (1 in 6). Calling 40 to win 240 pays if Ben is bluffing at least 14.3% of the time (1 in 7).\" with no '$', and with a 400 bet into 1200 it reads \"Bluff check: Ben's 400 bet into 1,200 must make you fold 25.0% of the time (1 in 4). Calling 400 to win 1,600 pays if Ben is bluffing at least 20.0% of the time (1 in 5).\"",
+          "tags": [
+            "REQ-116.8"
+          ]
+        },
+        {
+          "text": "Given a hand where the user called bets on the flop and turn, When the review opens, Then neither the flop nor the turn entry shows a tip",
+          "tags": [
+            "REQ-116.5"
+          ]
+        },
+        {
+          "text": "Given a river decision where the user checked or bet with nothing owed, When the review opens, Then that entry shows no tip",
+          "tags": [
+            "REQ-116.5"
+          ]
+        },
+        {
+          "text": "Given a river call entry, When the review opens, Then the tip is its own line after the explanation and the explanation still has at most three sentences",
+          "tags": [
+            "REQ-116.6"
+          ]
+        },
+        {
+          "text": "Given two river calls with the same amounts, one where the bettor showed a bluff and one where the bettor showed a value hand, When the reviews open, Then both tips are identical and neither states whether the bettor was bluffing",
+          "tags": [
+            "REQ-116.7"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "One Playwright journey (Chromium and WebKit) reaches a scripted river call and sees the tip; the review-with-tip state is registered in the shared a11y sweep (e2e/a11y-sweep.spec.ts) and axe reports zero serious or critical violations",
+          "tags": []
+        },
+        {
+          "text": "No change to the stored hand-record format; docs/ui/review.md documents the tip line, its formulas and an example",
+          "tags": []
+        }
+      ],
+      "deps": [],
+      "notes": "Suggested: a pure bluffCheckTip(view, hand actions, names) in src/table/review.ts feeding a new optional StoredReviewEntry field rendered as <p data-part=\"bluff-check\"> after data-part=\"explanation\".",
+      "epic": "E03",
+      "_index": 2,
+      "ordinal": 19000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S03",
+        "E01-S04",
+        "E01-S06"
+      ],
+      "notes": "",
+      "key": "E01-S10",
+      "title": "The Calling station never bluffs",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "role": "player",
+      "want": "Calling station bots that never bluff",
+      "benefit": "I learn that a Calling station's bets mean a real hand",
+      "context": "REQ-111.5: 0 bluffs from the Calling station in the 100,000-hand Mixed 6-max playtest. calling-station.json authors zero probabilities for all three bluff rules, each with a justification (REQ-110.6). --check-styles fails on any Calling station bluff (REQ-111.8). Its REQ-027 bands still hold (REQ-111.6).",
+      "acs": [
+        {
+          "text": "Given calling-station.json, When it is parsed, Then it holds zero continuation-bet, semi-bluff and river-bluff probabilities, each with a justification of at least 10 words",
+          "tags": [
+            "REQ-110.6",
+            "REQ-111.5"
+          ]
+        },
+        {
+          "text": "Given a Calling station in spots with 1, 2 and 3 live opponents that otherwise meet every condition of each bluff rule, When it decides with any seeded roll, Then its move is its value decision",
+          "tags": [
+            "REQ-111.5"
+          ]
+        },
+        {
+          "text": "Given the Mixed 6-max 100,000-hand --check-styles playtest, When it finishes, Then the Calling station's bluff counts are all 0 and its VPIP, PFR and aggression are inside their REQ-027 bands",
+          "tags": [
+            "REQ-111.5",
+            "REQ-111.6"
+          ]
+        },
+        {
+          "text": "Given Calling station figures with 1 recorded bluff, When --check-styles judges them, Then it prints an 'Outside band' line and exits 1",
+          "tags": [
+            "REQ-111.8"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 9,
+      "ordinal": 20000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S08",
+        "E01-S09",
+        "E01-S10",
+        "E01-S07"
+      ],
+      "notes": "Today seat 1 plays seededTagPolicy (TAG), which will bluff after E01-S01; the advice-following seat needs its own policy (recommend() on the hint's options). If the mean is below 0, the fix belongs in the advice or the bluff tuning, with the finding recorded.",
+      "key": "E01-S15",
+      "title": "Advice-following river calls against bot bets break even",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "role": "player",
+      "want": "the advice to call river bets only when calling pays against bluffing bots",
+      "benefit": "I can trust a river call the hint recommends",
+      "context": "REQ-114.3 (v1.2): in a seeded 100,000-hand Mixed 6-max playtest with one advice-following seat (seat 1 plays the hint's recommended move: no bluffs, no style deviations), that seat's river calls of a bot bet or raise have a mean result of at least 0 big bets per call, reported with a 95% confidence interval. Result of a call = the seat's net chips from that call to the end of the hand (chips won at the end minus the chips put in from that call on; chips put in earlier are not counted), in big bets. A new CLI flag `--check-river-calls` makes seat 1 follow the advice and prints and checks the figure; the run exits 0 when the mean >= 0.",
+      "acs": [
+        {
+          "text": "Given `npm run playtest -- --hands 100000 --lineup mixed --size 6 --check-river-calls` (seat 1 follows the advice), When it finishes, Then it prints the number of seat 1's river calls of a bot bet or raise, their mean result in big bets per call with a 95% confidence interval, the mean is at least 0, and it exits 0",
+          "tags": [
+            "REQ-114.3"
+          ]
+        },
+        {
+          "text": "Given river-call results with a mean of -0.01 big bets per call, When the check judges them, Then it prints a REQ-114.3 failure line and exits 1",
+          "tags": [
+            "REQ-114.3"
+          ]
+        },
+        {
+          "text": "Given a hand in which seat 1 calls a bot's flop bet, then bets the river, is raised by a bot and calls the raise, When calls are counted, Then only the river call of the bot's raise counts; and in another hand seat 1's call of a bot's river bet counts",
+          "tags": [
+            "REQ-114.3"
+          ]
+        },
+        {
+          "text": "Given a $10/$20 hand in which seat 1 calls a bot's $20 river raise and wins a $200 pot at showdown, and another in which it calls a bot's $20 river bet and loses, When results are computed, Then they are +9.0 big bets ((200 - 20) / 20) and -1.0 big bets",
+          "tags": [
+            "REQ-114.3"
+          ]
+        },
+        {
+          "text": "Given the advice-following seat, When it acts in a spot where the TAG bluff rules would bet, Then it plays the advice's recommended move",
+          "tags": [
+            "REQ-114.3"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 14,
+      "ordinal": 21000
+    },
+    {
+      "type": "feature",
+      "skeleton": false,
+      "dod": [],
+      "deps": [
+        "E01-S03",
+        "E01-S04"
+      ],
+      "notes": "9 sizes x 2 game types x 5,000 hands; move to the slow group if it exceeds the normal suite's time budget.",
+      "key": "E01-S13",
+      "title": "Bots bluff in every game type and table size",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "role": "player",
+      "want": "bots to bluff in every game type at every table size",
+      "benefit": "I practise against bluffs wherever I play",
+      "context": "REQ-110.10: bluffs apply in cash games and Sit & Go, at every table size from heads-up (2) to full ring (10), with no setting to turn them off.",
+      "acs": [
+        {
+          "text": "Given seeded cash playtests (`--game cash --lineup mixed --seed 42 --hands 5000`) at every table size from 2 to 10 seats, When they finish, Then each run records at least 1 bot bluff",
+          "tags": [
+            "REQ-110.10"
+          ]
+        },
+        {
+          "text": "Given seeded Sit & Go playtests (`--game sng --lineup mixed --seed 42 --hands 5000`) at every table size from 2 to 10 seats, When they finish, Then each run records at least 1 bot bluff",
+          "tags": [
+            "REQ-110.10"
+          ]
+        },
+        {
+          "text": "Given the Settings screen and the settings store, When they are inspected, Then neither has an option that turns bot bluffing off, and the bluff rules read no setting",
+          "tags": [
+            "REQ-110.10"
+          ]
+        }
+      ],
+      "epic": "E01",
+      "_index": 12,
+      "ordinal": 22000
+    },
+    {
+      "key": "E03-S04",
+      "title": "Bluff-catching tip on river folds and raises, naming the last river bettor",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "player",
+      "want": "to see the bluff-catching odds on every river decision where I faced a bet or raise",
+      "benefit": "I can check my river folds and raises against the bluffing odds, not only my calls",
+      "context": "REQ-116.1, .3 and .4: the tip of E03-S03 also appears when the user folded or raised facing a river bet or raise, and <Name> with its amounts is the last player who bet or raised on the river (the bet/raise word follows that player's action). For a raise, b is the raise-to amount minus the raiser's earlier chips on the river, and P is the pot before that raise including earlier river bets; w is the pot when the user acts, the bet or raise included; c is what the user owed; r = c \u00f7 (w + c). The user's own choice (call, fold or raise) never changes c or w: both are fixed when the user acts.",
+      "acs": [
+        {
+          "text": "Given a river where Ben bet $8 into $40 and the user folded, When the review opens, Then the fold entry reads \"Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays if Ben is bluffing at least 14.3% of the time (1 in 7).\"",
+          "tags": [
+            "REQ-116.1"
+          ]
+        },
+        {
+          "text": "Given a river where Ben bet $8 into $40 and the user raised to $16, When the review opens, Then the raise entry reads \"Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays if Ben is bluffing at least 14.3% of the time (1 in 7).\" (c is the $8 the user owed and w the $48 pot when the user acted; the user's own raise changes neither)",
+          "tags": [
+            "REQ-116.1"
+          ]
+        },
+        {
+          "text": "Given a river with $40 in the pot where Ava bet $8 and then Ben raised to $16 before the user acted, When the review opens, Then the tip reads \"Bluff check: Ben's $16 raise into $48 must make you fold 25.0% of the time (1 in 4). Calling $16 to win $64 pays if Ben is bluffing at least 20.0% of the time (1 in 5).\"",
+          "tags": [
+            "REQ-116.4",
+            "REQ-116.3"
+          ]
+        },
+        {
+          "text": "Given a river with $40 in the pot where the user bet $8, Ben raised to $16 and the user called, When the review opens, Then the user's bet entry (nothing owed) shows no tip and the call entry reads \"Bluff check: Ben's $16 raise into $48 must make you fold 25.0% of the time (1 in 4). Calling $8 to win $64 pays if Ben is bluffing at least 11.1% of the time (1 in 9).\"",
+          "tags": [
+            "REQ-116.4",
+            "REQ-116.5"
+          ]
+        },
+        {
+          "text": "Given a river with $40 in the pot where Ben bet $8, the user raised to $16, Ben re-raised to $24 and the user called, When the review opens, Then the call entry reads \"Bluff check: Ben's $16 raise into $64 must make you fold 20.0% of the time (1 in 5). Calling $8 to win $80 pays if Ben is bluffing at least 9.1% of the time (1 in 11).\" (b excludes Ben's earlier $8 on the river)",
+          "tags": [
+            "REQ-116.3",
+            "REQ-116.4"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "Cases are unit/component tests; no new e2e journey (E03-S03's journey and sweep state cover the rendering)",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E03-S03"
+      ],
+      "epic": "E03",
+      "_index": 3,
+      "ordinal": 23000
+    }
+  ],
+  "dod_global": [
+    {
+      "text": "Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes",
+      "tags": []
+    },
+    {
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite",
+      "tags": [
+        "REQ-114.1"
+      ]
+    },
+    {
+      "text": "Coverage thresholds from the original baseline still hold",
+      "tags": []
+    },
+    {
+      "text": "100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push",
+      "tags": [
+        "REQ-117.4"
+      ]
+    },
+    {
+      "text": "Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document",
+      "tags": [
+        "REQ-111.6"
+      ]
+    },
+    {
+      "text": "Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations",
+      "tags": [
+        "REQ-115.6"
+      ]
+    },
+    {
+      "text": "No new network requests and no stored data format change",
+      "tags": [
+        "REQ-110.12"
+      ]
+    },
+    {
+      "text": "CI workflow is green on the story's branch",
+      "tags": []
+    },
+    {
+      "text": "Story documentation is written and published to Backlog.md",
+      "tags": []
+    }
+  ]
+}

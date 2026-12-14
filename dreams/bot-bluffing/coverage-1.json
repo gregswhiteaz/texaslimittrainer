@@ -1,0 +1,588 @@
+{
+  "mode": "live",
+  "summary": {
+    "epics": 3,
+    "stories": 23,
+    "milestones": 2,
+    "active_clauses": 51,
+    "covered_clauses": 51,
+    "errors": 0,
+    "warnings": 0
+  },
+  "rtm": {
+    "REQ-110.1": {
+      "req": "REQ-110",
+      "text": "The only bluff types are the continuation-bet bluff (flop, the bot made the last preflop raise, no one has bet the flop yet, hand class Air), the semi-bluff (flop or turn, hand class Draw, a bet when no one has bet or a raise of a single bet) and the river bluff (river, no one has bet the river yet, hand class Air or Draw).",
+      "covered_by": [
+        "E01-S01#AC1",
+        "E01-S01#AC2",
+        "E01-S01#AC3",
+        "E01-S03#AC1",
+        "E01-S03#AC2",
+        "E01-S03#AC3",
+        "E01-S03#AC4",
+        "E01-S04#AC1",
+        "E01-S04#AC2",
+        "E01-S04#AC3",
+        "E01-S04#AC4",
+        "E01-S11#AC1",
+        "E01-S11#AC2"
+      ]
+    },
+    "REQ-110.2": {
+      "req": "REQ-110",
+      "text": "A bot never makes a check-raise bluff: having checked on a street, it does not bet or raise as a bluff later on that street.",
+      "covered_by": [
+        "E01-S04#AC6",
+        "E01-S11#AC4"
+      ]
+    },
+    "REQ-110.3": {
+      "req": "REQ-110",
+      "text": "A bot bluffs only with at most 2 live opponents; the Maniac bluffs with at most 3 (REQ-111.3).",
+      "covered_by": [
+        "E01-S01#AC4",
+        "E01-S03#AC6",
+        "E01-S04#AC7",
+        "E01-S09#AC2",
+        "E01-S11#AC1",
+        "E01-S11#AC2"
+      ]
+    },
+    "REQ-110.4": {
+      "req": "REQ-110",
+      "text": "A bot makes a pure bluff only when the estimated fold chance, the product of the fold shares of its live opponents (each opponent's current range as the bot's typical-player range model narrows it), is at least the bet's break-even fold rate; semi-bluffs have no fold-chance condition.",
+      "covered_by": [
+        "E01-S01#AC1",
+        "E01-S01#AC5",
+        "E01-S03#AC1",
+        "E01-S03#AC5",
+        "E01-S04#AC5",
+        "E01-S11#AC1",
+        "E01-S11#AC3"
+      ]
+    },
+    "REQ-110.5": {
+      "req": "REQ-110",
+      "text": "A bluff never replaces a value decision of bet or raise, and a bot never folds or calls because of a bluff rule.",
+      "covered_by": [
+        "E01-S01#AC6",
+        "E01-S11#AC5"
+      ]
+    },
+    "REQ-110.6": {
+      "req": "REQ-110",
+      "text": "Each bluff rule's probability per style is authored data in that style's data file, with a written justification for each value, in the same way as the existing style deviations.",
+      "covered_by": [
+        "E01-S01#AC7",
+        "E01-S03#AC7",
+        "E01-S04#AC8",
+        "E01-S05#AC5",
+        "E01-S09#AC3",
+        "E01-S08#AC4",
+        "E01-S10#AC1"
+      ]
+    },
+    "REQ-110.7": {
+      "req": "REQ-110",
+      "text": "A scare card on the turn or river and acting last on the street each raise a rule's probability by a factor authored in the style file, with its justification; each factor is at least 1, and when both apply they multiply, with the result capped at a probability of 1 (v1.2, Q-21).",
+      "covered_by": [
+        "E01-S05#AC1",
+        "E01-S05#AC2",
+        "E01-S05#AC3",
+        "E01-S05#AC4",
+        "E01-S05#AC5",
+        "E01-S09#AC3",
+        "E01-S08#AC4"
+      ]
+    },
+    "REQ-110.8": {
+      "req": "REQ-110",
+      "text": "Whether a bot bluffs is drawn from the bot's seeded generator (original REQ-028.1), so replaying a hand with the same replay code and user actions reproduces every bluff (original REQ-028.2).",
+      "covered_by": [
+        "E01-S01#AC8",
+        "E01-S08#AC5",
+        "E01-S12#AC1"
+      ]
+    },
+    "REQ-110.9": {
+      "req": "REQ-110",
+      "text": "Bluff rules read only the bot's view of the hand and the typical-player range model; they never read observed statistics or anything carried between hands (original REQ-029.2, REQ-029.3).",
+      "covered_by": [
+        "E01-S01#AC8"
+      ]
+    },
+    "REQ-110.10": {
+      "req": "REQ-110",
+      "text": "Bluffs apply in cash games and Sit & Go, at every table size from heads-up to full ring, with no setting to turn them off.",
+      "covered_by": [
+        "E01-S13#AC1",
+        "E01-S13#AC2",
+        "E01-S13#AC3"
+      ]
+    },
+    "REQ-110.11": {
+      "req": "REQ-110",
+      "text": "The playtest harness records, for every bot bet and raise, whether it was a value decision or which bluff rule made it; this record never reaches the advice engine, the hand record or the user interface.",
+      "covered_by": [
+        "E01-S02#AC1",
+        "E01-S02#AC2",
+        "E01-S02#AC3"
+      ]
+    },
+    "REQ-110.12": {
+      "req": "REQ-110",
+      "text": "A replay code from v1.1.0 or earlier deals the same cards; bot actions can differ, and stored hand records and statistics are unchanged.",
+      "covered_by": [
+        "DoD-global#7",
+        "E01-S02#AC4",
+        "E01-S12#AC2",
+        "E01-S12#AC3"
+      ]
+    },
+    "REQ-111.1": {
+      "req": "REQ-111",
+      "text": "TAG uses all three bluff types; in a 100,000-hand all-TAG 6-max playtest its river bluffs are 8\u201320% of its river bets, and it continuation-bets (value and bluff together) on 60\u201380% of the flops where it made the last preflop raise, has exactly one live opponent and no one has bet the flop before its turn (v1.2, Q-21).",
+      "covered_by": [
+        "E01-S07#AC1",
+        "E01-S07#AC2"
+      ]
+    },
+    "REQ-111.2": {
+      "req": "REQ-111",
+      "text": "The Rock makes only semi-bluffs, and only by betting (never by raising); it makes no continuation-bet or river bluffs.",
+      "covered_by": [
+        "E01-S08#AC1",
+        "E01-S08#AC2",
+        "E01-S08#AC3",
+        "E01-S08#AC6"
+      ]
+    },
+    "REQ-111.3": {
+      "req": "REQ-111",
+      "text": "The Maniac uses all three bluff types with up to 3 live opponents; its river bluffs are 25\u201350% of its river bets and its heads-up continuation-bet rate is 80\u201395%, measured in the 100,000-hand Mixed 6-max playtest.",
+      "covered_by": [
+        "E01-S09#AC2",
+        "E01-S09#AC4"
+      ]
+    },
+    "REQ-111.4": {
+      "req": "REQ-111",
+      "text": "The Maniac's postflop \"check, bet instead\" deviation (probability 0.6, any hand) is removed; its other deviations are unchanged.",
+      "covered_by": [
+        "E01-S09#AC1"
+      ]
+    },
+    "REQ-111.5": {
+      "req": "REQ-111",
+      "text": "The Calling station never bluffs: 0 bluffs in the 100,000-hand Mixed 6-max playtest.",
+      "covered_by": [
+        "E01-S10#AC1",
+        "E01-S10#AC2",
+        "E01-S10#AC3"
+      ]
+    },
+    "REQ-111.6": {
+      "req": "REQ-111",
+      "text": "Every REQ-027 band (VPIP, PFR, aggression) still holds in the 100,000-hand Mixed 6-max playtest.",
+      "covered_by": [
+        "DoD-global#5",
+        "E01-S07#AC4",
+        "E01-S09#AC6",
+        "E01-S08#AC6",
+        "E01-S10#AC3"
+      ]
+    },
+    "REQ-111.7": {
+      "req": "REQ-111",
+      "text": "TAG strength still holds: REQ-030.1 and REQ-030.3 pass.",
+      "covered_by": [
+        "E01-S07#AC5"
+      ]
+    },
+    "REQ-111.8": {
+      "req": "REQ-111",
+      "text": "The playtest CLI reports, per style, the count of each bluff type, the river bluff share, the heads-up continuation-bet rate, the share of pure bluffs that won without a showdown and the mean break-even fold rate of those bluffs; `--check-styles` exits with failure when a REQ-111 band is missed.",
+      "covered_by": [
+        "E01-S06#AC1",
+        "E01-S06#AC2",
+        "E01-S06#AC3",
+        "E01-S06#AC4",
+        "E01-S06#AC5",
+        "E01-S07#AC3",
+        "E01-S09#AC5",
+        "E01-S08#AC6",
+        "E01-S10#AC4"
+      ]
+    },
+    "REQ-112.1": {
+      "req": "REQ-112",
+      "text": "TAG pure bluffs' win-without-showdown share \u2265 the mean break-even fold rate of those bets, all-TAG 6-max, 100,000 hands.",
+      "covered_by": [
+        "E01-S14#AC1",
+        "E01-S14#AC2"
+      ]
+    },
+    "REQ-112.2": {
+      "req": "REQ-112",
+      "text": "The same two figures are reported for the Mixed line-up with no pass bar.",
+      "covered_by": [
+        "E01-S06#AC6",
+        "E01-S14#AC3"
+      ]
+    },
+    "REQ-113.1": {
+      "req": "REQ-113",
+      "text": "On the flop and turn, a bet keeps Strong, Pair and Draw (original REQ-035.5) plus a = \u230ak \u00f7 (P + 1)\u230b Air combinations, where k is the number of Strong, Pair and Draw combinations kept and P is the pot in bets before that bet, so Air makes up 1 \u00f7 (P + 2) of the result; a fractional P is used as is, with no rounding before the floor (v1.1, Q-20).",
+      "covered_by": [
+        "E02-S01#AC1",
+        "E02-S01#AC2"
+      ]
+    },
+    "REQ-113.2": {
+      "req": "REQ-113",
+      "text": "On the river, a bet keeps Strong and Pair plus a = \u230ak \u00f7 (P + 1)\u230b Air and Draw combinations together, where k is the number of Strong and Pair combinations kept.",
+      "covered_by": [
+        "E02-S02#AC1",
+        "E02-S02#AC2"
+      ]
+    },
+    "REQ-113.3": {
+      "req": "REQ-113",
+      "text": "The bluff combinations kept are chosen in a fixed order, lowest showdown value first (lower high card first, then lower second card, then a fixed suit order; v1.1, Q-20), so the same decision always gets the same advice (original REQ-036).",
+      "covered_by": [
+        "E02-S01#AC1",
+        "E02-S01#AC2",
+        "E02-S01#AC4",
+        "E02-S02#AC1",
+        "E02-S02#AC2"
+      ]
+    },
+    "REQ-113.4": {
+      "req": "REQ-113",
+      "text": "When the range has too few Air (or, on the river, Air and Draw) combinations, all of them are kept and no other class is added.",
+      "covered_by": [
+        "E02-S01#AC3",
+        "E02-S02#AC3"
+      ]
+    },
+    "REQ-113.5": {
+      "req": "REQ-113",
+      "text": "Narrowing for check, call and raise is unchanged (original REQ-035.5).",
+      "covered_by": [
+        "E02-S01#AC5",
+        "E02-S02#AC4"
+      ]
+    },
+    "REQ-113.6": {
+      "req": "REQ-113",
+      "text": "The rule applies to both the typical-player and the observed basis, and never reads a bot's style or settings (original REQ-035.3).",
+      "covered_by": [
+        "E02-S01#AC6"
+      ]
+    },
+    "REQ-113.7": {
+      "req": "REQ-113",
+      "text": "Bots and hints use the same narrowing (bots on the typical-player basis only).",
+      "covered_by": [
+        "E02-S02#AC5",
+        "E02-S02#AC6"
+      ]
+    },
+    "REQ-113.8": {
+      "req": "REQ-113",
+      "text": "This amends original REQ-035.5 (bet row) and the \"they never bluff\" note in docs/advice/postflop-rules.md; docs/advice/range-model.md documents the new rule with a worked example.",
+      "covered_by": [
+        "E02-S01#DoD1",
+        "E02-S02#DoD1"
+      ]
+    },
+    "REQ-114.1": {
+      "req": "REQ-114",
+      "text": "The golden-spot suite (original REQ-039) passes at 100%; each spot whose expected answer changes because of REQ-113 is re-pinned with a one-line reason, and the list of changed spots is recorded in the story document.",
+      "covered_by": [
+        "DoD-global#2",
+        "E02-S01#AC7",
+        "E02-S02#AC7"
+      ]
+    },
+    "REQ-114.2": {
+      "req": "REQ-114",
+      "text": "The grading rules (original REQ-038) are unchanged.",
+      "covered_by": [
+        "E02-S01#AC8",
+        "E02-S02#AC8"
+      ]
+    },
+    "REQ-114.3": {
+      "req": "REQ-114",
+      "text": "In a seeded 100,000-hand Mixed 6-max playtest with one advice-following seat, that seat's river calls of a bot bet or raise have a mean result of at least 0 big bets per call, where a call's result is the seat's net chips from that call to the end of the hand (v1.2, Q-21), reported with a 95% confidence interval.",
+      "covered_by": [
+        "E01-S15#AC1",
+        "E01-S15#AC2",
+        "E01-S15#AC3",
+        "E01-S15#AC4"
+      ]
+    },
+    "REQ-115.1": {
+      "req": "REQ-115",
+      "text": "The label is computed only from the shown cards, the board and the public actions, with the range model's hand classes; it never reads the bot's style or the harness record of REQ-110.11.",
+      "covered_by": [
+        "E03-S01#AC6"
+      ]
+    },
+    "REQ-115.2": {
+      "req": "REQ-115",
+      "text": "It names the latest street on which the bot bet or raised with Air or Draw.",
+      "covered_by": [
+        "E03-S02#AC3",
+        "E03-S02#AC6",
+        "E03-S02#AC7"
+      ]
+    },
+    "REQ-115.3": {
+      "req": "REQ-115",
+      "text": "Text, Air on any street: \"<Name> bluffed the <street> with <description>.\" Draw on the flop or turn: \"<Name> semi-bluffed the <street> with <description>.\" Draw on the river: \"<Name> bluffed the river with a missed <flush draw|straight draw|flush and straight draw>.\"",
+      "covered_by": [
+        "E03-S01#AC1",
+        "E03-S01#AC2",
+        "E03-S02#AC1",
+        "E03-S02#AC3",
+        "E03-S02#AC4",
+        "E03-S02#AC5"
+      ]
+    },
+    "REQ-115.4": {
+      "req": "REQ-115",
+      "text": "<description> is \"a flush draw\", \"a straight draw\" or \"a flush and straight draw\" for Draw, and \"<rank> high\" (e.g. \"queen high\") for Air, where <rank> is the higher of the bot's two hole cards (v1.1, Q-17).",
+      "covered_by": [
+        "E03-S02#AC1",
+        "E03-S02#AC2",
+        "E03-S02#AC3",
+        "E03-S02#AC4",
+        "E03-S02#AC5"
+      ]
+    },
+    "REQ-115.5": {
+      "req": "REQ-115",
+      "text": "A label appears only for a bot whose cards were shown at showdown (original REQ-043.6); folded and mucked hands get no label, and the user's own hands are never labelled.",
+      "covered_by": [
+        "E03-S01#AC4",
+        "E03-S01#AC5"
+      ]
+    },
+    "REQ-115.6": {
+      "req": "REQ-115",
+      "text": "The label appears in the Hand Review panel directly below the \"Shown at showdown\" list (v1.1, Q-18), one line per labelled bot, in seat order, as plain text a screen reader reads.",
+      "covered_by": [
+        "DoD-global#6",
+        "E03-S01#AC7",
+        "E03-S01#DoD1"
+      ]
+    },
+    "REQ-115.7": {
+      "req": "REQ-115",
+      "text": "A bot that bet or raised only with Strong or Pair hands gets no label.",
+      "covered_by": [
+        "E03-S01#AC3",
+        "E03-S02#AC8"
+      ]
+    },
+    "REQ-116.1": {
+      "req": "REQ-116",
+      "text": "The tip appears on the review entry for a river decision in which the user owed chips, whether the user called, folded or raised.",
+      "covered_by": [
+        "E03-S03#AC1",
+        "E03-S04#AC1",
+        "E03-S04#AC2"
+      ]
+    },
+    "REQ-116.2": {
+      "req": "REQ-116",
+      "text": "Text: \"Bluff check: <Name>'s $<b> <bet|raise> into $<P> must make you fold <f>% of the time (1 in <n>). Calling $<c> to win $<w> pays if <Name> is bluffing at least <r>% of the time (1 in <m>).\"",
+      "covered_by": [
+        "E03-S03#AC1"
+      ]
+    },
+    "REQ-116.3": {
+      "req": "REQ-116",
+      "text": "f = b \u00f7 (P + b), where b is the chips the bettor put in with that bet or raise (for a raise, the raise-to amount minus the raiser's earlier chips on the river) and P is the pot before that action, including earlier river bets (v1.1, Q-19); w is the pot when the user acts, the bet or raise included, and r = c \u00f7 (w + c), the required equity already shown (original REQ-033), where c is the amount the user owed; percentages have one decimal place and \"1 in n\" is rounded to the nearest whole number, halves up (v1.1, Q-20).",
+      "covered_by": [
+        "E03-S03#AC1",
+        "E03-S03#AC2",
+        "E03-S03#AC3",
+        "E03-S04#AC3",
+        "E03-S04#AC5"
+      ]
+    },
+    "REQ-116.4": {
+      "req": "REQ-116",
+      "text": "<Name> is the last player who bet or raised on the river.",
+      "covered_by": [
+        "E03-S04#AC3",
+        "E03-S04#AC4",
+        "E03-S04#AC5"
+      ]
+    },
+    "REQ-116.5": {
+      "req": "REQ-116",
+      "text": "No tip is shown on flop or turn decisions, or on river decisions where the user owed nothing.",
+      "covered_by": [
+        "E03-S03#AC4",
+        "E03-S03#AC5",
+        "E03-S04#AC4"
+      ]
+    },
+    "REQ-116.6": {
+      "req": "REQ-116",
+      "text": "The tip is a separate line after the explanation, so the three-sentence limit (original REQ-037.1) still holds for the explanation.",
+      "covered_by": [
+        "E03-S03#AC6"
+      ]
+    },
+    "REQ-116.7": {
+      "req": "REQ-116",
+      "text": "The tip uses only public amounts and never states whether the bettor was bluffing.",
+      "covered_by": [
+        "E03-S03#AC7"
+      ]
+    },
+    "REQ-117.1": {
+      "req": "REQ-117",
+      "text": "A bot decision, including the bluff rules, is computed in at most 100 ms at the 95th percentile (original REQ-055.3).",
+      "covered_by": [
+        "E01-S16#AC1"
+      ]
+    },
+    "REQ-117.2": {
+      "req": "REQ-117",
+      "text": "The hint card is shown within 1.0 s at the 95th percentile (original REQ-055.1).",
+      "covered_by": [
+        "E02-S03#AC1"
+      ]
+    },
+    "REQ-117.3": {
+      "req": "REQ-117",
+      "text": "The 100,000-hand Mixed 6-max playtest takes at most 20% longer than on v1.1.0 on the same machine.",
+      "covered_by": [
+        "E01-S16#AC2"
+      ]
+    },
+    "REQ-117.4": {
+      "req": "REQ-117",
+      "text": "These timing checks run in the opt-in slow group, never in every CI push.",
+      "covered_by": [
+        "DoD-global#4",
+        "E01-S16#AC3",
+        "E02-S03#AC2"
+      ]
+    }
+  },
+  "per_epic": {
+    "E02": {
+      "stories": 3,
+      "clauses": [
+        "REQ-113.1",
+        "REQ-113.2",
+        "REQ-113.3",
+        "REQ-113.4",
+        "REQ-113.5",
+        "REQ-113.6",
+        "REQ-113.7",
+        "REQ-113.8",
+        "REQ-114.1",
+        "REQ-114.2",
+        "REQ-117.2",
+        "REQ-117.4"
+      ]
+    },
+    "E03": {
+      "stories": 4,
+      "clauses": [
+        "REQ-115.1",
+        "REQ-115.2",
+        "REQ-115.3",
+        "REQ-115.4",
+        "REQ-115.5",
+        "REQ-115.6",
+        "REQ-115.7",
+        "REQ-116.1",
+        "REQ-116.2",
+        "REQ-116.3",
+        "REQ-116.4",
+        "REQ-116.5",
+        "REQ-116.6",
+        "REQ-116.7"
+      ]
+    },
+    "E01": {
+      "stories": 16,
+      "clauses": [
+        "REQ-110.1",
+        "REQ-110.10",
+        "REQ-110.11",
+        "REQ-110.12",
+        "REQ-110.2",
+        "REQ-110.3",
+        "REQ-110.4",
+        "REQ-110.5",
+        "REQ-110.6",
+        "REQ-110.7",
+        "REQ-110.8",
+        "REQ-110.9",
+        "REQ-111.1",
+        "REQ-111.2",
+        "REQ-111.3",
+        "REQ-111.4",
+        "REQ-111.5",
+        "REQ-111.6",
+        "REQ-111.7",
+        "REQ-111.8",
+        "REQ-112.1",
+        "REQ-112.2",
+        "REQ-114.3",
+        "REQ-117.1",
+        "REQ-117.3",
+        "REQ-117.4"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "id_map": {
+    "epics": {
+      "E01": "TASK-16",
+      "E02": "TASK-17",
+      "E03": "TASK-18"
+    },
+    "stories": {
+      "E02-S01": "TASK-17.1",
+      "E03-S01": "TASK-18.1",
+      "E02-S02": "TASK-17.2",
+      "E01-S01": "TASK-16.1",
+      "E01-S02": "TASK-16.2",
+      "E01-S03": "TASK-16.3",
+      "E01-S04": "TASK-16.4",
+      "E01-S05": "TASK-16.5",
+      "E01-S06": "TASK-16.6",
+      "E01-S07": "TASK-16.7",
+      "E01-S09": "TASK-16.8",
+      "E01-S08": "TASK-16.9",
+      "E01-S11": "TASK-16.10",
+      "E01-S12": "TASK-16.11",
+      "E01-S14": "TASK-16.12",
+      "E01-S16": "TASK-16.13",
+      "E02-S03": "TASK-17.3",
+      "E03-S02": "TASK-18.2",
+      "E03-S03": "TASK-18.3",
+      "E01-S10": "TASK-16.14",
+      "E01-S15": "TASK-16.15",
+      "E01-S13": "TASK-16.16",
+      "E03-S04": "TASK-18.4"
+    },
+    "milestones": {
+      "M1": "m-5",
+      "M2": "m-6"
+    }
+  }
+}

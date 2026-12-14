@@ -1,0 +1,292 @@
+{
+ "epic": "E03",
+ "stories": [
+  {
+   "key": "E03-S01",
+   "title": "Bluff label for a bot's missed draw bet on the river and shown at showdown",
+   "type": "feature",
+   "milestone": "M1",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": true,
+   "role": "player",
+   "want": "to see a bot's missed-draw river bluff named in the Hand Review when its cards are shown",
+   "benefit": "I learn that bots really bluff and what a river bluff looks like",
+   "context": "REQ-115: when a hand reaches showdown and a bot whose cards are shown bet or raised on the river with a Draw-class hand (range-model hand classes, classifyCombo in src/advice/ranges.ts, on the 5-card board), the Hand Review shows one line: \"<Name> bluffed the river with a missed <flush draw|straight draw|flush and straight draw>.\" The label is computed only from the shown cards (CompletedHand.shown), the board and the public actions (CompletedHand.actions); it never reads the bot's style, bot id or the playtest harness record (REQ-110.11). Only bots whose cards were shown get a label: folded and mucked hands never, the user's own hand never. Lines sit directly below the panel's 'Shown at showdown' list, one per labelled bot, in seat order, as plain text a screen reader reads. A bot whose river bet was made with Strong or Pair gets no label. This slice covers river Draw only; Air texts, flop/turn semi-bluffs and the latest-street rule follow in E03-S02. It does not depend on E01: scripted table scenes produce the hands.",
+   "acs": [
+    {
+     "text": "Given a finished hand in which Ben bet the river holding Q♥9♥ on a board with exactly two hearts and no completed straight, and his cards are shown at showdown, When the Hand Review opens, Then it shows the line \"Ben bluffed the river with a missed flush draw.\"",
+     "tags": [
+      "REQ-115.3"
+     ]
+    },
+    {
+     "text": "Given a shown bot that bet the river holding an open-ended four-card run that did not complete and no four-flush, When the review opens, Then its line reads \"<Name> bluffed the river with a missed straight draw.\", and holding both a four-flush and an open-ended run it reads \"<Name> bluffed the river with a missed flush and straight draw.\"",
+     "tags": [
+      "REQ-115.3"
+     ]
+    },
+    {
+     "text": "Given a shown bot that bet the river with a Pair or Strong hand, When the review opens, Then no bluff label is shown for it",
+     "tags": [
+      "REQ-115.7"
+     ]
+    },
+    {
+     "text": "Given a river missed-draw bet that the user folded to (no showdown), or a missed-draw bettor whose cards were mucked or folded, When the review opens, Then no bluff label is shown for that bot",
+     "tags": [
+      "REQ-115.5"
+     ]
+    },
+    {
+     "text": "Given the user bet the river with a missed flush draw and showed at showdown, When the review opens, Then the user's hand gets no bluff label",
+     "tags": [
+      "REQ-115.5"
+     ]
+    },
+    {
+     "text": "Given two finished hands with identical shown cards, board and public actions but a different bot style (and a different harness record) at the bettor's seat, When the review is built for each, Then both show exactly the same bluff labels",
+     "tags": [
+      "REQ-115.1"
+     ]
+    },
+    {
+     "text": "Given two shown bots at seats 2 and 5 that both bet the river with missed draws, When the review opens, Then two label lines appear directly below the \"Shown at showdown\" list, seat 2's first, each as plain text a screen reader announces",
+     "tags": [
+      "REQ-115.6"
+     ]
+    }
+   ],
+   "dod": [
+    {
+     "text": "One Playwright journey (Chromium and WebKit) opens a scripted showdown scene and sees \"Ben bluffed the river with a missed flush draw.\"; the review-with-bluff-label state is registered in the shared a11y sweep (e2e/a11y-sweep.spec.ts) and axe reports zero serious or critical violations",
+     "tags": [
+      "REQ-115.6"
+     ]
+    },
+    {
+     "text": "docs/ui/review.md documents the bluff label: source, who is labelled, placement, text",
+     "tags": []
+    }
+   ],
+   "deps": [],
+   "notes": "Suggested: a pure bluffLabels(hand) in src/table/review.ts next to shownOpponents (same 'reads only hand.shown' rule), classifying with classifyCombo per street board; a flush-vs-straight split needs a draw-kind helper alongside hasFlushDraw/openEnderStart (check that they report the draw on a 5-card board). Pass the lines to ReviewPanel as a prop like `shown`. Detail cases as unit and component tests; one e2e journey only."
+  },
+  {
+   "key": "E03-S02",
+   "title": "Bluff labels for Air bluffs and flop/turn semi-bluffs, naming the latest street",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "player",
+   "want": "to see every kind of shown bot bluff named with the street it happened on",
+   "benefit": "I recognise air bluffs and semi-bluffs on any street, not only missed river draws",
+   "context": "REQ-115.2–.4, .7: one label per shown bot, naming the latest street on which it bet or raised while its hand was Air or Draw on that street's board (flop 3 cards, turn 4, river 5). Texts: Air on any street: \"<Name> bluffed the <street> with <rank> high.\" (rank as a word, e.g. \"queen high\", and always the higher of the bot's two hole cards, even when a board card is higher); Draw on flop or turn: \"<Name> semi-bluffed the <street> with a flush draw|a straight draw|a flush and straight draw.\"; Draw on the river: the missed-draw text of E03-S01. Bets and raises both count; preflop raises have no board and never make a label. A bot that bet or raised only with Strong or Pair hands gets no label. Builds on the label pipeline of E03-S01.",
+   "acs": [
+    {
+     "text": "Given a shown bot that bet the river holding K♣8♦ classed Air on a board whose highest card is a jack, When the review opens, Then its line reads \"<Name> bluffed the river with king high.\"",
+     "tags": [
+      "REQ-115.3",
+      "REQ-115.4"
+     ]
+    },
+    {
+     "text": "Given a shown bot that bet the river holding J♠7♦ classed Air on a board that holds an ace, When the review opens, Then its line reads \"<Name> bluffed the river with jack high.\" (the higher hole card, not the board's ace)",
+     "tags": [
+      "REQ-115.4"
+     ]
+    },
+    {
+     "text": "Given a shown bot that bet the flop with an Air hand whose highest card is a queen, then only checked or called on the turn and river, When the review opens, Then its line reads \"<Name> bluffed the flop with queen high.\"",
+     "tags": [
+      "REQ-115.2",
+      "REQ-115.3",
+      "REQ-115.4"
+     ]
+    },
+    {
+     "text": "Given a shown bot that raised the turn holding a four-flush, When the review opens, Then its line reads \"<Name> semi-bluffed the turn with a flush draw.\"",
+     "tags": [
+      "REQ-115.3",
+      "REQ-115.4"
+     ]
+    },
+    {
+     "text": "Given a shown bot that bet the flop with an open-ended straight draw, or with a flush and straight draw, When the review opens, Then its line reads \"<Name> semi-bluffed the flop with a straight draw.\" or \"<Name> semi-bluffed the flop with a flush and straight draw.\" respectively",
+     "tags": [
+      "REQ-115.3",
+      "REQ-115.4"
+     ]
+    },
+    {
+     "text": "Given a shown bot that semi-bluffed the flop with a draw and then bet the river with Air, When the review opens, Then exactly one line is shown for it and it names the river",
+     "tags": [
+      "REQ-115.2"
+     ]
+    },
+    {
+     "text": "Given a shown bot that bet the flop with Air and then bet the turn and river after pairing, When the review opens, Then its one line names the flop",
+     "tags": [
+      "REQ-115.2"
+     ]
+    },
+    {
+     "text": "Given a shown bot that raised preflop and bet or raised on the flop, turn and river only with Strong or Pair hands, When the review opens, Then no bluff label is shown for it",
+     "tags": [
+      "REQ-115.7"
+     ]
+    }
+   ],
+   "dod": [
+    {
+     "text": "Label cases are unit/component tests; any e2e change stays within the E03-S01 journey (at most one new e2e journey)",
+     "tags": []
+    },
+    {
+     "text": "docs/ui/review.md lists every label text with an example",
+     "tags": []
+    }
+   ],
+   "deps": [
+    "E03-S01"
+   ],
+   "notes": "Rank words for 2..A: two, three, four, five, six, seven, eight, nine, ten, jack, queen, king, ace."
+  },
+  {
+   "key": "E03-S03",
+   "title": "Bluff-catching tip on a river call against a single bet",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "Medium",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "player",
+   "want": "to see the bluff-catching odds on a river decision where I called a bet",
+   "benefit": "I learn how often a bettor must be bluffing for my river call to pay",
+   "context": "REQ-116: on the review entry of a river decision where the user owed chips, a separate line after the explanation reads \"Bluff check: <Name>'s $<b> <bet|raise> into $<P> must make you fold <f>% of the time (1 in <n>). Calling $<c> to win $<w> pays if <Name> is bluffing at least <r>% of the time (1 in <m>).\" f = b ÷ (P + b) with b the chips the bettor put in with that bet or raise and P the pot before that action (earlier river bets included); w is the pot when the user acts, the bet or raise included, and r = c ÷ (w + c), the required equity the entry already shows (original REQ-033), c the amount owed; percentages one decimal, \"1 in n\" rounded to the nearest whole number, halves up. Amounts use the review's unit (REQ-116.8, v1.3 Q-22): dollars ('$8') in cash games and plain chips with thousands separators ('40', '1,600') in Sit & Go, via amountText/amountUnit in src/table/money.ts like other review amounts; the '$' in the template marks the cash form. Uses only public amounts and never says whether the bettor was bluffing. No tip on flop or turn entries or on river decisions where the user owed nothing. The explanation keeps its three-sentence limit (original REQ-037.1). Computed at display time from the decision's view and the hand's public actions: no stored hand-record change. This story covers the call against a single river bet; fold, raise and bet-then-raise follow in E03-S04.",
+   "acs": [
+    {
+     "text": "Given a river where Ben bet $8 into a $40 pot and the user called $8, When the review opens, Then that entry shows \"Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays if Ben is bluffing at least 14.3% of the time (1 in 7).\"",
+     "tags": [
+      "REQ-116.1",
+      "REQ-116.2",
+      "REQ-116.3"
+     ]
+    },
+    {
+     "text": "Given a river call of Ava's $8 bet into $56, When the review opens, Then the tip reads fold 12.5% (1 in 8), and its bluffing share equals the entry's Required equity value",
+     "tags": [
+      "REQ-116.3"
+     ]
+    },
+    {
+     "text": "Given a river where Ava bet $8 into a $28 pot and the user called $8, When the review opens, Then the tip reads \"Bluff check: Ava's $8 bet into $28 must make you fold 22.2% of the time (1 in 5). Calling $8 to win $36 pays if Ava is bluffing at least 18.2% of the time (1 in 6).\" (4.5 and 5.5 round half up)",
+     "tags": [
+      "REQ-116.3"
+     ]
+    },
+    {
+     "text": "Given a Sit & Go river where Ben bet 40 into a 200 pot and the user called 40, When the review opens, Then the tip reads \"Bluff check: Ben's 40 bet into 200 must make you fold 16.7% of the time (1 in 6). Calling 40 to win 240 pays if Ben is bluffing at least 14.3% of the time (1 in 7).\" with no '$', and with a 400 bet into 1200 it reads \"Bluff check: Ben's 400 bet into 1,200 must make you fold 25.0% of the time (1 in 4). Calling 400 to win 1,600 pays if Ben is bluffing at least 20.0% of the time (1 in 5).\"",
+     "tags": [
+      "REQ-116.8"
+     ]
+    },
+    {
+     "text": "Given a hand where the user called bets on the flop and turn, When the review opens, Then neither the flop nor the turn entry shows a tip",
+     "tags": [
+      "REQ-116.5"
+     ]
+    },
+    {
+     "text": "Given a river decision where the user checked or bet with nothing owed, When the review opens, Then that entry shows no tip",
+     "tags": [
+      "REQ-116.5"
+     ]
+    },
+    {
+     "text": "Given a river call entry, When the review opens, Then the tip is its own line after the explanation and the explanation still has at most three sentences",
+     "tags": [
+      "REQ-116.6"
+     ]
+    },
+    {
+     "text": "Given two river calls with the same amounts, one where the bettor showed a bluff and one where the bettor showed a value hand, When the reviews open, Then both tips are identical and neither states whether the bettor was bluffing",
+     "tags": [
+      "REQ-116.7"
+     ]
+    }
+   ],
+   "dod": [
+    {
+     "text": "One Playwright journey (Chromium and WebKit) reaches a scripted river call and sees the tip; the review-with-tip state is registered in the shared a11y sweep (e2e/a11y-sweep.spec.ts) and axe reports zero serious or critical violations",
+     "tags": []
+    },
+    {
+     "text": "No change to the stored hand-record format; docs/ui/review.md documents the tip line, its formulas and an example",
+     "tags": []
+    }
+   ],
+   "deps": [],
+   "notes": "Suggested: a pure bluffCheckTip(view, hand actions, names) in src/table/review.ts feeding a new optional StoredReviewEntry field rendered as <p data-part=\"bluff-check\"> after data-part=\"explanation\"."
+  },
+  {
+   "key": "E03-S04",
+   "title": "Bluff-catching tip on river folds and raises, naming the last river bettor",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "Medium",
+   "risk": "low",
+   "skeleton": false,
+   "role": "player",
+   "want": "to see the bluff-catching odds on every river decision where I faced a bet or raise",
+   "benefit": "I can check my river folds and raises against the bluffing odds, not only my calls",
+   "context": "REQ-116.1, .3 and .4: the tip of E03-S03 also appears when the user folded or raised facing a river bet or raise, and <Name> with its amounts is the last player who bet or raised on the river (the bet/raise word follows that player's action). For a raise, b is the raise-to amount minus the raiser's earlier chips on the river, and P is the pot before that raise including earlier river bets; w is the pot when the user acts, the bet or raise included; c is what the user owed; r = c ÷ (w + c). The user's own choice (call, fold or raise) never changes c or w: both are fixed when the user acts.",
+   "acs": [
+    {
+     "text": "Given a river where Ben bet $8 into $40 and the user folded, When the review opens, Then the fold entry reads \"Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays if Ben is bluffing at least 14.3% of the time (1 in 7).\"",
+     "tags": [
+      "REQ-116.1"
+     ]
+    },
+    {
+     "text": "Given a river where Ben bet $8 into $40 and the user raised to $16, When the review opens, Then the raise entry reads \"Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays if Ben is bluffing at least 14.3% of the time (1 in 7).\" (c is the $8 the user owed and w the $48 pot when the user acted; the user's own raise changes neither)",
+     "tags": [
+      "REQ-116.1"
+     ]
+    },
+    {
+     "text": "Given a river with $40 in the pot where Ava bet $8 and then Ben raised to $16 before the user acted, When the review opens, Then the tip reads \"Bluff check: Ben's $16 raise into $48 must make you fold 25.0% of the time (1 in 4). Calling $16 to win $64 pays if Ben is bluffing at least 20.0% of the time (1 in 5).\"",
+     "tags": [
+      "REQ-116.4",
+      "REQ-116.3"
+     ]
+    },
+    {
+     "text": "Given a river with $40 in the pot where the user bet $8, Ben raised to $16 and the user called, When the review opens, Then the user's bet entry (nothing owed) shows no tip and the call entry reads \"Bluff check: Ben's $16 raise into $48 must make you fold 25.0% of the time (1 in 4). Calling $8 to win $64 pays if Ben is bluffing at least 11.1% of the time (1 in 9).\"",
+     "tags": [
+      "REQ-116.4",
+      "REQ-116.5"
+     ]
+    },
+    {
+     "text": "Given a river with $40 in the pot where Ben bet $8, the user raised to $16, Ben re-raised to $24 and the user called, When the review opens, Then the call entry reads \"Bluff check: Ben's $16 raise into $64 must make you fold 20.0% of the time (1 in 5). Calling $8 to win $80 pays if Ben is bluffing at least 9.1% of the time (1 in 11).\" (b excludes Ben's earlier $8 on the river)",
+     "tags": [
+      "REQ-116.3",
+      "REQ-116.4"
+     ]
+    }
+   ],
+   "dod": [
+    {
+     "text": "Cases are unit/component tests; no new e2e journey (E03-S03's journey and sweep state cover the rendering)",
+     "tags": []
+    }
+   ],
+   "deps": [
+    "E03-S03"
+   ]
+  }
+ ]
+}
