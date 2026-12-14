@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-30T12:33:00Z'
+updated_date: '2026-12-14T20:35:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -117,6 +117,8 @@ TASK-7.32: tests/playtest/games.acceptance.test.ts AC#6 in-process sit-and-go in
 Locked test re-pinned by TASK-7.40 (seeded examples shifted by the 6-max re-raise split); no assertion dropped.
 
 TASK-5.4 Q-3: tests/playtest/games.acceptance.test.ts unlocked; sit-and-go stakes expectation re-pinned to the level schedule (no assertion dropped).
+
+tests/playtest/games.acceptance.test.ts unlocked by TASK-17.2 (autopilot): re-pin for the river balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -1,10 +1,11 @@
 ---
 id: TASK-17.2
 title: River bet ranges keep the balanced share of Air and missed draws
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-14T20:35:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -65,3 +66,15 @@ Plan key: E02-S02 · Dream: bot-bluffing
 - [ ] #9 CI workflow is green on the story's branch
 - [ ] #10 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. narrowRange river bets: keep Strong+Pair (k) plus floor(k/(P+1)) of Air+Draw by airKey; estimateOpponentRanges passes P on every street
+2. Re-author 2 river golden spots; log in golden-spots.md
+3. Re-pin moved tests (calling-station B, maniac H, games seed 47, cli, e2e review River grade, TASK-17.1 river unit test)
+4. Docs: range-model.md river worked example
+5. Full npm test, e2e, test:slow (3 TASK-16.7 files expected red), Mixed --check-styles figures
+
+Full spec: doit/TASK-17.2/spec.md
+<!-- SECTION:PLAN:END -->

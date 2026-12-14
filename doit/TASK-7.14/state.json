@@ -1548,6 +1548,12 @@
       "event": "unlock",
       "file": "tests/golden/postflop-spots.json",
       "reason": "TASK-7.48 AC#5/Q-1 approved re-pin"
+    },
+    {
+      "t": "2026-12-14T13:35:08",
+      "event": "unlock",
+      "file": "tests/golden/postflop-spots.json",
+      "reason": "TASK-17.2 re-pin for river balanced bluff share (autopilot, auto-accepted)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.14",
@@ -1557,7 +1563,9 @@
     "2": 1,
     "3": 0
   },
-  "relock_pending": [],
+  "relock_pending": [
+    "tests/golden/postflop-spots.json"
+  ],
   "brief_history": {
     "tests/golden/postflop-spots.json:justifications-misname-made-hand": [
       "review r1"

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-14T19:15:00Z'
+updated_date: '2026-12-14T20:35:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -111,6 +111,8 @@ Locked test e2e/review.spec.ts amended by TASK-2.13 Q-3 (one stubSeatingWords [0
 Locked test e2e/review.spec.ts amended by TASK-3.16 Q-5: duplicated helpers moved to e2e/support (no assertion, expected value or test name changed); unlocked under TASK-9.1 with reason logged.
 
 e2e/review.spec.ts unlocked by TASK-17.1 Q-8 (autopilot): re-point the hand-1 review scenario so it keeps its Fold/Minor/Major/Major claim after the balanced bluff share change; no assertion removed or loosened.
+
+e2e/review.spec.ts unlocked by TASK-17.2 (autopilot): re-pin for the river balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

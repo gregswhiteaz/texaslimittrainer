@@ -1,0 +1,549 @@
+{
+  "id": "TASK-17.2",
+  "title": "River bet ranges keep the balanced share of Air and missed draws",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-bot-bluffing"
+  ],
+  "milestone": "m-5",
+  "parentTaskId": "TASK-17",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 8,
+  "references": [
+    "dreams/bot-bluffing/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 3000,
+  "createdAt": "2026-12-14T16:22:00Z",
+  "updatedAt": "2026-12-14T16:32:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-17.2 - River-bet-ranges-keep-the-balanced-share-of-Air-and-missed-draws.md",
+  "description": "As a player, I want river advice that counts busted hands as possible bluffs when an opponent bets, so that the advice calls down with bluff-catchers at the right price instead of folding.\n\nREQ-113.2: on the river a bet keeps Strong and Pair (k combos) plus a = floor(k / (P + 1)) combos chosen from Air and Draw together (a Draw on the river is a missed draw), P = pot before the bet / big bet. Fractional P is used unrounded (v1.1, Q-20). Same fixed lowest-showdown-value-first order as E02-S01 (lower high card, then lower second card, then fixed suit order clubs < diamonds < hearts < spades, higher card's suit first), same too-few rule (keep all Air and Draw, add nothing else). Check, call and raise rows unchanged. REQ-113.7: bots (BOT_ADVICE, typical-player basis only, never observed stats) and hints use the same estimateOpponentRanges narrowing; confirm it with a test so they cannot drift. Re-pin any river golden spots that move, with reasons (REQ-114.1); grading rules unchanged (REQ-114.2).\n\n## Requirements covered\n- REQ-113 (Must): Range model includes bluffs \u2014 When the range model narrows an opponent's range for a bet, it shall keep the balanced bluff share of Air hands alongside the classes it keeps today.\n- REQ-114 (Must): Advice regression and calling results \u2014 When the range model changes, the project shall re-check the golden-spot suite and the grading rules, and an advice-following seat's river calls against bot bets shall break even or better.\n\nCovers: REQ-113, REQ-114\n\n## Notes\nBot decisions change again on the river: run and record the Mixed 6-max --check-styles playtest (global DoD).\n\nPlan key: E02-S02 \u00b7 Dream: bot-bluffing",
+  "dependencies": [
+    "TASK-17.1"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-17.2",
+    "nodes": [
+      {
+        "id": "TASK-17.2",
+        "title": "River bet ranges keep the balanced share of Air and missed draws",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-16",
+        "title": "Play against bots that bluff",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.1",
+        "title": "TAG bluffs the river with Air or a missed draw when a fold is likely enough",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.2",
+        "title": "Playtest records whether each bot bet or raise was value or a bluff rule",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.3",
+        "title": "TAG makes continuation-bet bluffs on the flop with Air",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.4",
+        "title": "TAG semi-bluffs draws on the flop and turn",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.5",
+        "title": "Scare cards and acting last raise bluff probabilities",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.6",
+        "title": "Playtest CLI reports bluff figures per style",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.7",
+        "title": "TAG meets its bluff profile and keeps its bands and strength",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.8",
+        "title": "The Maniac bluffs with up to 3 opponents instead of betting any hand",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.9",
+        "title": "The Rock semi-bluffs only by betting",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.10",
+        "title": "Playtest audit checks every recorded bluff against the bluff rules",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.11",
+        "title": "Replays reproduce every bot bluff",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.12",
+        "title": "TAG pure bluffs pay for themselves",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-16.13",
+        "title": "Bot decisions and playtests stay fast with bluff rules",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-16.14",
+        "title": "The Calling station never bluffs",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.15",
+        "title": "Advice-following river calls against bot bets break even",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-16.16",
+        "title": "Bots bluff in every game type and table size",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-17",
+        "title": "Get hints and grades that account for bluffs",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-17.1",
+        "title": "Flop and turn bet ranges keep the balanced bluff share",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-17.3",
+        "title": "Hints stay within 1 second with bluff-aware ranges",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.4"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.5"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.10"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.11"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.12"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.13"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.14"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.15"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.16"
+      },
+      {
+        "from": "TASK-16.1",
+        "to": "TASK-17.2"
+      },
+      {
+        "from": "TASK-16.2",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.3",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.4",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.4"
+      },
+      {
+        "from": "TASK-16.6",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.7",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.7",
+        "to": "TASK-16.5"
+      },
+      {
+        "from": "TASK-16.7",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.8",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.8",
+        "to": "TASK-16.5"
+      },
+      {
+        "from": "TASK-16.8",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.9",
+        "to": "TASK-16.5"
+      },
+      {
+        "from": "TASK-16.9",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.10",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.10",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.11",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.11",
+        "to": "TASK-16.4"
+      },
+      {
+        "from": "TASK-16.12",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16.14",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.14",
+        "to": "TASK-16.4"
+      },
+      {
+        "from": "TASK-16.14",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.14"
+      },
+      {
+        "from": "TASK-16.16",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.16",
+        "to": "TASK-16.4"
+      },
+      {
+        "from": "TASK-17",
+        "to": "TASK-17.2"
+      },
+      {
+        "from": "TASK-17",
+        "to": "TASK-17.3"
+      },
+      {
+        "from": "TASK-17.2",
+        "to": "TASK-17.1"
+      },
+      {
+        "from": "TASK-17.3",
+        "to": "TASK-17.2"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-303",
+    "doc-304"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a river view where the opponent bet into a pot of 3 big bets with 8 Strong and Pair combos, 3 Draw combos and 3 Air combos in range, When the range is narrowed, Then it keeps the 8 Strong and Pair combos plus the 2 Air-or-Draw combos with the lowest showdown value (floor(8 / 4) = 2) [REQ-113.2, REQ-113.3]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the river board Kh 9h 4c 2s Jd and a bettor range of the Strong and Pair combos KsKc, 9s9c, AdKd and QsJs (k = 4) and the missed draws Ah8h, 7h6h and 5h3h, When the opponent bets with P = 3, Then the narrowed range is KsKc, 9s9c, AdKd, QsJs and 5h3h (a = floor(4 / 4) = 1, five high is the lowest showdown value), 5 combos; and with P = 1 (a = floor(4 / 2) = 2) it is those 4 plus 5h3h and 7h6h, 6 combos, with Ah8h dropped in both [REQ-113.2, REQ-113.3]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given a river bet with 8 Strong and Pair combos, P = 1 (a = 4) and only 3 Air and Draw combos, When the range is narrowed, Then all 3 are kept and no other combo is added (11 combos) [REQ-113.4]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given a river view where the opponent checked, called or raised, When the range is narrowed, Then the result is exactly today's (Pair, Draw, Air / Pair, Draw / Strong, Draw) [REQ-113.5]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given the same flop, turn and river views seen from a bot seat, When the bot's advice and the hint's typical-player advice estimate the opponents' ranges, Then the narrowed combos are identical on every street [REQ-113.7]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given a bot decision in a session where the user has 30 or more observed hands, When the bot estimates ranges, Then it uses the typical-player basis only and passes no observed stats [REQ-113.7]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Given the golden-spot suite after the river change, When npm test runs, Then it passes at 100%, each re-pinned spot has a one-line reason and the changed-spot list (or 'none') is recorded in the story document [REQ-114.1]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Given the graded-examples golden file, When it runs after the river change, Then every example passes with the grading rules unchanged [REQ-114.2]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "docs/advice/range-model.md documents the river rule (Air and Draw together, missed draws) with a worked river example and states that bots and hints share the narrowing [REQ-113.8]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "No new network requests and no stored data format change [REQ-110.12]",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 10,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

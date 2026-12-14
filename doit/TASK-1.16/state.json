@@ -845,6 +845,12 @@
       "event": "unlock",
       "file": "tests/playtest/games.acceptance.test.ts",
       "reason": "TASK-5.4 AC#1/AC#6: sit-and-go limits now rise every 10 hands; line 112 expects sitAndGoStakes(sitAndGoLevel(hand within its sit-and-go)) instead of fixed 10/20/20/40, and the stale 'first sit-and-go ends at hand 5,732' comment is corrected; no other assertion changed"
+    },
+    {
+      "t": "2026-12-14T13:35:07",
+      "event": "unlock",
+      "file": "tests/playtest/games.acceptance.test.ts",
+      "reason": "TASK-17.2 re-pin for river balanced bluff share (autopilot, auto-accepted)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-1.16",
@@ -863,6 +869,7 @@
     "1": "PASS"
   },
   "relock_pending": [
+    "tests/playtest/games.acceptance.test.ts",
     "tests/playtest/games.acceptance.test.ts",
     "tests/playtest/games.acceptance.test.ts",
     "tests/playtest/games.acceptance.test.ts",

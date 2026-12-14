@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T19:28:00Z'
+updated_date: '2026-12-14T20:35:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -111,6 +111,8 @@ tests/golden/postflop-spots.json unlocked for TASK-7.31 Q-1 (re-author spots who
 Locked test unlocked for TASK-7.33 (id/title/required-field edits only; no assertion dropped)
 
 graded-examples.json unlocked for TASK-7.36 (three examples re-authored like-for-like)
+
+tests/golden/postflop-spots.json unlocked by TASK-17.2 (autopilot): re-pin for the river balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
