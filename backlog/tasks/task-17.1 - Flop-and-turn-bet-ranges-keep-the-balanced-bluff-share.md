@@ -1,10 +1,11 @@
 ---
 id: TASK-17.1
 title: Flop and turn bet ranges keep the balanced bluff share
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:21:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -65,3 +66,16 @@ Plan key: E02-S01 · Dream: bot-bluffing
 - [ ] #9 CI workflow is green on the story's branch
 - [ ] #10 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. narrowRange gains optional pot-in-bets; flop/turn bets keep floor(k/(P+1)) Air combos, lowest showdown value first (c<d<h<s)
+2. P computed from the view's actions per street; hints, bots and golden suite pass it
+3. Re-author 7 golden fold spots + gutshot graded example; log in golden-spots.md
+4. Re-pin moved numbers in earlier tests (unlocked under owners, no assertion dropped)
+5. Update range-model.md (worked example) and postflop-rules.md
+6. Record Mixed 6-max --check-styles figures; 2 all-TAG WTSD slow tests expected red until TASK-16.7
+
+Full spec: doit/TASK-17.1/spec.md
+<!-- SECTION:PLAN:END -->

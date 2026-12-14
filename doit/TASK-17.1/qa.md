@@ -1,0 +1,6 @@
+# Q&A — TASK-17.1 (autopilot)
+
+- Q-1: 7 golden fold spots no longer clear-cut. **Answer: auto-accepted (recommended)** — re-author each (same line/board/street/size/position/action, new hole cards), listed in a new "Changes from TASK-17.1 (balanced bluff share)" section of docs/advice/golden-spots.md with a one-line reason.
+- Q-2: graded gutshot example moves Minor 4.6 → Major 13.2. **Answer: auto-accepted (recommended)** — re-author with same id/line/board and new gutshot hole cards so it is again a Minor fold under 10 points; update that one pinned row.
+- Q-3: unlock earlier stories' tests that pin moved numbers/indices/fixtures. **Answer: auto-accepted (recommended)** — re-pins only, one-line comment each, no assertion removed or loosened; unlock under each owner task with reason "TASK-17.1 Q-3 re-pin for balanced bluff share"; list every edit in build log and story doc.
+- Q-4: all-TAG WTSD above 42 in 2 opt-in slow tests. **Answer: auto-accepted (recommended, a)** — build per REQ-113.7 (bots and hints share narrowing); leave both slow tests unedited (they fail only in the opt-in slow group); record figures; TASK-16.7 gets an AC to bring all-TAG WTSD back to ≤ 42 at 6-max, 3 and 4 seats.

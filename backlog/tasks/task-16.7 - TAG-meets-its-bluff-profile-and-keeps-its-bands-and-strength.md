@@ -4,7 +4,7 @@ title: TAG meets its bluff profile and keeps its bands and strength
 status: To Do
 assignee: []
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-14T17:41:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -48,6 +48,7 @@ Plan key: E01-S07 · Dream: bot-bluffing
 - [ ] #3 Given TAG bluff figures with a river bluff share of 7.9% or a heads-up continuation-bet rate of 80.1%, When --check-styles judges them, Then it prints an 'Outside band' line for that figure and exits 1 [REQ-111.8]
 - [ ] #4 Given `npm run playtest -- --hands 100000 --lineup mixed --size 6 --check-styles`, When it finishes, Then every style's VPIP, PFR and aggression is inside its REQ-027 band [REQ-111.6]
 - [ ] #5 Given the shards --strength run, When it finishes, Then the REQ-030.1 and REQ-030.3 checks pass [REQ-111.7]
+- [ ] #6 Given the all-TAG playtests at 6-max, 3 and 4 seats (tests/advice/postflop-folding.acceptance.test.ts, tests/bots/tag-short-handed-playtest.acceptance.test.ts in the opt-in slow group), When TAG bluffs per its profile, Then all-TAG WTSD is back within the healthy 6-max ceiling of 42 and both slow tests pass unedited
 <!-- AC:END -->
 
 ## Definition of Done
@@ -62,3 +63,9 @@ Plan key: E01-S07 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-17.1 Q-4: after REQ-113 bluff-share narrowing (TASK-17.1) bots credit bettors with bluffs before bots bluff, so all-TAG WTSD rose to 46.9 (6-max), 49.0 (3 seats), 48.5 (4 seats); these slow tests stay red until this story.
+<!-- SECTION:NOTES:END -->
