@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-25T00:07:00Z'
+updated_date: '2026-12-14T22:37:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -100,6 +100,8 @@ Judge R1 PASS 13/13 (own 4,000-code mixing check 25.47%; 3,000-hand all-TAG play
 Locked test tests/bots/tag-mixing.acceptance.test.ts re-pinned for TASK-7.8 Q-3 (auto-accepted; value betting).
 
 Locked test(s) unlocked for TASK-7.32 Q-1 (user-approved advice/bot fix; expected values re-pinned one-for-one).
+
+tests/bots/tag-mixing.acceptance.test.ts unlocked by TASK-16.1 Q-2 (autopilot): re-pin for the TAG river bluff; exact equality kept, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

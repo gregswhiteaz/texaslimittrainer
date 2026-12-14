@@ -1,10 +1,11 @@
 ---
 id: TASK-16.1
 title: TAG bluffs the river with Air or a missed draw when a fold is likely enough
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-14T22:37:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -63,3 +64,15 @@ Plan key: E01-S01 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/bots/bluff.ts: foldShare, foldChance, breakEvenFoldRate, riverBluff, MAX_BLUFF_OPPONENTS=2
+2. style.ts parses optional bluffs list; tag.json river-bluff 0.35 with justification
+3. decideTag passes postflop advice move through riverBluff with the seeded generator
+4. Re-pin 3 TAG move tests + sit-and-go seed 13 (unlocked)
+5. Acceptance tests; npm test, e2e, test:slow, Mixed --check-styles figures
+
+Full spec: doit/TASK-16.1/spec.md
+<!-- SECTION:PLAN:END -->

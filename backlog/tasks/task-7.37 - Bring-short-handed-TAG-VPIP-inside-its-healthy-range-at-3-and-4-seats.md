@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-26T10:09:00Z'
-updated_date: '2026-11-27T08:42:00Z'
+updated_date: '2026-12-14T22:37:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -53,6 +53,8 @@ Locked edit: tests/playtest/summary.acceptance.test.ts (owner TASK-1.26) withAwa
 Build: TAG at 3-4 dealt-in seats opens BTN/SB with the 6-max CO cells (derived chart in src/bots/tag.ts); style check uses it; 100k slow test 3 seats 23.6/17.3/65.2/41.7/52.4, 4 seats 23.9/17.7/64.7/41.7/51.9 (all inside); 2/5/6/7/9 seats byte-identical; gate PASS
 
 Step 6a: TASK-7.40 AC added (re-measure 3/4-seat TAG stats after chart reshape); created TASK-7.46 (3-seat TAG aggression vs style band; make postflop test able to fail).
+
+tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.1 Q-2 (autopilot): re-pin for the TAG river bluff; exact equality kept, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

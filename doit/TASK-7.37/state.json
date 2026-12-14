@@ -2248,6 +2248,12 @@
       "event": "unlock",
       "file": "tests/bots/tag-short-handed.acceptance.test.ts",
       "reason": "TASK-7.46 AC#2: strengthen the SPEC-03 postflop check (add engine-move equality + non-trivial-run checks); nothing loosened"
+    },
+    {
+      "t": "2026-12-14T15:37:22",
+      "event": "unlock",
+      "file": "tests/bots/tag-short-handed.acceptance.test.ts",
+      "reason": "TASK-16.1 Q-2 re-pin for TAG river bluff (autopilot, auto-accepted)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.37",
@@ -2259,5 +2265,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-183",
-  "relock_pending": []
+  "relock_pending": [
+    "tests/bots/tag-short-handed.acceptance.test.ts"
+  ]
 }

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T10:03:00Z'
-updated_date: '2026-11-27T13:23:00Z'
+updated_date: '2026-12-14T22:37:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -47,6 +47,8 @@ Full spec: doit/TASK-7.47/spec.md
 Build: new river-raise test (200 hands, 3 seats, seed 3, 6 river raises); river raise->call mutation fails it; gate PASS
 
 Step 6a: none.
+
+tests/bots/tag-short-handed-river.acceptance.test.ts unlocked by TASK-16.1 Q-2 (autopilot): re-pin for the TAG river bluff; exact equality kept, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

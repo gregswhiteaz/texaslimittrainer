@@ -2290,7 +2290,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-14T15:37:22",
+      "event": "unlock",
+      "file": "tests/bots/tag-short-handed-river.acceptance.test.ts",
+      "reason": "TASK-16.1 Q-2 re-pin for TAG river bluff (autopilot, auto-accepted)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.47",
   "spec_sha256": "f0ab1ad1d145ed4f86089defbda573dbd4d4e155845e41fc61b7d48c81086c1f",
   "review_findings": {
@@ -2299,5 +2306,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-192"
+  "doc_id": "doc-192",
+  "relock_pending": [
+    "tests/bots/tag-short-handed-river.acceptance.test.ts"
+  ]
 }

@@ -2931,6 +2931,12 @@
       "event": "unlock",
       "file": "tests/table/sit-and-go-levels.acceptance.test.ts",
       "reason": "TASK-5.6 Q-3: the sit-and-go Resume subtitle shows Level 4 instead of 60/120; :284-286 expected string only"
+    },
+    {
+      "t": "2026-12-14T15:37:23",
+      "event": "unlock",
+      "file": "tests/table/sit-and-go-levels.acceptance.test.ts",
+      "reason": "TASK-16.1 Q-2 re-pin for TAG river bluff (autopilot, auto-accepted)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-5.4",
@@ -2943,6 +2949,7 @@
   },
   "doc_id": "doc-242",
   "relock_pending": [
+    "tests/table/sit-and-go-levels.acceptance.test.ts",
     "tests/table/sit-and-go-levels.acceptance.test.ts",
     "tests/table/sit-and-go-levels.acceptance.test.ts"
   ]

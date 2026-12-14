@@ -1,0 +1,80 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#1 TAG bets 1 big bet on the river with Air or a missed draw when the fold share meets the break-even rate`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#2 a high roll, a Pair or Strong hand or a river bet already made leaves the value decision`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#3 two opponents with fold chance 0.20 get a bluff and three opponents never do`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#4 fold share 0.19 against a break-even rate of 0.20 checks`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#5 fold share is the Air and missed-draw share of the narrowed range and fold chance multiplies them`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#6 value bets and raises stand and every changed move is a bet, never a fold or call`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#7 tag.json holds the river-bluff probability with a justification and a copy without one is rejected`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#8, DoD#7",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#8 the same view and seed give the same decision after 30 observed hands and other hands`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#6",
+    "verification": "acceptance `tests/bots/river-bluff.acceptance.test.ts::AC#6 only TAG has a river-bluff rule`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#7, DoD#2",
+    "verification": "unit `tests/bots/style.test.ts::bluffs block problems and the frozen empty default`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && git diff --exit-code 2ed7db7 -- package.json`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#5",
+    "verification": "command `npm run -s playtest -- --hands 100000 --seed 42 --size 6 --lineup mixed --check-styles | grep -E \"^Style|Style check: passed\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#6, DoD#7, DoD#9",
+    "verification": "command `git diff --exit-code --stat 2ed7db7 -- src/advice src/engine src/table src/storage src/stats src/playtest src/ui public e2e`",
+    "status": "pending"
+  }
+]
