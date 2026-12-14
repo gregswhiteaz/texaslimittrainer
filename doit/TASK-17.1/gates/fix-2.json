@@ -1,0 +1,77 @@
+{
+  "task": "TASK-17.1",
+  "phase": "fix",
+  "run": 2,
+  "result": "FAIL",
+  "changed_lines": 773,
+  "changed_files": [
+    "docs/advice/golden-spots.md",
+    "docs/advice/postflop-rules.md",
+    "docs/advice/range-model.md",
+    "e2e/review.spec.ts",
+    "src/advice/ranges.ts",
+    "tests/advice/bluff-share.acceptance.test.ts",
+    "tests/advice/bluff-share.test.ts",
+    "tests/advice/postflop-calling-run.test.ts",
+    "tests/advice/postflop-ranges.test.ts",
+    "tests/advice/ranges.test.ts",
+    "tests/advice/size-ranges.acceptance.test.ts",
+    "tests/advice/small-table-ranges.acceptance.test.ts",
+    "tests/bots/calling-station.acceptance.test.ts",
+    "tests/bots/maniac.acceptance.test.ts",
+    "tests/golden/graded-examples.json",
+    "tests/golden/graded-lines.acceptance.test.ts",
+    "tests/golden/postflop-spots.json",
+    "tests/playtest/cli.test.ts",
+    "tests/table/hinted.acceptance.test.ts",
+    "tests/table/next-hand.acceptance.test.ts",
+    "tests/ui/review-numbers.acceptance.test.tsx"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "fail",
+      "detail": "$ npm test\nexit 1\nmed out in 60000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f tests/playtest/check-styles.acceptance.test.ts:347:3\n    345|   );\n    346|\n    347|   it(\n       |   ^\n    348|     'band edges are inclusive and every stat prints with its band when\u2026\n    349|     () => bandEdges(300),\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[5/9]\u23af\n\n FAIL  tests/playtest/check-styles.acceptance.test.ts > playtest style stats (--check-styles) > --check-styles lists each mixed spot's action counts and fails a spot that used one action\nError: Test timed out in 60000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f tests/playtest/check-styles.acceptance.test.ts:358:3\n    356|   );\n    357|\n    358|   it(\n       |   ^\n    359|     \"--check-styles lists each mixed spot's action counts and fails a \u2026\n    360|     () => mixedSpots(1000),\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[6/9]\u23af\n\n FAIL  tests/playtest/games.acceptance.test.ts > cash and sit-and-go playtest games > AC#6 sit-and-go playtest restarts at 1,500 chips, never refills busted seats and skips them (10,000-hand in-process run, 1,000-hand CLI run)\nError: Test timed out in 120000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f tests/playtest/games.acceptance.test.ts:93:5\n     91| describe('cash and sit-and-go playtest games', () => {\n     92|   for (const { hands, test, suffix, sngSuffix, lastCode } of RUNS) {\n     93|     test(\n       |     ^\n     94|       `AC#6 sit-and-go playtest restarts at 1,500 chips, never refills\u2026\n     95|       () => {\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[7/9]\u23af\n\n FAIL  tests/playtest/style-bots.acceptance.test.ts > Style bots in the playtest > a 6-player line-up with betting policies exercises postflop bets and the postflop cap\nError: Test timed out in 120000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f tests/playtest/style-bots.acceptance.test.ts:203:3\n    201|   );\n    202|\n    203|   it(\n       |   ^\n    204|     'a 6-player line-up with betting policies exercises postflop bets \u2026\n    205|     () => {\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[8/9]\u23af\n\n FAIL  tests/storage/session-end-errors.acceptance.test.ts > session end errors acceptance > AC#4 a scripted 200-hand session's tiles equal the values recomputed from its stored hand records\nError: Test timed out in 120000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f tests/storage/session-end-errors.acceptance.test.ts:21:3\n     19|\n     20| describe('session end errors acceptance', () => {\n     21|   it(\"AC#4 a scripted 200-hand session's tiles equal the values recomp\u2026\n       |   ^\n     22|     const store = openHandStore(new IDBFactory());\n     23|     const start = seatSession();\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[9/9]\u23af\n\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@1.1.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@1.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "773 changed lines vs budget 700 (fail above 1400)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "21 files vs budget 25"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

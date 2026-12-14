@@ -544,6 +544,12 @@
       "event": "unlock",
       "file": "e2e/review.spec.ts",
       "reason": "TASK-3.16 D-7: duplicated helpers moved to e2e/support; assertions unchanged"
+    },
+    {
+      "t": "2026-12-14T12:15:25",
+      "event": "unlock",
+      "file": "e2e/review.spec.ts",
+      "reason": "TASK-17.1 Q-8 (autopilot): balanced bluff share moved hand 1's grades; re-point to a deck/moves that keep the Fold/Minor/Major/Major claim, no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-9.1",
@@ -555,5 +561,7 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": []
+  "relock_pending": [
+    "e2e/review.spec.ts"
+  ]
 }

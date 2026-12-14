@@ -25,6 +25,9 @@ const ORIGIN = 'http://localhost:4173';
 const WORDS = [0x9e3779b9, 1, 2, 3];
 /** Dealt with the button on seat 3, every bot folds to the user's big blind (A-8). */
 const WALK_WORDS = [0x9e3779b9, 1, 2, 7];
+/** TASK-17.1: replay code 9e3779b9 00000001 00000002 00000139, whose check/call hand still grades as §5 pins
+ *  (flop Fold graded Minor error, turn and river Major error) once flop and turn bets carry the bluff share. */
+const REVIEW_WORDS = [0x9e3779b9, 1, 2, 0x139];
 const HEADER = 'Cash · 6 players · $4/$8 · Hand #';
 
 interface ResultRecord {
@@ -170,26 +173,26 @@ async function entries(page: Page): Promise<EntryText[]> {
     );
 }
 
-/** The pinned check/call hand of the spec (§5). */
+/** The pinned check/call hand of the spec (§5), dealt from REVIEW_WORDS (TASK-17.1: board re-pointed). */
 const PINNED_ENTRIES: EntryText[] = [
   { street: 'Preflop', cards: [], you: 'Call $4', advice: 'Fold', grade: 'Major error' },
   {
     street: 'Flop',
-    cards: ['Jd', '6h', '9h'],
+    cards: ['Qs', 'Js', '8c'],
     you: 'Call $4',
     advice: 'Fold',
     grade: 'Minor error',
   },
   {
     street: 'Turn',
-    cards: ['Jd', '6h', '9h', '3c'],
+    cards: ['Qs', 'Js', '8c', 'Qh'],
     you: 'Call $8',
     advice: 'Fold',
     grade: 'Major error',
   },
   {
     street: 'River',
-    cards: ['Jd', '6h', '9h', '3c', '8s'],
+    cards: ['Qs', 'Js', '8c', 'Qh', 'Kc'],
     you: 'Call $8',
     advice: 'Fold',
     grade: 'Major error',
@@ -232,7 +235,7 @@ test('after a played hand the review opens beside the table, holds the next hand
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
   await installPausedClock(page);
-  await openApp(page, [WORDS]);
+  await openApp(page, [REVIEW_WORDS]);
   await checkOrCallToResult(page);
   await expect(winnerLines(page)).toContainText('Cal wins $50');
 

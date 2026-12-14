@@ -20,6 +20,7 @@
 - `tests/table/hinted.acceptance.test.ts` — Q-3 re-pin: junk deck now user 3c 2c on Ah Ks 8d so the hinted call is still ≥ 10 points short.
 - `tests/table/next-hand.acceptance.test.ts` — Q-3 re-pin: hand-43 seat-2 stack 62 → 70.
 - `tests/ui/review-numbers.acceptance.test.tsx` — Q-3 re-pin: equity strings 37.1 → 40.2, 28.3 → 30.1, 54.5 → 55.7, 34.4 → 37.0, 33.7 → 36.3.
+- `e2e/review.spec.ts` — Q-8 re-point: the 'after a played hand…' test now deals replay code 9e3779b9 00000001 00000002 00000139 (`REVIEW_WORDS`, TASK-17.1 comment), whose check/call hand still grades Preflop Major / Flop Fold Minor / Turn Major / River Major with Cal winning $50; only the board cards in `PINNED_ENTRIES` changed (Qs Js 8c, Qh, Kc). No assertion removed; grades, badge colours, winner line and hand-2 stacks unchanged.
 - `doit/TASK-17.1/blocked.json` — round 1: SPEC-09 / D-3 (resolved by Q-5); round 2: SPEC-10 trips graded example margin 29 → 29.2 and the denied check-styles-three-seats re-pin.
 - `doit/TASK-17.1/build-log.md` — build notes, re-pin list, playtest and slow-test figures.
 - `doit/TASK-17.1/changes.md` — this list.

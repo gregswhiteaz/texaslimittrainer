@@ -3,96 +3,96 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#2",
     "verification": "acceptance `tests/advice/bluff-share.acceptance.test.ts::AC#1 a flop bet with P = 3 keeps QhJh and with P = 6 keeps no Air`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#2",
     "verification": "acceptance `tests/advice/bluff-share.acceptance.test.ts::AC#2 a turn bet of $8 into $20 uses P = 2.5 unrounded and keeps 2 Air`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#2",
     "verification": "acceptance `tests/advice/bluff-share.acceptance.test.ts::AC#3 with fewer Air combos than the share all Air is kept and nothing is added`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#2",
     "verification": "acceptance `tests/advice/bluff-share.acceptance.test.ts::AC#4 the bluff combo is Jc3h and the result does not depend on input order`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5, DoD#2",
     "verification": "acceptance `tests/advice/bluff-share.acceptance.test.ts::AC#5 check, call and raise keep today's classes and add no Air`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6, DoD#2",
     "verification": "acceptance `tests/advice/bluff-share.acceptance.test.ts::AC#6 the hint against a flop bet counts the bluff share and Ad Qd gains equity`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7, DoD#2, DoD#8",
     "verification": "acceptance `tests/advice/bluff-share.acceptance.test.ts::AC#7 observed opponents get the same Air share and ranges.ts imports no bot or style code`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#2",
     "verification": "unit `tests/advice/bluff-share.test.ts::rejects an invalid pot in bets and a missing bet`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#8, DoD#3",
     "verification": "acceptance `tests/advice/bluff-share.acceptance.test.ts::AC#8 the golden change log lists every re-authored spot with a reason`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#9, DoD#3",
     "verification": "command `npx vitest run tests/golden && git diff --exit-code 630bc01 -- src/advice/grade.ts src/advice/golden.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1, DoD#10",
     "verification": "command `grep -n \"\u230ak \u00f7 (P + 1)\u230b\" docs/advice/range-model.md && grep -n \"QhJh (queen high before ace high)\" docs/advice/range-model.md && grep -n \"balanced bluff share\" docs/advice/postflop-rules.md && ! grep -n \"They never bluff\" docs/advice/postflop-rules.md`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#2",
     "verification": "unit `tests/advice/bluff-share.test.ts::river bets keep today's rule and an all-Air range is kept by the nothing-left rule`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#2",
     "verification": "unit `tests/advice/bluff-share.test.ts::pot in bets sums every chip added before the bet`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#3, DoD#4, DoD#5, DoD#9",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && git diff --exit-code 630bc01 -- package.json`",
-    "status": "pending"
+    "status": "fail"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#6",
     "verification": "command `npm run -s playtest -- --hands 100000 --seed 42 --size 6 --lineup mixed --check-styles | grep -E \"^Style|Style check: passed\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#7, DoD#8",
     "verification": "command `git diff --exit-code --stat 630bc01 -- src/ui src/table src/storage src/engine src/bots e2e public`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

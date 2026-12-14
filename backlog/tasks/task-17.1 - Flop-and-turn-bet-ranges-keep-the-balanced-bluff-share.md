@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:21:00Z'
-updated_date: '2026-12-14T17:47:00Z'
+updated_date: '2026-12-14T18:42:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -84,4 +84,6 @@ Full spec: doit/TASK-17.1/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Recorded deviation (Q-5, autopilot): golden re-authoring may change line/board, not only hole cards, for spots where hole cards cannot reach a ≥10.5 fold margin (3 impossible, 2 borderline); id pattern, street, size, position and action kept.
+
+Build: narrowRange keeps floor(k/(P+1)) Air on flop/turn bets (potInBetsBefore), 7 golden spots + 2 graded examples re-authored/re-pinned (Q-1,Q-2,Q-5,Q-6), Q-3 re-pins, docs; 3 opt-in slow tests expected red until TASK-16.7 (Q-4, Q-7); Mixed --check-styles passes (TAG agg 61.2→59.1); gate PASS
 <!-- SECTION:NOTES:END -->

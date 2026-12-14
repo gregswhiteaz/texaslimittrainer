@@ -84,3 +84,22 @@ Commands and results:
 - `npm test`: 539 files passed | 12 skipped; 2106 tests passed | 69 skipped, 0 failed.
 - `npm run lint`, `npm run typecheck`: pass.
 - Playtest and `test:slow` not rerun (figures above unchanged).
+
+## FIX round 3 (judge round 1: SPEC-14, J-1-01; decision Q-8)
+
+- SPEC-14 / J-1-01: fixed by re-pointing (Q-8, preferred option). A throwaway Playwright search (deleted) played the
+  check/call hand for about 560 replay codes; 9e3779b9 00000001 00000002 00000139 gives exactly the §5 pattern
+  (Preflop Call $4 / Fold / Major, Flop Call $4 / Fold / Minor, Turn Call $8 / Fold / Major, River Call $8 / Fold /
+  Major) and Cal still wins $50. `e2e/review.spec.ts` now uses it as `REVIEW_WORDS` (with a TASK-17.1 comment) in
+  that one test. Only the board cards in `PINNED_ENTRIES` changed (Qs Js 8c / Qh / Kc). Every assertion is kept, and
+  the grades, badge colours, winner line and hand-2 dealer/stacks pass unchanged.
+- LOW story-document item: left for the documentor, as directed.
+
+Commands and results:
+- `npx playwright test e2e/review.spec.ts -g "after a played hand" --project=chromium`: 1 passed.
+- `npm run e2e` (full run, both browsers): 900 passed, 48 skipped (opt-in slow), 0 failed (4.4 min). Exit 0.
+- The gate's `npm test` happened to run at the same time as the e2e run and hit timeouts in the heavy playtest
+  files. Re-run alone, see below.
+- `npm test` (alone): 539 files passed | 12 skipped; 2106 tests passed | 69 skipped, 0 failed. The fix-2 and fix-3 gate
+  failures were timeouts from overlapping with the e2e run and then with this run, not real failures.
+- `npm run lint`, `npm run typecheck`: pass.

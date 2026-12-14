@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-12T20:01:00Z'
+updated_date: '2026-12-14T19:15:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-3
@@ -83,6 +83,8 @@ Build blocked-1: wrong lone fold (hand 5 of pinned words) now waits for Deal nex
 Build: afterGradedLoneFold rule + foldWait hold in Table; v1.0.0 stats fixture; 4-case e2e journey; advanceToHand deviation; gate PASS
 
 Follow-ups: TASK-15.6 created (advanceToHand click opt-in, judge J-1-01: a test that could no longer fail).
+
+e2e/review.spec.ts unlocked by TASK-17.1 Q-8 (autopilot): re-point the hand-1 review scenario so it keeps its Fold/Minor/Major/Major claim after the balanced bluff share change; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
