@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-25T00:07:00Z'
-updated_date: '2026-11-27T23:25:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -58,6 +58,8 @@ Judge r1 PASS 7/7: CLI 100k Mixed --check-styles passed on seeds 42/7/1234 (styl
 Follow-ups: TASK-6.26 (tidy dead Replay option, comments, justifications, test loop); TASK-6.12 note (Maniac +12 BB/100, TAG PFR margin 0.6).
 
 Locked test re-pinned by TASK-7.40 (seeded examples shifted by the 6-max re-raise split); no assertion dropped.
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

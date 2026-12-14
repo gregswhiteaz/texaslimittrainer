@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-27T23:25:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -98,6 +98,8 @@ Locked test(s) unlocked for TASK-7.32 Q-1 (user-approved advice/bot fix; expecte
 Locked test(s) unlocked for TASK-6.25 (busted bot keeps its style; Maniac/Rock retune); expected values re-pinned one-for-one.
 
 Locked test re-pinned by TASK-7.40 (seeded examples shifted by the 6-max re-raise split); no assertion dropped.
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

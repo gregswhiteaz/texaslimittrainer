@@ -28,15 +28,16 @@ const SESSION = '0123456789abcdef0123456789abcdef';
 /** The user limps, calls Ben's $4 flop bet, then checks the turn and river to a showdown. */
 const HINT_FLOP_MOVES = `${LIMP_THEN_BET} 5:call 2:check 5:check 2:check 5:check`;
 
-/** User 7c 2d, Ben Ac Kd; the board runs Ah Ks Qd, 9h, 3s. */
+/** User 3c 2c, Ben Ac Kd; the board runs Ah Ks 8d, 9h, 3s. */
+// TASK-17.1: user 7c 2d and flop Ah Ks Qd before bet ranges kept the balanced bluff share (now 5.6 points short).
 const JUNK_DECK = {
   1: 'Ac',
   7: 'Kd',
-  4: '7c',
-  10: '2d',
+  4: '3c',
+  10: '2c',
   13: 'Ah',
   14: 'Ks',
-  15: 'Qd',
+  15: '8d',
   17: '9h',
   19: '3s',
 };

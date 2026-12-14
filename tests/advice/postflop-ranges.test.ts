@@ -8,6 +8,7 @@ import {
   expandRange,
   HEADS_UP_RANGES,
   narrowRange,
+  potInBetsBefore,
   SIX_MAX_RANGES,
   unseenCombos,
 } from '../../src/advice/ranges';
@@ -163,7 +164,10 @@ describe('postflop advice with action ranges', () => {
     ]);
     expect(hu?.start).toEqual(huStart);
     expect(hu?.start.length).toBeLessThan(1081);
-    expect(hu?.combos).toEqual(narrowRange(huStart, headsUp.board, 'bet'));
+    // TASK-17.1: narrowRange(huStart, headsUp.board, 'bet') before bet ranges kept the balanced bluff share
+    expect(hu?.combos).toEqual(
+      narrowRange(huStart, headsUp.board, 'bet', potInBetsBefore(headsUp, 2, 'flop')),
+    );
     expect(hu?.combos.length).toBeGreaterThan(0);
     expect(recommendPostflop(headsUp, ACTION_RANGE_ADVICE).opponents).toBe(1);
 
@@ -194,7 +198,15 @@ describe('postflop advice with action ranges', () => {
       expect(opponent.start).toEqual(start);
       expect(start.length).toBeLessThan(unseenCombos(fiveDead).length);
     }
-    expect(five[1]?.combos).toEqual(narrowRange(five[1]?.start ?? [], fiveSeats.board, 'bet'));
+    // TASK-17.1: narrowRange(…, 'bet') without P before bet ranges kept the balanced bluff share
+    expect(five[1]?.combos).toEqual(
+      narrowRange(
+        five[1]?.start ?? [],
+        fiveSeats.board,
+        'bet',
+        potInBetsBefore(fiveSeats, 3, 'flop'),
+      ),
+    );
     expect(five[1]?.combos.length).toBeGreaterThan(0);
     expect(recommendPostflop(fiveSeats, ACTION_RANGE_ADVICE).opponents).toBe(2);
   });

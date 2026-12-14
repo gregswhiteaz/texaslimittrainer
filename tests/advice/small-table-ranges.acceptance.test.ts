@@ -13,6 +13,7 @@ import {
   FULL_RING_RANGES,
   HEADS_UP_RANGES,
   narrowRange,
+  potInBetsBefore,
   PREFLOP_LINES,
   rangesFor,
   rangeWidthPct,
@@ -64,7 +65,11 @@ function expectOpponent(
   expect(opponent).toMatchObject({ seat, position, line, widthPct: rangeWidthPct(classes) });
   expect(opponent?.start).toEqual(start);
   expect(start.length).toBeLessThan(1081);
-  const narrowed = narrowRange(start, view.board, action);
+  // TASK-17.1: narrowRange(start, view.board, action) before bet ranges kept the balanced bluff share
+  const narrowed =
+    action === 'bet'
+      ? narrowRange(start, view.board, 'bet', potInBetsBefore(view, seat, 'flop'))
+      : narrowRange(start, view.board, action);
   expect(narrowed.length).toBeGreaterThan(0);
   expect(opponent?.combos).toEqual(narrowed);
   return opponent;

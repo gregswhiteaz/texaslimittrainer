@@ -2247,6 +2247,12 @@
       "event": "unlock",
       "file": "tests/ui/review-numbers.acceptance.test.tsx",
       "reason": "TASK-7.16 Q-1: type-only cast change; no assertion changed"
+    },
+    {
+      "t": "2026-12-14T10:42:46",
+      "event": "unlock",
+      "file": "tests/ui/review-numbers.acceptance.test.tsx",
+      "reason": "TASK-17.1 Q-3 re-pin for balanced bluff share (auto-accepted, autopilot)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.43",
@@ -2259,6 +2265,7 @@
   },
   "doc_id": "doc-179",
   "relock_pending": [
+    "tests/ui/review-numbers.acceptance.test.tsx",
     "tests/ui/review-numbers.acceptance.test.tsx"
   ]
 }

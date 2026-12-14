@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-26T06:37:00Z'
-updated_date: '2026-11-26T19:58:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -52,6 +52,8 @@ Build: graded examples checked by the hero-preflop rule; three re-authored like-
 Judge r1 PASS (6/6 SPEC items; justifications evaluator-checked)
 
 Follow-ups: none.
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

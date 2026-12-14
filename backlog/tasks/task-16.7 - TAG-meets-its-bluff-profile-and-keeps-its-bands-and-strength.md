@@ -4,7 +4,7 @@ title: TAG meets its bluff profile and keeps its bands and strength
 status: To Do
 assignee: []
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T17:41:00Z'
+updated_date: '2026-12-14T18:31:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -49,6 +49,7 @@ Plan key: E01-S07 · Dream: bot-bluffing
 - [ ] #4 Given `npm run playtest -- --hands 100000 --lineup mixed --size 6 --check-styles`, When it finishes, Then every style's VPIP, PFR and aggression is inside its REQ-027 band [REQ-111.6]
 - [ ] #5 Given the shards --strength run, When it finishes, Then the REQ-030.1 and REQ-030.3 checks pass [REQ-111.7]
 - [ ] #6 Given the all-TAG playtests at 6-max, 3 and 4 seats (tests/advice/postflop-folding.acceptance.test.ts, tests/bots/tag-short-handed-playtest.acceptance.test.ts in the opt-in slow group), When TAG bluffs per its profile, Then all-TAG WTSD is back within the healthy 6-max ceiling of 42 and both slow tests pass unedited
+- [ ] #7 Given tests/playtest/check-styles-three-seats.acceptance.test.ts (opt-in slow group), When TAG bluffs per its profile, Then the 3-seat TAG aggression is again above 65 and within 66 and the test passes unedited
 <!-- AC:END -->
 
 ## Definition of Done
@@ -68,4 +69,6 @@ Plan key: E01-S07 · Dream: bot-bluffing
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-17.1 Q-4: after REQ-113 bluff-share narrowing (TASK-17.1) bots credit bettors with bluffs before bots bluff, so all-TAG WTSD rose to 46.9 (6-max), 49.0 (3 seats), 48.5 (4 seats); these slow tests stay red until this story.
+
+AC added from TASK-17.1 Q-7: the balanced-bluff-share narrowing lowered 3-seat TAG aggression to 62.1; the test's >65 check was not loosened (edit denied as weakening), so it stays red in the slow group until this story.
 <!-- SECTION:NOTES:END -->

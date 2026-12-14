@@ -20,6 +20,7 @@ import {
   narrowRange,
   parseDefaultRanges,
   parseHandRange,
+  potInBetsBefore,
   preflopLineOf,
   RangeValidationError,
   SIX_MAX_RANGES,
@@ -302,20 +303,35 @@ describe('range notation, lines and classifier', () => {
     expect(opp?.seat).toBe(6);
     const start = expandRange(defaultRange(SIX_MAX_RANGES, 'CO', 'open-raise').classes, dead);
     expect(opp?.start).toEqual(start);
-    const afterFlop = narrowRange(start, board.slice(0, 3), 'bet');
+    // TASK-17.1: narrowRange(start, board.slice(0, 3), 'bet') before bet ranges kept the balanced bluff share
+    const afterFlop = narrowRange(
+      start,
+      board.slice(0, 3),
+      'bet',
+      potInBetsBefore(flopView, 6, 'flop'),
+    );
     const expected = afterFlop.length > 0 ? afterFlop : start;
     expect(opp?.combos).toEqual(expected);
 
     // River view (board 5d 5h 5s 6d 6s): the river card is dead too and the river has no action yet. On the
-    // turn every combo left after the flop bet is Strong, so the turn check would empty the range and is skipped (A-5).
-    const riverView = viewOf([...flop, [3, 'check'], [6, 'check']], 3);
+    // turn every combo left after the flop re-raise is Strong, so the turn check would empty the range and is skipped (A-5).
+    // TASK-17.1: CO bet the flop (no re-raise) before bet ranges kept the balanced bluff share, whose Air stays on the turn.
+    const reRaised: Step[] = [
+      ...pre,
+      [3, 'check'],
+      [6, 'bet', 4],
+      [3, 'raise', 8],
+      [6, 'raise', 12],
+      [3, 'call', 4],
+    ];
+    const riverView = viewOf([...reRaised, [3, 'check'], [6, 'check']], 3);
     const [seen] = estimateOpponentRanges(riverView);
     const riverDead = [...riverView.holeCards, ...riverView.board];
     const riverStart = expandRange(
       defaultRange(SIX_MAX_RANGES, 'CO', 'open-raise').classes,
       riverDead,
     );
-    const afterBet = narrowRange(riverStart, riverView.board.slice(0, 3), 'bet');
+    const afterBet = narrowRange(riverStart, riverView.board.slice(0, 3), 'raise');
     const afterCheck = narrowRange(afterBet, riverView.board.slice(0, 4), 'check');
     expect(afterBet.length).toBeGreaterThan(0);
     expect(afterCheck).toEqual([]);

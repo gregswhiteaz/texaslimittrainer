@@ -2267,6 +2267,12 @@
       "event": "unlock",
       "file": "tests/playtest/check-styles-three-seats.acceptance.test.ts",
       "reason": "TASK-6.31 approved re-pin (task ACs #3/#4)"
+    },
+    {
+      "t": "2026-12-14T10:42:46",
+      "event": "unlock",
+      "file": "tests/playtest/check-styles-three-seats.acceptance.test.ts",
+      "reason": "TASK-17.1 Q-3 re-pin for balanced bluff share (auto-accepted, autopilot)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.46",
@@ -2278,5 +2284,7 @@
     "1": "PASS"
   },
   "doc_id": "doc-185",
-  "relock_pending": []
+  "relock_pending": [
+    "tests/playtest/check-styles-three-seats.acceptance.test.ts"
+  ]
 }

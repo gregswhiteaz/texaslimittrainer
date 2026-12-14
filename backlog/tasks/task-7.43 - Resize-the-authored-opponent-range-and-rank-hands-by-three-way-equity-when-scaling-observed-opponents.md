@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T03:27:00Z'
-updated_date: '2026-11-27T06:17:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -66,6 +66,8 @@ Locked edits (spec §5, approved re-pins, no assertion dropped or loosened):
 Build: resizeRange + estimateOpponentRanges swap; hand-order.json regenerated vs three random hands; locked re-pins (TASK-7.13 AC#2, TASK-7.14 golden spot 100/22/18, TASK-9.3 equity 34.3%); full recompute in test:slow; gate PASS
 
 Step 6a: TASK-7.44 AC added (empty-default branch test, tautological check replacement). Autopilot auto-accepted Q-1 (golden a6s 100/22/18, in place of AC#6 user sign-off) and Q-2 (review-numbers 34.3%) — for user review.
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -61,6 +61,8 @@ const ACTIONS_SPOT = viewAfter(6, [
   [3, 'call', 4],
   [3, 'check'],
   [1, 'bet', 4],
+  // TASK-17.1: the BB faced the bet before bet ranges kept the balanced bluff share; a raise range has no Air.
+  [3, 'raise', 8],
 ]);
 const HU_FACING_BET = viewAfter(3, [
   [1, 'fold'],

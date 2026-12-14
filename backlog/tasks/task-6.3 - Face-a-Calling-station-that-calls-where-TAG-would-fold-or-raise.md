@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-27T23:25:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -93,6 +93,8 @@ Locked test tests/bots/calling-station.acceptance.test.ts re-pinned for TASK-7.8
 Locked test(s) unlocked for TASK-7.32 Q-1 (user-approved advice/bot fix; expected values re-pinned one-for-one).
 
 Locked test re-pinned by TASK-7.40 (seeded examples shifted by the 6-max re-raise split); no assertion dropped.
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -201,26 +201,26 @@
       "justification": "Ace-nine has only ace-high and a backdoor straight draw, which cannot continue against a bet and a raise in a five-way pot. Any ace that arrives may already be beaten, so fold and save the two small bets, since our equity is close to nothing."
     },
     {
-      "id": "6max-flop-sb-fold-64s",
+      "id": "6max-flop-sb-fold-96s",
       "seats": 6,
       "position": "SB",
       "street": "flop",
-      "holeCards": "6c 4c",
+      "holeCards": "9c 6c",
       "board": "Js 2h Kd",
-      "before": ["fold", "fold", "fold", "fold", "raise", "call", "check", "bet"],
+      "before": ["fold", "fold", "fold", "fold", "call", "check", "bet", "raise"],
       "action": "fold",
-      "justification": "Six-four missed a king-jack flop entirely, and the big blind's bet after our check means we hold almost no equity. With no pair and no draw, folding is better than paying a small bet to chase a miracle."
+      "justification": "Nine-six of clubs completed the small blind, led this king-jack flop and still has no pair and no draw. The big blind's raise holds only strong hands and draws, so our equity is far below the pot odds and folding is clear."
     },
     {
-      "id": "6max-flop-bb-fold-95o",
+      "id": "6max-flop-bb-fold-62s",
       "seats": 6,
       "position": "BB",
       "street": "flop",
-      "holeCards": "9d 5s",
+      "holeCards": "6d 2d",
       "board": "As Qc 7c",
       "before": ["fold", "fold", "fold", "fold", "call", "check", "bet"],
       "action": "fold",
-      "justification": "Nine-five checked its option in a pot the small blind limped, then missed this ace-queen flop with no pair and no draw. Our equity is far below the pot odds the small blind's bet offers, so fold."
+      "justification": "Six-two checked its option in a pot the small blind limped, then missed this ace-queen flop with no pair and no draw. Even with the small blind's bluffs in its range, our equity is far below the pot odds its bet offers, so fold."
     },
     {
       "id": "6max-flop-co-raise-jj-3way",
@@ -406,15 +406,15 @@
       "justification": "Pocket threes are only a small pair, but the button raises this flop with many draws and bluffs after calling our preflop raise. The pot odds of one small bet into a pot of seven small bets are good enough to call, while re-raising would mostly face better hands."
     },
     {
-      "id": "hu-flop-btn-fold-73s",
+      "id": "hu-flop-btn-fold-32s",
       "seats": 2,
       "position": "BTN",
       "street": "flop",
-      "holeCards": "7c 3c",
+      "holeCards": "3d 2d",
       "board": "8h As Qh",
-      "before": ["raise", "call", "bet"],
+      "before": ["call", "check", "bet"],
       "action": "fold",
-      "justification": "Seven-three of clubs has no pair, no draw and almost no equity on an ace-queen flop against a big blind that bets into the raiser. Fold, since even a cheap call cannot win often enough to pay for itself."
+      "justification": "Three-two limped on the button and missed this ace-queen flop completely, with no pair and no draw. The big blind's bet holds many pairs and draws, and its bluffs nearly all beat trey high, so our equity is far below the pot odds and we fold."
     },
     {
       "id": "hu-flop-btn-raise-aa",
@@ -561,7 +561,7 @@
       "position": "BTN",
       "street": "flop",
       "holeCards": "6c 6d",
-      "board": "5s Kd Jh",
+      "board": "9s Kd Jh",
       "before": [
         "fold",
         "fold",
@@ -576,7 +576,7 @@
         "raise"
       ],
       "action": "fold",
-      "justification": "Pocket sixes sit under the king and the jack, and a bet from the big blind followed by a raise from the hijack, who opened, leaves them far behind. Our equity is a small fraction of the price, so fold."
+      "justification": "Pocket sixes sit under the king, the jack and the nine, and a bet from the big blind followed by a raise from the hijack, who opened, leaves them far behind. Our equity is a small fraction of the price, so fold."
     },
     {
       "id": "6max-turn-utg-bet-66",
@@ -853,9 +853,9 @@
       "street": "turn",
       "holeCards": "Ac 7c",
       "board": "6d Ks 5h Qd",
-      "before": ["raise", "fold", "fold", "fold", "fold", "call", "bet", "call", "bet"],
+      "before": ["raise", "fold", "fold", "fold", "fold", "raise", "call", "bet", "call", "bet"],
       "action": "fold",
-      "justification": "Ace-seven has only ace-high and no draw on this board, and the big blind has now bet into us on both streets. With no pair and tiny equity, folding to the turn bet saves a big bet."
+      "justification": "Ace-seven called the big blind's re-raise, then the flop bet, and still has only ace high and no draw on this king-queen turn. Against a re-raising range that has now bet both streets our equity is tiny, so folding to the turn bet saves a big bet."
     },
     {
       "id": "6max-turn-utg-fold-k9s",
@@ -869,11 +869,11 @@
       "justification": "King-nine has no pair and no draw, only the board's ace high, so it is in poor shape once the big blind check-calls the flop and then leads the turn. The pot odds need far more equity than we hold, so fold."
     },
     {
-      "id": "6max-turn-co-fold-22",
+      "id": "6max-turn-co-fold-k8s",
       "seats": 6,
       "position": "CO",
       "street": "turn",
-      "holeCards": "2c 2d",
+      "holeCards": "Kd 8d",
       "board": "Qc Th 5c 6d",
       "before": [
         "fold",
@@ -890,7 +890,7 @@
         "bet"
       ],
       "action": "fold",
-      "justification": "Pocket deuces are below every card on the board, and the button re-raised preflop and has now bet both streets. Folding is clear, since our equity is close to nothing."
+      "justification": "King-eight of diamonds has only king high and no draw on this queen-ten turn, and the button re-raised preflop and has now bet both streets. A re-raising range holds mostly pairs and bigger cards, so our equity is close to nothing and folding is clear."
     },
     {
       "id": "6max-turn-co-raise-a6s",
@@ -1858,7 +1858,7 @@
       "position": "UTG",
       "street": "river",
       "holeCards": "Jc Tc",
-      "board": "Ks 4c 5s 8d 2d",
+      "board": "Ks 4c 5s 8d 2s",
       "before": [
         "raise",
         "fold",
@@ -1876,7 +1876,7 @@
         "bet"
       ],
       "action": "fold",
-      "justification": "Jack-ten of clubs called the turn with no pair and no draw, and now the big blind bets the river too. With only the board's king high, we almost never beat a player who bets the turn and river, so our equity is too low for the pot odds."
+      "justification": "Jack-ten of clubs called the turn with no pair and no draw, and the river brings a third spade before the big blind bets again. With only the board's king high, we almost never beat a player who bets the turn and river, so our equity is too low for the pot odds."
     }
   ]
 }

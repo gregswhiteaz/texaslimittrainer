@@ -59,6 +59,7 @@ export const APPLICABLE_LINES: Readonly<Record<ReferenceSize, readonly RangeId[]
 
 export type StrengthClass = 'strong' | 'pair' | 'draw' | 'air';
 export type NarrowingAction = 'bet' | 'check' | 'call' | 'raise';
+/** Classes each action keeps; a flop or turn `bet` given P also keeps the balanced Air share (narrowRange). */
 export const KEEP: Readonly<Record<NarrowingAction, readonly StrengthClass[]>> = {
   bet: ['strong', 'pair', 'draw'],
   check: ['pair', 'draw', 'air'],
@@ -574,14 +575,57 @@ export function classifyCombo(hole: HoleCards, board: readonly Card[]): Strength
   return 'air';
 }
 
-/** The combos whose class on `board` is kept by `action`, in input order. */
+/** Air order (A-4): high card's rank, low card's rank, high card's suit, low card's suit (c < d < h < s). */
+function airKey([x, y]: HoleCards): number {
+  const hi = Math.max(x, y);
+  const lo = Math.min(x, y);
+  return ((cardRank(hi) * 13 + cardRank(lo)) * 4 + cardSuit(hi)) * 4 + cardSuit(lo);
+}
+
+/**
+ * The combos whose class on `board` is kept by `action`, in input order. A `bet` given `potInBets` (P, the pot
+ * before the bet in that street's bets) also keeps the balanced bluff share: the first ⌊k ÷ (P + 1)⌋ Air combos
+ * by airKey, where k counts the Strong, Pair and Draw combos (all Air when there are fewer).
+ */
 export function narrowRange(
   range: readonly HoleCards[],
   board: readonly Card[],
   action: NarrowingAction,
+  potInBets?: number,
 ): HoleCards[] {
+  if (potInBets !== undefined && !(Number.isFinite(potInBets) && potInBets >= 0)) {
+    throw new RangeError(`Invalid pot in bets "${String(potInBets)}"`);
+  }
   const keep = KEEP[action];
-  return range.filter((combo) => keep.includes(classifyCombo(combo, board)));
+  if (action !== 'bet' || potInBets === undefined) {
+    return range.filter((combo) => keep.includes(classifyCombo(combo, board)));
+  }
+  const classes = range.map((combo) => classifyCombo(combo, board));
+  const valueCount = classes.filter((c) => c !== 'air').length;
+  // The epsilon only absorbs float error: with whole chips the quotient is never within 1e-9 of an integer.
+  const airShare = Math.floor(valueCount / (potInBets + 1) + 1e-9);
+  const bluffs = new Set(
+    range
+      .filter((_, i) => classes[i] === 'air')
+      .sort((a, b) => airKey(a) - airKey(b))
+      .slice(0, airShare),
+  );
+  return range.filter((combo, i) => classes[i] !== 'air' || bluffs.has(combo));
+}
+
+/** Chips in the pot before `seat`'s first bet on `street`, in that street's bets (small bet on the flop, big
+ *  bet after), unrounded. Throws RangeError when the seat made no bet on that street. */
+export function potInBetsBefore(
+  view: PlayerView,
+  seat: SeatNumber,
+  street: 'flop' | 'turn' | 'river',
+): number {
+  const index = view.actions.findIndex(
+    (a) => a.street === street && a.seat === seat && a.type === 'bet',
+  );
+  if (index < 0) throw new RangeError(`Seat ${seat} made no bet on the ${street}`);
+  const pot = view.actions.slice(0, index).reduce((sum, a) => sum + a.added, 0);
+  return pot / (street === 'flop' ? view.stakes.smallBet : view.stakes.bigBet);
 }
 
 /** Classes an opponent continues with against a bet or raise: KEEP.call ∪ KEEP.raise (REQ-033.6). */
@@ -720,7 +764,12 @@ export function estimateOpponentRanges(
         );
         const action = AGGRESSION.find((t) => types.has(t));
         if (action === undefined) continue;
-        const narrowed = narrowRange(combos, view.board.slice(0, size), action);
+        const board = view.board.slice(0, size);
+        // The river bet keeps today's rule until TASK-17.2.
+        const narrowed =
+          action === 'bet' && street !== 'river'
+            ? narrowRange(combos, board, 'bet', potInBetsBefore(view, seat, street))
+            : narrowRange(combos, board, action);
         if (narrowed.length > 0) combos = narrowed;
       }
       return { seat, position, line, start, combos, basis, widthPct };

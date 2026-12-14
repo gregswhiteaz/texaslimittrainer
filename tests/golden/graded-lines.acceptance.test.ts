@@ -153,12 +153,13 @@ describe('graded example preflop lines', () => {
     const expected = [
       [
         'graded-postflop-fold-minor-6max-flop-gutshot',
-        'Kd 4h',
+        // TASK-17.1: Kd 4h at 4.6 before bet ranges kept the balanced bluff share (Q-2 re-author).
+        'Td 4c',
         'flop',
         'fold',
         'minor',
         'call-fold-margin',
-        4.6,
+        8.4,
       ],
       [
         'graded-postflop-check-minor-6max-river-top-pair',
@@ -176,7 +177,8 @@ describe('graded example preflop lines', () => {
         'check',
         'major',
         'aggression-margin',
-        29,
+        // TASK-17.1: 29 before bet ranges kept the balanced bluff share (Q-6 re-pin).
+        29.2,
       ],
     ] as const;
     const sorted = (cards: readonly Card[]) => [...cards].sort((a, b) => a - b);

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-26T01:56:00Z'
-updated_date: '2026-11-26T10:09:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -55,6 +55,8 @@ Build: rangesFor = DEFAULT_RANGES[referenceSizeOf(n)], 3-7 seats use 6-max range
 Judge r1 PASS (10/10 SPEC items)
 
 Follow-ups: TASK-7.37 created (3/4-seat preflop VPIP). 4-seat WTSD 42.5@10k is noise (41.5@100k), not tracked.
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

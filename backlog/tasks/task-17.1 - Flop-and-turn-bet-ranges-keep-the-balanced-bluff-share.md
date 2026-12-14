@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:21:00Z'
-updated_date: '2026-12-14T17:42:00Z'
+updated_date: '2026-12-14T17:47:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -79,3 +79,9 @@ Plan key: E02-S01 · Dream: bot-bluffing
 
 Full spec: doit/TASK-17.1/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Recorded deviation (Q-5, autopilot): golden re-authoring may change line/board, not only hole cards, for spots where hole cards cannot reach a ≥10.5 fold margin (3 impossible, 2 borderline); id pattern, street, size, position and action kept.
+<!-- SECTION:NOTES:END -->

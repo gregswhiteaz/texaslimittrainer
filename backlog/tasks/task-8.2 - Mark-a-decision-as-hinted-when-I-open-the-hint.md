@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-24T11:29:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -89,6 +89,8 @@ Build: hintedAt + act(action, hinted) â†’ UserDecision.hinted (only when true) â
 Judge r1 PASS 10/10; live IndexedDB checks in Chromium+WebKit; CI 45383603636 green.
 
 Follow-ups: TASK-9.6 AC added (2+ decisions, only the hinted one tagged). Not tracked: redundant hinted===true NIT (no behaviour change).
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

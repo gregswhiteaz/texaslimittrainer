@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-22T22:50:00Z'
-updated_date: '2026-11-26T03:26:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - follow-up
   - feature
@@ -55,6 +55,8 @@ Build: 66 HU/full-ring default ranges in src/advice/ranges/{heads-up,full-ring}.
 Judge r1 PASS (12/12 SPEC items); J-1-01 LOW justification wording fixed by orchestrator
 
 Follow-ups: AC added to TASK-7.35 (rangesFor size coverage test, DEFAULT_RANGES export). 5k-row doc NIT not tracked (docs only).
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

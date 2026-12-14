@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T08:42:00Z'
-updated_date: '2026-11-27T10:03:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -54,6 +54,8 @@ Builder blocked on SPEC-02 (3-seat --check-styles exits 1 from REQ-027.5 one-act
 Build: TAG aggression band 45-66 (REQ-027.1, changelog 1.16); slow test asserts band claim (Q-2 deviation); TASK-7.37 postflop check strengthened; bot output byte-identical; gate PASS
 
 Step 6a: created TASK-6.30 (spike: rare-spot one-action rule) and TASK-7.47 (river-raise coverage).
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

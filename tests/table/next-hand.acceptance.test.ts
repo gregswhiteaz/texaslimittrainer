@@ -144,8 +144,9 @@ describe('next hand acceptance', () => {
           expect(after).toEqual(before);
         }
         if (k === 43 && i === 1) {
-          // 62 since TASK-7.32 (bots read action ranges); 30 since TASK-7.8 (bots bet for value); 94 before.
-          expect(stack).toBe(62);
+          // 70 since TASK-17.1 (bet ranges keep the balanced bluff share); 62 since TASK-7.32 (bots read action
+          // ranges); 30 since TASK-7.8 (bots bet for value); 94 before.
+          expect(stack).toBe(70);
           short = carried;
         }
       }
@@ -155,7 +156,7 @@ describe('next hand acceptance', () => {
     }
     expect(table.handNumber).toBe(61);
     expect(buttons).toEqual(Array.from({ length: 60 }, (_, i) => (i % 6) + 1));
-    expect(short).toBe(62);
+    expect(short).toBe(70); // TASK-17.1: 62 before bet ranges kept the balanced bluff share
   });
 
   it('the header counts each hand and the pot line reads the decided value after the award', () => {

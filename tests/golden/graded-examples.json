@@ -62,15 +62,15 @@
     {
       "id": "graded-postflop-fold-minor-6max-flop-gutshot",
       "seats": 6,
-      "holeCards": "Kd 4h",
+      "holeCards": "Td 4c",
       "board": "7s 3c 6h",
       "street": "flop",
       "before": ["fold", "fold", "fold", "call", "fold", "check", "check", "bet"],
       "userAction": "fold",
       "grade": "minor",
       "ruleId": "call-fold-margin",
-      "marginPts": 4.6,
-      "justification": "King-four has a gutshot to the five and three king outs for top pair after the big blind checked its option in a limped pot, so its equity is a few points above what the pot odds ask against the button's flop bet. Folding gives up that small edge, so it is a Minor error because the margin is under ten points."
+      "marginPts": 8.4,
+      "justification": "Ten-four has a gutshot to the five and three ten outs for top pair after the big blind checked its option in a limped pot, so its equity is several points above what the pot odds ask against the button's flop bet. Folding gives up that small edge, so it is a Minor error because the margin is under ten points."
     },
     {
       "id": "graded-postflop-fold-major-6max-turn-second-pair",
@@ -120,7 +120,7 @@
       "userAction": "check",
       "grade": "major",
       "ruleId": "aggression-margin",
-      "marginPts": 29,
+      "marginPts": 29.2,
       "justification": "Trip threes with an ace kicker are far ahead of what the big blind would call a turn bet with after it led the flop and then checked. Checking passes up a clear value bet, a Major error because the margin from even is well over fifteen points."
     }
   ]

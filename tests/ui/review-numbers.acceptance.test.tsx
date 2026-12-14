@@ -178,9 +178,10 @@ describe('TASK-9.3 review numbers', () => {
     ]);
     expect(shown.map((e) => [e.chart, e.equity, e.required])).toEqual([
       ['From the 6-max chart: raise A9o from the cutoff', null, null],
-      [null, 'Equity 37.1%', 'Required equity 11.8%'],
-      [null, 'Equity 28.3%', 'Required equity 0.0%'],
-      [null, 'Equity 54.5%', 'Required equity 0.0%'],
+      // TASK-17.1: Equity 37.1%, 28.3% and 54.5% before bet ranges kept the balanced bluff share
+      [null, 'Equity 40.2%', 'Required equity 11.8%'],
+      [null, 'Equity 30.1%', 'Required equity 0.0%'],
+      [null, 'Equity 55.7%', 'Required equity 0.0%'],
     ]);
     expect(shown.map((e) => e.opponents)).toEqual([
       ['Ava: typical player', 'Ben: typical player', 'Eli: typical player'],
@@ -224,7 +225,7 @@ describe('TASK-9.3 review numbers', () => {
       'Ben: based on 40 hands of this opponent',
       'Eli: typical player',
     ]);
-    expect(shown[1]?.equity).toBe('Equity 34.4%');
+    expect(shown[1]?.equity).toBe('Equity 37.0%'); // TASK-17.1: 34.4% before bet ranges kept the bluff share
     expect(shown[1]?.required).toBe('Required equity 11.8%');
     expect(shown[0]?.opponents).toEqual([
       'Ava: typical player',
@@ -253,7 +254,7 @@ describe('TASK-9.3 review numbers', () => {
     const decisions = hand.userDecisions.map(workerEntry);
     const entry = storedReviewEntries(hand, decisions)[1];
     expect(entry?.decision.recommended).toEqual(rec.move);
-    expect(entry?.equity).toBe('37.1%');
+    expect(entry?.equity).toBe('40.2%'); // TASK-17.1: 37.1% before bet ranges kept the balanced bluff share
     expect(entry?.requiredEquity).toBe('11.8%');
     expect(entry?.equity).toBe(hint.equity);
     expect(entry?.requiredEquity).toBe(hint.requiredEquity);
@@ -266,10 +267,10 @@ describe('TASK-9.3 review numbers', () => {
 
     // After the hand Ben's count is 30: a recompute now would differ from what was stored.
     const later = workerEntry({ ...flop, observed: snapshot(30) });
-    expect(formatPct(later.equityPct as number)).toBe('33.7%');
+    expect(formatPct(later.equityPct as number)).toBe('36.3%'); // TASK-17.1: 33.7% before the bluff share
     expect(later.opponentBasis.map((b) => b.text)).toContain('based on 30 hands of this opponent');
     expect(later.equityPct).not.toBe(entry?.decision.equityPct);
-    expect(storedReviewEntries(hand, decisions)[1]?.equity).toBe('37.1%');
+    expect(storedReviewEntries(hand, decisions)[1]?.equity).toBe('40.2%'); // TASK-17.1: 37.1% before bet ranges kept the balanced bluff share
   });
 
   it('stored text is rendered as plain text', () => {

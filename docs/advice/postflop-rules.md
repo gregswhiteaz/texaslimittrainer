@@ -173,8 +173,9 @@ The rules are checked in the order below and the first one that matches decides 
 ## Not applied yet
 
 These rules use pot odds, implied odds for flush and open-ended straight draws, and the value
-threshold only. They never bluff: a bet or raise is recommended only for value. Opponent ranges
-follow observed habits once 30 or more hands are seen (see range-model.md).
+threshold only. A bet or raise is recommended only for value: the hero is never advised to bluff.
+Opponents' flop and turn bet ranges do include the balanced bluff share (see range-model.md), so a
+bet faced is not read as value only. Opponent ranges follow observed habits once 30 or more hands are seen (see range-model.md).
 
 The bots apply the same rules and the same action-based ranges (with the typical-player basis,
 never observed stats), but compute equity with a smaller budget than the advice the player

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-24T13:09:00Z'
+updated_date: '2026-12-14T17:42:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -102,6 +102,8 @@ Build: decisions graded in the worker as they happen (decision-grades.ts), recor
 Judge r1 PASS 15/15; live Chromium+WebKit: review = hint = stored record; no main-thread grading proven; e2e 236 + slow 17 passed; CI 45398230737 green.
 
 Follow-ups: TASK-9.10 created (failed grade handling, pending-grades test); TASK-9.8 AC added (worker queue latency at 10 seats).
+
+Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

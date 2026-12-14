@@ -2131,11 +2131,19 @@
       "event": "unlock",
       "file": "tests/advice/small-table-ranges.acceptance.test.ts",
       "reason": "TASK-7.48 AC#5/Q-1 approved re-pin"
+    },
+    {
+      "t": "2026-12-14T10:42:46",
+      "event": "unlock",
+      "file": "tests/advice/small-table-ranges.acceptance.test.ts",
+      "reason": "TASK-17.1 Q-3 re-pin for balanced bluff share (auto-accepted, autopilot)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.35",
   "spec_sha256": "fb04cb3c98af0ff521f3adecfa0f4c7b97dabde83167aae90b4886cadf77f356",
-  "relock_pending": [],
+  "relock_pending": [
+    "tests/advice/small-table-ranges.acceptance.test.ts"
+  ],
   "review_findings": {
     "1": 0
   },

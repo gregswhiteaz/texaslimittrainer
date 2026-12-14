@@ -379,15 +379,28 @@ On each street the opponent has acted on, the model takes the most aggressive th
 (raise, then bet, then call, then check), sorts each combination in their range into one of four
 classes on the board as it stood on that street, and keeps only some classes:
 
-| Action on the street | Keeps              |
-| -------------------- | ------------------ |
-| bet                  | Strong, Pair, Draw |
-| check                | Pair, Draw, Air    |
-| call                 | Pair, Draw         |
-| raise                | Strong, Draw       |
+| Action on the street | Keeps                                      |
+| -------------------- | ------------------------------------------ |
+| bet (flop, turn)     | Strong, Pair, Draw, plus ⌊k ÷ (P + 1)⌋ Air |
+| bet (river)          | Strong, Pair, Draw                         |
+| check                | Pair, Draw, Air                            |
+| call                 | Pair, Draw                                 |
+| raise                | Strong, Draw                               |
 
 So a check-raise narrows once, as a raise. A street the opponent has not acted on yet does not
 narrow their range. Each street narrows what the previous street left.
+
+### The balanced bluff share (flop and turn bets)
+
+A flop or turn bet keeps the balanced bluff share (TASK-17.1): k is the number of Strong, Pair and
+Draw combinations the bet keeps, and P is the pot before the bet in that street's bets (small bets
+on the flop, big bets on the turn), counting every chip put in before it, blinds included. P is used
+as it is, fractions included, and is not rounded: $8 into $20 on the turn is P = 2.5. The bet also
+keeps a = ⌊k ÷ (P + 1)⌋ Air combinations, the lowest first: by the higher card's rank, then the lower
+card's rank, then the higher card's suit, then the lower card's suit, with suits ordered c < d < h < s.
+If the range holds fewer Air combinations than that, all of them stay and nothing else is added. A
+river bet keeps Strong, Pair and Draw only, for now. The same rule applies whatever the opponent's
+basis, typical or observed.
 
 ### Classes
 
@@ -422,7 +435,8 @@ The board on its own is just a high card.
 | QhJh        | Air               | J-Q-K is only three in a row; two hearts |
 | Ac2c        | Air               | three clubs only, no run                 |
 
-- If the opponent bets the flop, Air goes: 6 combinations remain.
+- If the opponent bets the flop with P = 3, a = ⌊6 ÷ 4⌋ = 1 Air combination stays, the lowest:
+  QhJh (queen high before ace high); 7 combinations remain. With P = 6 no Air stays.
 - If they check, Strong goes: {AhKh, 9h9d, 6h5h, Th9h, QhJh, Ac2c}.
 - If they call a bet, only Pair and Draw stay: {AhKh, 9h9d, 6h5h, Th9h}.
 - If they raise, only Strong and Draw stay: {KhKd, 8h7h, 6h5h, Th9h}.
