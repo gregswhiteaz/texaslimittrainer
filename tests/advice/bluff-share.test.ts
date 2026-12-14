@@ -1,4 +1,5 @@
 // TASK-17.1: unit checks for the balanced bluff share (invalid input, river and nothing-left rules, P).
+// TASK-17.2: the river test follows the river bluff share (Air and Draw together).
 import { describe, expect, it, vi } from 'vitest';
 import type { HoleCards } from '../../src/advice/equity';
 import {
@@ -81,7 +82,8 @@ describe('TASK-17.1 bluff share rules', () => {
     );
   });
 
-  it('river bets keep today’s rule and an all-Air range is kept by the nothing-left rule', async () => {
+  // TASK-17.2: was "river bets keep today’s rule …" before river bet ranges kept the bluff share.
+  it('river bets keep the Air-and-Draw share and an all-Air range is kept by the nothing-left rule', async () => {
     // Everyone checks the flop and turn; the SB bets the river.
     const river = viewAfter(
       spotDeck('Ad Qd Ks 8d 7c 2h 3s'),
@@ -105,9 +107,16 @@ describe('TASK-17.1 bluff share rules', () => {
       const checked = narrowRange(prev, river.board.slice(0, size), 'check');
       if (checked.length > 0) prev = checked;
     }
-    expect(sb?.combos).toEqual(narrowRange(prev, river.board, 'bet'));
-    expect(sb?.combos.length).toBeGreaterThan(0);
-    expect(sb?.combos.every((c) => classifyCombo(c, river.board) !== 'air')).toBe(true);
+    expect(sb?.combos).toEqual(
+      narrowRange(prev, river.board, 'bet', potInBetsBefore(river, 2, 'river')),
+    );
+    const isValue = (c: HoleCards) => ['strong', 'pair'].includes(classifyCombo(c, river.board));
+    expect(sb?.combos.some((c) => !isValue(c))).toBe(true);
+    expect(sb?.combos.filter(isValue).length).toBe(prev.filter(isValue).length);
+    // A river range of only missed draws and Air has k = 0, so a river bet keeps nothing.
+    const busted = prev.filter((c) => !isValue(c));
+    expect(busted.length).toBeGreaterThan(0);
+    expect(narrowRange(busted, river.board, 'bet', 1)).toEqual([]);
 
     // The SB completes only 4-3 offsuit: all Air on 2c 7d 9h, so a flop bet leaves k = 0, a = 0 and nothing.
     const data = JSON.parse(JSON.stringify(sixMaxRaw)) as {

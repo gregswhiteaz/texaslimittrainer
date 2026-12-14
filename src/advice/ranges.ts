@@ -59,7 +59,7 @@ export const APPLICABLE_LINES: Readonly<Record<ReferenceSize, readonly RangeId[]
 
 export type StrengthClass = 'strong' | 'pair' | 'draw' | 'air';
 export type NarrowingAction = 'bet' | 'check' | 'call' | 'raise';
-/** Classes each action keeps; a flop or turn `bet` given P also keeps the balanced Air share (narrowRange). */
+/** Classes each action keeps; a `bet` given P also keeps the balanced bluff share (narrowRange). */
 export const KEEP: Readonly<Record<NarrowingAction, readonly StrengthClass[]>> = {
   bet: ['strong', 'pair', 'draw'],
   check: ['pair', 'draw', 'air'],
@@ -584,8 +584,9 @@ function airKey([x, y]: HoleCards): number {
 
 /**
  * The combos whose class on `board` is kept by `action`, in input order. A `bet` given `potInBets` (P, the pot
- * before the bet in that street's bets) also keeps the balanced bluff share: the first ⌊k ÷ (P + 1)⌋ Air combos
- * by airKey, where k counts the Strong, Pair and Draw combos (all Air when there are fewer).
+ * before the bet in that street's bets) also keeps the balanced bluff share: the first ⌊k ÷ (P + 1)⌋ bluff combos
+ * by airKey (all when there are fewer). On the flop and turn k counts Strong, Pair and Draw and the bluffs are Air;
+ * on the river (5 cards) k counts Strong and Pair and the bluffs come from Air and Draw (missed draws) together.
  */
 export function narrowRange(
   range: readonly HoleCards[],
@@ -600,17 +601,21 @@ export function narrowRange(
   if (action !== 'bet' || potInBets === undefined) {
     return range.filter((combo) => keep.includes(classifyCombo(combo, board)));
   }
-  const classes = range.map((combo) => classifyCombo(combo, board));
-  const valueCount = classes.filter((c) => c !== 'air').length;
+  const river = board.length === 5;
+  const isBluff = range.map((combo) => {
+    const c = classifyCombo(combo, board);
+    return c === 'air' || (river && c === 'draw');
+  });
+  const valueCount = isBluff.filter((b) => !b).length;
   // The epsilon only absorbs float error: with whole chips the quotient is never within 1e-9 of an integer.
-  const airShare = Math.floor(valueCount / (potInBets + 1) + 1e-9);
+  const bluffShare = Math.floor(valueCount / (potInBets + 1) + 1e-9);
   const bluffs = new Set(
     range
-      .filter((_, i) => classes[i] === 'air')
+      .filter((_, i) => isBluff[i])
       .sort((a, b) => airKey(a) - airKey(b))
-      .slice(0, airShare),
+      .slice(0, bluffShare),
   );
-  return range.filter((combo, i) => classes[i] !== 'air' || bluffs.has(combo));
+  return range.filter((combo, i) => !isBluff[i] || bluffs.has(combo));
 }
 
 /** Chips in the pot before `seat`'s first bet on `street`, in that street's bets (small bet on the flop, big
@@ -765,9 +770,8 @@ export function estimateOpponentRanges(
         const action = AGGRESSION.find((t) => types.has(t));
         if (action === undefined) continue;
         const board = view.board.slice(0, size);
-        // The river bet keeps today's rule until TASK-17.2.
         const narrowed =
-          action === 'bet' && street !== 'river'
+          action === 'bet'
             ? narrowRange(combos, board, 'bet', potInBetsBefore(view, seat, street))
             : narrowRange(combos, board, action);
         if (narrowed.length > 0) combos = narrowed;

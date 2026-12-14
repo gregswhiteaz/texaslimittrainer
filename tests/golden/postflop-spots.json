@@ -1826,11 +1826,11 @@
       "justification": "Four-three has no pair and plays only the board on this ace-high broadway runout, and the raiser bets the river after checking the turn. With almost no equity, folding is clear even at a modest price."
     },
     {
-      "id": "fr-river-utg-call-aks",
+      "id": "fr-river-utg-call-77",
       "seats": 9,
       "position": "UTG",
       "street": "river",
-      "holeCards": "Ac Kc",
+      "holeCards": "7s 7d",
       "board": "6c 3d 2s 2h 5s",
       "before": [
         "raise",
@@ -1850,7 +1850,7 @@
         "bet"
       ],
       "action": "call",
-      "justification": "Ace-king has no pair of its own, only the board's deuces with an ace-king kicker, yet that is a fair bluff catcher against a big blind that called our turn bet and then led the river. The pot odds ask for about one win in six, so call rather than fold or raise."
+      "justification": "Pocket sevens make sevens and deuces, a fair bluff catcher against a big blind that called our turn bet and then led the river, since its betting range now holds missed draws as well as better hands. The pot odds ask for about one win in six, so call rather than fold or raise."
     },
     {
       "id": "fr-river-utg-fold-jts",
@@ -1858,7 +1858,7 @@
       "position": "UTG",
       "street": "river",
       "holeCards": "Jc Tc",
-      "board": "Ks 4c 5s 8d 2s",
+      "board": "Ks 4c 5s 8d 9s",
       "before": [
         "raise",
         "fold",

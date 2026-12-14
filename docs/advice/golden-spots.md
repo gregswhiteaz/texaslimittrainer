@@ -388,6 +388,19 @@ Recommended actions changed: none.
 | `graded-postflop-fold-minor-6max-flop-gutshot` | `graded-postflop-fold-minor-6max-flop-gutshot` | Was `minor call-fold-margin 4.6`, became Major 13.2 with the bluff share. Id kept: same line and board, hole cards now Td 4c (still a gutshot to the five), `minor call-fold-margin 8.4`.                                                                                                            |
 | `graded-postflop-check-major-6max-turn-trips`  | `graded-postflop-check-major-6max-turn-trips`  | Was `major aggression-margin 29`, became 29.2 with the bluff share. Id kept: same line, board and hole cards (Ah 3c), still `major aggression-margin`, margin re-pinned to 29.2.                                                                                                                     |
 
+## Changes from TASK-17.2 (river bluff share)
+
+River bet ranges now keep the balanced bluff share chosen from Air and missed draws together (see range-model.md),
+so a river bettor's range holds busted draws and calling it gains equity. Nine river spots moved their numbers and
+two stopped being clear-cut; each is re-authored with its street, table size, position and recommended action
+unchanged. The 9 graded examples kept their grade, rule id and margin.
+Recommended actions changed: none.
+
+| Old id                  | New id                  | Reason                                                                                                                                                                                                                                                                                                                                      |
+| ----------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fr-river-utg-call-aks` | `fr-river-utg-call-77`  | Ace-king's equity fell from 31.5 to 16.0 against 16 required, so folding was only a Minor error (margin 0): the big blind's river bet range now keeps 6 missed draws and 6 Air instead of 29 missed draws. No non-pair hole cards stay clear-cut on that line and board. Same line and board, hole cards now 7s 7d (two pair), margin 18.2. |
+| `fr-river-utg-fold-jts` | `fr-river-utg-fold-jts` | Equity rose from 4.5 to 14.6 against 16 required, so calling was only a Minor error (margin 1.4), and no hole cards reach 10 on the old board. Id kept: same line and hole cards (Jc Tc), river card now 9s instead of 2s (still the third spade), margin 11.5.                                                                             |
+
 ## Originality
 
 All spots, graded examples and justifications were written for this project from the project's own charts and

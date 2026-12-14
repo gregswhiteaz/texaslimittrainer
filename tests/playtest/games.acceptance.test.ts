@@ -180,7 +180,9 @@ describe('cash and sit-and-go playtest games', () => {
       () => {
         // Seed 45 (43 before TASK-7.42, 42 before TASK-7.40): with TAG folding more blind defences and two-raise
         // pots, seeds 42 to 44 have no side pot in 1,000 hands. Seed 45 has 1 in 1,000 hands and 6 in 10,000.
-        const { played, summary } = collect(hands, 45, 6, 'cash');
+        // TASK-17.2: seed 45 before river bet ranges kept the bluff share (now 0 side pots in 1,000 hands); seed 47
+        // has 4 in 1,000 and 9 in 10,000.
+        const { played, summary } = collect(hands, 47, 6, 'cash');
         let expected = SEATS.map((seat) => ({ seat, stack: 160 }));
         let rebuys = 0;
         let allIns = 0;

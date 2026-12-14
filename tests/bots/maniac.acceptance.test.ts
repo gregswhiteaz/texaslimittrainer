@@ -319,20 +319,21 @@ describe('Maniac from its style file', () => {
       expect(maniacAt(c)).toEqual({ seat: 1, type: 'call', amount: 8 });
       expect(tagAt(c)).toEqual({ seat: 1, type: 'call', amount: 8 });
 
-      // Example H: point 98 = call[28] (TASK-17.1: point 441 = call[27] before bet ranges kept the balanced bluff
+      // Example H: point 235 = call[28] (TASK-17.2: point 98 = call[28] before river bet ranges kept the bluff
+      // share; TASK-17.1: point 441 = call[27] before bet ranges kept the balanced bluff
       // share; point 98 = call[28] before TASK-7.42; point 290 = call[38] before TASK-7.40; point 122 before
       // TASK-6.25 cut the postflop raise to 0.2; call[2] with 7h Qh before TASK-7.32), river with 8s 8d facing a
       // bet of 8; u < 0.2 threshold, the Maniac raises to 16.
-      const h = at(call, 6402, 98);
-      expect(h.code).toBe('00000000000019020000000000000063');
+      const h = at(call, 6402, 235);
+      expect(h.code).toBe('000000000000190200000000000000ec');
       expect(h.view.street).toBe('river');
       expect(h.view.holeCards.map(formatCard)).toEqual(['8s', '8d']);
       expect(h.view.currentBet).toBe(8);
       expect(h.view.betCount).toBe(1);
       expect(owed(h.view)).toBe(8);
       expect(botDecisionIndex(h.view)).toBe(3);
-      expect(h.seed).toBe(2215881066);
-      expect(botRandom(h.seed).nextUint32()).toBe(538411937);
+      expect(h.seed).toBe(2010208295);
+      expect(botRandom(h.seed).nextUint32()).toBe(207198320);
       expect(recommend(h.view, { ...BOT_ADVICE, equity }).action).toBe('call');
       expect(maniacAt(h)).toEqual({ seat: 1, type: 'raise', amount: 16 });
       expect(tagAt(h)).toEqual({ seat: 1, type: 'call', amount: 8 });

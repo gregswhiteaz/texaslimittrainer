@@ -195,7 +195,8 @@ const PINNED_ENTRIES: EntryText[] = [
     cards: ['Qs', 'Js', '8c', 'Qh', 'Kc'],
     you: 'Call $8',
     advice: 'Fold',
-    grade: 'Major error',
+    // TASK-17.2: Major error before river bet ranges kept the bluff share.
+    grade: 'Minor error',
   },
 ];
 
@@ -252,7 +253,8 @@ test('after a played hand the review opens beside the table, holds the next hand
     'rgb(163, 21, 28)',
     'rgb(154, 91, 0)',
     'rgb(163, 21, 28)',
-    'rgb(163, 21, 28)',
+    // TASK-17.2: rgb(163, 21, 28) (Major) before river bet ranges kept the bluff share.
+    'rgb(154, 91, 0)',
   ]);
   for (const badge of await badges.all()) await expect(badge).toBeVisible();
 

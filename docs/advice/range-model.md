@@ -379,13 +379,13 @@ On each street the opponent has acted on, the model takes the most aggressive th
 (raise, then bet, then call, then check), sorts each combination in their range into one of four
 classes on the board as it stood on that street, and keeps only some classes:
 
-| Action on the street | Keeps                                      |
-| -------------------- | ------------------------------------------ |
-| bet (flop, turn)     | Strong, Pair, Draw, plus ⌊k ÷ (P + 1)⌋ Air |
-| bet (river)          | Strong, Pair, Draw                         |
-| check                | Pair, Draw, Air                            |
-| call                 | Pair, Draw                                 |
-| raise                | Strong, Draw                               |
+| Action on the street | Keeps                                        |
+| -------------------- | -------------------------------------------- |
+| bet (flop, turn)     | Strong, Pair, Draw, plus ⌊k ÷ (P + 1)⌋ Air   |
+| bet (river)          | Strong, Pair, plus ⌊k ÷ (P + 1)⌋ Air or Draw |
+| check                | Pair, Draw, Air                              |
+| call                 | Pair, Draw                                   |
+| raise                | Strong, Draw                                 |
 
 So a check-raise narrows once, as a raise. A street the opponent has not acted on yet does not
 narrow their range. Each street narrows what the previous street left.
@@ -398,9 +398,17 @@ on the flop, big bets on the turn), counting every chip put in before it, blinds
 as it is, fractions included, and is not rounded: $8 into $20 on the turn is P = 2.5. The bet also
 keeps a = ⌊k ÷ (P + 1)⌋ Air combinations, the lowest first: by the higher card's rank, then the lower
 card's rank, then the higher card's suit, then the lower card's suit, with suits ordered c < d < h < s.
-If the range holds fewer Air combinations than that, all of them stay and nothing else is added. A
-river bet keeps Strong, Pair and Draw only, for now. The same rule applies whatever the opponent's
-basis, typical or observed.
+If the range holds fewer Air combinations than that, all of them stay and nothing else is added. The
+same rule applies whatever the opponent's basis, typical or observed.
+
+### The river bluff share (river bets)
+
+A river bet keeps the balanced bluff share too (TASK-17.2), but on the river a Draw has nothing left
+to draw to: it is a missed draw, a busted hand like Air. So k counts only the Strong and Pair
+combinations, and the a = ⌊k ÷ (P + 1)⌋ bluff combinations are chosen from Air and Draw together,
+in the same lowest-first order as above (a Draw is not ranked before or after Air). P is the pot
+before the river bet in big bets, unrounded. If the range holds fewer Air and Draw combinations than
+a, all of them stay and nothing else is added. A river check, call or raise narrows as before.
 
 ### Classes
 
@@ -445,6 +453,17 @@ If they check the flop and then call a bet on the turn 2d, the six checked combi
 again on Ks 8d 7c 2d. Ac2c now pairs the 2, so it is a Pair; QhJh is still Air. Calling keeps Pair
 and Draw, which leaves {AhKh, 9h9d, 6h5h, Th9h, Ac2c}.
 
+### Worked river example
+
+On the river Kh 9h 4c 2s Jd an opponent's range is {KsKc, 9s9c, AdKd, QsJs, Ah8h, 7h6h, 5h3h}.
+KsKc and 9s9c are Strong (three of a kind), AdKd and QsJs are Pair, so k = 4. Ah8h, 7h6h and 5h3h
+hold four hearts but the flush never came: they are missed draws. In bluff order 5h3h (five high)
+comes first, then 7h6h (seven high), then Ah8h (ace high).
+
+- If the opponent bets into P = 3, a = ⌊4 ÷ 4⌋ = 1: {KsKc, 9s9c, AdKd, QsJs, 5h3h} remain.
+- With P = 1, a = ⌊4 ÷ 2⌋ = 2: 7h6h stays too. Ah8h, the best of the missed draws, is dropped both
+  times.
+
 ## Safety rules
 
 - **Nothing left.** If one street's narrowing would leave no combination, that street is skipped
@@ -463,8 +482,9 @@ gets the same advice.
 
 ## Who uses it
 
-Hints, review grades and the bots all use these ranges. The bots always use the typical-player
-basis: they never pass observed stats, so their ranges come from the default ranges and the
+Hints, review grades and the bots all use these ranges, and they share the same narrowing on every
+street, the bluff shares included, so a bot and a hint looking at the same table see the same
+ranges (TASK-17.2). The bots always use the typical-player basis: they never pass observed stats, so their ranges come from the default ranges and the
 narrowing above only (REQ-029.2). Before TASK-7.32 the bots weighed their decisions against every
 unseen hand, which made them call almost every bet after the flop (see
 [postflop-rules.md](postflop-rules.md#why-bots-almost-never-folded-task-732)).

@@ -197,18 +197,19 @@ describe('Calling station from its style file', () => {
         type: 'fold',
       });
 
-      // Example B: point 286 = fold[106] (TASK-17.1: point 108 = fold[108] before bet ranges kept the balanced
+      // Example B: point 29 = fold[29] (TASK-17.2: point 286 = fold[106] with 6d 8h before river bet ranges kept
+      // the bluff share; TASK-17.1: point 108 = fold[108] before bet ranges kept the balanced
       // bluff share; point 216 with 5c 3c before TASK-7.42: TAG now folds that hand preflop against an early
-      // raiser; fold[35] before TASK-7.40, fold[30] before TASK-7.32), flop with 6d 8h facing a bet; u < 2^31,
+      // raiser; fold[35] before TASK-7.40, fold[30] before TASK-7.32), flop with 6d 9c facing a bet; u < 2^31,
       // the station calls 4 where TAG folds.
-      const b = at(fold, 6003, 286);
-      expect(b.code).toBe('0000000000001773000000000000011f');
+      const b = at(fold, 6003, 29);
+      expect(b.code).toBe('0000000000001773000000000000001e');
       expect(b.view.street).toBe('flop');
-      expect(b.view.holeCards.map(formatCard)).toEqual(['6d', '8h']);
+      expect(b.view.holeCards.map(formatCard)).toEqual(['6d', '9c']);
       expect(b.view.currentBet).toBe(4);
-      expect(botDecisionIndex(b.view)).toBe(1);
-      expect(b.seed).toBe(1749997496);
-      expect(botRandom(b.seed).nextUint32()).toBe(798826437);
+      expect(botDecisionIndex(b.view)).toBe(2);
+      expect(b.seed).toBe(1829723978);
+      expect(botRandom(b.seed).nextUint32()).toBe(767356311);
       expect(decideCallingStation(b.view, { random: botRandom(b.seed), equity })).toEqual({
         seat: 1,
         type: 'call',
