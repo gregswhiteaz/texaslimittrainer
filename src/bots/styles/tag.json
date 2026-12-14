@@ -29,5 +29,12 @@
       "actions": { "recommended": 0.75, "alternative": 0.25 },
       "justification": "A blind already has chips in the pot, so its alternative cells are close in value; mixing calls, folds and re-raises makes TAG's blinds harder to attack with any two cards."
     }
+  ],
+  "bluffs": [
+    {
+      "rule": "river-bluff",
+      "probability": 0.35,
+      "justification": "When the river checks to TAG holding Air or a missed draw, a bet is its only way to win the pot; betting about a third of these spots, and only when opponents fold often enough to pay for the bet, keeps TAG's river bets from always meaning a strong hand without bluffing so often that calling down becomes easy."
+    }
   ]
 }

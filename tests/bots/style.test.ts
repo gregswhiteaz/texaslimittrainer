@@ -471,4 +471,53 @@ describe('bot style files', () => {
       expect(random.calls).toBe(0);
     }
   });
+
+  it('bluffs block problems and the frozen empty default', () => {
+    const bluff = (rule: unknown, probability: unknown = 0.35, justification = JUSTIFICATION) => ({
+      rule,
+      probability,
+      justification,
+    });
+    expect(problemsOf(file({ bluffs: { rule: 'river-bluff' } }))).toEqual([
+      'x.json: bluffs must be a list',
+    ]);
+    expect(problemsOf(file({ bluffs: [bluff('turn-bluff'), 'x'] }))).toEqual([
+      'x.json: style TAG has unknown bluff rule "turn-bluff"',
+      'x.json: style TAG has unknown bluff rule "undefined"',
+    ]);
+    expect(problemsOf(file({ bluffs: [bluff('river-bluff'), bluff('river-bluff')] }))).toEqual([
+      'x.json: style TAG lists bluff rule river-bluff twice',
+    ]);
+    for (const p of [-0.1, 1.1, 'x']) {
+      expect(problemsOf(file({ bluffs: [bluff('river-bluff', p)] })), String(p)).toEqual([
+        'x.json: style TAG bluff rule river-bluff has an invalid probability',
+      ]);
+    }
+    expect(
+      problemsOf(
+        file({
+          bluffs: [bluff('river-bluff', 0.35, 'One two three four five six seven eight nine.')],
+        }),
+      ),
+    ).toEqual([
+      'x.json: style TAG bluff rule river-bluff has no justification (at least 10 words)',
+    ]);
+
+    const parsed = parseStyle(file({ bluffs: [bluff('river-bluff', 0.5)] }), 'x.json');
+    expect(parsed.bluffs.get('river-bluff')).toEqual({
+      probability: 0.5,
+      justification: JUSTIFICATION,
+    });
+    expect(Object.isFrozen(parsed.bluffs.get('river-bluff'))).toBe(true);
+
+    const plain = parseStyle(file(), 'x.json');
+    expect(plain.bluffs.size).toBe(0);
+    expect(Object.isFrozen(plain.bluffs)).toBe(true);
+    expect(() =>
+      (plain.bluffs as Map<string, unknown>).set('river-bluff', { probability: 1 }),
+    ).toThrow(TypeError);
+    for (const style of [ROCK_STYLE, MANIAC_STYLE, CALLING_STATION_STYLE]) {
+      expect(style.bluffs.size, style.style).toBe(0);
+    }
+  });
 });

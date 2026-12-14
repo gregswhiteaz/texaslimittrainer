@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { handClassOf } from '../../src/advice/hand-class';
 import { recommend } from '../../src/advice/recommend';
+import { riverBluff } from '../../src/bots/bluff';
 import { StyleValidationError, parseStyle } from '../../src/bots/style';
 import { BOT_ADVICE, BOT_EQUITY, decideTag, TAG_STYLE } from '../../src/bots/tag';
 import { botDecisionIndex, botDecisionSeed, botRandom } from '../../src/engine/bot-random';
@@ -212,7 +213,15 @@ describe('TAG mixing from its style file', () => {
               advice.alternative !== null &&
               advice.situation !== 're-raise';
             if (!mixed) {
-              expect(step.action, `hand ${hand}`).toEqual(advice.move);
+              // TASK-16.1: the postflop advice move passes through riverBluff with the seat's seed.
+              expect(step.action, `hand ${hand}`).toEqual(
+                riverBluff(
+                  seen,
+                  advice.move,
+                  TAG_STYLE,
+                  botRandom(botDecisionSeed(handReplayCode(6, hand), seen)),
+                ),
+              );
               checked++;
               if (advice.basis === 'equity') postflop++;
               else if (advice.alternative === null) noAlternative++;

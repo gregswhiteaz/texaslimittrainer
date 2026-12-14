@@ -59,6 +59,15 @@ export interface Deviation {
   readonly justification: string;
 }
 
+export const BLUFF_RULES = ['river-bluff'] as const;
+export type BluffRule = (typeof BLUFF_RULES)[number];
+
+/** Where the bluff rule's conditions hold, bet with `probability` (one draw). */
+export interface BluffSpec {
+  readonly probability: number;
+  readonly justification: string;
+}
+
 /** A style's own postflop value bar: keep the advice's bet/raise only above thresholdPct (percent, one decimal). */
 export interface PostflopValue {
   readonly thresholdPct: number;
@@ -76,6 +85,8 @@ export interface BotStyleData {
   readonly startingRange: readonly RangeSpot[] | null;
   /** null when the file has no postflopValue block. */
   readonly postflopValue: PostflopValue | null;
+  /** Empty when the file has no bluffs. */
+  readonly bluffs: ReadonlyMap<BluffRule, BluffSpec>;
 }
 
 /** The hand classes a style plays preflop in one chart spot; every other class folds (or checks when free). */
@@ -278,8 +289,35 @@ export function parseStyle(
     }
   }
 
+  const bluffs = new Map<BluffRule, BluffSpec>();
+  if (raw.bluffs !== undefined && !Array.isArray(raw.bluffs)) {
+    problems.push(`${fileName}: bluffs must be a list`);
+  }
+  for (const entry of Array.isArray(raw.bluffs) ? (raw.bluffs as unknown[]) : []) {
+    const data = isRecord(entry) ? entry : {};
+    const rule = BLUFF_RULES.find((r) => r === data.rule);
+    if (rule === undefined) {
+      problems.push(`${fileName}: style ${name} has unknown bluff rule "${echo(data.rule)}"`);
+      continue;
+    }
+    if (bluffs.has(rule)) {
+      problems.push(`${fileName}: style ${name} lists bluff rule ${rule} twice`);
+      continue;
+    }
+    const where = `${fileName}: style ${name} bluff rule ${rule}`;
+    if (!isProbability(data.probability)) problems.push(`${where} has an invalid probability`);
+    if (wordCount(data.justification) < JUSTIFICATION_WORDS) {
+      problems.push(`${where} has no justification (at least ${JUSTIFICATION_WORDS} words)`);
+    }
+    bluffs.set(rule, {
+      probability: data.probability as number,
+      justification: data.justification as string,
+    });
+  }
+
   if (problems.length > 0) throw new StyleValidationError(fileName, problems);
   for (const spot of mixedSpots.values()) Object.freeze(spot);
+  for (const bluff of bluffs.values()) Object.freeze(bluff);
   for (const deviation of deviations) Object.freeze(deviation);
   for (const spot of startingRange ?? []) {
     freezeCollection(spot.hands as Set<HandClass>);
@@ -294,6 +332,7 @@ export function parseStyle(
     deviations: Object.freeze(deviations),
     startingRange,
     postflopValue,
+    bluffs: freezeCollection(bluffs),
   });
 }
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { recommend } from '../../src/advice/recommend';
-import { BOT_ADVICE, BOT_EQUITY, decideTag } from '../../src/bots/tag';
+import { riverBluff } from '../../src/bots/bluff';
+import { BOT_ADVICE, BOT_EQUITY, decideTag, TAG_STYLE } from '../../src/bots/tag';
 import { botDecisionSeed, botRandom } from '../../src/engine/bot-random';
 import type { Action } from '../../src/engine/hand';
 import { checkStep } from '../../src/engine/invariants';
@@ -24,7 +25,10 @@ describe('TAG river raises at 3 seats (TASK-7.47)', () => {
     for (const { code, view } of river) {
       const actual: Action = decideTag(view, { random: botRandom(botDecisionSeed(code, view)) });
       const engine = recommend(view, { ...BOT_ADVICE, equity: BOT_EQUITY }).move;
-      expect(actual, `river seat ${view.seat}`).toEqual(engine);
+      // TASK-16.1: the advice move passes through riverBluff with the same seed.
+      expect(actual, `river seat ${view.seat}`).toEqual(
+        riverBluff(view, engine, TAG_STYLE, botRandom(botDecisionSeed(code, view))),
+      );
       if (engine.type === 'raise') {
         expect(actual.type, `river raise seat ${view.seat}`).toBe('raise');
         riverRaises++;

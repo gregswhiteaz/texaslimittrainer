@@ -10,6 +10,7 @@ import type { PostflopOptions } from '../advice/postflop';
 import { SIX_MAX_CHART } from '../advice/preflop';
 import type { ChartSpot, PreflopChart } from '../advice/preflop-chart';
 import { adviceOptions, recommend, type RecommendOptions } from '../advice/recommend';
+import { riverBluff } from './bluff';
 import { drawMixed, parseStyle, type BotStyleData, type SpotType } from './style';
 // The JSON import stays last: the bots import-boundary test's regex can't read past its `with` clause.
 import tagStyle from './styles/tag.json' with { type: 'json' };
@@ -22,7 +23,7 @@ export interface BotRandom {
   nextUint32(): number;
 }
 
-/** `random` is the bot's seeded generator (REQ-028.1); without it TAG never mixes. */
+/** `random` is the bot's seeded generator (REQ-028.1); without it TAG never mixes or bluffs. */
 export type TagOptions = RecommendOptions & { readonly random?: BotRandom };
 
 /** The bots' equity budget (TASK-7.8 Q-1): bots are opponents, not shown advice, so they sample less. */
@@ -64,6 +65,7 @@ export function tagChartFor(dealtIn: number): PreflopChart | undefined {
  * The TAG decision: the advice engine's recommended move for `view`, except in a preflop cell with an acceptable
  * alternative in a spot type TAG_STYLE marks as mixed, where one draw from `random` picks between the two.
  * Preflop at 3 or 4 dealt-in seats it reads TAG_SHORT_HANDED_CHART unless `options.chart` is given.
+ * Postflop, with `random`, the advice move passes through riverBluff (TASK-16.1).
  * Errors from recommend propagate.
  */
 export function decideTag(view: PlayerView, options: TagOptions = {}): Action {
@@ -75,6 +77,9 @@ export function decideTag(view: PlayerView, options: TagOptions = {}): Action {
     ...(chart === undefined ? {} : { chart }),
     equity: options.equity ?? BOT_EQUITY,
   });
+  if (options.random !== undefined && advice.basis === 'equity') {
+    return riverBluff(view, advice.move, TAG_STYLE, options.random);
+  }
   if (options.random === undefined || advice.basis !== 'chart' || advice.alternative === null) {
     return advice.move;
   }

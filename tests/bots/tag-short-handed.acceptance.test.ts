@@ -3,11 +3,13 @@ import { HAND_CLASSES, type HandClass } from '../../src/advice/hand-class';
 import { SIX_MAX_CHART } from '../../src/advice/preflop';
 import { chartCell, parseChart, type Position } from '../../src/advice/preflop-chart';
 import { recommend } from '../../src/advice/recommend';
+import { riverBluff } from '../../src/bots/bluff';
 import {
   BOT_ADVICE,
   BOT_EQUITY,
   decideTag,
   TAG_SHORT_HANDED_CHART,
+  TAG_STYLE,
   tagChartFor,
 } from '../../src/bots/tag';
 import { botDecisionSeed, botRandom } from '../../src/engine/bot-random';
@@ -141,7 +143,10 @@ describe('TAG at 3 and 4 seats (TASK-7.37)', () => {
       expect(actual).toEqual(decideTag(view, { random: botRandom(seed), chart: SIX_MAX_CHART }));
       // TAG's postflop move is the advice engine's move with the bots' options: no short-handed rule, no mixing.
       const engine = recommend(view, { ...BOT_ADVICE, equity: BOT_EQUITY }).move;
-      expect(actual, `postflop ${view.street} seat ${view.seat}`).toEqual(engine);
+      // TASK-16.1: the advice move passes through riverBluff with the same seed.
+      expect(actual, `postflop ${view.street} seat ${view.seat}`).toEqual(
+        riverBluff(view, engine, TAG_STYLE, botRandom(seed)),
+      );
       if (engine.type === 'bet' || engine.type === 'raise') aggressive++;
       if (recommend(view, { equity: BOT_EQUITY }).move.type !== engine.type) rangeSensitive++;
     }
