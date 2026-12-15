@@ -3,11 +3,11 @@ import type { PlayerView } from '../engine/player-view';
 import type { StyleDecision } from './bluff';
 import { decideCallingStation } from './calling-station';
 import { decideManiacTraced } from './maniac';
-import { decideRock } from './rock';
+import { decideRockTraced } from './rock';
 import type { StyleName } from './style';
 import { decideTagTraced, type BotRandom } from './tag';
 
-/** The style's bot decision. The Rock draws nothing, so its seat ignores the generator. */
+/** The style's bot decision. */
 export function decideStyle(view: PlayerView, style: StyleName, random: BotRandom): Action {
   return decideStyleTraced(view, style, random).action;
 }
@@ -21,6 +21,7 @@ export function decideStyleTraced(
 ): StyleDecision {
   if (style === 'TAG') return decideTagTraced(view, { random });
   if (style === 'Maniac') return decideManiacTraced(view, { random });
-  const action = style === 'Rock' ? decideRock(view) : decideCallingStation(view, { random });
+  if (style === 'Rock') return decideRockTraced(view, { random });
+  const action = decideCallingStation(view, { random });
   return { action, value: action, bluff: null };
 }

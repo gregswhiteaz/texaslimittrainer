@@ -55,7 +55,8 @@ const styleOf = (t: TableState, seat: SeatNumber): BotStyle =>
   t.seats.find((s) => s.seat === seat)?.style as BotStyle;
 
 /** SPEC-01's pinned first word of every hand's replay code. */
-const FIRST_WORD = 0xba7f;
+// TASK-16.9: 0xba7f's session no longer has a bust once the Rock semi-bluffs.
+const FIRST_WORD = 0xba80;
 const codeOf = (i: number) => replayCodeFromWords([FIRST_WORD, 4, 2, i]);
 
 interface PlayedHand {

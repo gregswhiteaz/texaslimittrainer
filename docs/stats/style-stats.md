@@ -115,7 +115,14 @@ figure outside its band, or `n/a`, adds a line such as `Outside band: TAG river 
 `--check-styles` run (`--lineup mixed`, `--size 6`; TASK-16.8, REQ-111.3) the Maniac's river bluff share must be
 25–50% and its heads-up c-bet rate 80–95% (`STYLE_BANDS.Maniac`), judged the same way. Other runs (no
 `--check-styles`, other sizes, other line-ups and per-seat lists, Sit & Go) print the bluff lines without bands.
-Bands for the Rock and Calling station come with TASK-16.9 and 16.14, and the all-TAG pass bar with TASK-16.12.
+
+Bluff limits (TASK-16.9, REQ-111.2): the Rock semi-bluffs only by betting, so on every `--check-styles` run with a
+Rock seat (any line-up, size or game) the line `Bluff limits: Rock, continuation-bet bluffs 0, river bluffs 0,
+semi-bluff raises 0 (each must be 0)` prints right after the `Style:` lines. Any of those counts above 0 adds a
+line such as `Outside band: Rock semi-bluff raises 1 (must be 0)` and fails the style check (exit 1). Runs without
+`--check-styles`, or with no Rock seat, print no limits line. A semi-bluff raise is a `semi-bluff` bet record whose
+action is a raise. The Calling station's bluff rules come with TASK-16.14, and the all-TAG pass bar with
+TASK-16.12.
 
 ## Display
 

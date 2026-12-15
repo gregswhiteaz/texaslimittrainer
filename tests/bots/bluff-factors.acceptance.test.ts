@@ -412,9 +412,11 @@ describe('TASK-16.5 bluff factors', () => {
     ]);
     expect(tagWith({ scare: 1, last: 1 }).bluffFactors.get('acting-last')?.multiplier).toBe(1);
     // TASK-16.8: the Maniac now has both factors (REQ-110.7); Rock and Calling station still have none.
-    for (const style of [ROCK_STYLE, CALLING_STATION_STYLE]) {
+    // TASK-16.9: the Rock now has both factors (REQ-110.7).
+    for (const style of [CALLING_STATION_STYLE]) {
       expect(style.bluffFactors.size, style.style).toBe(0);
     }
+    expect(ROCK_STYLE.bluffFactors.size).toBe(2);
     expect(MANIAC_STYLE.bluffFactors.size).toBe(2);
   });
 });

@@ -192,7 +192,8 @@ describe('Calling station postflop value bar (TASK-6.17)', () => {
     expect(findDeviation(MANIAC_STYLE, 'postflop', 'check')).toBeUndefined();
     expect(MANIAC_STYLE.bluffs.get('river-bluff')?.probability).toBe(0.8);
 
-    expect(ROCK_STYLE.postflopValue?.thresholdPct).toBe(80);
+    // TASK-16.9: the Rock's value bar rose to 85 (Q-1).
+    expect(ROCK_STYLE.postflopValue?.thresholdPct).toBe(85);
     expect(TAG_STYLE.postflopValue).toBeNull();
     expect(MANIAC_STYLE.postflopValue).toBeNull();
   });

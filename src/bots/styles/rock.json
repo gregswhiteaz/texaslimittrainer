@@ -2,13 +2,42 @@
   "format": "tlh-bot-style",
   "version": 1,
   "style": "Rock",
-  "description": "Rock (very tight) plays only a small set of strong starting hands and folds everything else before the flop, even many hands TAG would play. When it does play, it follows the trainer's own advice, except that after the flop it bets or raises only with very strong hands and checks or calls with the rest, so its raises usually mean a big pair or a strong ace. It checks its big blind when that is free rather than folding. Steal its blinds often, and give its bets and raises real respect.",
+  "description": "Rock (very tight) plays only a small set of strong starting hands and folds everything else before the flop, even many hands TAG would play. When it does play, it follows the trainer's own advice, except that after the flop it bets or raises only with very strong hands and checks or calls with the rest, so its raises usually mean a big pair or a strong ace. It checks its big blind when that is free rather than folding. Steal its blinds often, and give its bets and raises real respect. Now and then it bets a flush or straight draw on the flop or turn when no one has bet, but it never raises without a very strong hand and never bluffs with nothing.",
   "postflopValue": {
-    "thresholdPct": 80,
-    "justification": "After the flop the Rock bets or raises only when it expects to win at least four times in five against the hands that would call, so good but not dominant hands check or call and its postflop aggression stays inside its 35 to 55 percent band even with a Maniac at the table."
+    "thresholdPct": 85,
+    "justification": "After the flop the Rock bets or raises for value only when it expects to win more than five times in six against the hands that would call, so good but not dominant hands check or call and its postflop aggression stays inside its 35 to 55 percent band even with its draw bets and a Maniac at the table."
   },
   "mixedSpots": [],
   "deviations": [],
+  "bluffs": [
+    {
+      "rule": "river-bluff",
+      "probability": 0,
+      "justification": "The Rock never bluffs the river, not even with a missed draw, so every Rock river bet is a made hand and the learner can fold weak hands to it."
+    },
+    {
+      "rule": "continuation-bet",
+      "probability": 0,
+      "justification": "The Rock never continuation-bets with Air after its preflop raise, so a Rock flop bet always shows a real hand or a real draw."
+    },
+    {
+      "rule": "semi-bluff",
+      "probability": 0.5,
+      "justification": "The Rock bets about half of its flop and turn draws when the street is checked to it, but never raises with them, so a Rock bet can be a draw while a Rock raise still means real strength."
+    }
+  ],
+  "bluffFactors": [
+    {
+      "factor": "scare-card",
+      "multiplier": 1.2,
+      "justification": "A turn card that completes a flush, fills in a straight or brings an ace or king makes the Rock's bet more believable, so it bets its draw a little more often then."
+    },
+    {
+      "factor": "acting-last",
+      "multiplier": 1.5,
+      "justification": "When nobody acts after the Rock its bet cannot be raised behind and it may see a free card later, so it bets its draws more often from last position."
+    }
+  ],
   "startingRange": [
     {
       "position": "UTG",

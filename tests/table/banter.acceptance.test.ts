@@ -82,7 +82,8 @@ const FILES: readonly [string, unknown, BotStyle][] = [
 ];
 
 /** A-11: the first word 0 from 0xba7e whose run gives all four kinds (0xba7e gives no sit-down bubble). */
-const FIRST_WORD = 0xba7f;
+// TASK-16.9: 0xba7f's session no longer has a bust once the Rock semi-bluffs.
+const FIRST_WORD = 0xba80;
 /** A-11 hand i's replay code. */
 const codeOf = (first: number, i: number) => replayCodeFromWords([first, 4, 2, i]);
 

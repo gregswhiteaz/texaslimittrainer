@@ -185,13 +185,15 @@ const mixedText = (style: StyleName, spot: SpotType, c: MixedCounts): string =>
   `${style} ${spot}, recommended ${c.recommended}, alternative ${c.alternative}`;
 
 /** The style block (whole lines): '' when no style was counted and !check. passed is true when !check.
- *  `extraOutside` lines (e.g. bluff bands) are listed after the style Outside band lines and fail the check. */
+ *  `extraOutside` lines (e.g. bluff bands) are listed after the style Outside band lines and fail the check.
+ *  `extraLines` (e.g. bluff limits) print right after the Style: lines, in check mode only. */
 export function formatStyleReport(
   counts: ReadonlyMap<StyleName, StyleCounts>,
   mixed: ReadonlyMap<StyleName, ReadonlyMap<SpotType, MixedCounts>>,
   check: boolean,
   bands: StyleBandTable = STYLE_BANDS,
   extraOutside: readonly string[] = [],
+  extraLines: readonly string[] = [],
 ): { readonly text: string; readonly passed: boolean } {
   if (counts.size === 0) {
     return check
@@ -221,6 +223,7 @@ export function formatStyleReport(
     lines.push(`Style: ${style}, ${c.handsDealt} hands, ${parts.join(', ')}`);
   }
   if (check) {
+    lines.push(...extraLines);
     for (const style of STYLE_ORDER) {
       for (const [spot, c] of mixed.get(style) ?? []) {
         lines.push(`Mixed spot: ${mixedText(style, spot, c)}`);

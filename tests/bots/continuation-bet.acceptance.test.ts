@@ -329,9 +329,11 @@ describe('TASK-16.3 TAG continuation-bet bluff', () => {
       'tag.json: style TAG bluff rule continuation-bet has no justification (at least 10 words)',
     ]);
     // TASK-16.8: the Maniac now has the continuation-bet rule (REQ-111.3); Rock and Calling station still have none.
-    for (const style of [ROCK_STYLE, CALLING_STATION_STYLE]) {
+    // TASK-16.9: the Rock now authors a continuation-bet rule with probability 0 (REQ-111.2).
+    for (const style of [CALLING_STATION_STYLE]) {
       expect(style.bluffs.has('continuation-bet'), style.style).toBe(false);
     }
+    expect(ROCK_STYLE.bluffs.get('continuation-bet')?.probability).toBe(0);
     expect(MANIAC_STYLE.bluffs.has('continuation-bet')).toBe(true);
   });
 

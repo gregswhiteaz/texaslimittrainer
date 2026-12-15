@@ -40,6 +40,12 @@ export function maxBluffOpponents(style: BotStyleData): number {
   return style.style === 'Maniac' ? MANIAC_MAX_BLUFF_OPPONENTS : MAX_BLUFF_OPPONENTS;
 }
 
+/** False for the Rock, which semi-bluffs only by betting (REQ-111.2); every other style may also semi-bluff
+ *  raise. */
+export function semiBluffMayRaise(style: BotStyleData): boolean {
+  return style.style !== 'Rock';
+}
+
 /** False iff `style`'s pure bluffs under `rule` skip the fold-chance condition: the Maniac's river bluffs and
  *  continuation bets (REQ-110.4 v1.4). */
 export function needsFoldChance(
@@ -230,9 +236,9 @@ export function checkedThisStreet(view: PlayerView): boolean {
 /**
  * The semi-bluff (REQ-110.1): `value` unless, on the flop or turn with no earlier check by the bot on the street
  * (REQ-110.2), it is a check with no bet yet and a legal bet, or a call or fold facing exactly one bet with a legal
- * raise; the style has a semi-bluff rule, the hand is a Draw, at most maxBluffOpponents(style) opponents are live and
- * one draw from `random` is below bluffProbability; then the bet or raise, traced. No fold-chance condition
- * (REQ-110.4).
+ * raise when semiBluffMayRaise(style); the style has a semi-bluff rule, the hand is a Draw, at most
+ * maxBluffOpponents(style) opponents are live and one draw from `random` is below bluffProbability; then the bet or
+ * raise, traced. No fold-chance condition (REQ-110.4).
  */
 export function semiBluffTrace(
   view: PlayerView,
@@ -249,7 +255,11 @@ export function semiBluffTrace(
   let move: Action | undefined;
   if (bets === 0 && value.type === 'check') {
     move = view.legalActions.find((a) => a.type === 'bet');
-  } else if (bets === 1 && (value.type === 'call' || value.type === 'fold')) {
+  } else if (
+    bets === 1 &&
+    semiBluffMayRaise(style) &&
+    (value.type === 'call' || value.type === 'fold')
+  ) {
     move = view.legalActions.find((a) => a.type === 'raise');
   }
   const rule = style.bluffs.get('semi-bluff');

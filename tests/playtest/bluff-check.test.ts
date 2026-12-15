@@ -7,6 +7,7 @@ import type { BetReason, BetRecord } from '../../src/playtest/bet-record';
 import {
   BluffCheck,
   bluffFigures,
+  bluffLimitLines,
   EMPTY_BLUFF_TALLY,
   formatBluffReport,
   judgeBluffBands,
@@ -428,5 +429,37 @@ describe('formatStyleReport extra Outside band lines', () => {
     expect(styleOutside).toBeGreaterThan(0);
     expect(loose.indexOf(extra)).toBe(styleOutside + 1);
     expect(loose.indexOf('Style check: failed')).toBe(styleOutside + 2);
+  });
+
+  it('semi-bluff raises are counted apart and limit lines print after the style lines', () => {
+    expect(EMPTY_BLUFF_TALLY.semiBluffRaises).toBe(0);
+    const check = new BluffCheck();
+    const raise = record(2, 'semi-bluff');
+    check.onBet({ ...raise, action: { seat: 2, type: 'raise', amount: 8 } });
+    check.onBet(record(3, 'semi-bluff'));
+    check.add(played(1));
+    expect(tallyOf(check)).toMatchObject({ semiBluffs: 2, semiBluffRaises: 1 });
+
+    const rock = new Map<StyleName, BluffTally>([
+      ['Rock', { ...EMPTY_BLUFF_TALLY, semiBluffRaises: 1 }],
+      ['TAG', { ...EMPTY_BLUFF_TALLY, semiBluffRaises: 4 }],
+    ]);
+    expect(bluffLimitLines(rock)).toEqual([
+      'Bluff limits: Rock, continuation-bet bluffs 0, river bluffs 0, semi-bluff raises 1 (each must be 0)',
+    ]);
+    expect(bluffLimitLines(new Map([['TAG', EMPTY_BLUFF_TALLY]]))).toEqual([]);
+
+    const counts = new Map<StyleName, StyleCounts>([
+      ['TAG', inside],
+      ['Rock', inside],
+    ]);
+    const lines = formatStyleReport(counts, new Map(), true, STYLE_BANDS, [], ['X']).text.split(
+      '\n',
+    );
+    const lastStyle = lines.findLastIndex((line) => line.startsWith('Style: '));
+    expect(lines[lastStyle]).toMatch(/^Style: Rock, /);
+    expect(lines[lastStyle + 1]).toBe('X');
+    const unchecked = formatStyleReport(counts, new Map(), false, STYLE_BANDS, [], ['X']);
+    expect(unchecked.text.split('\n')).not.toContain('X');
   });
 });

@@ -14,6 +14,8 @@ import {
 export interface BluffTally {
   readonly continuationBetBluffs: number;
   readonly semiBluffs: number;
+  /** Semi-bluffs that were raises (REQ-111.2). */
+  readonly semiBluffRaises: number;
   readonly riverBluffs: number;
   /** River bets (not raises), value and bluff (A-1). */
   readonly riverBets: number;
@@ -31,6 +33,7 @@ export interface BluffTally {
 export const EMPTY_BLUFF_TALLY: BluffTally = Object.freeze({
   continuationBetBluffs: 0,
   semiBluffs: 0,
+  semiBluffRaises: 0,
   riverBluffs: 0,
   riverBets: 0,
   headsUpFlops: 0,
@@ -84,8 +87,10 @@ export class BluffCheck {
     for (const record of records) {
       const t = this.tally(record.style);
       if (record.reason === 'continuation-bet bluff') t.continuationBetBluffs++;
-      else if (record.reason === 'semi-bluff') t.semiBluffs++;
-      else if (record.reason === 'river bluff') t.riverBluffs++;
+      else if (record.reason === 'semi-bluff') {
+        t.semiBluffs++;
+        if (record.action.type === 'raise') t.semiBluffRaises++;
+      } else if (record.reason === 'river bluff') t.riverBluffs++;
       if (record.street === 'river' && record.action.type === 'bet') t.riverBets++;
       if (record.reason === 'continuation-bet bluff' || record.reason === 'river bluff') {
         t.pureBluffs++;
@@ -171,6 +176,52 @@ export function judgeBluffBands(
       const value = roundStat(f[key]);
       if (isOutside(value, band)) {
         outside.push(`Outside band: ${style} ${label} ${valueText(value)} ${bandText(band)}`);
+      }
+    }
+  }
+  return outside;
+}
+
+/** A bluff count a style must never have (REQ-111.2). */
+export type ForbiddenBluff = 'continuationBetBluffs' | 'riverBluffs' | 'semiBluffRaises';
+/** Per style, the bluff counts that must be 0 on a --check-styles run. */
+export const FORBIDDEN_BLUFFS: ReadonlyMap<StyleName, readonly ForbiddenBluff[]> = new Map([
+  ['Rock', ['continuationBetBluffs', 'riverBluffs', 'semiBluffRaises']],
+]);
+const FORBIDDEN_LABEL: Readonly<Record<ForbiddenBluff, string>> = {
+  continuationBetBluffs: 'continuation-bet bluffs',
+  riverBluffs: 'river bluffs',
+  semiBluffRaises: 'semi-bluff raises',
+};
+
+/** `Bluff limits: <style>, <label> <n>, … (each must be 0)` per seated style with forbidden bluffs, in
+ *  STYLE_ORDER. */
+export function bluffLimitLines(
+  tallies: ReadonlyMap<StyleName, BluffTally>,
+  forbidden: ReadonlyMap<StyleName, readonly ForbiddenBluff[]> = FORBIDDEN_BLUFFS,
+): string[] {
+  const lines: string[] = [];
+  for (const style of STYLE_ORDER) {
+    const t = tallies.get(style);
+    const keys = forbidden.get(style);
+    if (t === undefined || keys === undefined) continue;
+    const counts = keys.map((key) => `${FORBIDDEN_LABEL[key]} ${t[key]}`).join(', ');
+    lines.push(`Bluff limits: ${style}, ${counts} (each must be 0)`);
+  }
+  return lines;
+}
+
+/** `Outside band: <style> <label> <n> (must be 0)` for each forbidden bluff count above 0, in STYLE_ORDER. */
+export function judgeForbiddenBluffs(
+  tallies: ReadonlyMap<StyleName, BluffTally>,
+  forbidden: ReadonlyMap<StyleName, readonly ForbiddenBluff[]> = FORBIDDEN_BLUFFS,
+): string[] {
+  const outside: string[] = [];
+  for (const style of STYLE_ORDER) {
+    const t = tallies.get(style);
+    for (const key of forbidden.get(style) ?? []) {
+      if (t !== undefined && t[key] > 0) {
+        outside.push(`Outside band: ${style} ${FORBIDDEN_LABEL[key]} ${t[key]} (must be 0)`);
       }
     }
   }

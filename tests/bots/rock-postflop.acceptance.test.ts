@@ -104,21 +104,23 @@ function problemsOf(input: unknown): readonly string[] {
 const words = (text: string): number => (text.match(/\p{L}+/gu) ?? []).length;
 
 describe('Rock postflop value bar (TASK-6.16)', () => {
+  // TASK-16.9: the bar is now 85% (Q-1); the title is kept for gate identity.
   it('the Rock bets or raises after the flop only above its 80% value bar', () => {
     const open = free();
-    for (const pct of [80.1, 80, 60]) {
+    // TASK-16.9: 80.1/80 → 85.1/85.
+    for (const pct of [85.1, 85, 60]) {
       expect(recommend(open, { equity: fixed(pct) }).action).toBe('bet');
     }
-    expect(decideRock(open, { equity: fixed(80.1) })).toStrictEqual(legal(open, 'bet'));
-    expect(decideRock(open, { equity: fixed(80) })).toStrictEqual(legal(open, 'check'));
+    expect(decideRock(open, { equity: fixed(85.1) })).toStrictEqual(legal(open, 'bet'));
+    expect(decideRock(open, { equity: fixed(85) })).toStrictEqual(legal(open, 'check'));
     expect(decideRock(open, { equity: fixed(60) })).toStrictEqual(legal(open, 'check'));
 
     const owed = facing();
-    for (const pct of [80.1, 80]) {
+    for (const pct of [85.1, 85]) {
       expect(recommend(owed, { equity: fixed(pct) }).action).toBe('raise');
     }
-    expect(decideRock(owed, { equity: fixed(80.1) })).toStrictEqual(legal(owed, 'raise'));
-    expect(decideRock(owed, { equity: fixed(80) })).toStrictEqual(legal(owed, 'call'));
+    expect(decideRock(owed, { equity: fixed(85.1) })).toStrictEqual(legal(owed, 'raise'));
+    expect(decideRock(owed, { equity: fixed(85) })).toStrictEqual(legal(owed, 'call'));
     expect(legal(owed, 'call')).toStrictEqual({ seat: 3, type: 'call', amount: 4 });
 
     // Advice of check, call or fold is played unchanged, whatever the equity.
@@ -143,7 +145,8 @@ describe('Rock postflop value bar (TASK-6.16)', () => {
 
   it('the Rock style file holds a justified postflop value bar and the other styles none', () => {
     expect(ROCK_STYLE.postflopValue).toStrictEqual({
-      thresholdPct: 80,
+      // TASK-16.9: the bar rose to 85 (Q-1).
+      thresholdPct: 85,
       justification: JUSTIFICATION,
     });
     expect(words(JUSTIFICATION)).toBeGreaterThanOrEqual(10);
