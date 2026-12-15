@@ -32,3 +32,4 @@
 - Q-22 (REQ-116): tip unit in Sit & Go? **Answer: "Same unit as the rest of the review (Recommended)"** → REQ-116.8.
 - Q-23 (REQ-110.7): acting last? **Answer: "No one left to act after the bot (Recommended)"**, checked to or facing a bet.
 - Q-24 (vision G-4/Rock wording)? **Answer: "Align the vision to the requirements (Recommended)"**: G-4 drops WTSD/W$SD; Rock = flush draws and open-ended straight draws.
+- Q-25 (REQ-110.4, from TASK-16.8 build measurements, 2026-12-15): should the Maniac's river bluffs and continuation bets skip the fold-chance check? **Answer: "yes"** → baseline v1.4.

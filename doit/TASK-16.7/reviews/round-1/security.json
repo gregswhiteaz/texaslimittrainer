@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure playtest CLI/band logic and style JSON justifications; no storage, network, URL parsing, HTML rendering, dependency or CI change", "findings": []}

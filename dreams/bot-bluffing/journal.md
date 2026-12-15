@@ -41,3 +41,7 @@
 
 ## Diarist — 2026-12-14
 - report.md written (Diarist returned text; Claude saved it) and published. Vision glossary semi-bluff aligned to the Draw class. Stage done.
+
+## Build-time change — 2026-12-15
+- TASK-16.8 parked: under REQ-110.4 no Maniac settings met REQ-111 (river share max 23% < 25%; TAG/Rock AGG over ceiling). User approved exempting Maniac river bluffs and c-bets from the fold-chance check (Q-25). Baseline v1.4.
+- TASK-16.7: user approved re-pinning the 3-seat TAG aggression check to the REQ-027 band 45-66 (measured 62.0).

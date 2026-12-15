@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T08:42:00Z'
-updated_date: '2026-12-15T04:21:00Z'
+updated_date: '2026-12-15T15:00:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -62,6 +62,8 @@ tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.1 Q-2 (autopi
 tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.3 Q-2 (autopilot): re-pin for the TAG continuation-bet bluff; independent oracle, no assertion removed or loosened.
 
 tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.4 Q-2 (autopilot): re-pin for the TAG semi-bluff; independent oracle/values, no assertion removed or loosened.
+
+TASK-16.7 Q-1 (user-approved 2026-12-15): check-styles-three-seats '> 65' replaced by TAG's REQ-027 band 45-66; 3-seat all-TAG aggression is 62.0 after bluff-aware ranges (TASK-17.1) and cannot be raised by bluff tuning.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

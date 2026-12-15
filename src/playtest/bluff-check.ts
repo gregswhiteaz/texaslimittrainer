@@ -1,7 +1,14 @@
 import type { StyleName } from '../bots/style';
 import type { BetRecord } from './bet-record';
 import type { PlayedHand } from './runner';
-import { countedSeatStyles, roundStat, STYLE_ORDER } from './style-check';
+import {
+  bandText,
+  countedSeatStyles,
+  roundStat,
+  STYLE_ORDER,
+  type Band,
+  type StyleBands,
+} from './style-check';
 
 /** One style's bluff counts over a playtest run (REQ-111.8, REQ-112.2). */
 export interface BluffTally {
@@ -130,8 +137,52 @@ export class BluffCheck {
 const figure = (value: number | null, part: number, whole: number): string =>
   value === null ? 'n/a' : `${(roundStat(value) as number).toFixed(1)}% (${part}/${whole})`;
 
-/** The bluff block (whole lines); '' when `tallies` is empty. Styles in STYLE_ORDER. */
-export function formatBluffReport(tallies: ReadonlyMap<StyleName, BluffTally>): string {
+/** Bands per judged style; a style missing from the map, or a band left undefined, is not judged. */
+export type JudgedBluffBands = ReadonlyMap<
+  StyleName,
+  Pick<StyleBands, 'riverBluffShare' | 'headsUpCbetRate'>
+>;
+
+const JUDGED_FIGURES = [
+  ['riverBluffShare', 'river bluff share'],
+  ['headsUpCbetRate', 'heads-up c-bet rate'],
+] as const;
+
+const valueText = (value: number | null): string =>
+  value === null ? 'n/a' : `${value.toFixed(1)}%`;
+const isOutside = (value: number | null, [low, high]: Band): boolean =>
+  value === null || value < low || value > high;
+
+/** `Outside band: <style> <label> <value> (band lo-hi%)` for each judged figure outside its band (one-decimal
+ *  value, inclusive edges; n/a is outside), styles in STYLE_ORDER. Styles with no tally are skipped. */
+export function judgeBluffBands(
+  tallies: ReadonlyMap<StyleName, BluffTally>,
+  judged: JudgedBluffBands,
+): string[] {
+  const outside: string[] = [];
+  for (const style of STYLE_ORDER) {
+    const t = tallies.get(style);
+    const bands = judged.get(style);
+    if (t === undefined || bands === undefined) continue;
+    const f = bluffFigures(t);
+    for (const [key, label] of JUDGED_FIGURES) {
+      const band = bands[key];
+      if (band === undefined) continue;
+      const value = roundStat(f[key]);
+      if (isOutside(value, band)) {
+        outside.push(`Outside band: ${style} ${label} ${valueText(value)} ${bandText(band)}`);
+      }
+    }
+  }
+  return outside;
+}
+
+/** The bluff block (whole lines); '' when `tallies` is empty. Styles in STYLE_ORDER. A judged figure gains
+ *  ` (band lo-hi%)`. */
+export function formatBluffReport(
+  tallies: ReadonlyMap<StyleName, BluffTally>,
+  judged: JudgedBluffBands = new Map(),
+): string {
   if (tallies.size === 0) return '';
   const lines = [
     'Bluff stats: river bluff share = river bluffs / river bets; heads-up c-bet rate = flop bets / flops where the style made the last preflop raise, had one live opponent and no one bet before its turn; pure bluffs = continuation-bet and river bluffs',
@@ -140,14 +191,17 @@ export function formatBluffReport(tallies: ReadonlyMap<StyleName, BluffTally>): 
     const t = tallies.get(style);
     if (t === undefined) continue;
     const f = bluffFigures(t);
+    const bands = judged.get(style);
+    const banded = (text: string, band: Band | undefined): string =>
+      band === undefined ? text : `${text} ${bandText(band)}`;
     const mean =
       f.meanBreakEvenFoldRate === null
         ? 'n/a'
         : `${(roundStat(f.meanBreakEvenFoldRate) as number).toFixed(1)}%`;
     lines.push(
       `Bluffs: ${style}, continuation-bet bluffs ${t.continuationBetBluffs}, semi-bluffs ${t.semiBluffs}, river bluffs ${t.riverBluffs}, ` +
-        `river bluff share ${figure(f.riverBluffShare, t.riverBluffs, t.riverBets)}, ` +
-        `heads-up c-bet rate ${figure(f.headsUpCbetRate, t.headsUpBets, t.headsUpFlops)}, ` +
+        `river bluff share ${banded(figure(f.riverBluffShare, t.riverBluffs, t.riverBets), bands?.riverBluffShare)}, ` +
+        `heads-up c-bet rate ${banded(figure(f.headsUpCbetRate, t.headsUpBets, t.headsUpFlops), bands?.headsUpCbetRate)}, ` +
         `pure bluffs won without showdown ${figure(f.wonWithoutShowdown, t.pureBluffsWon, t.pureBluffs)}, ` +
         `mean break-even fold rate ${mean} (reported, no pass bar)`,
     );
