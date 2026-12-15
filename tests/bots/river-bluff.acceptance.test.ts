@@ -416,6 +416,8 @@ describe('TASK-16.1 TAG river bluff', () => {
     expect(problems).toEqual([
       'tag.json: style TAG bluff rule river-bluff has no justification (at least 10 words)',
       'tag.json: style TAG bluff rule continuation-bet has no justification (at least 10 words)',
+      // TASK-16.4: tag.json now also holds the semi-bluff rule, so its justification is missing too.
+      'tag.json: style TAG bluff rule semi-bluff has no justification (at least 10 words)',
     ]);
   });
 

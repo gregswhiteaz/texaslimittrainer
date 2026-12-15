@@ -551,4 +551,35 @@ describe('bot style files', () => {
       'x.json: style TAG bluff rule continuation-bet has an invalid probability',
     ]);
   });
+
+  it('bluffs block accepts the semi-bluff rule', () => {
+    const bluff = (rule: string, probability: unknown) => ({
+      rule,
+      probability,
+      justification: JUSTIFICATION,
+    });
+    const parsed = parseStyle(
+      file({
+        bluffs: [
+          bluff('river-bluff', 0.35),
+          bluff('continuation-bet', 0.5),
+          bluff('semi-bluff', 0.3),
+        ],
+      }),
+      'x.json',
+    );
+    expect([...parsed.bluffs.keys()]).toEqual(['river-bluff', 'continuation-bet', 'semi-bluff']);
+    expect(parsed.bluffs.get('river-bluff')?.probability).toBe(0.35);
+    expect(parsed.bluffs.get('continuation-bet')?.probability).toBe(0.5);
+    expect(parsed.bluffs.get('semi-bluff')).toEqual({
+      probability: 0.3,
+      justification: JUSTIFICATION,
+    });
+    expect(
+      problemsOf(file({ bluffs: [bluff('semi-bluff', 0.3), bluff('semi-bluff', 0.4)] })),
+    ).toEqual(['x.json: style TAG lists bluff rule semi-bluff twice']);
+    expect(problemsOf(file({ bluffs: [bluff('semi-bluff', 1.5)] }))).toEqual([
+      'x.json: style TAG bluff rule semi-bluff has an invalid probability',
+    ]);
+  });
 });

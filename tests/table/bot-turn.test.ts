@@ -1,6 +1,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { decideTag } from '../../src/bots/tag';
+import { botRandom } from '../../src/engine/bot-random';
 import { formatCard, type Card } from '../../src/engine/cards';
 import { replayCodeFromWords } from '../../src/engine/deck';
 import { applyAction, type Action, type HandState } from '../../src/engine/hand';
@@ -138,7 +139,11 @@ describe('bot turn', () => {
     while (nextStep(t) !== 'done') {
       if (nextStep(t) === 'bot') {
         const next = botTurn(t);
-        const applied = applyBotDecision(t, next, decideTag(next.view));
+        const applied = applyBotDecision(
+          t,
+          next,
+          decideTag(next.view, { random: botRandom(next.seed) }),
+        );
         expect(applied).toEqual(stepBot(t));
         t = applied;
       } else {

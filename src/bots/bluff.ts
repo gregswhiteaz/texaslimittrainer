@@ -9,6 +9,7 @@ export type BluffReason = 'continuation-bet bluff' | 'semi-bluff' | 'river bluff
 export const BLUFF_REASON: Readonly<Record<BluffRule, BluffReason>> = {
   'river-bluff': 'river bluff',
   'continuation-bet': 'continuation-bet bluff',
+  'semi-bluff': 'semi-bluff',
 };
 
 /** Why a bluff rule fired: pure bluffs carry the fold chance they met, every bluff its break-even fold rate. */
@@ -141,17 +142,64 @@ export function continuationBetTrace(
   };
 }
 
-/** The bluff rule for the view's street: the continuation bet on the flop, else the river bluff (value off the
- *  river). Draws from `random` at most once. */
+/** True iff `view.seat` has already checked on the current street. */
+export function checkedThisStreet(view: PlayerView): boolean {
+  return view.actions.some(
+    (a) => a.street === view.street && a.seat === view.seat && a.type === 'check',
+  );
+}
+
+/**
+ * The semi-bluff (REQ-110.1): `value` unless, on the flop or turn with no earlier check by the bot on the street
+ * (REQ-110.2), it is a check with no bet yet and a legal bet, or a call or fold facing exactly one bet with a legal
+ * raise; the style has a semi-bluff rule, the hand is a Draw, at most MAX_BLUFF_OPPONENTS opponents are live and
+ * one draw from `random` is below the rule's probability; then the bet or raise, traced. No fold-chance condition
+ * (REQ-110.4).
+ */
+export function semiBluffTrace(
+  view: PlayerView,
+  value: Action,
+  style: BotStyleData,
+  random: { nextUint32(): number },
+): StyleDecision {
+  const unchanged: StyleDecision = { action: value, value, bluff: null };
+  if (view.street !== 'flop' && view.street !== 'turn') return unchanged;
+  if (checkedThisStreet(view)) return unchanged;
+  const bets = view.actions.filter(
+    (a) => a.street === view.street && (a.type === 'bet' || a.type === 'raise'),
+  ).length;
+  let move: Action | undefined;
+  if (bets === 0 && value.type === 'check') {
+    move = view.legalActions.find((a) => a.type === 'bet');
+  } else if (bets === 1 && (value.type === 'call' || value.type === 'fold')) {
+    move = view.legalActions.find((a) => a.type === 'raise');
+  }
+  const rule = style.bluffs.get('semi-bluff');
+  if (move === undefined || rule === undefined) return unchanged;
+  if (classifyCombo(view.holeCards, view.board) !== 'draw') return unchanged;
+  const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
+  if (live > MAX_BLUFF_OPPONENTS) return unchanged;
+  if (!drawDeviation(rule.probability, random)) return unchanged;
+  return {
+    action: move,
+    value,
+    bluff: { reason: 'semi-bluff', breakEvenFoldRate: breakEvenFoldRate(view, move) },
+  };
+}
+
+/** The bluff rules for the view's street: on the flop the continuation bet, then the semi-bluff if it did not
+ *  fire; on the turn the semi-bluff; on the river the river bluff (value preflop). Air (c-bet) and Draw
+ *  (semi-bluff) are exclusive, so this draws from `random` at most once. */
 export function bluffTrace(
   view: PlayerView,
   value: Action,
   style: BotStyleData,
   random: { nextUint32(): number },
 ): StyleDecision {
-  return view.street === 'flop'
-    ? continuationBetTrace(view, value, style, random)
-    : riverBluffTrace(view, value, style, random);
+  if (view.street === 'river') return riverBluffTrace(view, value, style, random);
+  if (view.street === 'turn') return semiBluffTrace(view, value, style, random);
+  const cbet = continuationBetTrace(view, value, style, random);
+  return cbet.bluff === null ? semiBluffTrace(view, value, style, random) : cbet;
 }
 
 /** riverBluffTrace's action. */

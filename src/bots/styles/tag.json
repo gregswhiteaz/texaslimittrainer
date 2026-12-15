@@ -40,6 +40,11 @@
       "rule": "continuation-bet",
       "probability": 0.6,
       "justification": "TAG raised before the flop, so its range holds more big pairs and strong hands than its opponent's; betting the flop with Air some of the time, and only when opponents miss often enough to pay for the bet, keeps its flop bets from always meaning a made hand."
+    },
+    {
+      "rule": "semi-bluff",
+      "probability": 0.3,
+      "justification": "A draw that bets or raises can win the pot at once when opponents fold and can still improve to the best hand when called, so TAG plays some of its flop and turn draws aggressively; doing it only part of the time keeps its checks and calls from always meaning a draw."
     }
   ]
 }

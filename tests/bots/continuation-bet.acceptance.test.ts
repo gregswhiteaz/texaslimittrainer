@@ -26,6 +26,7 @@ import { checkStep } from '../../src/engine/invariants';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
 import type { BetRecord } from '../../src/playtest/bet-record';
 import { handReplayCode, runPlaytest } from '../../src/playtest/runner';
+import { expectedSemiBluffMove } from '../support/semi-bluff-oracle';
 import tagStyle from '../../src/bots/styles/tag.json' with { type: 'json' };
 
 vi.setConfig({ testTimeout: 60_000 });
@@ -355,7 +356,11 @@ describe('TASK-16.3 TAG continuation-bet bluff', () => {
             if (advice.type === 'bet' || advice.type === 'raise') {
               valueAggression++;
               expect(step.action, `hand ${hand}`).toEqual(advice);
-            } else if (JSON.stringify(step.action) !== JSON.stringify(advice)) {
+              // TASK-16.4: a flop semi-bluff (independent oracle) is not a c-bet; every other change must be one.
+            } else if (
+              JSON.stringify(step.action) !==
+              JSON.stringify(expectedSemiBluffMove(view, advice, seed))
+            ) {
               expect(advice.type, `hand ${hand}`).toBe('check');
               expect(step.action).toEqual(view.legalActions.find((a) => a.type === 'bet'));
               expect(isCbetSpot(view), `hand ${hand}`).toBe(true);

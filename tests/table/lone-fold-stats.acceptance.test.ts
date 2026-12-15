@@ -78,7 +78,8 @@ const STARTED_AT = new Date('2026-01-01T10:00:00.000Z');
 const SCRIPT: readonly { readonly words: number[]; readonly fold: boolean }[] = [
   { words: [1353, 1, 2, 3], fold: true },
   { words: [830, 1, 2, 3], fold: true },
-  { words: [0x9e3779b9, 1, 2, 3], fold: false },
+  // TASK-16.4: words [0x9e3779b9, 1, 2, 3] before a TAG semi-bluff on hand 3's flop made the user's flop a call.
+  { words: [0x9e3779b9, 1, 2, 103], fold: false },
 ];
 
 /** The scripted session played on the worker path and written as the app writes it (useTableSession). */

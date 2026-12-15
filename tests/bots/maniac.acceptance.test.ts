@@ -227,39 +227,42 @@ describe('Maniac from its style file', () => {
       );
       expect(bets).toBeGreaterThan(tag);
 
-      // Example A: check[8] (check[0] with 7h Qh before TASK-7.40: TAG now folds that hand preflop), flop with
-      // 6d 9c, nothing bet; u < 0.6 threshold, the Maniac bets 4.
-      const a = at(check, 6401, 8);
-      expect(a.code).toBe('00000000000019010000000000000009');
+      // Example A: check[7] (TASK-16.4: check[8] before seat 1's TAG semi-bluffs moved the points; check[0] with
+      // 7h Qh before TASK-7.40: TAG now folds that hand preflop), flop with 6d 9c, nothing bet; u < 0.6 threshold,
+      // the Maniac bets 4.
+      const a = at(check, 6401, 7);
+      expect(a.code).toBe('00000000000019010000000000000008');
       expect(a.view.street).toBe('flop');
       expect(a.view.holeCards.map(formatCard)).toEqual(['6d', '9c']);
       expect(a.view.currentBet).toBe(0);
       expect(a.view.betCount).toBe(0);
       expect(botDecisionIndex(a.view)).toBe(1);
-      expect(a.seed).toBe(1544506337);
-      expect(botRandom(a.seed).nextUint32()).toBe(2230892113);
+      expect(a.seed).toBe(1807093382);
+      expect(botRandom(a.seed).nextUint32()).toBe(135638424);
       expect(maniacAt(a)).toEqual({ seat: 1, type: 'bet', amount: 4 });
       expect(tagAt(a)).toEqual({ seat: 1, type: 'check' });
 
-      // Example D: point 188 = check[0] (TASK-17.1: point 45 before bet ranges kept the balanced bluff share;
-      // check[1] before TASK-7.40), turn with Th 8c; u >= the threshold, both check.
-      const d = at(check, 6401, 188);
+      // Example D: point 44 = check[0] (TASK-16.4: point 188 before seat 1's TAG semi-bluffs moved the points;
+      // TASK-17.1: point 45 before bet ranges kept the balanced bluff share; check[1] before TASK-7.40), turn with
+      // Th 8c; u >= the threshold, both check.
+      const d = at(check, 6401, 44);
       expect(d.view.street).toBe('turn');
       expect(d.view.holeCards.map(formatCard)).toEqual(['Th', '8c']);
-      expect(d.seed).toBe(2387114837);
-      expect(botRandom(d.seed).nextUint32()).toBe(3409110343);
+      expect(d.seed).toBe(199656724);
+      expect(botRandom(d.seed).nextUint32()).toBe(3759416237);
       expect(maniacAt(d)).toEqual({ seat: 1, type: 'check' });
 
-      // Example E: check[7] (check[8] before TASK-7.40, check[7] before TASK-7.8, check[2] with JTo before
-      // TASK-7.32), big blind's option with 96o; u < 0.6 threshold, the Maniac raises to 8.
-      const e = at(check, 6401, 7);
-      expect(e.code).toBe('00000000000019010000000000000008');
+      // Example E: check[6] (TASK-16.4: check[7] before seat 1's TAG semi-bluffs moved the points; check[8]
+      // before TASK-7.40, check[7] before TASK-7.8, check[2] with JTo before TASK-7.32), big blind's option with
+      // 96o; u < 0.6 threshold, the Maniac raises to 8.
+      const e = at(check, 6401, 6);
+      expect(e.code).toBe('00000000000019010000000000000007');
       expect(e.view.street).toBe('preflop');
       expect(handClassOf(e.view.holeCards)).toBe('96o');
       expect(e.view.currentBet).toBe(4);
       expect(e.view.betCount).toBe(1);
-      expect(e.seed).toBe(1511878864);
-      expect(botRandom(e.seed).nextUint32()).toBe(1323660680);
+      expect(e.seed).toBe(858450420);
+      expect(botRandom(e.seed).nextUint32()).toBe(1059062439);
       expect(maniacAt(e)).toEqual({ seat: 1, type: 'raise', amount: 8 });
       expect(tagAt(e)).toEqual({ seat: 1, type: 'check' });
     },
@@ -319,21 +322,22 @@ describe('Maniac from its style file', () => {
       expect(maniacAt(c)).toEqual({ seat: 1, type: 'call', amount: 8 });
       expect(tagAt(c)).toEqual({ seat: 1, type: 'call', amount: 8 });
 
-      // Example H: point 235 = call[28] (TASK-17.2: point 98 = call[28] before river bet ranges kept the bluff
+      // Example H: point 98 = call[28] (TASK-16.4: point 235 before seat 1's TAG semi-bluffs moved the points;
+      // TASK-17.2: point 98 = call[28] before river bet ranges kept the bluff
       // share; TASK-17.1: point 441 = call[27] before bet ranges kept the balanced bluff
       // share; point 98 = call[28] before TASK-7.42; point 290 = call[38] before TASK-7.40; point 122 before
       // TASK-6.25 cut the postflop raise to 0.2; call[2] with 7h Qh before TASK-7.32), river with 8s 8d facing a
       // bet of 8; u < 0.2 threshold, the Maniac raises to 16.
-      const h = at(call, 6402, 235);
-      expect(h.code).toBe('000000000000190200000000000000ec');
+      const h = at(call, 6402, 98);
+      expect(h.code).toBe('00000000000019020000000000000063');
       expect(h.view.street).toBe('river');
       expect(h.view.holeCards.map(formatCard)).toEqual(['8s', '8d']);
       expect(h.view.currentBet).toBe(8);
       expect(h.view.betCount).toBe(1);
       expect(owed(h.view)).toBe(8);
       expect(botDecisionIndex(h.view)).toBe(3);
-      expect(h.seed).toBe(2010208295);
-      expect(botRandom(h.seed).nextUint32()).toBe(207198320);
+      expect(h.seed).toBe(2215881066);
+      expect(botRandom(h.seed).nextUint32()).toBe(538411937);
       expect(recommend(h.view, { ...BOT_ADVICE, equity }).action).toBe('call');
       expect(maniacAt(h)).toEqual({ seat: 1, type: 'raise', amount: 16 });
       expect(tagAt(h)).toEqual({ seat: 1, type: 'call', amount: 8 });

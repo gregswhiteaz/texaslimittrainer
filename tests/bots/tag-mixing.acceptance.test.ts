@@ -12,6 +12,7 @@ import { randomMovePolicy, seatGenerator, seededTagPolicy } from '../../src/play
 import { handReplayCode, runPlaytest } from '../../src/playtest/runner';
 import { handleAdviceRequest } from '../../src/table/advice-service';
 import { expectedFlopMove } from '../support/cbet-oracle';
+import { expectedSemiBluffMove } from '../support/semi-bluff-oracle';
 import tagStyle from '../../src/bots/styles/tag.json' with { type: 'json' };
 
 const TEST_TIMEOUT_MS = 120_000;
@@ -217,10 +218,17 @@ describe('TAG mixing from its style file', () => {
               // TASK-16.1: the postflop advice move passes through riverBluff with the seat's seed.
               const seed = botDecisionSeed(handReplayCode(6, hand), seen);
               // TASK-16.3: on the flop the independent c-bet oracle gives the expected move.
+              // TASK-16.4: off the river that move then passes through the independent semi-bluff oracle.
               expect(step.action, `hand ${hand}`).toEqual(
-                seen.street === 'flop'
-                  ? expectedFlopMove(seen, advice.move, seed)
-                  : riverBluff(seen, advice.move, TAG_STYLE, botRandom(seed)),
+                seen.street === 'river'
+                  ? riverBluff(seen, advice.move, TAG_STYLE, botRandom(seed))
+                  : expectedSemiBluffMove(
+                      seen,
+                      seen.street === 'flop'
+                        ? expectedFlopMove(seen, advice.move, seed)
+                        : advice.move,
+                      seed,
+                    ),
               );
               checked++;
               if (advice.basis === 'equity') postflop++;
