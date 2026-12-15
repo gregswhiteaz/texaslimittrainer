@@ -1,0 +1,98 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#2, DoD#1, DoD#4",
+    "verification": "acceptance `tests/playtest/tag-bluff-profile.acceptance.test.ts::AC#1 AC#2 all-TAG 6-max 100,000 hands meets the river bluff and heads-up c-bet bands with every bluff type used`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `tests/playtest/tag-bluff-profile.acceptance.test.ts::AC#3 7.9% river bluff share and 80.1% heads-up c-bet rate are outside their bands, the edges are inside`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, AC#1, DoD#1",
+    "verification": "acceptance `tests/playtest/tag-bluff-profile.acceptance.test.ts::AC#3 an all-TAG 6-max --check-styles run prints an Outside band line and exits 1 when a TAG bluff figure misses its band`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3, AC#4, DoD#1",
+    "verification": "acceptance `tests/playtest/tag-bluff-profile.acceptance.test.ts::bluff bands are not judged without --check-styles, at 3 seats, in a line-up or in Sit & Go`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#3",
+    "verification": "acceptance `tests/playtest/tag-bluff-profile.acceptance.test.ts::TAG carries the REQ-111.1 bluff bands added by this story`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3",
+    "verification": "unit `tests/playtest/bluff-check.test.ts::judgeBluffBands treats missing figures as outside and skips unjudged styles and undefined bands`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3",
+    "verification": "unit `tests/playtest/bluff-check.test.ts::formatStyleReport lists extra Outside band lines and fails the check`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#3, DoD#2",
+    "verification": "unit `tests/playtest/cli.test.ts::--check-styles is a value-less run flag echoed in the Options line`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#4, DoD#5",
+    "verification": "command `npm run playtest -- --hands 100000 --lineup mixed --size 6 --check-styles && TLH_SLOW_TESTS=1 npx vitest run tests/bots/style-bands.acceptance.test.ts tests/playtest/check-styles.acceptance.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#4",
+    "verification": "acceptance `tests/playtest/tag-bluff-profile.acceptance.test.ts::the 100,000-hand profile run is opt-in and listed in test:slow`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#5",
+    "verification": "command `npm run playtest:million -- --strength && TLH_SLOW_TESTS=1 npx vitest run tests/playtest/tag-strength.acceptance.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#6",
+    "verification": "command `TLH_SLOW_TESTS=1 npx vitest run tests/advice/postflop-folding.acceptance.test.ts tests/bots/tag-short-handed-playtest.acceptance.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "AC#7",
+    "verification": "command `TLH_SLOW_TESTS=1 npx vitest run tests/playtest/check-styles-three-seats.acceptance.test.ts && git diff main...HEAD -- tests/playtest/check-styles-three-seats.acceptance.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#2, DoD#3, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test && gh run list --branch doit/TASK-16.7 --limit 1`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#5, DoD#9",
+    "verification": "manual `backlog doc list --plain` shows the TASK-16.7 story document with the Mixed `--check-styles` figures; `docs/stats/style-stats.md` read by the Judge",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "DoD#6, DoD#7",
+    "verification": "command `git diff --stat main...HEAD -- src/ui src/storage src/table e2e` prints nothing",
+    "status": "pending"
+  }
+]

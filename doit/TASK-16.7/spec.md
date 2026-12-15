@@ -1,6 +1,6 @@
 # Spec: TASK-16.7 — TAG meets its bluff profile and keeps its bands and strength
 
-Status: DRAFT
+Status: READY (approved 2026-12-15)
 Task: TASK-16.7 · Parent/epic: TASK-16 · Requirements: REQ-111 (REQ-111.1, .6, .7, .8) · Dream: bot-bluffing
 
 ## 1. Summary
@@ -9,7 +9,9 @@ TAG already bluffs with all three rules (TASK-16.1/16.3/16.4/16.5), and the play
 heads-up c-bet rate 60–80%) bands on all-TAG 6-max cash `--check-styles` runs, so the run prints each figure with its band,
 prints an `Outside band` line and exits 1 when one is missed (REQ-111.8), and records that the current `tag.json`
 values already meet every band of AC#1, #2, #4 and #6 (spec-time measurements, §3). The spec-time prototype showed
-that AC#7 (3-seat all-TAG aggression above 65) cannot be reached by any `tag.json` bluff setting. That is Q-1.
+that the former AC#7 (3-seat all-TAG aggression above 65) cannot be reached by any `tag.json` bluff setting. By
+Q-1 (user-approved) AC#7 now asks for TAG aggression inside its REQ-027 band 45-66 at 3 seats, and the locked
+3-seat test's `> 65` check is re-pinned to `>= 45`.
 
 ## 2. Scope
 - In scope:
@@ -20,7 +22,7 @@ that AC#7 (3-seat all-TAG aggression above 65) cannot be reached by any `tag.jso
     judged figure (D-3, §5).
   - `src/playtest/cli.ts`: decide which styles' bluff figures are judged (TAG only, on an all-TAG `--size 6`
     cash `--check-styles` run, A-1), pass the extra lines to `formatStyleReport`, and update the
-    `--check-styles` help line (Q-2).
+    `--check-styles` help line (Q-2, D-3).
   - `src/bots/styles/tag.json`: probabilities and factors unchanged (D-1). The river-bluff and continuation-bet
     justifications get one clause naming the band their figure keeps TAG inside (A-2).
   - New `tests/playtest/tag-bluff-profile.acceptance.test.ts` (fast AC#3 tests and an opt-in 100,000-hand AC#1/AC#2
@@ -29,7 +31,7 @@ that AC#7 (3-seat all-TAG aggression above 65) cannot be reached by any `tag.jso
   - `docs/stats/style-stats.md`: the bluff bands paragraph, plus a fix for the stale 3-seat aggression sentence (65.2%).
   - Run the Mixed 6-max `--check-styles` 100,000-hand playtest and the slow group; record the figures in the build
     log and story document (DoD#5).
-  - Only if Q-1 is answered (a): re-pin `tests/playtest/check-styles-three-seats.acceptance.test.ts` as described there.
+  - Re-pin `tests/playtest/check-styles-three-seats.acceptance.test.ts` (user-approved, Q-1, D-5).
 - Not doing:
   - The REQ-112.1 pass bar (pure-bluff win-without-showdown share ≥ mean break-even fold rate) and the
     `(reported, no pass bar)` marker at the end of the bluff line: TASK-16.12. This story leaves that marker and the
@@ -39,12 +41,12 @@ that AC#7 (3-seat all-TAG aggression above 65) cannot be reached by any `tag.jso
   - Bluff bands at table sizes other than 6, in Sit & Go, in replay mode, or in `playtest:million` / shard reports.
   - Any change to bluff rules or other bot code (`src/bots/*.ts`, `src/advice/**`, `src/engine/**`), any other
     style JSON, `MAX_BLUFF_OPPONENTS`, or TAG's preflop mixed spots.
-  - Raising 3-seat TAG aggression through TAG's value play (calls/raises): outside a bluffing story (Q-1 (b)).
-  - Loosening any assertion. Editing any locked test except the Q-1 (a) re-pin, and that only with the user's approval.
+  - Raising 3-seat TAG aggression through TAG's value play (calls/raises): outside a bluffing story (Q-1).
+  - Loosening any assertion or editing any locked test other than the user-approved Q-1 re-pin (D-5).
   - CI, workflow or tooling changes; new e2e tests; UI text.
 - Scope budget: files=10, lines=450   (style-check.ts ≈ 25; bluff-check.ts ≈ 50; cli.ts ≈ 15; tag.json ≈ 4;
   acceptance test ≈ 190; bluff-check.test.ts ≈ 90; cli.test.ts ≈ 4; package.json 1; style-stats.md ≈ 15;
-  check-styles-three-seats re-pin ≈ 4 if Q-1 (a). Build log and story doc not counted.)
+  check-styles-three-seats re-pin ≈ 4 (D-5). Build log and story doc not counted.)
 
 ### Assumptions (decided without asking — reviewed by the user after completion)
 | ID | Assumption | Reversible? | Rationale | Alternatives |
@@ -122,9 +124,10 @@ that AC#7 (3-seat all-TAG aggression above 65) cannot be reached by any `tag.jso
 ## 4. Decisions
 | ID | Decision | Alternatives considered | Rationale | Material? | Approved by |
 |---|---|---|---|---|---|
-| D-1 | Keep every `tag.json` probability and factor (0.35 / 0.6 / 0.3 / 1.5 / 1.3). | Raise the bluff values to push 3-seat aggression up. Rows 5–8 show this cannot work: 62.6 at most, and river share 23.5% / HU c-bet 86.0% break AC#1 first. | Current values meet AC#1, #2, #4 and #6 with margin. No bluff setting reaches AC#7. | yes | n/a (measured; see Q-1) |
+| D-1 | Keep every `tag.json` probability and factor (0.35 / 0.6 / 0.3 / 1.5 / 1.3). | Raise the bluff values to push 3-seat aggression up. Rows 5–8 show this cannot work: 62.6 at most, and river share 23.5% / HU c-bet 86.0% break AC#1 first. | Current values meet AC#1, #2, #4, #6 and the amended AC#7 (62.0 inside 45–66) with margin. | yes | user (Q-1) |
 | D-2 | Add the REQ-111 bands to the existing band table: `StyleBands` gains optional `riverBluffShare?: Band` and `headsUpCbetRate?: Band`, and `STYLE_BANDS.TAG` sets `[8, 20]` and `[60, 80]`. | A separate `BLUFF_BANDS` constant. `main` has no slot to inject it in tests, so its signature would need a sixth parameter. | Tests already inject `bands` through `main` (`cli.ts:427`). Optional fields keep every existing band-table literal in locked tests valid. TASK-16.8 can add the Maniac's bands the same way. | no | n/a |
 | D-3 | Bluff band failures print as `Outside band: TAG river bluff share 7.9% (band 8.0-20.0%)` / `Outside band: TAG heads-up c-bet rate 80.1% (band 60.0-80.0%)`, listed after the style `Outside band` lines and before `One action only`. They make the `Style check:` verdict `failed`, so the run exits 1 through the existing `stylesPassed`. A judged figure in the `Bluffs: TAG` line gets ` (band lo-hi%)` after its `(part/whole)`. | Print a separate `Bluff check: passed/failed` verdict inside the bluff block. That needs a second verdict line and a second exit flag, and it splits one `--check-styles` outcome in two. | One verdict per `--check-styles` run. The bluff block layout stays as TASK-16.6 locked it (`Bluff stats:`, `Bluffs:` lines, then `Style stats:`). | yes | user (Q-2) |
+| D-5 | Re-pin the locked `tests/playtest/check-styles-three-seats.acceptance.test.ts` (owner TASK-7.46, already unlocked under TASK-7.46): replace `expect(aggression).toBeGreaterThan(65)` (`:38`) with `expect(aggression).toBeGreaterThanOrEqual(45)`, keep `toBeLessThanOrEqual(66)` (`:39`), and replace the comment at `:37` ("Above the old 65 ceiling: this run needs the TASK-7.46 band.") with a `// TASK-16.7 Q-1 (user-approved):` comment saying the check is TAG's REQ-027 band 45-66, that the measured seed-42 value is 62.0, and that the drop from 65.2 came from TAG calling more after REQ-113 (TASK-17.1 Q-7), not from bluffing; no `tag.json` bluff setting gets above 62.6. Nothing else in the file changes. | (b) move AC#7 to a value-play story and leave the test red; (c) keep `> 65`, so the story cannot finish | Rows 2, 5–8 of §3 show no bluff setting reaches 65; the band 45–66 is the REQ-027 TAG band the test already pins in its regex (`:34`). | yes | user (Q-1) |
 | D-4 | Re-pin the `--check-styles` help line in the unit test `tests/playtest/cli.test.ts:116, 635` (owner TASK-6.30/6.31, not locked) to the Q-2 text. | Leave the help text stale | The help line would otherwise say only VPIP, PFR and aggression are judged | no | n/a |
 
 ## 5. Design
@@ -139,7 +142,7 @@ that AC#7 (3-seat all-TAG aggression above 65) cannot be reached by any `tag.jso
 - `tests/playtest/cli.test.ts` — help-line re-pin (SPEC-08).
 - `package.json` — append `tests/playtest/tag-bluff-profile.acceptance.test.ts` to `test:slow`.
 - `docs/stats/style-stats.md` — bands paragraph, 3-seat sentence (SPEC-15).
-- `tests/playtest/check-styles-three-seats.acceptance.test.ts` — only under Q-1 (a), with the user's approval.
+- `tests/playtest/check-styles-three-seats.acceptance.test.ts` — Q-1 re-pin (D-5, SPEC-13).
 
 ### Components, interfaces and data
 ```ts
@@ -185,7 +188,7 @@ export function formatBluffReport(tallies: ReadonlyMap<StyleName, BluffTally>, j
   `Bluffs: TAG, continuation-bet bluffs 9978, semi-bluffs 3763, river bluffs 2214, river bluff share 11.0% (2214/…) (band 8.0-20.0%), heads-up c-bet rate 74.3% (…/…) (band 60.0-80.0%), pure bluffs won without showdown 36.8% (…), mean break-even fold rate 17.9% (reported, no pass bar)`.
 
 ### Error handling and configuration
-- No new errors or options. Help line (Q-2 recommended text):
+- No new errors or options. Help line (approved by Q-2):
   `--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band, every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged), and, on an all-TAG 6-max cash run, TAG's river bluff share and heads-up c-bet rate are inside their REQ-111 bands; the bands are judged over 100,000 hands (REQ-027, REQ-111), so shorter runs can fail from sample noise`
 
 ## 6. Behaviour specification
@@ -234,8 +237,11 @@ export function formatBluffReport(tallies: ReadonlyMap<StyleName, BluffTally>, j
 ### SPEC-05: the default bands are TAG's REQ-111.1 bands
 - Verifies: AC#1, AC#3
 - Behaviour: Given `STYLE_BANDS`, Then `STYLE_BANDS.TAG.riverBluffShare` is `[8, 20]` and `headsUpCbetRate` is
-  `[60, 80]`; no other style has either band; TAG's VPIP/PFR/aggression bands are `[18, 26]`, `[14, 22]`, `[45, 66]`.
-- Verification: acceptance `tests/playtest/tag-bluff-profile.acceptance.test.ts::TAG carries the REQ-111.1 bluff bands and no other style has them`
+  `[60, 80]`, and TAG's VPIP/PFR/aggression bands are `[18, 26]`, `[14, 22]`, `[45, 66]`. On the runs judged here
+  (all-TAG 6-max cash), only TAG's two bluff bands are added by this story: Calling station and Rock have neither
+  band. The test does not assert on Maniac's bluff bands, so TASK-16.8 may later add them through the same
+  `StyleBands` fields without editing this test.
+- Verification: acceptance `tests/playtest/tag-bluff-profile.acceptance.test.ts::TAG carries the REQ-111.1 bluff bands added by this story`
 
 ### SPEC-06: no river bets or no heads-up spots is outside and prints n/a with the band
 - Verifies: AC#3
@@ -287,17 +293,16 @@ export function formatBluffReport(tallies: ReadonlyMap<StyleName, BluffTally>, j
   41.2 (3 seats) and 41.1 (4 seats), and aggression, VPIP, PFR and WSD are inside the 6-max healthy ranges (§3 rows 1–3).
 - Verification: command `TLH_SLOW_TESTS=1 npx vitest run tests/advice/postflop-folding.acceptance.test.ts tests/bots/tag-short-handed-playtest.acceptance.test.ts`
 
-### SPEC-13: 3-seat all-TAG --check-styles
+### SPEC-13: 3-seat all-TAG --check-styles passes with TAG aggression inside 45-66
 - Verifies: AC#7
-- Behaviour: Given `tests/playtest/check-styles-three-seats.acceptance.test.ts`, When it runs with
-  `TLH_SLOW_TESTS=1`, Then it passes. [NEEDS CLARIFICATION: Q-1. No `tag.json` bluff setting gets 3-seat TAG
-  aggression above 65: every setting from bluffing off to the maximum measures 62.0–62.6 (§3 rows 2, 5–8), and the
-  current 62.0 fails the test's `> 65` check. Recommended (a): amend AC#7 to "the 3-seat run passes --check-styles with TAG
-  aggression inside its REQ-027 band 45–66", and, with your approval, re-pin the test's `toBeGreaterThan(65)` to
-  `toBeGreaterThanOrEqual(45)` with a comment citing this measurement (owner TASK-7.46). Alternatives: (b) move AC#7 to a new
-  story that changes TAG's short-handed value play (calls/raises), and leave the test red in the slow group until
-  then; (c) keep AC#7 as written, which leaves this story unable to finish.]
-- Verification: command `TLH_SLOW_TESTS=1 npx vitest run tests/playtest/check-styles-three-seats.acceptance.test.ts`
+- Behaviour: Given `tests/playtest/check-styles-three-seats.acceptance.test.ts` re-pinned as D-5 (user-approved,
+  Q-1), When it runs with `TLH_SLOW_TESTS=1` (seed 42, 100,000 hands, `--size 3 --check-styles`), Then it passes: exit
+  0, empty stderr, `Style check: passed`, no `Outside band: TAG ` and no `One action only:` line, and the TAG
+  aggression printed with `(band 45.0-66.0%)` is >= 45 and <= 66 (expected 62.0, §3 row 2). The file's diff against
+  main is only the D-5 change: `toBeGreaterThan(65)` becomes `toBeGreaterThanOrEqual(45)`, `toBeLessThanOrEqual(66)`
+  stays, and the old ":37" comment is replaced by a comment starting `// TASK-16.7 Q-1 (user-approved):` that cites
+  the measured 62.0 and its cause (TAG calling more after REQ-113, not bluffing).
+- Verification: command `TLH_SLOW_TESTS=1 npx vitest run tests/playtest/check-styles-three-seats.acceptance.test.ts && git diff main...HEAD -- tests/playtest/check-styles-three-seats.acceptance.test.ts`
 
 ### SPEC-14: lint, typecheck, unit suite, coverage and CI
 - Verifies: DoD#2, DoD#3, DoD#8
@@ -309,7 +314,7 @@ export function formatBluffReport(tallies: ReadonlyMap<StyleName, BluffTally>, j
 - Verifies: DoD#5, DoD#9
 - Behaviour: Given `docs/stats/style-stats.md`, Then its playtest CLI section says that on an all-TAG 6-max cash
   `--check-styles` run TAG's river bluff share (8–20%) and heads-up c-bet rate (60–80%) are judged with `Outside band` lines,
-  and its 3-seat sentence gives the measured 3-seat TAG aggression after Q-1, not 65.2%. The story document
+  and its 3-seat sentence (`docs/stats/style-stats.md:92`) gives the measured 3-seat TAG aggression (62.0%, inside the 45–66 band per Q-1), not 65.2%. The story document
   (Backlog.md) records the Mixed 6-max figures (SPEC-09) and the all-TAG figures (SPEC-01, SPEC-12).
 - Verification: manual `backlog doc list --plain` shows the TASK-16.7 story document with the Mixed `--check-styles` figures; `docs/stats/style-stats.md` read by the Judge
 
@@ -358,16 +363,10 @@ export function formatBluffReport(tallies: ReadonlyMap<StyleName, BluffTally>, j
   4. The slow tests in SPEC-11..SPEC-13.
 
 ## 11. Open questions
-- [NEEDS CLARIFICATION: Q-1 (AC#7). No `tag.json` bluff or factor setting can get 3-seat all-TAG aggression above 65
-  (measured 62.0–62.6 across settings from bluffing off to the maximum; §3 rows 2, 5–8), so
-  `check-styles-three-seats` cannot pass unedited. Recommended (a): amend AC#7 to "inside its REQ-027 band 45–66" and
-  re-pin the locked test's `> 65` check to `≥ 45` (owner TASK-7.46; this loosens a locked assertion, so it needs
-  your approval). (b): move AC#7 to a new story on TAG's short-handed value play and leave the slow test red until
-  then. (c): keep AC#7 unchanged, so the story cannot finish.]
-- [NEEDS CLARIFICATION: Q-2 (CLI text). Recommended: the D-3 line formats (`… (band 8.0-20.0%)` after a judged figure;
-  `Outside band: TAG river bluff share 7.9% (band 8.0-20.0%)` and `Outside band: TAG heads-up c-bet rate 80.1% (band
-  60.0-80.0%)` printed with the style Outside band lines, so they make `Style check: failed`) and the §5 help line.
-  Alternative: a separate `Bluff check: passed|failed` verdict in the bluff block.]
+None. Resolved:
+- Q-1 (AC#7), user-approved 2026-12-15, option (a): AC#7 now reads "the 3-seat all-TAG run passes --check-styles
+  with TAG aggression inside its REQ-027 band 45-66"; the locked 3-seat test is re-pinned as D-5 (SPEC-13).
+- Q-2 (CLI text), recommended option accepted: the D-3 line formats and the §5 help line (SPEC-03, SPEC-06..SPEC-08).
 
 ## 12. Clarifications log
 See `doit/TASK-16.7/qa.md`.

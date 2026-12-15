@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T14:35:00Z'
+updated_date: '2026-12-15T15:01:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -50,7 +50,7 @@ Plan key: E01-S07 · Dream: bot-bluffing
 - [ ] #4 Given `npm run playtest -- --hands 100000 --lineup mixed --size 6 --check-styles`, When it finishes, Then every style's VPIP, PFR and aggression is inside its REQ-027 band [REQ-111.6]
 - [ ] #5 Given the shards --strength run, When it finishes, Then the REQ-030.1 and REQ-030.3 checks pass [REQ-111.7]
 - [ ] #6 Given the all-TAG playtests at 6-max, 3 and 4 seats (tests/advice/postflop-folding.acceptance.test.ts, tests/bots/tag-short-handed-playtest.acceptance.test.ts in the opt-in slow group), When TAG bluffs per its profile, Then all-TAG WTSD is back within the healthy 6-max ceiling of 42 and both slow tests pass unedited
-- [ ] #7 Given tests/playtest/check-styles-three-seats.acceptance.test.ts (opt-in slow group), When TAG bluffs per its profile, Then the 3-seat TAG aggression is again above 65 and within 66 and the test passes unedited
+- [ ] #7 Given tests/playtest/check-styles-three-seats.acceptance.test.ts (opt-in slow group), When TAG bluffs per its profile, Then the 3-seat all-TAG run passes --check-styles with TAG aggression inside its REQ-027 band 45-66 (user-approved re-pin of the former > 65 check, Q-1)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -65,6 +65,18 @@ Plan key: E01-S07 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Optional riverBluffShare / headsUpCbetRate bands on StyleBands; TAG's bands judged on all-TAG 6-max cash --check-styles runs
+2. Judged figures print their band; out-of-band figures print 'Outside band' lines and fail the style check (exit 1); help line updated
+3. tag.json values unchanged; river-bluff and c-bet justifications name the bands they keep
+4. Re-pin check-styles-three-seats to TAG's REQ-027 band 45-66 (user-approved Q-1, TASK-7.46)
+5. New 100k all-TAG profile test in test:slow; docs sentence fixed (62.0%)
+
+Full spec: doit/TASK-16.7/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
