@@ -3,96 +3,96 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-report.acceptance.test.ts::AC#1 a seeded playtest prints one bluff line per seated style with its bluff counts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-report.acceptance.test.ts::AC#2 ten river bets with two river bluffs print a 20.0% river bluff share`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-report.acceptance.test.ts::AC#3 50 heads-up raised flops with 10 opponent leads give a 70.0% c-bet rate`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-report.acceptance.test.ts::AC#4 three pure bluffs, two won without showdown, print 66.7% and a 20.0% mean break-even fold rate`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-report.acceptance.test.ts::AC#5 a figure with no river bets, heads-up raised flops or pure bluffs reads n/a`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-report.acceptance.test.ts::AC#6 Mixed runs mark the profit figures as reported with no pass bar and they never change the exit code`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#1, AC#2, AC#3, AC#4, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-report.acceptance.test.ts::a real Mixed run's bluff figures match an independent recomputation`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#1",
     "verification": "unit `tests/playtest/bluff-check.test.ts::violating hands count nothing and their records are dropped`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#1",
     "verification": "unit `tests/playtest/bluff-check.test.ts::line-up hands count bot seats under their style and never the user seat`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#1",
     "verification": "unit `tests/playtest/bluff-check.test.ts::only heads-up flops of the last preflop raiser are c-bet spots`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1",
     "verification": "unit `tests/playtest/bluff-check.test.ts::only fold-outs won by the bluffer count as won without showdown`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#1",
     "verification": "unit `tests/playtest/bluff-check.test.ts::figures round to one decimal, read n/a on zero denominators and print in style order`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#1, DoD#2",
     "verification": "unit `tests/playtest/cli.test.ts::replay mode prints no bluff block`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#2, DoD#3, DoD#8",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#4, DoD#5",
     "verification": "command `npm run -s playtest -- --hands 100000 --seed 42 --size 6 --lineup mixed --check-styles`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#6, DoD#7, DoD#9",
     "verification": "command `git diff --name-only dfe1f421...HEAD`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

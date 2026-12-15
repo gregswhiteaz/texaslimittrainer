@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..07 correctness (counting rules A-1..A-8)","result":"pass"},
+{"item":"SPEC-01..13 test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/playtest/style-check.ts:cast-instead-of-narrowing","severity":"NIT","file":"src/playtest/style-check.ts","line":101,"issue":"StyleCheck.add casts countedSeatStyles(hand) with `as ReadonlyMap` although the earlier result===null guard is the only reason it is non-null.","evidence":"const styleOf = countedSeatStyles(hand) as ReadonlyMap<SeatNumber, StyleName>;","fix":"Optional: leave as is, or narrow with an explicit null check."},
+{"fingerprint":"src/playtest/bluff-check.ts:befr-null-fallback","severity":"NIT","file":"src/playtest/bluff-check.ts","line":87,"issue":"`record.breakEvenFoldRate ?? 0` silently counts a null rate as 0 for pure bluffs, which the spec says cannot be null.","evidence":"t.breakEvenTotal += record.breakEvenFoldRate ?? 0;","fix":"Acceptable; no change needed."},
+{"fingerprint":"doit/TASK-16.6:scope-budget-exceeded","severity":"NIT","file":"tests/bots/tag-playtest.acceptance.test.ts","line":60,"issue":"8 files and about 930 changed lines against a budget of 7 files and 800 lines. The extra file is the recorded Q-2 re-pin. The byte-identity assertion is unchanged; only the makePolicy seam now passes the sink.","evidence":"git diff shows a one-line seam change plus a comment.","fix":"None; already recorded in qa.md."}],
+"summary":"Implementation matches A-1..A-8: river bets only, last preflop raiser with exactly one other non-folded dealt-in seat and no earlier flop bet, a pure-bluff win needs endedBy fold plus the bluffer among the winners, n/a on zero denominators, user seat and violating or abandoned hands dropped with the buffer cleared, no block in replay mode, exit code untouched. The unit tests use hand-built hands covering multiway, preflop end, limped pot, opponent-leads, post-action fold, and wrong-winner or showdown cases with exact counts, so wrong counting would fail them. The three new test files (bluff-check unit, bluff-report acceptance, cli.test replay case) pass when run. The Q-2 re-pin only passes the sink. The D-5 string re-pins are fine. No CI or e2e added. No BLOCKER or MAJOR findings."}

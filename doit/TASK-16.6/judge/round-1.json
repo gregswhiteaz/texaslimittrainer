@@ -1,0 +1,119 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 2189,
+  "failed": 0,
+  "notes": "551 files passed, 12 skipped; 69 tests skipped. Coverage: lines 91.59% overall, bluff-check.ts 100% lines. Also lint and typecheck exit 0. The opt-in slow subset (tag-playtest, check-styles, bot-results, invariants, playtest acceptance with TLH_SLOW_TESTS=1): 5 files, 35 tests passed, exit 0."
+ },
+ "end_to_end": {
+  "command": "npm run -s playtest -- --hands 1000 --seed 42 --size 6 --lineup mixed (plus spec judge steps: --hands 20000 --seed 42 --size 6, and the 100k Mixed --check-styles)",
+  "result": "PASS",
+  "expected": "A Bluff stats: header and 4 Bluffs: lines in style order between Line-up and Style stats:, all ending '(reported, no pass bar)', exit 0. 20k all-TAG TAG line: 2000/754/435, 10.9% (435/3976), 74.9% (4908/6551). 100k Mixed: style figures equal TASK-16.5's.",
+  "actual": "Exit 0. Line-up line \u2192 Bluff stats: \u2192 Bluffs: TAG (28/24/14, 12.1% (14/116), 74.0% (57/77), 26.2% (11/42), 21.6%), Calling station, Maniac, Rock \u2192 Style stats:. 20k all-TAG: 'continuation-bet bluffs 2000, semi-bluffs 754, river bluffs 435, river bluff share 10.9% (435/3976), heads-up c-bet rate 74.9% (4908/6551), pure bluffs won without showdown 37.2% (905/2435), mean break-even fold rate 17.7%'. 100k Mixed --check-styles: exit 0, Style check: passed, 0 violations, TAG 18.8/14.4/63.2, user 1.58 BB/100, all as in TASK-16.5."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity TASK-16.6 exit 0, no output. In the diff, the locked-test edit is only the approved Q-2 seam change in tests/bots/tag-playtest.acceptance.test.ts (makePolicy now passes the sink; the byte-identity assertion is unchanged; a formal unlock is recorded in doit/TASK-6.1/state.json). The cli.test.ts strings changed only by the D-5 re-pin. No test-input recognition, hard-coded expected values, early returns or mocks of the unit under test. A holdout recount over 6 configurations matched the output byte for byte."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "AC#1 test passes in npm test; it compares printed c-bet/semi/river counts to a runPlaytest onBet tally, checks style order vs Style: lines, and checks Style stats: follows. Holdout: six runs (Mixed 6-max 1000 seed 42, all-TAG 6-max, heads-up, 10-max Mixed, sng Mixed, 3-seat soft) give a Bluff stats: header directly after the Table/Line-up line, then one Bluffs: line per seated style in TAG/Calling station/Maniac/Rock order, then Style stats:. Every line matched byte for byte a line rebuilt independently from bet records and hand results. All exited 0."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "AC#2 passes (10 river bets, 2 bluffs, plus 1 river raise gives 'river bluff share 20.0% (2/10)'). Holdout: the river-bet denominator, recomputed from bet-type river records only, matches the CLI in all six runs. A unit-level tally with 2/3 printed 66.7% (2/3)."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "AC#3 passes with 55 real scripted 3-seat hands, giving 70.0% (28/40). Holdout: the heads-up spot rule was rewritten as a sequential walk (last preflop raiser, live seats minus folds before its first flop action, no earlier flop bet). It matches the CLI in all six runs, including heads-up and 10-max. Each counted heads-up c-bet also matched a bet record with liveOpponents 1 and betsOnStreet 0 (no mismatch). The 20k all-TAG run prints 74.9% (4908/6551), the same as TASK-16.5's independent figure."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "AC#4 passes (66.7% (2/3), mean 20.0%), using real fold-out and showdown hands. Holdout: the won-without-showdown share (ended by fold and the bluffer among the award winners) and the BEFR mean match the CLI in all six runs. A unit tally with a 0.5/3 total printed 16.7%, and 0/3 printed 0.0% (0/3)."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "AC#5 passes, with an exact full-line check for all n/a and for river bets without pure bluffs. Holdout: an empty tally gives all-null figures with no NaN. In the real Mixed run, Calling station/Maniac/Rock lines show 'pure bluffs won without showdown n/a, mean break-even fold rate n/a'."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "AC#6 passes (Mixed 300 hands, seeds 1-10, with and without --check-styles and wide bands; exit 0 iff 'Style check: passed' and 0 violations; at least 1 TAG share below its BEFR). Holdout: on the same Mixed run, narrow bands still exit 1 and wide bands exit 0, with the bluff block printed under --check-styles. The exit code depends only on the style check. Every printed line ends '(reported, no pass bar)'."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "The independent-recomputation test passes; it reimplements A-1..A-6 without importing bluff-check internals. Holdout: my own recomputation of the 1000-hand Mixed seed 42 run gives exactly the CLI lines. TAG: river bluff share 12.1% (14/116), heads-up c-bet rate 74.0% (57/77), won without showdown 26.2% (11/42), mean BEFR 21.6%, the same as the spec prototype."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Unit test passes; it uses a real violating hand from playHand and checks that the buffer is dropped and the output is ''. Holdout: a violating hand and an abandoned hand (result null) each leave tallies() empty, and the buffered records do not leak."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "Unit test passes (keys TAG and Rock, the user-seat raiser adds no spot). Holdout: in line-up runs (Mixed 6/10-max, soft 3-seat, sng) the user seat never appears. The seated styles equal the bot styles, and the counts equal a recount that excludes the user seat."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "Unit test passes; it covers multiway, ending preflop, a limped pot, a fold after the raiser's action (counted), and an opponent leading (excluded), with exact counts. Holdout: the sequential-walk recount matches the CLI on real hands in all six configurations."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "Unit test passes (pureBluffs 3, pureBluffsWon 1, semi-bluff kept out of pureBluffs and breakEvenTotal; 0.6 total). Holdout: the won-without-showdown recount matches the CLI on real runs."
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "Unit test passes (66.7, 12.5, 0.0% (0/5), n/a, STYLE_ORDER, '' for an empty map). Holdout: a map inserted as Rock then TAG prints TAG first. 1/8 gives 12.5% (1/8), there is no NaN, the output ends with a newline, an empty map gives '', and EMPTY_BLUFF_TALLY is frozen."
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "The cli.test 'replay mode prints no bluff block' test passes, and so do the re-pinned 'Bluff stats: ' adjacency strings (approved D-5). Holdout: --replay-code with and without --lineup mixed exits 0 with no Bluff stats:/Bluffs: line. --help and bad-argument output have no bluff text. Recorded deviation Q-2: the locked tag-playtest AC#5 changed only its makePolicy seam to pass the sink, and the byte-identity assertion (run.stdout === out) is unchanged. The test passes under TLH_SLOW_TESTS=1, as do check-styles, bot-results, invariants and playtest acceptance."
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "npm run lint \u2192 exit 0 (eslint and prettier clean); npm run typecheck \u2192 exit 0; npm test \u2192 exit 0, 551 files / 2189 tests passed, 69 skipped. Coverage: overall lines 91.59%, src/playtest 100% lines, bluff-check.ts 100% lines. CI not observed by the judge."
+  },
+  {
+   "spec": "SPEC-15",
+   "result": "PASS",
+   "evidence": "npm run -s playtest -- --hands 100000 --seed 42 --size 6 --lineup mixed --check-styles \u2192 exit 0, 'Style check: passed', 0 violations. TAG 18.8/14.4/63.2, Station aggr 16.6, Maniac 81.2, Rock 49.1, user 1.58 BB/100, ended at showdown 39840: all equal TASK-16.5's figures. The bluff lines equal those recorded in build-log.md. The new tests play at most 1000 hands per run, and nothing was added to test:slow."
+  },
+  {
+   "spec": "SPEC-16",
+   "result": "PASS",
+   "evidence": "git diff --name-only dfe1f421...HEAD shows src/playtest/{bluff-check,cli,style-check}.ts, tests/playtest/*, docs/stats/style-stats.md and doit/TASK-16.6/**, plus backlog task files, doit/.active, doit/TASK-6.1/state.json (a formal unlock record) and tests/bots/tag-playtest.acceptance.test.ts (Q-2 recorded deviation). There are no UI, network, storage or engine/bot changes. The docs paragraph defines A-1..A-4, n/a and 'reported, no pass bar'."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-1-01",
+   "severity": "LOW",
+   "spec": "SPEC-13",
+   "expected_vs_actual": "Expected: the locked tag-playtest acceptance test passes unedited. Actual: its makePolicy seam was edited to pass the decision sink (Q-2, auto-accepted); the assertions are unchanged and the test passes.",
+   "fix": "None needed; recorded deviation. Relock tests/bots/tag-playtest.acceptance.test.ts (TASK-6.1 relock_pending)."
+  },
+  {
+   "id": "J-1-02",
+   "severity": "LOW",
+   "spec": "SPEC-14",
+   "expected_vs_actual": "Expected: the CI workflow on doit/TASK-16.6 is green. Actual: the judge did not observe CI; local lint, typecheck and npm test are green.",
+   "fix": "Confirm CI after push."
+  }
+ ],
+ "summary": "All 16 SPEC items pass. The bluff block appears between Line-up/Table and Style stats in run mode only. Its figures match an independent holdout recount byte for byte across 6 configurations and reproduce TASK-16.5's all-TAG figures exactly. The exit code is unaffected, and the 100k Mixed run shows bot play unchanged. No blocking findings."
+}

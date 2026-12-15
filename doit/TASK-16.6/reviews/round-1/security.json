@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "playtest CLI reporting (src/playtest) and tests; Node-only maintainer tool, no storage, network, URL parsing, HTML rendering, dependency or CI change", "findings": []}
