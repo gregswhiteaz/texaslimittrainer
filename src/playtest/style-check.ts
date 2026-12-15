@@ -23,11 +23,22 @@ export interface StyleBands {
   readonly vpip: Band;
   readonly pfr: Band;
   readonly aggression: Band;
+  /** REQ-111 river bluff share band, percent, inclusive; judged only where the CLI judges the style's bluffs. */
+  readonly riverBluffShare?: Band;
+  /** REQ-111 heads-up continuation-bet rate band (value and bluff). */
+  readonly headsUpCbetRate?: Band;
 }
 export type StyleBandTable = Readonly<Record<StyleName, StyleBands>>;
-/** REQ-027.1 (TAG), REQ-027.2 (Calling station), REQ-027.3 (Maniac) and REQ-027.4 (Rock). */
+/** REQ-027.1 (TAG), REQ-027.2 (Calling station), REQ-027.3 (Maniac) and REQ-027.4 (Rock); TAG's bluff bands
+ *  are REQ-111.1. */
 export const STYLE_BANDS: StyleBandTable = {
-  TAG: { vpip: [18, 26], pfr: [14, 22], aggression: [45, 66] },
+  TAG: {
+    vpip: [18, 26],
+    pfr: [14, 22],
+    aggression: [45, 66],
+    riverBluffShare: [8, 20],
+    headsUpCbetRate: [60, 80],
+  },
   'Calling station': { vpip: [45, 65], pfr: [3, 10], aggression: [10, 25] },
   Maniac: { vpip: [50, 75], pfr: [35, 60], aggression: [65, 85] },
   Rock: { vpip: [8, 15], pfr: [6, 12], aggression: [35, 55] },
@@ -162,16 +173,19 @@ export const MIN_JUDGED_DECISIONS = 10;
 
 const percent = (value: number | null): string =>
   value === null ? NO_STAT : `${value.toFixed(1)}%`;
-const bandText = ([low, high]: Band): string => `(band ${low.toFixed(1)}-${high.toFixed(1)}%)`;
+export const bandText = ([low, high]: Band): string =>
+  `(band ${low.toFixed(1)}-${high.toFixed(1)}%)`;
 const mixedText = (style: StyleName, spot: SpotType, c: MixedCounts): string =>
   `${style} ${spot}, recommended ${c.recommended}, alternative ${c.alternative}`;
 
-/** The style block (whole lines): '' when no style was counted and !check. passed is true when !check. */
+/** The style block (whole lines): '' when no style was counted and !check. passed is true when !check.
+ *  `extraOutside` lines (e.g. bluff bands) are listed after the style Outside band lines and fail the check. */
 export function formatStyleReport(
   counts: ReadonlyMap<StyleName, StyleCounts>,
   mixed: ReadonlyMap<StyleName, ReadonlyMap<SpotType, MixedCounts>>,
   check: boolean,
   bands: StyleBandTable = STYLE_BANDS,
+  extraOutside: readonly string[] = [],
 ): { readonly text: string; readonly passed: boolean } {
   if (counts.size === 0) {
     return check
@@ -216,6 +230,7 @@ export function formatStyleReport(
         }
       }
     }
+    outside.push(...extraOutside);
     lines.push(...notJudged, ...outside, ...oneAction);
     lines.push(`Style check: ${outside.length + oneAction.length === 0 ? 'passed' : 'failed'}`);
   }

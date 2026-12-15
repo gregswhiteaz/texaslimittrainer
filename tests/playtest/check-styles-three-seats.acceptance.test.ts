@@ -34,8 +34,10 @@ describe('TAG style band at 3 seats (TASK-7.46)', () => {
       const match = /aggression (\d+\.\d)% \(band 45\.0-66\.0%\)/.exec(tagLine as string);
       expect(match, tagLine).not.toBeNull();
       const aggression = Number((match as RegExpExecArray)[1]);
-      // Above the old 65 ceiling: this run needs the TASK-7.46 band.
-      expect(aggression).toBeGreaterThan(65);
+      // TASK-16.7 Q-1 (user-approved): the check is TAG's REQ-027 band 45-66. Measured at seed 42: 62.0.
+      // The drop from 65.2 came from TAG calling more after REQ-113 (TASK-17.1 Q-7), not from bluffing;
+      // no tag.json bluff setting gets above 62.6.
+      expect(aggression).toBeGreaterThanOrEqual(45);
       expect(aggression).toBeLessThanOrEqual(66);
     },
     SLOW_TIMEOUT_MS,

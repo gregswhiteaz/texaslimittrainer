@@ -9,9 +9,13 @@ import {
   bluffFigures,
   EMPTY_BLUFF_TALLY,
   formatBluffReport,
+  judgeBluffBands,
   type BluffTally,
+  type JudgedBluffBands,
 } from '../../src/playtest/bluff-check';
 import { handReplayCode, playHand, type PlayedHand } from '../../src/playtest/runner';
+import { formatStyleReport, STYLE_BANDS } from '../../src/playtest/style-check';
+import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
 
 /** Hand `k` of seed 42 at 6 seats, all TAG, played clean. */
 const played = (k: number): PlayedHand => playHand(handReplayCode(42, k), 6, 1, k);
@@ -297,5 +301,132 @@ describe('BluffCheck', () => {
     );
     expect(text).not.toContain('NaN');
     expect(formatBluffReport(new Map())).toBe('');
+  });
+});
+
+const TAG_BANDS: JudgedBluffBands = new Map([
+  ['TAG', { riverBluffShare: [8, 20], headsUpCbetRate: [60, 80] }],
+]);
+
+describe('judgeBluffBands', () => {
+  it('judgeBluffBands treats missing figures as outside and skips unjudged styles and undefined bands', () => {
+    const empty = new Map<StyleName, BluffTally>([['TAG', EMPTY_BLUFF_TALLY]]);
+    expect(judgeBluffBands(empty, TAG_BANDS)).toEqual([
+      'Outside band: TAG river bluff share n/a (band 8.0-20.0%)',
+      'Outside band: TAG heads-up c-bet rate n/a (band 60.0-80.0%)',
+    ]);
+    const judgedText = formatBluffReport(empty, TAG_BANDS);
+    expect(judgedText).toContain(
+      'river bluff share n/a (band 8.0-20.0%), heads-up c-bet rate n/a (band 60.0-80.0%), pure bluffs',
+    );
+    expect(judgedText.trimEnd().endsWith('(reported, no pass bar)')).toBe(true);
+
+    const plain = formatBluffReport(empty);
+    expect(judgeBluffBands(empty, new Map())).toEqual([]);
+    expect(formatBluffReport(empty, new Map())).toBe(plain);
+    expect(plain).toContain('river bluff share n/a, heads-up c-bet rate n/a, pure bluffs');
+
+    const rockOnly: JudgedBluffBands = new Map([
+      ['Rock', { riverBluffShare: [8, 20], headsUpCbetRate: [60, 80] }],
+    ]);
+    expect(judgeBluffBands(empty, rockOnly)).toEqual([]);
+    expect(formatBluffReport(empty, rockOnly)).toBe(plain);
+
+    const riverOnly: JudgedBluffBands = new Map([['TAG', { riverBluffShare: [8, 20] }]]);
+    expect(judgeBluffBands(empty, riverOnly)).toEqual([
+      'Outside band: TAG river bluff share n/a (band 8.0-20.0%)',
+    ]);
+    expect(formatBluffReport(empty, riverOnly)).toContain(
+      'river bluff share n/a (band 8.0-20.0%), heads-up c-bet rate n/a, pure bluffs',
+    );
+    expect(judgeBluffBands(empty, new Map([['TAG', {}]]))).toEqual([]);
+    expect(formatBluffReport(empty, new Map([['TAG', {}]]))).toBe(plain);
+  });
+
+  it('judges one-decimal figures with inclusive edges, styles in order, river before heads-up', () => {
+    const tally = (riverBluffs: number, headsUpBets: number): BluffTally => ({
+      ...EMPTY_BLUFF_TALLY,
+      riverBluffs,
+      riverBets: 1000,
+      headsUpBets,
+      headsUpFlops: 1000,
+    });
+    const judge = (t: BluffTally) => judgeBluffBands(new Map([['TAG', t]]), TAG_BANDS);
+    expect(judge(tally(79, 599))).toEqual([
+      'Outside band: TAG river bluff share 7.9% (band 8.0-20.0%)',
+      'Outside band: TAG heads-up c-bet rate 59.9% (band 60.0-80.0%)',
+    ]);
+    expect(judge(tally(201, 801))).toEqual([
+      'Outside band: TAG river bluff share 20.1% (band 8.0-20.0%)',
+      'Outside band: TAG heads-up c-bet rate 80.1% (band 60.0-80.0%)',
+    ]);
+    expect(judge(tally(80, 800))).toEqual([]);
+    expect(judge(tally(200, 600))).toEqual([]);
+    // 7.96% rounds to 8.0 and is inside (A-3).
+    expect(judge({ ...tally(199, 700), riverBets: 2500 })).toEqual([]);
+    expect(formatBluffReport(new Map([['TAG', tally(79, 700)]]), TAG_BANDS)).toContain(
+      'river bluff share 7.9% (79/1000) (band 8.0-20.0%), heads-up c-bet rate 70.0% (700/1000) (band 60.0-80.0%), pure bluffs',
+    );
+
+    const both: JudgedBluffBands = new Map([
+      ['Rock', { riverBluffShare: [50, 60] }],
+      ['TAG', { headsUpCbetRate: [90, 100] }],
+    ]);
+    expect(
+      judgeBluffBands(
+        new Map<StyleName, BluffTally>([
+          ['Rock', tally(100, 700)],
+          ['TAG', tally(100, 700)],
+        ]),
+        both,
+      ),
+    ).toEqual([
+      'Outside band: TAG heads-up c-bet rate 70.0% (band 90.0-100.0%)',
+      'Outside band: Rock river bluff share 10.0% (band 50.0-60.0%)',
+    ]);
+    expect(judgeBluffBands(new Map(), TAG_BANDS)).toEqual([]);
+  });
+});
+
+describe('formatStyleReport extra Outside band lines', () => {
+  const inside: StyleCounts = {
+    ...EMPTY_STYLE_COUNTS,
+    handsDealt: 1000,
+    voluntary: 220,
+    preflopRaised: 180,
+    postflopAggressive: 55,
+    postflopCalls: 45,
+  };
+  const extra = 'Outside band: TAG river bluff share 7.9% (band 8.0-20.0%)';
+
+  it('formatStyleReport lists extra Outside band lines and fails the check', () => {
+    const counts = new Map<StyleName, StyleCounts>([['TAG', inside]]);
+    const failed = formatStyleReport(counts, new Map(), true, STYLE_BANDS, [extra]);
+    expect(failed.passed).toBe(false);
+    const lines = failed.text.split('\n');
+    expect(lines.indexOf(extra)).toBeGreaterThan(0);
+    expect(lines.indexOf('Style check: failed')).toBe(lines.indexOf(extra) + 1);
+
+    const passed = formatStyleReport(counts, new Map(), true, STYLE_BANDS, []);
+    expect(passed.passed).toBe(true);
+    expect(passed.text).toContain('Style check: passed\n');
+
+    const unchecked = formatStyleReport(counts, new Map(), false, STYLE_BANDS, [extra]);
+    expect(unchecked.passed).toBe(true);
+    expect(unchecked.text).not.toContain(extra);
+    expect(unchecked.text).not.toContain('Style check');
+
+    const tooLoose = formatStyleReport(
+      new Map<StyleName, StyleCounts>([['TAG', { ...inside, voluntary: 500 }]]),
+      new Map(),
+      true,
+      STYLE_BANDS,
+      [extra],
+    );
+    const loose = tooLoose.text.split('\n');
+    const styleOutside = loose.findIndex((line) => line.startsWith('Outside band: TAG VPIP'));
+    expect(styleOutside).toBeGreaterThan(0);
+    expect(loose.indexOf(extra)).toBe(styleOutside + 1);
+    expect(loose.indexOf('Style check: failed')).toBe(styleOutside + 2);
   });
 });

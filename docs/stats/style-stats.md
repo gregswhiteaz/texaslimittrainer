@@ -88,8 +88,9 @@ near a band edge can land just outside it. For example, 2,000-hand runs in TASK-
 against its 8% floor, TAG PFR 13.7–13.9% against its 14% floor and Rock aggression 56.1–56.2% against its 55%
 ceiling. Read a short-run failure as a hint and confirm it with a 100,000-hand run.
 
-TAG's aggression band ends at 66%, the same ceiling as the 6-max and full-ring healthy ranges, since TASK-7.46:
-all-TAG play at 3 seats measures 65.2% over 100,000 hands.
+TAG's aggression band ends at 66%, the same ceiling as the 6-max and full-ring healthy ranges, since TASK-7.46.
+All-TAG play at 3 seats measures 62.0% over 100,000 hands (seed 42, TASK-16.7), inside the 45–66% band; it was
+65.2% before TAG called more after REQ-113 (TASK-17.1).
 
 Bluff figures (TASK-16.6, REQ-111.8, REQ-112.2): every run (not replay mode) also prints a `Bluff stats:` line and
 then one `Bluffs: <style>, …` line per seated style, just before `Style stats:`. They count the harness bet records
@@ -104,8 +105,15 @@ violation count for nothing). Each line gives the continuation-bet bluff, semi-b
 - mean break-even fold rate: the plain mean of bet / (pot + bet) over the same pure bluffs.
 
 Shares are rounded to one decimal and read `n/a` when the denominator is 0. Every line ends with
-`(reported, no pass bar)`: the figures are printed only and never change the exit code. Their bands come with
-TASK-16.7 (TAG), 16.8 (Maniac), 16.9 (Rock), 16.14 (Calling station) and 16.12 (the all-TAG pass bar).
+`(reported, no pass bar)`: the profit figures (won without showdown, mean break-even fold rate) are printed only.
+
+Bluff bands (TASK-16.7, REQ-111.1): on an all-TAG 6-max cash `--check-styles` run (no `--lineup`, `--size 6`),
+TAG's river bluff share must be 8–20% and its heads-up c-bet rate 60–80% (`STYLE_BANDS.TAG`, inclusive, after
+rounding to 0.1). Each judged figure prints with its band, e.g. `river bluff share 11.0% (…) (band 8.0-20.0%)`; a
+figure outside its band, or `n/a`, adds a line such as `Outside band: TAG river bluff share 7.9% (band
+8.0-20.0%)` after the style `Outside band` lines and fails the style check (exit 1). Other runs (no
+`--check-styles`, other sizes, line-ups, Sit & Go) print the bluff lines without bands. Bands for the other styles
+come with TASK-16.8 (Maniac), 16.9 (Rock) and 16.14 (Calling station), and the all-TAG pass bar with TASK-16.12.
 
 ## Display
 
