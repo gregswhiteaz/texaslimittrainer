@@ -91,6 +91,22 @@ ceiling. Read a short-run failure as a hint and confirm it with a 100,000-hand r
 TAG's aggression band ends at 66%, the same ceiling as the 6-max and full-ring healthy ranges, since TASK-7.46:
 all-TAG play at 3 seats measures 65.2% over 100,000 hands.
 
+Bluff figures (TASK-16.6, REQ-111.8, REQ-112.2): every run (not replay mode) also prints a `Bluff stats:` line and
+then one `Bluffs: <style>, …` line per seated style, just before `Style stats:`. They count the harness bet records
+(`src/playtest/bluff-check.ts`) of the same seats the style lines count (bot seats only with a line-up; hands with a
+violation count for nothing). Each line gives the continuation-bet bluff, semi-bluff and river bluff counts and:
+
+- river bluff share: river bluffs / river bets, value and bluff (river raises are not counted);
+- heads-up c-bet rate: flops where the style made the last preflop raise, had exactly one live opponent (all-in
+  counts as live) and no one had bet the flop before its first flop action; the share of those where it bet;
+- pure bluffs won without showdown: continuation-bet and river bluffs whose hand ended by a fold with the bluffer
+  among the winners, each bluff counted on its own;
+- mean break-even fold rate: the plain mean of bet / (pot + bet) over the same pure bluffs.
+
+Shares are rounded to one decimal and read `n/a` when the denominator is 0. Every line ends with
+`(reported, no pass bar)`: the figures are printed only and never change the exit code. Their bands come with
+TASK-16.7 (TAG), 16.8 (Maniac), 16.9 (Rock), 16.14 (Calling station) and 16.12 (the all-TAG pass bar).
+
 ## Display
 
 `formatStat` shows `—` when the denominator is 0 (for example W$SD before any showdown) and otherwise the

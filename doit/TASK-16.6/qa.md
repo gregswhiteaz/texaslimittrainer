@@ -1,3 +1,4 @@
 # Q&A — TASK-16.6 (autopilot)
 
 - Q-1: Wording and position of the playtest bluff block. **Answer: auto-accepted (recommended)** — a `Bluff stats:` definitions line, then one `Bluffs: <style>, …` line per seated style in style order, between the Table/Line-up lines and `Style stats:`; `n/a` for empty denominators; every line marked `(reported, no pass bar)`. No locked test changes; only two unlocked `toContain` strings in tests/playtest/cli.test.ts move from 'Style stats: ' to 'Bluff stats: '.
+- Q-2 (builder blocked, SPEC-13): locked tests/bots/tag-playtest.acceptance.test.ts AC#5 (owner TASK-6.1) compares real CLI output byte-for-byte with an in-process main() whose makePolicy seam drops the decision sink, so its bluff block reads zero. **Answer: auto-accepted (recommended)** — re-pin the seam to `makePolicy: (code, _seat, sink) => seededTagPolicy(code, sink)` with a `// TASK-16.6:` comment; the byte-identity assertion is unchanged (the sink only observes).

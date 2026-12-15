@@ -541,14 +541,16 @@ describe('playtest CLI', () => {
     expect(small.code).toBe(0);
     expect(small.out).toContain(
       'Line-up: soft, seat 1 plays the user, seat 2 Ava (Calling station), seat 3 Ben (Rock)\n' +
-        'Style stats: ',
+        // TASK-16.6: the bluff block now follows the Line-up line
+        'Bluff stats: ',
     );
     expect(small.out).not.toContain('Line-up note:');
     const sng = capture(['--hands', '3', '--game', 'sng', '--lineup', 'soft']);
     expect(sng.out).toContain('Options: --hands 3 --seed 42 --size 6 --game sng --lineup soft\n');
     expect(sng.out).toContain(
       'Line-up: soft, seat 1 plays the user, seat 2 Ava (Calling station), seat 3 Ben (Rock), seat 4 Cal (Calling station), seat 5 Dee (Rock), seat 6 Eli (Calling station)\n' +
-        'Style stats: ',
+        // TASK-16.6: the bluff block now follows the Line-up line
+        'Bluff stats: ',
     );
     expect(sng.out).not.toContain('Line-up note:');
     const six = capture(['--hands', '3', '--lineup', 'mixed']);
@@ -1038,5 +1040,15 @@ describe('playtest CLI sit-and-go levels', () => {
     expect(cashFault.out).toMatch(
       /^Replay: npm run playtest -- --replay-code [0-9a-f]{32} --size 3 --button 1$/m,
     );
+  });
+
+  it('replay mode prints no bluff block', () => {
+    const replay = capture(['--replay-code', VALID_CODE, '--size', '3', '--lineup', 'mixed']);
+    expect(replay.code).toBe(0);
+    expect(replay.out).toContain('Options: --replay-code ');
+    expect(replay.out).not.toContain('Bluff stats:');
+    expect(replay.out).not.toContain('Bluffs:');
+    const run = capture(['--hands', '20', '--size', '3', '--lineup', 'mixed']);
+    expect(run.out).toMatch(/^Bluff stats: .*\n(Bluffs: .*\n)+Style stats: /m);
   });
 });

@@ -369,6 +369,12 @@
       "event": "unlock",
       "file": "tests/bots/tag.acceptance.test.ts",
       "reason": "TASK-7.42 Q-6 approved re-pin"
+    },
+    {
+      "t": "2026-12-15T03:42:28",
+      "event": "unlock",
+      "file": "tests/bots/tag-playtest.acceptance.test.ts",
+      "reason": "TASK-16.6 Q-2 auto-accepted: pass the decision sink through the makePolicy seam so in-process output includes the bluff block; byte-identity assertion unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-6.1",
@@ -380,5 +386,7 @@
   "judge_results": {
     "1": "PASS"
   },
-  "relock_pending": []
+  "relock_pending": [
+    "tests/bots/tag-playtest.acceptance.test.ts"
+  ]
 }

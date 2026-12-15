@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-11-26T00:07:00Z'
+updated_date: '2026-12-15T10:42:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -98,6 +98,8 @@ Locked test tests/bots/tag-playtest.acceptance.test.ts: heavy run moved to opt-i
 Locked test(s) unlocked for TASK-7.32 Q-1 (user-approved advice/bot fix; expected values re-pinned one-for-one).
 
 Locked test(s) unlocked for TASK-7.18 Q-3: one vi.setConfig({ testTimeout: 30_000 }) line added after the global testTimeout was removed; no assertion touched.
+
+TASK-16.6 Q-2: tag-playtest AC#5 seam now passes the decision sink (seededTagPolicy(code, sink)) so the in-process run prints the same bluff block as the CLI; assertion unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

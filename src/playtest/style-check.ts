@@ -4,7 +4,7 @@ import { MANIAC_STYLE } from '../bots/maniac';
 import { ROCK_STYLE } from '../bots/rock';
 import { SPOT_TYPES, type BotStyleData, type SpotType, type StyleName } from '../bots/style';
 import { BOT_EQUITY, TAG_STYLE, tagChartFor } from '../bots/tag';
-import type { Action, HandState } from '../engine/hand';
+import type { Action, HandState, SeatNumber } from '../engine/hand';
 import { playerView } from '../engine/player-view';
 import {
   addStyleCounts,
@@ -50,6 +50,21 @@ interface PreflopStep {
   readonly action: Action;
 }
 
+/** The seats of `hand` that count and their style at that hand: every seat TAG without a line-up, otherwise bot
+ *  seats only (A-1). null for a violating or abandoned hand (A-2). */
+export function countedSeatStyles(hand: PlayedHand): ReadonlyMap<SeatNumber, StyleName> | null {
+  if (hand.violations > 0 || hand.final.result === null) return null;
+  const styleOf = new Map<SeatNumber, StyleName>();
+  for (const { seat } of hand.record.seats) {
+    const lineUpSeat = hand.lineUp?.[seat - 1];
+    if (lineUpSeat === undefined) styleOf.set(seat, 'TAG');
+    else if (lineUpSeat.kind === 'bot' && lineUpSeat.style !== null) {
+      styleOf.set(seat, lineUpSeat.style);
+    }
+  }
+  return styleOf;
+}
+
 /** Per-style stat counts and mixed-spot action counts of a playtest run, fed one PlayedHand at a time. */
 export class StyleCheck {
   private readonly styleCounts = new Map<StyleName, StyleCounts>();
@@ -83,14 +98,7 @@ export class StyleCheck {
       board: hand.final.board,
       result,
     };
-    const styleOf = new Map<number, StyleName>();
-    for (const { seat } of hand.record.seats) {
-      const lineUpSeat = hand.lineUp?.[seat - 1];
-      if (lineUpSeat === undefined) styleOf.set(seat, 'TAG');
-      else if (lineUpSeat.kind === 'bot' && lineUpSeat.style !== null) {
-        styleOf.set(seat, lineUpSeat.style);
-      }
-    }
+    const styleOf = countedSeatStyles(hand) as ReadonlyMap<SeatNumber, StyleName>;
     for (const [seat, style] of styleOf) {
       const total = this.styleCounts.get(style) ?? EMPTY_STYLE_COUNTS;
       this.styleCounts.set(style, addStyleCounts(total, handStyleCounts(statHand, seat)));

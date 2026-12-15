@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-13",
+  "reason": "A locked acceptance test that the spec says passes unedited fails because of the bluff block. tests/bots/tag-playtest.acceptance.test.ts (locked, TASK-6.2/7.8/7.18) checkTagPlaytest asserts that the real `npm run playtest -- --hands 1000 --seed 42` stdout is byte-identical to an in-process main() run with the seam `makePolicy: (code) => seededTagPolicy(code)`. That seam drops the DecisionSink, so the in-process run gets no bet records and prints zero bluff counts (river bluff share 0.0%, ...), while the real CLI prints the real counts. Spec section 3 notes that sink-ignoring makePolicy seams give no records, but section 5 / SPEC-13 says no locked test needs re-pinning and every other test passes unedited. No spec-conformant implementation can make both outputs equal: the bluff block must be built from onBet records (section 5) and is always printed in run mode (D-4).",
+  "evidence": "npx vitest run tests/bots/tag-playtest.acceptance.test.ts -> 'AC#5 a 1,000-hand playtest is all TAG, legal and clean' fails at tests/bots/tag-playtest.acceptance.test.ts:64 `expect(run.stdout === out).toBe(true)` (expected true, got false). The seam is at :60. It passed before this change. Full npm test: 2 failed / 2187 passed; the other failure (new AC#6 test, 70 s under suite load vs a 60 s timeout) is fixed by raising that test's timeout to 240 s.",
+  "options": [
+    "Recommended: re-pin the locked test's seam to pass the sink through, `makePolicy: (code, _seat, sink) => seededTagPolicy(code, sink)`, with a `// TASK-16.6:` comment. The byte-identity assertion keeps its full strength (the seam's play is unchanged; the sink only observes, src/playtest/policy.ts:16-29), and the in-process run now prints the same bluff block as the CLI.",
+    "Print the bluff block only with --check-styles (contradicts D-4 / AC#1 'Given a seeded playtest' and the Mixed run command in spec section 10).",
+    "Have the CLI build its own policy sink independent of seams.makePolicy (would change runner/PlaytestSeams, which spec section 2 forbids)."
+  ]
+}

@@ -6,6 +6,7 @@ import type { ActionRecord, SeatNumber } from '../engine/hand';
 import { checkStep, describeAction, INVARIANTS } from '../engine/invariants';
 import { SIT_AND_GO_LEVELS } from '../engine/sit-and-go';
 import { AdviceCheck, userAdvice, type AdviseFn } from './advice-check';
+import { BluffCheck, formatBluffReport } from './bluff-check';
 import {
   composeChecks,
   GAMES,
@@ -471,6 +472,7 @@ export function main(
     const styles = new StyleCheck(checking);
     const advice = new AdviceCheck(advise);
     const sngCheck = new SitAndGoCheck();
+    const bluffs = new BluffCheck();
     advice.startHand(1, handReplayCode(seed, 1, game));
     const hooks = [
       ...(checking ? [styles.onAction] : []),
@@ -482,6 +484,7 @@ export function main(
       (hand) => {
         bots.add(hand);
         styles.add(hand);
+        bluffs.add(hand);
         sngCheck.add(hand);
         if (checkingAdvice) {
           advice.add(hand);
@@ -489,9 +492,15 @@ export function main(
         }
         count += hand.replaced?.length ?? 0;
       },
-      hooks.length > 0
-        ? { ...seams, onAction: composeChecks(seams.onAction ?? checkStep, ...hooks) }
-        : seams,
+      {
+        ...(hooks.length > 0
+          ? { ...seams, onAction: composeChecks(seams.onAction ?? checkStep, ...hooks) }
+          : seams),
+        onBet: (record) => {
+          seams.onBet?.(record);
+          bluffs.onBet(record);
+        },
+      },
     );
     if (lineUpName !== undefined && game === 'cash') replaced = count;
     if (game === 'sng') {
@@ -501,6 +510,7 @@ export function main(
     }
     const styleReport = formatStyleReport(styles.counts(), styles.mixed(), checking, bands);
     stylesPassed = styleReport.passed;
+    header += formatBluffReport(bluffs.tallies());
     header += styleReport.text;
     header += formatBotResults(bots.rows(), game);
     if (checkingAdvice) {

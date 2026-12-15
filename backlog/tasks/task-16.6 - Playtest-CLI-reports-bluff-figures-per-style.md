@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T10:30:00Z'
+updated_date: '2026-12-15T10:42:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -72,3 +72,9 @@ Plan key: E01-S06 · Dream: bot-bluffing
 
 Full spec: doit/TASK-16.6/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Builder blocked on locked tag-playtest AC#5 seam (TASK-6.1); resolved by Q-2 auto-accepted re-pin (pass sink through seam). Recorded deviation from spec SPEC-13 'passes unedited'.
+<!-- SECTION:NOTES:END -->

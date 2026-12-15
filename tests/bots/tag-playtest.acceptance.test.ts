@@ -57,7 +57,8 @@ function checkTagPlaytest(hands: number) {
   const code = main(
     ['--hands', String(hands), '--seed', '42'],
     { out: (t) => (out += t), err: (t) => (err += t) },
-    { makePolicy: (code) => seededTagPolicy(code) },
+    // TASK-16.6: pass the decision sink through so the in-process bluff block matches the CLI.
+    { makePolicy: (code, _seat, sink) => seededTagPolicy(code, sink) },
   );
   expect(code).toBe(0);
   expect(err).toBe('');

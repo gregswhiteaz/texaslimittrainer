@@ -1,0 +1,156 @@
+import type { StyleName } from '../bots/style';
+import type { BetRecord } from './bet-record';
+import type { PlayedHand } from './runner';
+import { countedSeatStyles, roundStat, STYLE_ORDER } from './style-check';
+
+/** One style's bluff counts over a playtest run (REQ-111.8, REQ-112.2). */
+export interface BluffTally {
+  readonly continuationBetBluffs: number;
+  readonly semiBluffs: number;
+  readonly riverBluffs: number;
+  /** River bets (not raises), value and bluff (A-1). */
+  readonly riverBets: number;
+  /** Heads-up flops where the style made the last preflop raise and no one bet before its turn (A-2). */
+  readonly headsUpFlops: number;
+  /** Those flops where its first action was a bet. */
+  readonly headsUpBets: number;
+  /** Continuation-bet and river bluffs. */
+  readonly pureBluffs: number;
+  /** Pure bluffs whose hand the bluffer won by a fold-out (A-3). */
+  readonly pureBluffsWon: number;
+  /** Sum of the pure bluffs' breakEvenFoldRate (0..1). */
+  readonly breakEvenTotal: number;
+}
+export const EMPTY_BLUFF_TALLY: BluffTally = Object.freeze({
+  continuationBetBluffs: 0,
+  semiBluffs: 0,
+  riverBluffs: 0,
+  riverBets: 0,
+  headsUpFlops: 0,
+  headsUpBets: 0,
+  pureBluffs: 0,
+  pureBluffsWon: 0,
+  breakEvenTotal: 0,
+});
+
+/** Percent values (0..100), unrounded; null when the denominator is 0. */
+export interface BluffFigures {
+  readonly riverBluffShare: number | null;
+  readonly headsUpCbetRate: number | null;
+  readonly wonWithoutShowdown: number | null;
+  readonly meanBreakEvenFoldRate: number | null;
+}
+
+const share = (part: number, whole: number): number | null =>
+  whole === 0 ? null : (100 * part) / whole;
+
+export function bluffFigures(tally: BluffTally): BluffFigures {
+  return {
+    riverBluffShare: share(tally.riverBluffs, tally.riverBets),
+    headsUpCbetRate: share(tally.headsUpBets, tally.headsUpFlops),
+    wonWithoutShowdown: share(tally.pureBluffsWon, tally.pureBluffs),
+    meanBreakEvenFoldRate: share(tally.breakEvenTotal, tally.pureBluffs),
+  };
+}
+
+type MutableTally = { -readonly [K in keyof BluffTally]: BluffTally[K] };
+
+/** Per-style bluff tallies of a playtest run, fed bet records (onBet) and then each PlayedHand (add). */
+export class BluffCheck {
+  private readonly tallyOf = new Map<StyleName, MutableTally>();
+  private buffer: BetRecord[] = [];
+
+  /** Buffers one record of the hand being played (pass as PlaytestSeams.onBet). */
+  readonly onBet = (record: BetRecord): void => {
+    this.buffer.push(record);
+  };
+
+  /** Counts `hand` and the records buffered since the last add, then clears the buffer either way.
+   *  A violating or abandoned hand counts nothing (A-6). */
+  add(hand: PlayedHand): void {
+    const records = this.buffer;
+    this.buffer = [];
+    const seats = countedSeatStyles(hand);
+    const result = hand.final.result;
+    if (seats === null || result === null) return;
+    for (const style of seats.values()) this.tally(style);
+    for (const record of records) {
+      const t = this.tally(record.style);
+      if (record.reason === 'continuation-bet bluff') t.continuationBetBluffs++;
+      else if (record.reason === 'semi-bluff') t.semiBluffs++;
+      else if (record.reason === 'river bluff') t.riverBluffs++;
+      if (record.street === 'river' && record.action.type === 'bet') t.riverBets++;
+      if (record.reason === 'continuation-bet bluff' || record.reason === 'river bluff') {
+        t.pureBluffs++;
+        t.breakEvenTotal += record.breakEvenFoldRate ?? 0;
+        const won = result.awards.some((award) =>
+          award.winners.some((w) => w.seat === record.seat),
+        );
+        if (result.endedBy === 'fold' && won) t.pureBluffsWon++;
+      }
+    }
+    this.countHeadsUpFlop(hand, seats);
+  }
+
+  /** One entry per seated style (≥ 1 counted seat), insertion order; zero tallies included. */
+  tallies(): ReadonlyMap<StyleName, BluffTally> {
+    return this.tallyOf;
+  }
+
+  private tally(style: StyleName): MutableTally {
+    let t = this.tallyOf.get(style);
+    if (t === undefined) {
+      t = { ...EMPTY_BLUFF_TALLY };
+      this.tallyOf.set(style, t);
+    }
+    return t;
+  }
+
+  /** A-2: the last preflop raiser's first flop action, when it had exactly one live opponent and no one bet
+   *  the flop before it. */
+  private countHeadsUpFlop(hand: PlayedHand, seats: ReadonlyMap<number, StyleName>): void {
+    const acts = hand.final.actions;
+    const raiser = acts.findLast((a) => a.street === 'preflop' && a.type === 'raise')?.seat;
+    const style = raiser === undefined ? undefined : seats.get(raiser);
+    if (style === undefined) return;
+    const i = acts.findIndex((a) => a.street === 'flop' && a.seat === raiser);
+    if (i < 0) return;
+    const before = acts.slice(0, i);
+    if (before.some((a) => a.street === 'flop' && a.type === 'bet')) return;
+    const live = hand.record.seats.filter(
+      ({ seat }) => seat !== raiser && !before.some((a) => a.seat === seat && a.type === 'fold'),
+    ).length;
+    if (live !== 1) return;
+    const t = this.tally(style);
+    t.headsUpFlops++;
+    if (acts[i]?.type === 'bet') t.headsUpBets++;
+  }
+}
+
+const figure = (value: number | null, part: number, whole: number): string =>
+  value === null ? 'n/a' : `${(roundStat(value) as number).toFixed(1)}% (${part}/${whole})`;
+
+/** The bluff block (whole lines); '' when `tallies` is empty. Styles in STYLE_ORDER. */
+export function formatBluffReport(tallies: ReadonlyMap<StyleName, BluffTally>): string {
+  if (tallies.size === 0) return '';
+  const lines = [
+    'Bluff stats: river bluff share = river bluffs / river bets; heads-up c-bet rate = flop bets / flops where the style made the last preflop raise, had one live opponent and no one bet before its turn; pure bluffs = continuation-bet and river bluffs',
+  ];
+  for (const style of STYLE_ORDER) {
+    const t = tallies.get(style);
+    if (t === undefined) continue;
+    const f = bluffFigures(t);
+    const mean =
+      f.meanBreakEvenFoldRate === null
+        ? 'n/a'
+        : `${(roundStat(f.meanBreakEvenFoldRate) as number).toFixed(1)}%`;
+    lines.push(
+      `Bluffs: ${style}, continuation-bet bluffs ${t.continuationBetBluffs}, semi-bluffs ${t.semiBluffs}, river bluffs ${t.riverBluffs}, ` +
+        `river bluff share ${figure(f.riverBluffShare, t.riverBluffs, t.riverBets)}, ` +
+        `heads-up c-bet rate ${figure(f.headsUpCbetRate, t.headsUpBets, t.headsUpFlops)}, ` +
+        `pure bluffs won without showdown ${figure(f.wonWithoutShowdown, t.pureBluffsWon, t.pureBluffs)}, ` +
+        `mean break-even fold rate ${mean} (reported, no pass bar)`,
+    );
+  }
+  return lines.map((line) => `${line}\n`).join('');
+}
