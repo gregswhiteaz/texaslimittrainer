@@ -1,0 +1,64 @@
+File: /Users/gregwhite/Documents/claudeworkspaces/limitholdem/backlog/tasks/task-18.1 - Bluff-label-for-a-bots-missed-draw-bet-on-the-river-and-shown-at-showdown.md
+
+Task TASK-18.1 - Bluff label for a bot's missed draw bet on the river and shown at showdown
+==================================================
+
+Status: ○ To Do
+Priority: High
+Type: feature
+Ordinal: 2000
+Created: 2026-12-14 16:21 (UTC)
+Updated: 2026-12-14 16:32 (UTC)
+Labels: dream-bot-bluffing
+Milestone: m-5
+Parent: TASK-18 - Review the hand
+References: dreams/bot-bluffing/requirements.md
+Documentation: doc-303, doc-304
+
+Dependency Graph:
+--------------------------------------------------
+Dependents (2 direct, 2 total):
+├─ TASK-18 - Review the hand [To Do]
+└─ TASK-18.2 - Bluff labels for Air bluffs and flop/turn semi-bluffs, naming the latest street [To Do]
+   └─ TASK-18 - Review the hand [To Do] (shown above)
+
+Description:
+--------------------------------------------------
+As a player, I want to see a bot's missed-draw river bluff named in the Hand Review when its cards are shown, so that I learn that bots really bluff and what a river bluff looks like.
+
+REQ-115: when a hand reaches showdown and a bot whose cards are shown bet or raised on the river with a Draw-class hand (range-model hand classes, classifyCombo in src/advice/ranges.ts, on the 5-card board), the Hand Review shows one line: "<Name> bluffed the river with a missed <flush draw|straight draw|flush and straight draw>." The label is computed only from the shown cards (CompletedHand.shown), the board and the public actions (CompletedHand.actions); it never reads the bot's style, bot id or the playtest harness record (REQ-110.11). Only bots whose cards were shown get a label: folded and mucked hands never, the user's own hand never. Lines sit directly below the panel's 'Shown at showdown' list, one per labelled bot, in seat order, as plain text a screen reader reads. A bot whose river bet was made with Strong or Pair gets no label. This slice covers river Draw only; Air texts, flop/turn semi-bluffs and the latest-street rule follow in E03-S02. It does not depend on E01: scripted table scenes produce the hands.
+
+## Requirements covered
+- REQ-115 (Must): Bluff label at showdown — When a hand reaches showdown and a bot whose cards are shown bet or raised on a street while its hand was Air or Draw on that street's board, the Hand Review panel shall show one bluff label for that bot.
+
+Covers: REQ-115
+
+## Notes
+Suggested: a pure bluffLabels(hand) in src/table/review.ts next to shownOpponents (same 'reads only hand.shown' rule), classifying with classifyCombo per street board; a flush-vs-straight split needs a draw-kind helper alongside hasFlushDraw/openEnderStart (check that they report the draw on a 5-card board). Pass the lines to ReviewPanel as a prop like `shown`. Detail cases as unit and component tests; one e2e journey only.
+
+Plan key: E03-S01 · Dream: bot-bluffing
+
+Acceptance Criteria:
+--------------------------------------------------
+- [ ] #1 Given a finished hand in which Ben bet the river holding Q♥9♥ on a board with exactly two hearts and no completed straight, and his cards are shown at showdown, When the Hand Review opens, Then it shows the line "Ben bluffed the river with a missed flush draw." [REQ-115.3]
+- [ ] #2 Given a shown bot that bet the river holding an open-ended four-card run that did not complete and no four-flush, When the review opens, Then its line reads "<Name> bluffed the river with a missed straight draw.", and holding both a four-flush and an open-ended run it reads "<Name> bluffed the river with a missed flush and straight draw." [REQ-115.3]
+- [ ] #3 Given a shown bot that bet the river with a Pair or Strong hand, When the review opens, Then no bluff label is shown for it [REQ-115.7]
+- [ ] #4 Given a river missed-draw bet that the user folded to (no showdown), or a missed-draw bettor whose cards were mucked or folded, When the review opens, Then no bluff label is shown for that bot [REQ-115.5]
+- [ ] #5 Given the user bet the river with a missed flush draw and showed at showdown, When the review opens, Then the user's hand gets no bluff label [REQ-115.5]
+- [ ] #6 Given two finished hands with identical shown cards, board and public actions but a different bot style (and a different harness record) at the bettor's seat, When the review is built for each, Then both show exactly the same bluff labels [REQ-115.1]
+- [ ] #7 Given two shown bots at seats 2 and 5 that both bet the river with missed draws, When the review opens, Then two label lines appear directly below the "Shown at showdown" list, seat 2's first, each as plain text a screen reader announces [REQ-115.6]
+
+Definition of Done:
+--------------------------------------------------
+- [ ] #1 One Playwright journey (Chromium and WebKit) opens a scripted showdown scene and sees "Ben bluffed the river with a missed flush draw."; the review-with-bluff-label state is registered in the shared a11y sweep (e2e/a11y-sweep.spec.ts) and axe reports zero serious or critical violations [REQ-115.6]
+- [ ] #2 docs/ui/review.md documents the bluff label: source, who is labelled, placement, text
+- [ ] #3 Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes
+- [ ] #4 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]
+- [ ] #5 Coverage thresholds from the original baseline still hold
+- [ ] #6 100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]
+- [ ] #7 Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]
+- [ ] #8 Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]
+- [ ] #9 No new network requests and no stored data format change [REQ-110.12]
+- [ ] #10 CI workflow is green on the story's branch
+- [ ] #11 Story documentation is written and published to Backlog.md
+

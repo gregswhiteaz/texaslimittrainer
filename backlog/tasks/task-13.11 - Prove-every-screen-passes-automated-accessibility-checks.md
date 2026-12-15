@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-13T05:14:00Z'
+updated_date: '2026-12-15T05:54:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -105,6 +105,8 @@ Build: e2e/a11y-sweep.spec.ts (24 states, every SCREEN_LIST id, both browsers, e
 Locked e2e/a11y-sweep.spec.ts unlocked for TASK-13.16 (user decision, version 1.0.0): update-notice text re-pinned 0.0.0 -> 1.0.0; no assertion removed.
 
 Release v1.1.0 (user request 2026-12-12): a11y sweep update-notice text re-pinned to 1.1.0.
+
+e2e/a11y-sweep.spec.ts unlocked by TASK-18.1 Q-2 (autopilot): one added sweep state for the bluff label; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

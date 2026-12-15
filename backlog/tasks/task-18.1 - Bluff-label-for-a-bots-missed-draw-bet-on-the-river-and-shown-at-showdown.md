@@ -1,10 +1,11 @@
 ---
 id: TASK-18.1
 title: Bluff label for a bot's missed draw bet on the river and shown at showdown
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:21:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T05:54:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -63,3 +64,15 @@ Plan key: E03-S01 · Dream: bot-bluffing
 - [ ] #10 CI workflow is green on the story's branch
 - [ ] #11 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Exported missedDrawKind in src/advice/ranges.ts (true missed flush/straight draw only)
+2. review.ts bluff labels from shown cards, board and river bet/raise actions only (no bot internals), seat order
+3. ReviewPanel: <p class=review-bluff> lines below Shown at showdown
+4. e2e scene REVIEW_BEN_BLUFFS (one journey) + one a11y-sweep state (Q-2)
+5. Unit/component tests; npm test, e2e, test:slow
+
+Full spec: doit/TASK-18.1/spec.md
+<!-- SECTION:PLAN:END -->
