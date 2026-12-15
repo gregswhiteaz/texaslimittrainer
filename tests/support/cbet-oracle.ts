@@ -5,6 +5,8 @@ import { breakEvenFoldRate, foldChance } from '../../src/bots/bluff';
 import { botRandom } from '../../src/engine/bot-random';
 import type { Action } from '../../src/engine/hand';
 import type { PlayerView } from '../../src/engine/player-view';
+// TASK-16.5: the roll is against the probability with TAG's bluff factors.
+import { expectedBluffProbability } from './bluff-factor-oracle';
 import tagStyle from '../../src/bots/styles/tag.json' with { type: 'json' };
 
 const CBET_PROBABILITY = (
@@ -30,6 +32,7 @@ export function expectedFlopMove(view: PlayerView, advice: Action, seed: number)
     classifyCombo(view.holeCards, view.board) === 'air' &&
     opponents <= 2;
   if (!spot) return advice;
-  if (botRandom(seed).nextUint32() >= CBET_PROBABILITY * 2 ** 32) return advice;
+  if (botRandom(seed).nextUint32() >= expectedBluffProbability(view, CBET_PROBABILITY) * 2 ** 32)
+    return advice;
   return foldChance(view) + 1e-9 >= breakEvenFoldRate(view, bet) ? bet : advice;
 }

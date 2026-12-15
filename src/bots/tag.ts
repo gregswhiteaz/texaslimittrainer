@@ -66,7 +66,8 @@ export function tagChartFor(dealtIn: number): PreflopChart | undefined {
  * alternative in a spot type TAG_STYLE marks as mixed, where one draw from `random` picks between the two.
  * Preflop at 3 or 4 dealt-in seats it reads TAG_SHORT_HANDED_CHART unless `options.chart` is given.
  * Postflop, with `random`, the advice move passes through the bluff rules: the continuation bet on the flop
- * (TASK-16.3), the semi-bluff on the flop and turn (TASK-16.4) and the river bluff (TASK-16.1).
+ * (TASK-16.3), the semi-bluff on the flop and turn (TASK-16.4) and the river bluff (TASK-16.1), each rule's
+ * probability raised by TAG_STYLE's scare-card and acting-last factors where they apply (TASK-16.5).
  * Errors from recommend propagate.
  */
 export function decideTag(view: PlayerView, options: TagOptions = {}): Action {

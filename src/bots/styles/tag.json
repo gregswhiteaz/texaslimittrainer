@@ -46,5 +46,17 @@
       "probability": 0.3,
       "justification": "A draw that bets or raises can win the pot at once when opponents fold and can still improve to the best hand when called, so TAG plays some of its flop and turn draws aggressively; doing it only part of the time keeps its checks and calls from always meaning a draw."
     }
+  ],
+  "bluffFactors": [
+    {
+      "factor": "scare-card",
+      "multiplier": 1.5,
+      "justification": "A turn or river card that completes a flush, fills in a straight or brings an overcard ace or king makes TAG's story believable and makes opponents with one pair nervous, so TAG bluffs half again as often when such a card lands."
+    },
+    {
+      "factor": "acting-last",
+      "multiplier": 1.3,
+      "justification": "When no live player acts after TAG, every opponent has already acted on the street, so no one can raise behind its bluff and their checks show weakness; a bluff from last position wins more often, so TAG bluffs somewhat more there."
+    }
   ]
 }

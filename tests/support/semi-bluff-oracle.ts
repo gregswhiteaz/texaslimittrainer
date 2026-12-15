@@ -4,6 +4,8 @@ import { classifyCombo } from '../../src/advice/ranges';
 import { botRandom } from '../../src/engine/bot-random';
 import type { Action } from '../../src/engine/hand';
 import type { PlayerView } from '../../src/engine/player-view';
+// TASK-16.5: the roll is against the probability with TAG's bluff factors.
+import { expectedBluffProbability } from './bluff-factor-oracle';
 import tagStyle from '../../src/bots/styles/tag.json' with { type: 'json' };
 
 const SEMI_BLUFF_PROBABILITY = (
@@ -31,5 +33,8 @@ export function expectedSemiBluffMove(view: PlayerView, value: Action, seed: num
   const opponents = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
   if (move === undefined || opponents > 2) return value;
   if (classifyCombo(view.holeCards, view.board) !== 'draw') return value;
-  return botRandom(seed).nextUint32() < SEMI_BLUFF_PROBABILITY * 2 ** 32 ? move : value;
+  return botRandom(seed).nextUint32() <
+    expectedBluffProbability(view, SEMI_BLUFF_PROBABILITY) * 2 ** 32
+    ? move
+    : value;
 }

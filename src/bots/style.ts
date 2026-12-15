@@ -68,6 +68,15 @@ export interface BluffSpec {
   readonly justification: string;
 }
 
+export const BLUFF_FACTORS = ['scare-card', 'acting-last'] as const;
+export type BluffFactor = (typeof BLUFF_FACTORS)[number];
+
+/** Where the factor applies, a bluff rule's probability is multiplied by `multiplier` (at least 1). */
+export interface BluffFactorSpec {
+  readonly multiplier: number;
+  readonly justification: string;
+}
+
 /** A style's own postflop value bar: keep the advice's bet/raise only above thresholdPct (percent, one decimal). */
 export interface PostflopValue {
   readonly thresholdPct: number;
@@ -87,6 +96,8 @@ export interface BotStyleData {
   readonly postflopValue: PostflopValue | null;
   /** Empty when the file has no bluffs. */
   readonly bluffs: ReadonlyMap<BluffRule, BluffSpec>;
+  /** In file order; empty when the file has no bluff factors (every factor is then 1). */
+  readonly bluffFactors: ReadonlyMap<BluffFactor, BluffFactorSpec>;
 }
 
 /** The hand classes a style plays preflop in one chart spot; every other class folds (or checks when free). */
@@ -315,9 +326,39 @@ export function parseStyle(
     });
   }
 
+  const bluffFactors = new Map<BluffFactor, BluffFactorSpec>();
+  if (raw.bluffFactors !== undefined && !Array.isArray(raw.bluffFactors)) {
+    problems.push(`${fileName}: bluffFactors must be a list`);
+  }
+  for (const entry of Array.isArray(raw.bluffFactors) ? (raw.bluffFactors as unknown[]) : []) {
+    const data = isRecord(entry) ? entry : {};
+    const factor = BLUFF_FACTORS.find((f) => f === data.factor);
+    if (factor === undefined) {
+      problems.push(`${fileName}: style ${name} has unknown bluff factor "${echo(data.factor)}"`);
+      continue;
+    }
+    if (bluffFactors.has(factor)) {
+      problems.push(`${fileName}: style ${name} lists bluff factor ${factor} twice`);
+      continue;
+    }
+    const where = `${fileName}: style ${name} bluff factor ${factor}`;
+    const m = data.multiplier;
+    if (typeof m !== 'number' || !Number.isFinite(m) || m < 1) {
+      problems.push(`${where} has an invalid multiplier (a number of at least 1)`);
+    }
+    if (wordCount(data.justification) < JUSTIFICATION_WORDS) {
+      problems.push(`${where} has no justification (at least ${JUSTIFICATION_WORDS} words)`);
+    }
+    bluffFactors.set(factor, {
+      multiplier: m as number,
+      justification: data.justification as string,
+    });
+  }
+
   if (problems.length > 0) throw new StyleValidationError(fileName, problems);
   for (const spot of mixedSpots.values()) Object.freeze(spot);
   for (const bluff of bluffs.values()) Object.freeze(bluff);
+  for (const factor of bluffFactors.values()) Object.freeze(factor);
   for (const deviation of deviations) Object.freeze(deviation);
   for (const spot of startingRange ?? []) {
     freezeCollection(spot.hands as Set<HandClass>);
@@ -333,6 +374,7 @@ export function parseStyle(
     startingRange,
     postflopValue,
     bluffs: freezeCollection(bluffs),
+    bluffFactors: freezeCollection(bluffFactors),
   });
 }
 

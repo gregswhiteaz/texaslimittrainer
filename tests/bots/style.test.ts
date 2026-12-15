@@ -582,4 +582,49 @@ describe('bot style files', () => {
       'x.json: style TAG bluff rule semi-bluff has an invalid probability',
     ]);
   });
+
+  it('bluffFactors', () => {
+    const factor = (name: unknown, multiplier: unknown = 1.5, justification = JUSTIFICATION) => ({
+      factor: name,
+      multiplier,
+      justification,
+    });
+    expect(problemsOf(file({ bluffFactors: { factor: 'scare-card' } }))).toEqual([
+      'x.json: bluffFactors must be a list',
+    ]);
+    expect(problemsOf(file({ bluffFactors: [factor('bluffy')] }))).toEqual([
+      'x.json: style TAG has unknown bluff factor "bluffy"',
+    ]);
+    expect(
+      problemsOf(file({ bluffFactors: [factor('scare-card'), factor('scare-card', 2)] })),
+    ).toEqual(['x.json: style TAG lists bluff factor scare-card twice']);
+    for (const m of ['1.5', Number.NaN, Number.POSITIVE_INFINITY, 0.99]) {
+      expect(problemsOf(file({ bluffFactors: [factor('acting-last', m)] })), String(m)).toEqual([
+        'x.json: style TAG bluff factor acting-last has an invalid multiplier (a number of at least 1)',
+      ]);
+    }
+    expect(
+      problemsOf(file({ bluffFactors: [factor('scare-card', 1.5, 'Too short to count.')] })),
+    ).toEqual([
+      'x.json: style TAG bluff factor scare-card has no justification (at least 10 words)',
+    ]);
+
+    const parsed = parseStyle(
+      file({ bluffFactors: [factor('acting-last', 1), factor('scare-card', 2)] }),
+      'x.json',
+    );
+    expect([...parsed.bluffFactors.keys()]).toEqual(['acting-last', 'scare-card']);
+    expect(parsed.bluffFactors.get('scare-card')).toEqual({
+      multiplier: 2,
+      justification: JUSTIFICATION,
+    });
+    expect(Object.isFrozen(parsed.bluffFactors.get('scare-card'))).toBe(true);
+    expect(() =>
+      (parsed.bluffFactors as Map<string, unknown>).set('scare-card', { multiplier: 3 }),
+    ).toThrow(TypeError);
+
+    const plain = parseStyle(file(), 'x.json');
+    expect(plain.bluffFactors.size).toBe(0);
+    expect(Object.isFrozen(plain.bluffFactors)).toBe(true);
+  });
 });

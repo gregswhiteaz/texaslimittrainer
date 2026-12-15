@@ -36,9 +36,10 @@ import { checkOrCall } from '../support/session-play';
 const SESSION_ID = '0123456789abcdef0123456789abcdef';
 const STARTED = new Date('2026-11-30T10:00:00Z');
 const META = { sessionId: SESSION_ID, startedAt: STARTED, updatedAt: STARTED };
-/** Replay words [13, 1, 2, hand]: with the user folding, this 10-player sit-and-go deals all 100 hands. */
+/** Replay words [26, 1, 2, hand]: with the user folding, this 10-player sit-and-go deals all 100 hands. */
 // TASK-16.1: words 12 -> 13; TAG's river bluffs bust the user before hand 90 with 12.
-const codeFor = (hand: number): ReplayCode => replayCodeFromWords([13, 1, 2, hand]);
+// TASK-16.5: words 13 -> 26; with TAG's bluff factors words 13-25 end the sit-and-go before hand 92.
+const codeFor = (hand: number): ReplayCode => replayCodeFromWords([26, 1, 2, hand]);
 const CODE = replayCodeFromWords([5, 11, 2, 3]);
 
 /** Blinds · small/big bet of each level, by block of 10 hands. */

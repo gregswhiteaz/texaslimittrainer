@@ -64,10 +64,69 @@ export function breakEvenFoldRate(view: PlayerView, bet: Action): number {
   return added / (pot + added);
 }
 
+// Cards are rank * 4 + suit with rank 0..12 = 2..A (src/engine/cards.ts); bot code may not import it.
+const rankOf = (card: number): number => Math.floor(card / 4);
+const suitOf = (card: number): number => card % 4;
+const KING = 11;
+const ACE = 12;
+
+/**
+ * True iff the board's last card, on the turn or river, is a scare card (REQ-110.7): its suit now has at least
+ * three cards on the board; or it is an ace or king above every earlier card; or its rank is new to the board and
+ * some five-rank window holding it (ace low or high) now holds at least four board ranks. Never on the flop.
+ */
+export function isScareCard(board: PlayerView['board']): boolean {
+  if (board.length !== 4 && board.length !== 5) return false;
+  const card = board[board.length - 1] as number;
+  const earlier = board.slice(0, -1);
+  const rank = rankOf(card);
+  if (board.filter((b) => suitOf(b) === suitOf(card)).length >= 3) return true;
+  if (rank >= KING && earlier.every((b) => rankOf(b) < rank)) return true;
+  if (earlier.some((b) => rankOf(b) === rank)) return false;
+  // Straight values 2..14 with the ace also 1.
+  const values = new Set(board.flatMap((b) => (rankOf(b) === ACE ? [1, 14] : [rankOf(b) + 2])));
+  const own = rank === ACE ? [1, 14] : [rank + 2];
+  for (let lo = 1; lo <= 10; lo++) {
+    if (!own.some((v) => v >= lo && v <= lo + 4)) continue;
+    let held = 0;
+    for (let v = lo; v <= lo + 4; v++) if (values.has(v)) held++;
+    if (held >= 4) return true;
+  }
+  return false;
+}
+
+/** True iff no opponent who has not folded and is not all-in acts after `view.seat` on the street: postflop order
+ *  runs from the first seat after the button round to the button. */
+export function actsLast(view: PlayerView): boolean {
+  const seats = view.players.map((p) => p.seat);
+  const first = Math.max(
+    0,
+    seats.findIndex((s) => s > view.button),
+  );
+  const position = (seat: number): number =>
+    (seats.indexOf(seat) - first + seats.length) % seats.length;
+  const own = position(view.seat);
+  return !view.players.some((p) => !p.folded && !p.allIn && position(p.seat) > own);
+}
+
+/** `probability` times the style's scare-card factor when the board's last card is a scare card and its
+ *  acting-last factor when the bot acts last, capped at 1; a factor the style lacks counts as 1. */
+export function bluffProbability(
+  view: PlayerView,
+  probability: number,
+  style: BotStyleData,
+): number {
+  const scare = isScareCard(view.board)
+    ? (style.bluffFactors.get('scare-card')?.multiplier ?? 1)
+    : 1;
+  const last = actsLast(view) ? (style.bluffFactors.get('acting-last')?.multiplier ?? 1) : 1;
+  return Math.min(1, probability * scare * last);
+}
+
 /**
  * The river bluff (REQ-110): `value` unless it is a river check with a legal bet, the style has a river-bluff
  * rule, the hand is Air or a missed draw, at most MAX_BLUFF_OPPONENTS opponents are live, one draw from `random`
- * is below the rule's probability and the fold chance meets the bet's break-even fold rate; then the bet, traced.
+ * is below bluffProbability and the fold chance meets the bet's break-even fold rate; then the bet, traced.
  */
 export function riverBluffTrace(
   view: PlayerView,
@@ -84,7 +143,7 @@ export function riverBluffTrace(
   if (cls !== 'air' && cls !== 'draw') return unchanged;
   const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
   if (live > MAX_BLUFF_OPPONENTS) return unchanged;
-  if (!drawDeviation(rule.probability, random)) return unchanged;
+  if (!drawDeviation(bluffProbability(view, rule.probability, style), random)) return unchanged;
   const chance = foldChance(view);
   const breakEven = breakEvenFoldRate(view, bet);
   if (chance + TIE_EPSILON < breakEven) return unchanged;
@@ -108,7 +167,7 @@ export function madeLastPreflopRaise(view: PlayerView): boolean {
 /**
  * The continuation-bet bluff (REQ-110.1): `value` unless it is a flop check with no flop bet yet and a legal bet,
  * the style has a continuation-bet rule, the bot made the last preflop raise, the hand is Air, at most
- * MAX_BLUFF_OPPONENTS opponents are live, one draw from `random` is below the rule's probability and the fold chance
+ * MAX_BLUFF_OPPONENTS opponents are live, one draw from `random` is below bluffProbability and the fold chance
  * meets the bet's break-even fold rate; then the bet, traced.
  */
 export function continuationBetTrace(
@@ -127,7 +186,7 @@ export function continuationBetTrace(
   if (classifyCombo(view.holeCards, view.board) !== 'air') return unchanged;
   const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
   if (live > MAX_BLUFF_OPPONENTS) return unchanged;
-  if (!drawDeviation(rule.probability, random)) return unchanged;
+  if (!drawDeviation(bluffProbability(view, rule.probability, style), random)) return unchanged;
   const chance = foldChance(view);
   const breakEven = breakEvenFoldRate(view, bet);
   if (chance + TIE_EPSILON < breakEven) return unchanged;
@@ -153,7 +212,7 @@ export function checkedThisStreet(view: PlayerView): boolean {
  * The semi-bluff (REQ-110.1): `value` unless, on the flop or turn with no earlier check by the bot on the street
  * (REQ-110.2), it is a check with no bet yet and a legal bet, or a call or fold facing exactly one bet with a legal
  * raise; the style has a semi-bluff rule, the hand is a Draw, at most MAX_BLUFF_OPPONENTS opponents are live and
- * one draw from `random` is below the rule's probability; then the bet or raise, traced. No fold-chance condition
+ * one draw from `random` is below bluffProbability; then the bet or raise, traced. No fold-chance condition
  * (REQ-110.4).
  */
 export function semiBluffTrace(
@@ -179,7 +238,7 @@ export function semiBluffTrace(
   if (classifyCombo(view.holeCards, view.board) !== 'draw') return unchanged;
   const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
   if (live > MAX_BLUFF_OPPONENTS) return unchanged;
-  if (!drawDeviation(rule.probability, random)) return unchanged;
+  if (!drawDeviation(bluffProbability(view, rule.probability, style), random)) return unchanged;
   return {
     action: move,
     value,
