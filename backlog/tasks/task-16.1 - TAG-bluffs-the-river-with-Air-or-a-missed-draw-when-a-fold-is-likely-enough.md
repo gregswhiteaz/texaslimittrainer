@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T00:00:00Z'
+updated_date: '2026-12-15T02:13:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -84,6 +84,8 @@ Full spec: doit/TASK-16.1/spec.md
 Build: src/bots/bluff.ts riverBluff (≤2 opponents, fold chance ≥ break-even, seeded roll), tag.json river-bluff 0.35; 4 re-pins; npm test/e2e pass; test:slow only 3 TASK-16.7 failures (postflop-folding now passes); Mixed --check-styles passes (TAG agg 59.6→60.5); gate PASS
 
 Follow-ups (Step 6a): none created; heads-up bluff share 21.7% owned by TASK-16.7 (factors TASK-16.5); MINOR/LOW/NIT below value bar.
+
+tests/bots/river-bluff.acceptance.test.ts unlocked by TASK-16.3 Q-2 (autopilot): re-pin for the TAG continuation-bet bluff; independent oracle, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

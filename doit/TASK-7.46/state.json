@@ -2279,6 +2279,12 @@
       "event": "unlock",
       "file": "tests/bots/tag-short-handed.acceptance.test.ts",
       "reason": "TASK-16.1 Q-2 re-pin for TAG river bluff (autopilot, auto-accepted)"
+    },
+    {
+      "t": "2026-12-14T19:13:49",
+      "event": "unlock",
+      "file": "tests/bots/tag-short-handed.acceptance.test.ts",
+      "reason": "TASK-16.3 Q-2 re-pin for TAG c-bet bluff (autopilot, auto-accepted)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-7.46",
@@ -2292,6 +2298,7 @@
   "doc_id": "doc-185",
   "relock_pending": [
     "tests/playtest/check-styles-three-seats.acceptance.test.ts",
+    "tests/bots/tag-short-handed.acceptance.test.ts",
     "tests/bots/tag-short-handed.acceptance.test.ts"
   ]
 }

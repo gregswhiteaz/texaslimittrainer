@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T08:42:00Z'
-updated_date: '2026-12-14T22:37:00Z'
+updated_date: '2026-12-15T02:13:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -58,6 +58,8 @@ Step 6a: created TASK-6.30 (spike: rare-spot one-action rule) and TASK-7.47 (riv
 Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
 
 tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.1 Q-2 (autopilot): re-pin for the TAG river bluff; exact equality kept, no assertion removed or loosened.
+
+tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.3 Q-2 (autopilot): re-pin for the TAG continuation-bet bluff; independent oracle, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T01:30:00Z'
+updated_date: '2026-12-15T02:13:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -81,6 +81,8 @@ Full spec: doit/TASK-16.2/spec.md
 Build: traced bot decisions + playtest BetRecord via PlaytestSeams.onBet (value or bluff rule per bot bet/raise); bot behaviour unchanged (check-styles figures equal TASK-16.1 After); Q-1 locked seam list 3->4 keys; npm test 2130, e2e 900; test:slow only 3 TASK-16.7 failures; gate PASS
 
 Follow-ups (Step 6a): none created; record consumers owned by TASK-16.6/16.10; reference-equality note below value bar.
+
+tests/playtest/bet-record.acceptance.test.ts unlocked by TASK-16.3 Q-2 (autopilot): re-pin for the TAG continuation-bet bluff; independent oracle, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

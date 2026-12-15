@@ -1,10 +1,11 @@
 ---
 id: TASK-16.3
 title: TAG makes continuation-bet bluffs on the flop with Air
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T02:14:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -64,3 +65,14 @@ Plan key: E01-S03 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. continuation-bet rule in src/bots/bluff.ts (last preflop raiser, flop checked to, Air, <=2 live opponents, seeded roll < 0.6, fold chance >= break-even); BLUFF_RULES + tag.json entry
+2. decideTag hooks the rule on the flop; trace reason 'continuation-bet bluff'
+3. Independent oracle tests/support/cbet-oracle.ts; re-pin 4 locked tests (Q-2)
+4. Acceptance tests; npm test, e2e, test:slow (3 TASK-16.7 expected), Mixed --check-styles, HU c-bet rate
+
+Full spec: doit/TASK-16.3/spec.md
+<!-- SECTION:PLAN:END -->
