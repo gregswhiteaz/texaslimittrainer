@@ -1,11 +1,11 @@
 ---
 id: TASK-18.1
 title: Bluff label for a bot's missed draw bet on the river and shown at showdown
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:21:00Z'
-updated_date: '2026-12-15T06:37:00Z'
+updated_date: '2026-12-15T07:17:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -15,6 +15,7 @@ references:
 documentation:
   - doc-303
   - doc-304
+  - doc-313
 parent_task_id: TASK-18
 priority: high
 type: feature
@@ -41,28 +42,28 @@ Plan key: E03-S01 · Dream: bot-bluffing
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a finished hand in which Ben bet the river holding Q♥9♥ on a board with exactly two hearts and no completed straight, and his cards are shown at showdown, When the Hand Review opens, Then it shows the line "Ben bluffed the river with a missed flush draw." [REQ-115.3]
-- [ ] #2 Given a shown bot that bet the river holding an open-ended four-card run that did not complete and no four-flush, When the review opens, Then its line reads "<Name> bluffed the river with a missed straight draw.", and holding both a four-flush and an open-ended run it reads "<Name> bluffed the river with a missed flush and straight draw." [REQ-115.3]
-- [ ] #3 Given a shown bot that bet the river with a Pair or Strong hand, When the review opens, Then no bluff label is shown for it [REQ-115.7]
-- [ ] #4 Given a river missed-draw bet that the user folded to (no showdown), or a missed-draw bettor whose cards were mucked or folded, When the review opens, Then no bluff label is shown for that bot [REQ-115.5]
-- [ ] #5 Given the user bet the river with a missed flush draw and showed at showdown, When the review opens, Then the user's hand gets no bluff label [REQ-115.5]
-- [ ] #6 Given two finished hands with identical shown cards, board and public actions but a different bot style (and a different harness record) at the bettor's seat, When the review is built for each, Then both show exactly the same bluff labels [REQ-115.1]
-- [ ] #7 Given two shown bots at seats 2 and 5 that both bet the river with missed draws, When the review opens, Then two label lines appear directly below the "Shown at showdown" list, seat 2's first, each as plain text a screen reader announces [REQ-115.6]
+- [x] #1 Given a finished hand in which Ben bet the river holding Q♥9♥ on a board with exactly two hearts and no completed straight, and his cards are shown at showdown, When the Hand Review opens, Then it shows the line "Ben bluffed the river with a missed flush draw." [REQ-115.3]
+- [x] #2 Given a shown bot that bet the river holding an open-ended four-card run that did not complete and no four-flush, When the review opens, Then its line reads "<Name> bluffed the river with a missed straight draw.", and holding both a four-flush and an open-ended run it reads "<Name> bluffed the river with a missed flush and straight draw." [REQ-115.3]
+- [x] #3 Given a shown bot that bet the river with a Pair or Strong hand, When the review opens, Then no bluff label is shown for it [REQ-115.7]
+- [x] #4 Given a river missed-draw bet that the user folded to (no showdown), or a missed-draw bettor whose cards were mucked or folded, When the review opens, Then no bluff label is shown for that bot [REQ-115.5]
+- [x] #5 Given the user bet the river with a missed flush draw and showed at showdown, When the review opens, Then the user's hand gets no bluff label [REQ-115.5]
+- [x] #6 Given two finished hands with identical shown cards, board and public actions but a different bot style (and a different harness record) at the bettor's seat, When the review is built for each, Then both show exactly the same bluff labels [REQ-115.1]
+- [x] #7 Given two shown bots at seats 2 and 5 that both bet the river with missed draws, When the review opens, Then two label lines appear directly below the "Shown at showdown" list, seat 2's first, each as plain text a screen reader announces [REQ-115.6]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 One Playwright journey (Chromium and WebKit) opens a scripted showdown scene and sees "Ben bluffed the river with a missed flush draw."; the review-with-bluff-label state is registered in the shared a11y sweep (e2e/a11y-sweep.spec.ts) and axe reports zero serious or critical violations [REQ-115.6]
-- [ ] #2 docs/ui/review.md documents the bluff label: source, who is labelled, placement, text
-- [ ] #3 Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes
-- [ ] #4 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]
-- [ ] #5 Coverage thresholds from the original baseline still hold
-- [ ] #6 100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]
-- [ ] #7 Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]
-- [ ] #8 Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]
-- [ ] #9 No new network requests and no stored data format change [REQ-110.12]
-- [ ] #10 CI workflow is green on the story's branch
-- [ ] #11 Story documentation is written and published to Backlog.md
+- [x] #1 One Playwright journey (Chromium and WebKit) opens a scripted showdown scene and sees "Ben bluffed the river with a missed flush draw."; the review-with-bluff-label state is registered in the shared a11y sweep (e2e/a11y-sweep.spec.ts) and axe reports zero serious or critical violations [REQ-115.6]
+- [x] #2 docs/ui/review.md documents the bluff label: source, who is labelled, placement, text
+- [x] #3 Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes
+- [x] #4 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]
+- [x] #5 Coverage thresholds from the original baseline still hold
+- [x] #6 100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]
+- [x] #7 Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]
+- [x] #8 Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]
+- [x] #9 No new network requests and no stored data format change [REQ-110.12]
+- [x] #10 CI workflow is green on the story's branch
+- [x] #11 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -81,4 +82,12 @@ Full spec: doit/TASK-18.1/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: missedDrawKind (ranges.ts), bluffLabels (review.ts, from shown cards/board/river actions only), ReviewPanel label lines below Shown at showdown, e2e journey review-bluff + one a11y-sweep state (Q-2); npm test 2161, e2e 904; test:slow only check-styles-three-seats (TASK-16.7); gate PASS (build-1 failed only from overlap with the builder's own e2e run)
+
+Follow-ups (Step 6a): none created; Air/semi-bluff labels owned by TASK-18.2; slow failure owned by TASK-16.7.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the river missed-draw bluff label to the Hand Review: missedDrawKind (src/advice/ranges.ts) and bluffLabels (src/table/review.ts, from shown cards, board and river bet/raise actions only) render one plain-text line per shown bot below 'Shown at showdown' (flush draw / straight draw / flush and straight draw). No label for the user, folded/mucked, Pair/Strong, check/call-only rivers, or board-made hands (Q-1). Verified: npm test 2162 passed, e2e 904 passed, judge PASS round 1 with browser screenshots; test:slow only check-styles-three-seats fails (TASK-16.7). Review round 1 MINOR (no river-bet-requirement test) fixed in round 2. Review: assumptions A-1..A-5 (seat order, markup, styling, bet/raise definition, e2e scene) and auto-accepted Q-1/Q-2 (one additive test in the locked a11y sweep, owner TASK-13.11). Completes m-5. Follow-ups: none new (Air/semi-bluffs are TASK-18.2).
+<!-- SECTION:FINAL_SUMMARY:END -->
