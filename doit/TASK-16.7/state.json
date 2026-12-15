@@ -1,0 +1,19 @@
+{
+  "task": "TASK-16.7",
+  "stage": "parked",
+  "branch": "doit/TASK-16.7",
+  "base_commit": "bf395febf844d5c3627932c985dd60d872140f87",
+  "started": "2026-12-15T07:17:01",
+  "review_round": 0,
+  "judge_round": 0,
+  "sendbacks": 0,
+  "gate_runs": 0,
+  "questions": 0,
+  "assumptions": 0,
+  "escalations": 1,
+  "item_failures": {},
+  "locked_tests": {},
+  "test_snapshot": {},
+  "history": [],
+  "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.7"
+}

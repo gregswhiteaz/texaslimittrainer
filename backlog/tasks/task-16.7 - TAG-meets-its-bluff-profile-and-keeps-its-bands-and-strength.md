@@ -1,10 +1,11 @@
 ---
 id: TASK-16.7
 title: TAG meets its bluff profile and keeps its bands and strength
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T04:21:00Z'
+updated_date: '2026-12-15T14:35:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -75,4 +76,6 @@ AC added from TASK-17.1 Q-7: the balanced-bluff-share narrowing lowered 3-seat T
 From TASK-16.3 spec: 3-seat TAG aggression (check-styles-three-seats) falls 62.8 -> 61.9 with c-bets (needs > 65); short-handed WTSD 42.10 (3 seats) / 42.02 (4 seats), limit 42; Mixed TAG aggression 61.7 vs ceiling 66.
 
 From TASK-16.4 spec: with semi-bluffs (p 0.3) short-handed WTSD passes (41.7/41.5); check-styles-three-seats 3-seat TAG aggression 62.1 still needs > 65; Mixed TAG aggression 62.8 vs ceiling 66.
+
+doit: parked — AC#7 cannot be met by tuning (3-seat all-TAG aggression 62.0-62.6 for every bluff setting; cause is TAG calling more after REQ-113, not bluffing). The recommended fix loosens the locked check-styles-three-seats '> 65' assertion (TASK-7.46) and amends AC#7, which needs the user's decision. Current tag.json already meets AC#1, #2, #4, #6. See doit/TASK-16.7/spec.md (Q-1, Q-2) and qa.md.
 <!-- SECTION:NOTES:END -->
