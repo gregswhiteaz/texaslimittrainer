@@ -1,11 +1,11 @@
 ---
 id: TASK-16.2
 title: Playtest records whether each bot bet or raise was value or a bluff rule
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T00:08:00Z'
+updated_date: '2026-12-15T01:30:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-303
   - doc-304
+  - doc-310
 parent_task_id: TASK-16
 priority: high
 type: feature
@@ -42,24 +43,24 @@ Plan key: E01-S02 · Dream: bot-bluffing
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a seeded playtest hand in which a TAG bluffs the river and another bot value-bets the flop, When the harness records the hand, Then the river bet is recorded as 'river bluff' and the flop bet as 'value' [REQ-110.11]
-- [ ] #2 Given a seeded 1,000-hand Mixed 6-max playtest, When it finishes, Then the number of harness records equals the number of bot bets and raises in the played hands, each with exactly one of 'value', 'continuation-bet bluff', 'semi-bluff' or 'river bluff' [REQ-110.11]
-- [ ] #3 Given a recorded river bluff by a TAG with 2 live opponents, When its harness record is read, Then it holds the hand number, seat, style, street 'river', hand class, live opponents 2, bets already made on the street 0, checked-earlier-this-street false, the value decision 'check', the fold chance and the break-even fold rate; a semi-bluff record holds the same fields with no fold chance [REQ-110.11]
-- [ ] #4 Given a hand with a bot bluff played through the app's bot worker, When the hand record, the stored history and every worker message are inspected, Then none contains a bluff-rule or value field, and the PlayerView and advice inputs have no such field [REQ-110.11]
-- [ ] #5 Given a hand record saved from a hand with a bot bluff, When it is compared with the v1.1.0 hand record schema, Then the fields and format are identical [REQ-110.12]
+- [x] #1 Given a seeded playtest hand in which a TAG bluffs the river and another bot value-bets the flop, When the harness records the hand, Then the river bet is recorded as 'river bluff' and the flop bet as 'value' [REQ-110.11]
+- [x] #2 Given a seeded 1,000-hand Mixed 6-max playtest, When it finishes, Then the number of harness records equals the number of bot bets and raises in the played hands, each with exactly one of 'value', 'continuation-bet bluff', 'semi-bluff' or 'river bluff' [REQ-110.11]
+- [x] #3 Given a recorded river bluff by a TAG with 2 live opponents, When its harness record is read, Then it holds the hand number, seat, style, street 'river', hand class, live opponents 2, bets already made on the street 0, checked-earlier-this-street false, the value decision 'check', the fold chance and the break-even fold rate; a semi-bluff record holds the same fields with no fold chance [REQ-110.11]
+- [x] #4 Given a hand with a bot bluff played through the app's bot worker, When the hand record, the stored history and every worker message are inspected, Then none contains a bluff-rule or value field, and the PlayerView and advice inputs have no such field [REQ-110.11]
+- [x] #5 Given a hand record saved from a hand with a bot bluff, When it is compared with the v1.1.0 hand record schema, Then the fields and format are identical [REQ-110.12]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes
-- [ ] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]
-- [ ] #3 Coverage thresholds from the original baseline still hold
-- [ ] #4 100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]
-- [ ] #5 Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]
-- [ ] #6 Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]
-- [ ] #7 No new network requests and no stored data format change [REQ-110.12]
-- [ ] #8 CI workflow is green on the story's branch
-- [ ] #9 Story documentation is written and published to Backlog.md
+- [x] #1 Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes
+- [x] #2 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]
+- [x] #3 Coverage thresholds from the original baseline still hold
+- [x] #4 100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]
+- [x] #5 Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]
+- [x] #6 Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]
+- [x] #7 No new network requests and no stored data format change [REQ-110.12]
+- [x] #8 CI workflow is green on the story's branch
+- [x] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,3 +74,17 @@ Plan key: E01-S02 · Dream: bot-bluffing
 
 Full spec: doit/TASK-16.2/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: traced bot decisions + playtest BetRecord via PlaytestSeams.onBet (value or bluff rule per bot bet/raise); bot behaviour unchanged (check-styles figures equal TASK-16.1 After); Q-1 locked seam list 3->4 keys; npm test 2130, e2e 900; test:slow only 3 TASK-16.7 failures; gate PASS
+
+Follow-ups (Step 6a): none created; record consumers owned by TASK-16.6/16.10; reference-equality note below value bar.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The playtest harness now records, per bot bet/raise, the rule that made it (value / river bluff; CBet and semi-bluff reasons reserved) with the audit inputs (hand class, live opponents, bets on street, fold chance, break-even fold rate). Delivered via the new PlaytestSeams.onBet seam over traced decision entry points (decideStyleTraced, decideTagTraced, riverBluffTrace); action-only entry points are their .action, so behaviour is unchanged. App worker, advice, hand record and stored v1.1.0 shape unchanged. Verified: lint, typecheck, npm test (2130 passed), e2e 900 passed, test:slow only the 3 expected TASK-16.7 failures; Mixed 6-max --check-styles unchanged (TAG 18.8/14.4/60.5, Station 59.7/7.1/17.7, Maniac 55.6/53.0/82.3, Rock 8.4/7.0/50.0, 40,280 showdowns, user 1.67 BB/100); seed-42 1,000 hands gave 2,231 records (2,216 value, 15 river bluffs, all TAG). Review: assumptions A-1..A-9 and Q-1 (locked TASK-6.19 seam pin 3 -> 4 keys, auto-accepted). Risks: runner matches trace to action by reference equality (NIT); size 795 lines/9 files vs 640/8 budget. No new follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->

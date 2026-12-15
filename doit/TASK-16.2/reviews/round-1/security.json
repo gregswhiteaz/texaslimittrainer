@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure bot-decision tracing and playtest harness code; no storage, network, URL parsing, HTML rendering, dependency or CI change", "findings": []}
