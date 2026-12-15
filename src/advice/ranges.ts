@@ -575,21 +575,35 @@ export function classifyCombo(hole: HoleCards, board: readonly Card[]): Strength
   return 'air';
 }
 
-export type MissedDraw = 'flush draw' | 'straight draw' | 'flush and straight draw';
+export type DrawKind = 'flush draw' | 'straight draw' | 'flush and straight draw';
+export type MissedDraw = DrawKind;
 
-/** The draw a Draw-class hand missed on a 5-card board: null on a shorter board, for any other class, or when the
- *  seven cards make a straight or a flush (a board-made hand the range model still calls Draw). */
-export function missedDrawKind(hole: HoleCards, board: readonly Card[]): MissedDraw | null {
-  if (board.length !== 5 || classifyCombo(hole, board) !== 'draw') return null;
+export type BluffHand =
+  { readonly class: 'air' } | { readonly class: 'draw'; readonly draw: DrawKind };
+
+/** Air, or Draw with its kind, on a board of 3, 4 or 5 cards; null for any other class or when the cards make a
+ *  straight or a flush (a board-made hand the range model still calls Air or Draw). */
+export function bluffHand(hole: HoleCards, board: readonly Card[]): BluffHand | null {
+  const cls = classifyCombo(hole, board);
+  if (cls !== 'air' && cls !== 'draw') return null;
   const cards = [...hole, ...board];
   if (hasStraight(cards)) return null;
   for (let suit = 0; suit < 4; suit++) {
     if (cards.filter((c) => cardSuit(c) === suit).length >= 5) return null;
   }
+  if (cls === 'air') return { class: 'air' };
   const flush = hasFlushDraw(hole, board);
   const straight = hasOpenEnder(hole, board);
-  if (flush && straight) return 'flush and straight draw';
-  return flush ? 'flush draw' : 'straight draw';
+  if (flush && straight) return { class: 'draw', draw: 'flush and straight draw' };
+  return { class: 'draw', draw: flush ? 'flush draw' : 'straight draw' };
+}
+
+/** The draw a Draw-class hand missed on a 5-card board: null on a shorter board, for any other class, or when the
+ *  seven cards make a straight or a flush. */
+export function missedDrawKind(hole: HoleCards, board: readonly Card[]): MissedDraw | null {
+  if (board.length !== 5) return null;
+  const hand = bluffHand(hole, board);
+  return hand?.class === 'draw' ? hand.draw : null;
 }
 
 /** Air order (A-4): high card's rank, low card's rank, high card's suit, low card's suit (c < d < h < s). */

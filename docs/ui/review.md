@@ -1,4 +1,4 @@
-# Hand Review panel (TASK-9.1, TASK-9.3, TASK-9.4, TASK-9.5, TASK-9.6, TASK-9.7, TASK-18.1)
+# Hand Review panel (TASK-9.1, TASK-9.3, TASK-9.4, TASK-9.5, TASK-9.6, TASK-9.7, TASK-18.1, TASK-18.2)
 
 After a hand in which the user made a decision (other than a lone preflop fold), the Hand Review panel opens beside
 the table with one entry per user decision, in order (REQ-043). Each entry shows the numbers and the reason behind
@@ -46,25 +46,40 @@ opponent who turned their cards face up at showdown, in showdown order:
   its card image labels or the data passed to it. There is no way to ask for them (REQ-043.6). The replay code is
   never used to deal cards again for display.
 
-## Bluff labels (TASK-18.1)
+## Bluff labels (TASK-18.1, TASK-18.2)
 
-Directly below the "Shown at showdown" list, one line names each shown bot that bluffed the river with a missed
-draw (REQ-115):
+Directly below the "Shown at showdown" list, one line names each shown bot that bluffed, with the latest street on
+which it did (REQ-115):
 
-> Ben bluffed the river with a missed flush draw.
+> Ben bluffed the flop with queen high.
 
-- **Texts.** "<Name> bluffed the river with a missed flush draw.", "… missed straight draw." or "… missed flush and
-  straight draw." (a four-flush and an open-ended four-card run at once).
-- **Who is labelled.** A bot whose cards were shown at showdown, who bet or raised on the river (a `bet` or `raise`
-  action on the river in the hand's public actions), and whose hand on the 5-card board is Draw class in the range
-  model (`classifyCombo` in `src/advice/ranges.ts`: a four-flush or an open-ended four-card run) and missed: its
-  seven cards make no straight and no flush. Never the user, even when the user showed; never folded or mucked
-  hands; never a bot that only checked or called the river; never a Pair or Strong hand. Air bluffs and flop/turn
-  semi-bluffs are not labelled yet (TASK-18.2). After a fold-out there is no label.
+- **Texts.** Three forms, one per kind of bluff:
+  - Air on any street: "<Name> bluffed the <flop|turn|river> with <rank> high." — e.g. "Ben bluffed the flop with
+    queen high." The rank word (two, three, … ten, jack, queen, king, ace) is always the higher of the bot's two
+    hole cards, even when a board card is higher (J♠ 7♦ on A♣ Q♥ 9♣ 4♦ 2♠ is "jack high").
+  - Draw on the flop or turn: "<Name> semi-bluffed the <flop|turn> with a <draw>." — e.g. "Ben semi-bluffed the turn
+    with a flush draw."
+  - Draw on the river: "<Name> bluffed the river with a missed <draw>." — e.g. "Ben bluffed the river with a missed
+    flush draw."
+  - The three draw descriptions: "flush draw" (a four-flush using a hole card), "straight draw" (an open-ended
+    four-card run using a hole card) and "flush and straight draw" (both at once).
+- **Bluff streets.** A street counts when the bot has a `bet` or `raise` action on it in the hand's public actions
+  and its hand is Air or Draw class in the range model (`classifyCombo` in `src/advice/ranges.ts`) on that street's
+  board: the flop is the first 3 board cards, the turn 4, the river 5. Preflop raises never count (there is no
+  board). A street where the bot's cards with that board make a straight or a flush never counts, even when the
+  range model calls the hand Air or Draw (a board-made hand, e.g. A♦ 2♥ on 5♣ 6♦ 7♥ 8♠ 9♣).
+- **Latest street.** Each bot gets at most one line, naming the latest bluff street: a bot that bet the flop with
+  Air and the river with Air reads "… bluffed the river with queen high."; a bot that bet the flop with Air and then
+  bet the turn and river after pairing reads "… bluffed the flop with queen high." (the later Pair bets do not
+  count); when the river is board-made, the line falls back to the latest earlier bluff street, or there is none. A
+  draw is described as it stood on the named street, even if it completed later.
+- **Who is labelled.** Only bots whose cards were shown at showdown. Never the user, even when the user showed;
+  never folded or mucked hands; never a bot that bet or raised only with Pair or Strong hands, or only checked and
+  called. After a fold-out there is no label.
 - **Source.** `bluffLabels(hand)` in `src/table/review.ts` reads only the hand's `shown` cards, `board`, public
-  `actions` and seat names; the draw kind comes from `missedDrawKind(hole, board)` in `src/advice/ranges.ts`. It never
-  reads a bot's style, bot id or the playtest harness record (REQ-115.1, REQ-110.11), so two hands with the same
-  cards and actions get the same labels whatever bot sat in the seat.
+  `actions` and seat names; each street's Air or draw kind comes from `bluffHand(hole, board)` in
+  `src/advice/ranges.ts`. It never reads a bot's style, bot id or the playtest harness record (REQ-115.1,
+  REQ-110.11), so two hands with the same cards and actions get the same labels whatever bot sat in the seat.
 - **Placement.** One `<p class="review-bluff" data-review-bluff="<seat>">` per labelled bot, in ascending seat order,
   after `ul.review-shown` and before the Decisions list; plain text (no role, no extra accessible name), styled like
   the shown list (14 px, `#a7aeb8`). With no label nothing is rendered.

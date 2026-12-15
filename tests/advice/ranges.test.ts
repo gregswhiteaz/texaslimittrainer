@@ -7,6 +7,7 @@ import type { Position } from '../../src/advice/preflop-chart';
 import { recommend } from '../../src/advice/recommend';
 import {
   APPLICABLE_LINES,
+  bluffHand,
   callingRange,
   classifyCombo,
   CONTINUE_CLASSES,
@@ -632,6 +633,35 @@ it('missedDrawKind names a missed river draw and nothing else', () => {
   // Only a 5-card board.
   expect(kind('Qh 9h', 'Kh 7h 2c')).toBeNull();
   expect(kind('Qh 9h', 'Kh 7h 2c 4d')).toBeNull();
+});
+
+it("bluffHand names air or the draw on each street's board", () => {
+  const hand = (hole: string, board: string) => bluffHand(combo(hole), parseCards(board));
+  const air = { class: 'air' };
+  expect(hand('Qc 8d', 'Kh 7h 2c')).toEqual(air);
+  expect(hand('Qc 8d', 'Kh 7h 2c 4d')).toEqual(air);
+  expect(hand('Qc 8d', 'Kh 7h 2c 4d Js')).toEqual(air);
+  expect(hand('Qh 9c', 'Kh 7h 2c 4h')).toEqual({ class: 'draw', draw: 'flush draw' });
+  expect(hand('6c 5d', '7h 4h Kc')).toEqual({ class: 'draw', draw: 'straight draw' });
+  expect(hand('6h 5h', '7h 4h Kc')).toEqual({ class: 'draw', draw: 'flush and straight draw' });
+  // Strong and Pair.
+  expect(classify('Kd 7c', 'Kh 7h 2c')).toBe('strong');
+  expect(hand('Kd 7c', 'Kh 7h 2c')).toBeNull();
+  expect(classify('Kd 9c', 'Kh 7h 2c')).toBe('pair');
+  expect(hand('Kd 9c', 'Kh 7h 2c')).toBeNull();
+  // Air or Draw, but the seven cards make a straight or a flush.
+  expect(classify('Ad 2h', '5c 6d 7h 8s 9c')).toBe('air');
+  expect(hand('Ad 2h', '5c 6d 7h 8s 9c')).toBeNull();
+  expect(classify('Ah 3c', '2h 5h 8h Jh Kh')).toBe('draw');
+  expect(hand('Ah 3c', '2h 5h 8h Jh Kh')).toBeNull();
+  // missedDrawKind is unchanged: only a 5-card board, the TASK-18.1 values there.
+  expect(missedDrawKind(combo('Qh 9h'), parseCards('Kh 7h 2c'))).toBeNull();
+  expect(missedDrawKind(combo('Qh 9h'), parseCards('Kh 7h 2c 4d Js'))).toBe('flush draw');
+  expect(missedDrawKind(combo('6c 5d'), parseCards('Kh 7h 2c 4d Js'))).toBe('straight draw');
+  expect(missedDrawKind(combo('6h 5h'), parseCards('Kh 7h 2c 4d Js'))).toBe(
+    'flush and straight draw',
+  );
+  expect(missedDrawKind(combo('Qc 8d'), parseCards('Kh 7h 2c 4d Js'))).toBeNull();
 });
 
 describe('drawOuts', () => {

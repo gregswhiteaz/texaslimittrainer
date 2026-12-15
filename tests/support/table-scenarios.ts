@@ -698,6 +698,12 @@ export const REVIEW_BEN_BLUFF_FOLDED_TO: TableState = userTableAfter(
   `${BEN_BLUFF_MOVES} 5:fold`,
 );
 
+/** Ben (Qc 8d) bets the flop with Air on Kh 7h 2c, calls the turn and checks the river; the user (Ah Ks) wins. */
+export const REVIEW_BEN_AIR_FLOP: TableState = userTableAfter(
+  { ...BEN_BLUFF_DECK, 1: 'Qc', 7: '8d' },
+  '3:fold 4:fold 5:raise 6:fold 1:fold 2:call 2:bet 5:call 2:check 5:bet 2:call 2:check 5:check',
+);
+
 /** The user (Qh 9h) bets the river with a missed flush draw and shows; Ben (Ah Ks) calls and shows. */
 export const REVIEW_USER_BLUFFS: TableState = userTableAfter(
   { 1: 'Ah', 7: 'Ks', 4: 'Qh', 10: '9h', 13: 'Kh', 14: '7h', 15: '2c', 17: '4d', 19: 'Js' },

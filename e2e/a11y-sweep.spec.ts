@@ -336,6 +336,15 @@ test('Hand Review with a bluff label', async ({ page }) => {
   await checkState(page, 'table:review-bluff-label', 'real');
 });
 
+test('Hand Review with an air bluff label', async ({ page }) => {
+  const scenes = await buildTableScenes();
+  await openTableScene(page, scenes, 'review-air-bluff');
+  await expect(
+    page.getByText('Ben bluffed the flop with queen high.', { exact: true }),
+  ).toBeVisible();
+  await checkState(page, 'table:review-air-bluff-label', 'real');
+});
+
 test('a fixture screen with an unlabelled button fails naming the screen and the rule', async ({
   page,
 }) => {

@@ -9,8 +9,9 @@ import {
   type ApproximateLabel,
   type RecommendOptions,
 } from '../advice/recommend';
-import { missedDrawKind } from '../advice/ranges';
-import type { Card } from '../engine/cards';
+import { RANK_NAMES } from '../advice/explanations';
+import { bluffHand, type BluffHand } from '../advice/ranges';
+import { cardRank, RANK_CHARS, type Card } from '../engine/cards';
 import type { ReplayCode } from '../engine/deck';
 import type { Action, SeatNumber } from '../engine/hand';
 import type { PlayerView } from '../engine/player-view';
@@ -298,8 +299,15 @@ export interface BluffLabel {
   readonly text: string;
 }
 
-/** One line per shown bot (never the user) that bet or raised the river with a missed draw, ascending seat order;
- *  [] when hand.shown is null. Reads only the shown cards, the board, the public actions and seat names (REQ-115.1). */
+const BLUFF_STREETS = [
+  ['flop', 3],
+  ['turn', 4],
+  ['river', 5],
+] as const;
+
+/** One line per shown bot (never the user), naming the latest flop/turn/river on which it bet or raised while its
+ *  hand was Air or Draw on that street's board, ascending seat order; [] when hand.shown is null. Reads only the
+ *  shown cards, the board, the public actions and seat names (REQ-115.1). */
 export function bluffLabels(
   hand: Pick<CompletedHand, 'userSeat' | 'board' | 'actions' | 'shown'> & {
     readonly seats: readonly { readonly seat: SeatNumber; readonly name: string }[];
@@ -308,15 +316,32 @@ export function bluffLabels(
   const labels: BluffLabel[] = [];
   for (const { seat, holeCards } of hand.shown?.shown ?? []) {
     if (seat === hand.userSeat) continue;
-    const betRiver = hand.actions.some(
-      (a) => a.seat === seat && a.street === 'river' && (a.type === 'bet' || a.type === 'raise'),
-    );
-    if (!betRiver) continue;
-    const kind = missedDrawKind(holeCards, hand.board);
-    if (kind === null) continue;
+    let latest: { readonly street: 'flop' | 'turn' | 'river'; readonly hand: BluffHand } | null =
+      null;
+    for (const [street, n] of BLUFF_STREETS) {
+      if (hand.board.length < n) break;
+      const aggressive = hand.actions.some(
+        (a) => a.seat === seat && a.street === street && (a.type === 'bet' || a.type === 'raise'),
+      );
+      if (!aggressive) continue;
+      const b = bluffHand(holeCards, hand.board.slice(0, n));
+      if (b !== null) latest = { street, hand: b };
+    }
+    if (latest === null) continue;
     const sat = hand.seats.find((s) => s.seat === seat);
     if (sat === undefined) throw new RangeError(`Seat ${seat} is not at the table`);
-    labels.push({ seat, text: `${sat.name} bluffed the river with a missed ${kind}.` });
+    const { street, hand: b } = latest;
+    let text: string;
+    if (b.class === 'air') {
+      const high = Math.max(cardRank(holeCards[0]), cardRank(holeCards[1]));
+      const word = (RANK_NAMES[RANK_CHARS.charAt(high)] as { readonly one: string }).one;
+      text = `${sat.name} bluffed the ${street} with ${word} high.`;
+    } else if (street === 'river') {
+      text = `${sat.name} bluffed the river with a missed ${b.draw}.`;
+    } else {
+      text = `${sat.name} semi-bluffed the ${street} with a ${b.draw}.`;
+    }
+    labels.push({ seat, text });
   }
   return labels.sort((a, b) => a.seat - b.seat);
 }
