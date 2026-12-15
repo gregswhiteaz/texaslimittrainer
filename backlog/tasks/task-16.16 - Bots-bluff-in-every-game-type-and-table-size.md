@@ -1,10 +1,11 @@
 ---
 id: TASK-16.16
 title: Bots bluff in every game type and table size
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T12:44:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -59,3 +60,14 @@ Plan key: E01-S13 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. bluff-everywhere acceptance test: playtest CLI in-process, cash and Sit & Go, sizes 2-10, at least 1 bot bluff per run (300 hands normal suite, 5,000 under TLH_SLOW_TESTS)
+2. List the new file in test:slow
+3. bluff-always-on acceptance test: no bluff setting in the store or Settings screen; bluff rules import nothing that holds settings
+4. No src change
+
+Full spec: doit/TASK-16.16/spec.md
+<!-- SECTION:PLAN:END -->
