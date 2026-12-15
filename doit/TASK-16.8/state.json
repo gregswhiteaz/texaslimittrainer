@@ -1,17 +1,32 @@
 {
   "task": "TASK-16.8",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-16.8",
   "base_commit": "9b2d747dcbfe8c4a6cf4db23c7028a8ca7546532",
   "started": "2026-12-15T07:35:48",
-  "review_round": 0,
-  "judge_round": 0,
+  "review_round": 1,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 8,
   "questions": 0,
   "assumptions": 0,
   "escalations": 1,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0
+  },
   "locked_tests": {
     "tests/bots/maniac-bluff.acceptance.test.ts": "99ee66648e111be68071f6648a8ad95e5f94dab3fb66bd52cda466ebce26eeed",
     "tests/playtest/maniac-bluff-profile.acceptance.test.ts": "36f0ac73915caf9532e1fc2575ed24f5284a9cf45e8d04a5ae2f791aa2ee2fff"
@@ -3872,5 +3887,12 @@
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.8",
-  "spec_sha256": "8ca10a57c4da8343f33346e198e6d5fc33e33e24d0382236422657360ce2a8ea"
+  "spec_sha256": "8ca10a57c4da8343f33346e198e6d5fc33e33e24d0382236422657360ce2a8ea",
+  "review_findings": {
+    "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-320"
 }

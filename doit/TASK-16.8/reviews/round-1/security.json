@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "bot decision logic, style JSON, playtest CLI/band logic and test re-pins; no storage, network, URL parsing, HTML rendering, dependency or CI change", "findings": []}

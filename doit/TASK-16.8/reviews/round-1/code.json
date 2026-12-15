@@ -1,0 +1,13 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC correctness (bluff.ts, maniac.ts, decide.ts, maniac.json, bands, cli judged map, help, docs)","result":"pass"},
+{"item":"SPEC test strength (new maniac-bluff acceptance test: 3 vs 4 opponents, no fold-chance for Maniac vs TAG, JSON entries incl. justification error)","result":"pass"},
+{"item":"locked re-pins keep check counts, loosen nothing, commented // TASK-16.8:","result":"pass"},
+{"item":"e2e re-pins (Q-3) exact, nothing removed or weakened","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/review.spec.ts:stale-river-grade-comment","severity":"MINOR","file":"e2e/review.spec.ts","line":202,"issue":"The comment 'TASK-17.2: Major error before river bet ranges kept the bluff share.' now sits on a grade that is Major again, so it reads as the opposite of what is pinned.","evidence":"PINNED_ENTRIES river grade changed Minor error -> Major error in this diff; the old comment was left under it.","fix":"Drop the TASK-17.2 comment on the river grade (and the matching one in the badge colours); the TASK-16.8 header comments already explain the change."},
+{"fingerprint":"e2e/review.spec.ts:no-minor-grade-colour-covered","severity":"NIT","file":"e2e/review.spec.ts","line":256,"issue":"The re-pinned badge test now shows Major and Correct colours only; the amber Minor colour rgb(154, 91, 0) is no longer exercised by this e2e.","evidence":"Backgrounds are red, blue, blue, red. Two different colours remain, so the test still checks what it claims.","fix":"Optional: none needed unless another e2e covers Minor."}],
+"summary":"Implementation matches the spec: per-style opponent limit, Maniac exempt from fold-chance only for river bluff and c-bet, decideManiacTraced wired through decide.ts, maniac.json with bluffs/factors, bands 25-50 and 80-95, judged only on Mixed 6-max cash check runs, help and docs updated. Locked re-pins each keep their check count and exact values, and check-styles-not-judged keeps its assertions and only passes a band table without the Maniac bluff bands. The three e2e re-pins are exact with no assertion removed. Targeted vitest runs (maniac-bluff, maniac, maniac.acceptance, check-styles-not-judged) pass. No BLOCKER or MAJOR findings."}
