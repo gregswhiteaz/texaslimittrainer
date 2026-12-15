@@ -1,0 +1,366 @@
+{
+  "id": "TASK-16.2",
+  "title": "Playtest records whether each bot bet or raise was value or a bluff rule",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-bot-bluffing"
+  ],
+  "milestone": "m-5",
+  "parentTaskId": "TASK-16",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 5,
+  "references": [
+    "dreams/bot-bluffing/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 5000,
+  "createdAt": "2026-12-14T16:22:00Z",
+  "updatedAt": "2026-12-14T16:32:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-16.2 - Playtest-records-whether-each-bot-bet-or-raise-was-value-or-a-bluff-rule.md",
+  "description": "As a maintainer tuning bot styles, I want the playtest harness to record which rule made each bot bet or raise, with the inputs that rule used, so that bluff counts, shares and audits can be measured without leaking anything to the player.\n\nREQ-110.11: the playtest harness (src/playtest/runner.ts) keeps a record per bot bet and raise: 'value', 'continuation-bet bluff', 'semi-bluff' or 'river bluff'. This record exists only in the harness: it never reaches the advice engine (recommend/PlayerView), the hand record (CompletedHand, stored history) or the user interface (worker messages, screens). REQ-110.12: stored data format unchanged. Each record also carries what the E01-S11 audit needs: hand number, seat, style, street, the bot's hand class, live-opponent count, bets already made on the street, whether the bot had already checked that street, the bot's value decision, and for pure bluffs the estimated fold chance and the break-even fold rate.\n\n## Requirements covered\n- REQ-110 (Must): Bluff rules \u2014 When a bot's value decision on the flop, turn or river is check, call or fold, the bot shall replace it with a bet or raise only through one of the three bluff rules (continuation bet, semi-bluff, river bluff) and only when that rule's conditions hold.\n\nCovers: REQ-110\n\n## Notes\nOne way: decideStyle returns the action plus a reason only on a harness-facing entry point; the app worker calls the action-only entry point.\n\nPlan key: E01-S02 \u00b7 Dream: bot-bluffing",
+  "dependencies": [
+    "TASK-16.1"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-16.2",
+    "nodes": [
+      {
+        "id": "TASK-16.2",
+        "title": "Playtest records whether each bot bet or raise was value or a bluff rule",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-16",
+        "title": "Play against bots that bluff",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.1",
+        "title": "TAG bluffs the river with Air or a missed draw when a fold is likely enough",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.6",
+        "title": "Playtest CLI reports bluff figures per style",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.7",
+        "title": "TAG meets its bluff profile and keeps its bands and strength",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.8",
+        "title": "The Maniac bluffs with up to 3 opponents instead of betting any hand",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.9",
+        "title": "The Rock semi-bluffs only by betting",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.10",
+        "title": "Playtest audit checks every recorded bluff against the bluff rules",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.12",
+        "title": "TAG pure bluffs pay for themselves",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.13",
+        "title": "Bot decisions and playtests stay fast with bluff rules",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-16.14",
+        "title": "The Calling station never bluffs",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.15",
+        "title": "Advice-following river calls against bot bets break even",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-17.1",
+        "title": "Flop and turn bet ranges keep the balanced bluff share",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-17.2",
+        "title": "River bet ranges keep the balanced share of Air and missed draws",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.10"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.12"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.13"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.14"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.15"
+      },
+      {
+        "from": "TASK-16.1",
+        "to": "TASK-17.2"
+      },
+      {
+        "from": "TASK-16.2",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.6",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.7",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.8",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.9",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.10",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.10",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.12",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16.14",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.14"
+      },
+      {
+        "from": "TASK-17.2",
+        "to": "TASK-17.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-303",
+    "doc-304"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a seeded playtest hand in which a TAG bluffs the river and another bot value-bets the flop, When the harness records the hand, Then the river bet is recorded as 'river bluff' and the flop bet as 'value' [REQ-110.11]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a seeded 1,000-hand Mixed 6-max playtest, When it finishes, Then the number of harness records equals the number of bot bets and raises in the played hands, each with exactly one of 'value', 'continuation-bet bluff', 'semi-bluff' or 'river bluff' [REQ-110.11]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given a recorded river bluff by a TAG with 2 live opponents, When its harness record is read, Then it holds the hand number, seat, style, street 'river', hand class, live opponents 2, bets already made on the street 0, checked-earlier-this-street false, the value decision 'check', the fold chance and the break-even fold rate; a semi-bluff record holds the same fields with no fold chance [REQ-110.11]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given a hand with a bot bluff played through the app's bot worker, When the hand record, the stored history and every worker message are inspected, Then none contains a bluff-rule or value field, and the PlayerView and advice inputs have no such field [REQ-110.11]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given a hand record saved from a hand with a bot bluff, When it is compared with the v1.1.0 hand record schema, Then the fields and format are identical [REQ-110.12]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "No new network requests and no stored data format change [REQ-110.12]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

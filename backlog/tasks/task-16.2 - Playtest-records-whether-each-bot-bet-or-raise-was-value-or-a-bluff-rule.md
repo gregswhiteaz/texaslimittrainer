@@ -1,10 +1,11 @@
 ---
 id: TASK-16.2
 title: Playtest records whether each bot bet or raise was value or a bluff rule
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T00:08:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -60,3 +61,15 @@ Plan key: E01-S02 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Traced bot entry points (riverBluffTrace, decideTagTraced, decideStyleTraced) returning action/value/bluff; app worker keeps action-only calls
+2. src/playtest/bet-record.ts: BetRecord, betRecord, reasons keyed by BluffRule
+3. PolicyFactory sink + PlaytestSeams.onBet once per accepted bot bet/raise
+4. Acceptance test (seed-42 hand 790 river bluff pin; app path replay unchanged)
+5. npm test, e2e, test:slow (3 TASK-16.7 expected), Mixed --check-styles unchanged
+
+Full spec: doit/TASK-16.2/spec.md
+<!-- SECTION:PLAN:END -->
