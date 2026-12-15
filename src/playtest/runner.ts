@@ -40,6 +40,7 @@ import {
   type LineUpSeat,
 } from '../bots/lineup';
 import type { StyleName } from '../bots/style';
+import { betRecord, type BetRecord, type DecisionSink, type DecisionTrace } from './bet-record';
 import { seatStylesPolicyFactory, seededTagPolicy } from './policy';
 
 export { MAX_BETS_PER_STREET };
@@ -115,8 +116,9 @@ export interface HandSetup {
    *  unchanged. Default: none. */
   readonly userPolicy?: PolicyFactory;
 }
-/** Makes the policy for one seat of one hand. Default: defaultPolicyFactory(seats dealt in). */
-export type PolicyFactory = (code: ReplayCode, seat: SeatNumber) => SeatPolicy;
+/** Makes the policy for one seat of one hand. Default: defaultPolicyFactory(seats dealt in). A bot policy passes
+ *  each traced decision to `sink` when given (playtest bet records only). */
+export type PolicyFactory = (code: ReplayCode, seat: SeatNumber, sink?: DecisionSink) => SeatPolicy;
 /** Called after every applied player action with the exact view the policy decided on; returns the violations it
  *  found ([] when clean). playHand always passes the view. */
 export type ActionHook = (step: ActionStep, view?: PlayerView) => readonly Violation[];
@@ -137,6 +139,8 @@ export interface PlaytestSeams {
   readonly onAction?: ActionHook;
   /** Default: the real engine. */
   readonly engine?: PlaytestEngine;
+  /** Called once per accepted bot bet or raise, in action order. Default: no records are built. */
+  readonly onBet?: (record: BetRecord) => void;
 }
 export interface HandViolation {
   /** 1-based among player actions (blinds excluded). */
@@ -195,7 +199,7 @@ export interface PlaytestSummary {
   readonly firstViolation: PlayedHand | null;
 }
 
-const allTag: PolicyFactory = (code) => seededTagPolicy(code);
+const allTag: PolicyFactory = (code, _seat, sink) => seededTagPolicy(code, sink);
 
 /** seededTagPolicy(code) (TAG with the worker's per-decision seed) in every seat, at every size. */
 export const defaultPolicyFactory: (size: number) => PolicyFactory = () => allTag;
@@ -247,7 +251,16 @@ export function playHand(
     makePolicy = defaultPolicyFactory(seats.length),
     onAction = checkStep,
     engine = realEngine,
+    onBet,
   } = seams;
+  // The decision the current policy call traced, if its seat records them.
+  let last: DecisionTrace | null;
+  const sink: DecisionSink | undefined =
+    onBet === undefined
+      ? undefined
+      : (trace) => {
+          last = trace;
+        };
   let state = engine.createHand({
     stakes: rules.stakes,
     seats,
@@ -262,7 +275,7 @@ export function playHand(
       seat,
       seat === PLAYTEST_USER_SEAT && userPolicy !== undefined
         ? userPolicy(code, seat)
-        : makePolicy(code, seat),
+        : makePolicy(code, seat, sink),
     ]),
   );
   let violation: HandViolation | null = null;
@@ -270,9 +283,19 @@ export function playHand(
   while (dealViolations.length === 0 && state.toAct !== null) {
     const policy = policies.get(state.toAct) as SeatPolicy;
     const view = playerView(state, state.toAct, earlierShowdowns);
+    last = null;
     const action = policy(view);
     const result = engine.applyAction(state, action);
     actionNumber++;
+    const traced = last as DecisionTrace | null;
+    if (
+      onBet !== undefined &&
+      result.ok &&
+      (action.type === 'bet' || action.type === 'raise') &&
+      traced?.decision.action === action
+    ) {
+      onBet(betRecord(number, actionNumber, traced));
+    }
     let found = onAction({ before: state, action, result }, view);
     if (found.length > 0 || !result.ok) {
       if (found.length === 0 && !result.ok) {

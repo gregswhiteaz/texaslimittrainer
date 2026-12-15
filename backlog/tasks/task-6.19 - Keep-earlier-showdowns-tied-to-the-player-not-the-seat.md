@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-18T07:03:00Z'
-updated_date: '2026-11-25T21:53:00Z'
+updated_date: '2026-12-15T00:10:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -54,6 +54,8 @@ Build: rememberShowdown (frozen, capped) and forgetSeats; runner forgets replace
 Judge r1 PASS 6/6: 9 playtest CLI runs (Mixed/Tough/Soft, 3/6/9 seats, cash and sit-and-go, up to 45 replacements) byte-identical to main; holdout over ~13k hands and 700+ replacements matched an independent model, 0 shown hands from a previous player, lists capped at 1000 and deep-frozen. New tests fail on main. CI 45704655073 green.
 
 Follow-ups: none new (TASK-6.23 AC added at spec time).
+
+tests/playtest/style-bots.acceptance.test.ts unlocked by TASK-16.2 Q-1 (autopilot): seam key list gains onBet, expected count 3 -> 4; no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

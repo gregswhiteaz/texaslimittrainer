@@ -1,0 +1,60 @@
+{
+  "task": "TASK-16.2",
+  "phase": "build",
+  "run": 4,
+  "result": "FAIL",
+  "changed_lines": 795,
+  "changed_files": [
+    "src/bots/bluff.ts",
+    "src/bots/decide.ts",
+    "src/bots/tag.ts",
+    "src/playtest/bet-record.ts",
+    "src/playtest/policy.ts",
+    "src/playtest/runner.ts",
+    "tests/playtest/bet-record.acceptance.test.ts",
+    "tests/playtest/bet-record.test.ts",
+    "tests/playtest/style-bots.acceptance.test.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "fail",
+      "detail": "$ npm test\nexit 1\nb-raise-92o names kings full, not a set of kings 0ms\n \u2713 tests/golden/postflop-lines.acceptance.test.ts > postflop golden spot preflop lines > AC#3 a gradeDecision error in the clear-cut check is listed as a problem for that spot 0ms\n \u2713 tests/table/banter-cap.acceptance.test.ts > banter cap acceptance > in a 1,000-hand seeded 6-max session no bot shows more than one bubble in any 10 consecutive hands 112ms\n \u2713 tests/table/banter-cap.acceptance.test.ts > banter cap acceptance > a bot that spoke in hand 40 shows no bubble after a trigger in hand 45 1ms\n \u2713 tests/table/banter-cap.acceptance.test.ts > banter cap acceptance > a line naming a card, a hand or what the bot holds or will do fails the content check naming the line 2ms\n \u2713 tests/table/banter-cap.acceptance.test.ts > banter cap acceptance > banter is the same when only the bots' hidden hole cards differ 130ms\n \u2713 tests/bots/maniac.acceptance.test.ts > Maniac from its style file > a Maniac seat in the worker plays the Maniac decision 75389ms\n\n Test Files  3 failed | 540 passed | 12 skipped (555)\n      Tests  2 failed | 2126 passed | 71 skipped (2199)\n   Start at  17:31:01\n   Duration  319.20s (tests 93%, import 7%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af Failed Suites 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/ui/bot-banter.acceptance.test.tsx > Bot banter off at the table\nError: Hook timed out in 60000ms.\nIf this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".\n \u276f tests/ui/bot-banter.acceptance.test.tsx:204:3\n    202|   let off: BanterRun;\n    203|   // Each run plays its own session. Fake timers: a shown bubble's tim\u2026\n    204|   beforeAll(() => {\n       |   ^\n    205|     vi.useFakeTimers();\n    206|     on = mixedRun(true);\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/3]\u23af\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 2 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/playtest/check-styles.acceptance.test.ts > playtest style stats (--check-styles) > --check-styles lists each mixed spot's action counts and fails a spot that used one action\nError: Test timed out in 60000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f tests/playtest/check-styles.acceptance.test.ts:358:3\n    356|   );\n    357|\n    358|   it(\n       |   ^\n    359|     \"--check-styles lists each mixed spot's action counts and fails a \u2026\n    360|     () => mixedSpots(1000),\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/3]\u23af\n\n FAIL  tests/playtest/million-strength.acceptance.test.ts > Million-tool TAG strength > pooling matches an exact tally of the shards' hands\nError: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n \u276f tests/playtest/million-strength.acceptance.test.ts:111:3\n    109|   });\n    110|\n    111|   it(\"pooling matches an exact tally of the shards' hands\", () => {\n       |   ^\n    112|     const seatStyles = ['Rock', 'Rock', 'Rock', 'Rock', 'Rock'] as con\u2026\n    113|     const exact = newTally();\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\n\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> tlh-trainer@1.1.0 lint\n> node tools/lint/sync-copies.js && eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> tlh-trainer@1.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "795 changed lines vs budget 640 (fail above 1280)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "warn",
+      "detail": "9 files vs budget 8"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

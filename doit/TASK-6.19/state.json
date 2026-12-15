@@ -2035,7 +2035,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-14T17:10:05",
+      "event": "unlock",
+      "file": "tests/playtest/style-bots.acceptance.test.ts",
+      "reason": "TASK-16.2 Q-1: add onBet to the PlaytestSeams key list (3 -> 4 fields); autopilot, auto-accepted"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-6.19",
   "spec_sha256": "3a7332730539e2c9d17f61d1e78d7045b66cdfc84ee09726b35300e5c8967676",
   "review_findings": {
@@ -2044,5 +2051,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-148"
+  "doc_id": "doc-148",
+  "relock_pending": [
+    "tests/playtest/style-bots.acceptance.test.ts"
+  ]
 }

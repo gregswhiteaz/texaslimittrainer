@@ -10,7 +10,7 @@ import type { PostflopOptions } from '../advice/postflop';
 import { SIX_MAX_CHART } from '../advice/preflop';
 import type { ChartSpot, PreflopChart } from '../advice/preflop-chart';
 import { adviceOptions, recommend, type RecommendOptions } from '../advice/recommend';
-import { riverBluff } from './bluff';
+import { riverBluffTrace, type StyleDecision } from './bluff';
 import { drawMixed, parseStyle, type BotStyleData, type SpotType } from './style';
 // The JSON import stays last: the bots import-boundary test's regex can't read past its `with` clause.
 import tagStyle from './styles/tag.json' with { type: 'json' };
@@ -69,6 +69,11 @@ export function tagChartFor(dealtIn: number): PreflopChart | undefined {
  * Errors from recommend propagate.
  */
 export function decideTag(view: PlayerView, options: TagOptions = {}): Action {
+  return decideTagTraced(view, options).action;
+}
+
+/** decideTag with its value move and the bluff rule that replaced it, if any (playtest only). */
+export function decideTagTraced(view: PlayerView, options: TagOptions = {}): StyleDecision {
   const chart =
     options.chart ?? (view.street === 'preflop' ? tagChartFor(view.players.length) : undefined);
   const advice = recommend(view, {
@@ -78,20 +83,26 @@ export function decideTag(view: PlayerView, options: TagOptions = {}): Action {
     equity: options.equity ?? BOT_EQUITY,
   });
   if (options.random !== undefined && advice.basis === 'equity') {
-    return riverBluff(view, advice.move, TAG_STYLE, options.random);
+    return riverBluffTrace(view, advice.move, TAG_STYLE, options.random);
   }
   if (options.random === undefined || advice.basis !== 'chart' || advice.alternative === null) {
-    return advice.move;
+    return unbluffed(advice.move);
   }
   // Situations with no SPOT_TYPES entry (re-raise-not-mine, TASK-7.40 A-4) are never mixed;
   // blind-defence-early mixes as preflop-blind-defence (TASK-7.42 A-1).
   const situation = advice.situation === 'blind-defence-early' ? 'blind-defence' : advice.situation;
   const spot = TAG_STYLE.mixedSpots.get(`preflop-${situation}` as SpotType);
-  if (spot === undefined || drawMixed(spot, options.random) === 'recommended') return advice.move;
+  if (spot === undefined || drawMixed(spot, options.random) === 'recommended') {
+    return unbluffed(advice.move);
+  }
   const type = advice.alternative;
   const move = view.legalActions.find((a) => a.type === type);
   if (move === undefined) throw new Error(`No legal ${type} for seat ${view.seat}`);
-  return move;
+  return unbluffed(move);
+}
+
+function unbluffed(action: Action): StyleDecision {
+  return { action, value: action, bluff: null };
 }
 
 /** decideTag as a seat policy (no options). */

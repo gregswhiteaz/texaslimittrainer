@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-09",
+  "reason": "The spec (section 5 Design, D-2, A-7) adds `onBet` to the `PlaytestSeams` interface, but the locked test tests/playtest/style-bots.acceptance.test.ts (TASK-6.19) pins the PlaytestSeams key set to exactly makePolicy, onAction, engine. Adding the field fails `npm run typecheck` on that file, so the spec cannot be built without editing a locked test.",
+  "evidence": "npm run -s typecheck -> tests/playtest/style-bots.acceptance.test.ts(193,13): error TS2741: Property 'onBet' is missing in type '{ makePolicy: true; onAction: true; engine: true; }' but required in type 'Record<keyof PlaytestSeams, true>'. Lines 193-198: `const seamKeys: Record<keyof PlaytestSeams, true> = { makePolicy: true, onAction: true, engine: true }; expect(Object.keys(seamKeys)).toHaveLength(3);`",
+  "options": [
+    "Recommended: approve a routine edit of the locked test at tests/playtest/style-bots.acceptance.test.ts:193-198 to add `onBet: true` and expect length 4 (the pin is a seam inventory; the new seam is what the spec adds).",
+    "Keep PlaytestSeams at 3 keys: declare `onBet` on a separate exported interface (e.g. `BetSeams`) and have playHand/runPlaytest take `PlaytestSeams & BetSeams`; no locked-test edit, but it amends the spec's interface (section 5) and sidesteps the inventory pin's intent.",
+    "Deliver records some other way (e.g. an extra runPlaytest option), which conflicts with A-7/SPEC-01's `runPlaytest(options, onHand, { onBet })` and with `runPlaytest.length === 2` / `playHand.length === 3` pins if a parameter is added."
+  ]
+}

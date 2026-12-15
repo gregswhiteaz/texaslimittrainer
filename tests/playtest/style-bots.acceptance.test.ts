@@ -194,8 +194,10 @@ describe('Style bots in the playtest', () => {
         makePolicy: true,
         onAction: true,
         engine: true,
+        // TASK-16.2 adds the onBet seam (bet records).
+        onBet: true,
       };
-      expect(Object.keys(seamKeys)).toHaveLength(3);
+      expect(Object.keys(seamKeys)).toHaveLength(4);
     },
     TEST_TIMEOUT_MS,
   );

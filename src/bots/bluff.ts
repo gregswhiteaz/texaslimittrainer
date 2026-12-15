@@ -2,7 +2,30 @@ import type { Action } from '../engine/hand';
 import type { PlayerView } from '../engine/player-view';
 import type { HoleCards } from '../advice/equity';
 import { classifyCombo, estimateOpponentRanges } from '../advice/ranges';
-import { drawDeviation, type BotStyleData } from './style';
+import { drawDeviation, type BluffRule, type BotStyleData } from './style';
+
+/** The playtest's name for each bluff rule's bets (REQ-110.11); a new rule must name its reason here. */
+export type BluffReason = 'continuation-bet bluff' | 'semi-bluff' | 'river bluff';
+export const BLUFF_REASON: Readonly<Record<BluffRule, BluffReason>> = {
+  'river-bluff': 'river bluff',
+};
+
+/** Why a bluff rule fired: pure bluffs carry the fold chance they met, every bluff its break-even fold rate. */
+export type BluffTrace =
+  | {
+      readonly reason: 'continuation-bet bluff' | 'river bluff';
+      readonly foldChance: number;
+      readonly breakEvenFoldRate: number;
+    }
+  | { readonly reason: 'semi-bluff'; readonly breakEvenFoldRate: number };
+
+/** action = what the bot plays; value = the move without bluff rules; bluff non-null iff a bluff rule replaced
+ *  value. */
+export interface StyleDecision {
+  readonly action: Action;
+  readonly value: Action;
+  readonly bluff: BluffTrace | null;
+}
 
 /** A bluff rule fires only with at most this many live opponents. */
 export const MAX_BLUFF_OPPONENTS = 2;
@@ -42,22 +65,44 @@ export function breakEvenFoldRate(view: PlayerView, bet: Action): number {
 /**
  * The river bluff (REQ-110): `value` unless it is a river check with a legal bet, the style has a river-bluff
  * rule, the hand is Air or a missed draw, at most MAX_BLUFF_OPPONENTS opponents are live, one draw from `random`
- * is below the rule's probability and the fold chance meets the bet's break-even fold rate; then the bet.
+ * is below the rule's probability and the fold chance meets the bet's break-even fold rate; then the bet, traced.
  */
+export function riverBluffTrace(
+  view: PlayerView,
+  value: Action,
+  style: BotStyleData,
+  random: { nextUint32(): number },
+): StyleDecision {
+  const unchanged: StyleDecision = { action: value, value, bluff: null };
+  if (view.street !== 'river' || value.type !== 'check') return unchanged;
+  const bet = view.legalActions.find((a) => a.type === 'bet');
+  const rule = style.bluffs.get('river-bluff');
+  if (bet === undefined || rule === undefined) return unchanged;
+  const cls = classifyCombo(view.holeCards, view.board);
+  if (cls !== 'air' && cls !== 'draw') return unchanged;
+  const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
+  if (live > MAX_BLUFF_OPPONENTS) return unchanged;
+  if (!drawDeviation(rule.probability, random)) return unchanged;
+  const chance = foldChance(view);
+  const breakEven = breakEvenFoldRate(view, bet);
+  if (chance + TIE_EPSILON < breakEven) return unchanged;
+  return {
+    action: bet,
+    value,
+    bluff: {
+      reason: BLUFF_REASON['river-bluff'],
+      foldChance: chance,
+      breakEvenFoldRate: breakEven,
+    },
+  };
+}
+
+/** riverBluffTrace's action. */
 export function riverBluff(
   view: PlayerView,
   value: Action,
   style: BotStyleData,
   random: { nextUint32(): number },
 ): Action {
-  if (view.street !== 'river' || value.type !== 'check') return value;
-  const bet = view.legalActions.find((a) => a.type === 'bet');
-  const rule = style.bluffs.get('river-bluff');
-  if (bet === undefined || rule === undefined) return value;
-  const cls = classifyCombo(view.holeCards, view.board);
-  if (cls !== 'air' && cls !== 'draw') return value;
-  const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
-  if (live > MAX_BLUFF_OPPONENTS) return value;
-  if (!drawDeviation(rule.probability, random)) return value;
-  return foldChance(view) + TIE_EPSILON >= breakEvenFoldRate(view, bet) ? bet : value;
+  return riverBluffTrace(view, value, style, random).action;
 }

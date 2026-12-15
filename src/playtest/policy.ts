@@ -3,15 +3,30 @@ import type { Action, SeatNumber } from '../engine/hand';
 import type { SeatPolicy } from '../engine/player-view';
 import type { Xoshiro128 } from '../engine/seeded-random';
 import { botDecisionSeed, botRandom, seatGenerator } from '../engine/bot-random';
-import { decideStyle } from '../bots/decide';
+import { decideStyleTraced } from '../bots/decide';
 import { seatLineUp, type LineUpPreset, type LineUpSeat } from '../bots/lineup';
-import { decideTag } from '../bots/tag';
+import type { StyleName } from '../bots/style';
+import { decideTagTraced } from '../bots/tag';
+import type { DecisionSink } from './bet-record';
 
 export { seatGenerator };
 
-/** TAG with the app worker's per-decision generator: botRandom(botDecisionSeed(code, view)). */
-export function seededTagPolicy(code: ReplayCode): SeatPolicy {
-  return (view) => decideTag(view, { random: botRandom(botDecisionSeed(code, view)) });
+/** TAG with the app worker's per-decision generator: botRandom(botDecisionSeed(code, view)). Each decision is
+ *  passed to `sink` (style 'TAG') when given. */
+export function seededTagPolicy(code: ReplayCode, sink?: DecisionSink): SeatPolicy {
+  return (view) => {
+    const decision = decideTagTraced(view, { random: botRandom(botDecisionSeed(code, view)) });
+    sink?.({ view, style: 'TAG', decision });
+    return decision.action;
+  };
+}
+
+function seededStylePolicy(code: ReplayCode, style: StyleName, sink?: DecisionSink): SeatPolicy {
+  return (view) => {
+    const decision = decideStyleTraced(view, style, botRandom(botDecisionSeed(code, view)));
+    sink?.({ view, style, decision });
+    return decision.action;
+  };
 }
 
 /** M1 seeded random-move policy: uniform over view.legalActions (the engine enforces the 4-bet cap).
@@ -40,15 +55,13 @@ export function scriptedPolicy(actions: readonly Action[], then?: SeatPolicy): S
 }
 
 /** Seat s plays seats[s-1]: user (style null) → seededTagPolicy; a bot → decideStyle with its style, deciding with
- *  botRandom(botDecisionSeed(code, view)). */
+ *  botRandom(botDecisionSeed(code, view)). Bot seats' decisions go to `sink` when given; the user seat's never. */
 export function seatStylesPolicyFactory(
   seats: readonly LineUpSeat[],
-): (code: ReplayCode, seat: SeatNumber) => SeatPolicy {
-  return (code, seat) => {
+): (code: ReplayCode, seat: SeatNumber, sink?: DecisionSink) => SeatPolicy {
+  return (code, seat, sink) => {
     const { style } = seats[seat - 1] as LineUpSeat;
-    return style === null
-      ? seededTagPolicy(code)
-      : (view) => decideStyle(view, style, botRandom(botDecisionSeed(code, view)));
+    return style === null ? seededTagPolicy(code) : seededStylePolicy(code, style, sink);
   };
 }
 
