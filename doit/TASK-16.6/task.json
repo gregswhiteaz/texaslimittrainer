@@ -1,0 +1,363 @@
+{
+  "id": "TASK-16.6",
+  "title": "Playtest CLI reports bluff figures per style",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-bot-bluffing"
+  ],
+  "milestone": "m-6",
+  "parentTaskId": "TASK-16",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 6,
+  "references": [
+    "dreams/bot-bluffing/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 9000,
+  "createdAt": "2026-12-14T16:22:00Z",
+  "updatedAt": "2026-12-14T16:32:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-16.6 - Playtest-CLI-reports-bluff-figures-per-style.md",
+  "description": "As a maintainer tuning bot styles, I want the playtest CLI to print each style's bluff figures, so that I can see whether each style bluffs as its profile says.\n\nREQ-111.8 (report part): per style, from the E01-S02 harness record: count of continuation-bet bluffs, semi-bluffs and river bluffs; river bluff share = river bluffs / all river bets (value and bluff); heads-up continuation-bet rate = flop bets (value and bluff) on flops where the style made the last preflop raise and has exactly one live opponent and no one has bet the flop before its turn, divided by those flops (flops where an opponent bet first are left out of both counts; REQ-111.1 v1.2); share of pure bluffs (c-bet and river bluffs) whose hand the bluffer won without a showdown; mean break-even fold rate bet / (pot + bet) of those pure bluffs. REQ-112.2: for the Mixed line-up the win-without-showdown share and the mean break-even fold rate are printed with no pass bar.\n\n## Requirements covered\n- REQ-111 (Must): Style bluff profiles \u2014 In seeded headless playtests, each bot style shall bluff according to its profile, measured against the bands below.\n- REQ-112 (Should): Bluffs are profitable \u2014 In a seeded 100,000-hand all-TAG 6-max playtest, TAG's pure bluffs shall win without a showdown at least as often as the mean break-even fold rate of those bluffs.\n\nCovers: REQ-111, REQ-112\n\nPlan key: E01-S06 \u00b7 Dream: bot-bluffing",
+  "dependencies": [
+    "TASK-16.2"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-16.6",
+    "nodes": [
+      {
+        "id": "TASK-16.6",
+        "title": "Playtest CLI reports bluff figures per style",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-16",
+        "title": "Play against bots that bluff",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.1",
+        "title": "TAG bluffs the river with Air or a missed draw when a fold is likely enough",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.2",
+        "title": "Playtest records whether each bot bet or raise was value or a bluff rule",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.7",
+        "title": "TAG meets its bluff profile and keeps its bands and strength",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.8",
+        "title": "The Maniac bluffs with up to 3 opponents instead of betting any hand",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.9",
+        "title": "The Rock semi-bluffs only by betting",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.10",
+        "title": "Playtest audit checks every recorded bluff against the bluff rules",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.12",
+        "title": "TAG pure bluffs pay for themselves",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.13",
+        "title": "Bot decisions and playtests stay fast with bluff rules",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-16.14",
+        "title": "The Calling station never bluffs",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.15",
+        "title": "Advice-following river calls against bot bets break even",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-17.1",
+        "title": "Flop and turn bet ranges keep the balanced bluff share",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-17.2",
+        "title": "River bet ranges keep the balanced share of Air and missed draws",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.10"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.12"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.13"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.14"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.15"
+      },
+      {
+        "from": "TASK-16.1",
+        "to": "TASK-17.2"
+      },
+      {
+        "from": "TASK-16.2",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.6",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.7",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.8",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.9",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.10",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.12",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16.14",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.7"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.14"
+      },
+      {
+        "from": "TASK-17.2",
+        "to": "TASK-17.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-303",
+    "doc-304"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a seeded playtest, When it finishes, Then the output has one bluff line per seated style with its continuation-bet bluff, semi-bluff and river bluff counts [REQ-111.8]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a style with 10 river bets of which 2 were river bluffs, When the report prints, Then its river bluff share is 20.0% [REQ-111.8]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given a style that made the last preflop raise on 50 flops with exactly one live opponent, on 10 of which the opponent bet before the style's turn, and that bet (value or bluff) on 28 of the other 40, When the report prints, Then its heads-up continuation-bet rate is 70.0% (28 / 40) [REQ-111.1, REQ-111.8]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given a style's pure bluffs with break-even fold rates 0.20, 0.25 and 0.15, two of which won the hand without a showdown, When the report prints, Then it shows a win-without-showdown share of 66.7% and a mean break-even fold rate of 20.0% [REQ-111.8]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given a style with no river bets, no heads-up raised flops or no pure bluffs, When the report prints, Then the matching figure reads n/a [REQ-111.8]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given a Mixed line-up run, When it finishes, Then it prints the pure-bluff win-without-showdown share and mean break-even fold rate marked as reported with no pass bar, and they never change the exit code [REQ-112.2]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "No new network requests and no stored data format change [REQ-110.12]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

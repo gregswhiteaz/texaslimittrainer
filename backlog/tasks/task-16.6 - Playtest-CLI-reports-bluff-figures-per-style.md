@@ -1,10 +1,11 @@
 ---
 id: TASK-16.6
 title: Playtest CLI reports bluff figures per style
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T10:30:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -59,3 +60,15 @@ Plan key: E01-S06 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Share the seat-to-style mapping from style-check.ts
+2. Bluff tally from onBet records and final hand actions: c-bet, semi and river bluffs, river bluff share, HU c-bet rate, pure bluffs won without showdown, mean break-even fold rate
+3. CLI prints a Bluff stats: line and one Bluffs: line per seated style, between the line-up and Style stats:, marked (reported, no pass bar); exit code unchanged
+4. Acceptance tests (runs of at most 1,000 hands); update two unlocked cli.test.ts strings
+5. Record the 100k Mixed --check-styles run showing play unchanged
+
+Full spec: doit/TASK-16.6/spec.md
+<!-- SECTION:PLAN:END -->
