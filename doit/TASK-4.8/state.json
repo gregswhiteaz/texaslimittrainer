@@ -3217,7 +3217,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-15T14:29:31",
+      "event": "unlock",
+      "file": "tests/table/banter-cap.acceptance.test.ts",
+      "reason": "TASK-16.9 Q-3 auto-accepted (recommended): Rock semi-bluffs (and value bar 80->85, Q-1) change expected values; re-pin, same check count and exactness"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-4.8",
   "spec_sha256": "1a85970cc3bd4a2980f5bf99a14d9b0f6a78e0c8355b11f62777613a2dd6c27a",
   "review_findings": {
@@ -3226,5 +3233,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-262"
+  "doc_id": "doc-262",
+  "relock_pending": [
+    "tests/table/banter-cap.acceptance.test.ts"
+  ]
 }

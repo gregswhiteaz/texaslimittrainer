@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T18:31:00Z'
+updated_date: '2026-12-15T21:29:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -90,6 +90,8 @@ Review r1 clean (security skipped: pure bot logic). Judge r1 PASS: 16/16 SPEC it
 Follow-ups: none created; factor tracing noted on TASK-16.10; three-seat aggression stays with TASK-16.7.
 
 TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
+
+TASK-16.9 Q-3 (auto-accepted): unlocked a locked test owned here so TASK-16.9 can re-pin expected values for the Rock's semi-bluffs and value bar 85; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

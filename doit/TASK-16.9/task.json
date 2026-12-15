@@ -1,0 +1,315 @@
+{
+  "id": "TASK-16.9",
+  "title": "The Rock semi-bluffs only by betting",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-bot-bluffing"
+  ],
+  "milestone": "m-6",
+  "parentTaskId": "TASK-16",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 7,
+  "references": [
+    "dreams/bot-bluffing/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 12000,
+  "createdAt": "2026-12-14T16:22:00Z",
+  "updatedAt": "2026-12-14T16:32:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-16.9 - The-Rock-semi-bluffs-only-by-betting.md",
+  "description": "As a player, I want Rock bots that bluff only by betting their draws, so that I learn that even a Rock's bet is not always a made hand, while its raises still mean strength.\n\nREQ-111.2: the Rock makes only semi-bluffs, and only by betting (never by raising); no continuation-bet or river bluffs. rock.json authors the semi-bluff probability and its factors, and zero c-bet and river-bluff probabilities, each with a justification (REQ-110.6, REQ-110.7). The Rock currently draws nothing from the generator (decide.ts); it now takes the seeded generator for its bluff roll (REQ-110.8). REQ-111.6: Rock's REQ-027 bands still hold. REQ-110.3: at most 2 live opponents, as for every non-Maniac style.\n\n## Requirements covered\n- REQ-110 (Must): Bluff rules \u2014 When a bot's value decision on the flop, turn or river is check, call or fold, the bot shall replace it with a bet or raise only through one of the three bluff rules (continuation bet, semi-bluff, river bluff) and only when that rule's conditions hold.\n- REQ-111 (Must): Style bluff profiles \u2014 In seeded headless playtests, each bot style shall bluff according to its profile, measured against the bands below.\n\nCovers: REQ-110, REQ-111\n\nPlan key: E01-S08 \u00b7 Dream: bot-bluffing",
+  "dependencies": [
+    "TASK-16.5",
+    "TASK-16.6"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-16.9",
+    "nodes": [
+      {
+        "id": "TASK-16.9",
+        "title": "The Rock semi-bluffs only by betting",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-16",
+        "title": "Play against bots that bluff",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.1",
+        "title": "TAG bluffs the river with Air or a missed draw when a fold is likely enough",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.2",
+        "title": "Playtest records whether each bot bet or raise was value or a bluff rule",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.3",
+        "title": "TAG makes continuation-bet bluffs on the flop with Air",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.4",
+        "title": "TAG semi-bluffs draws on the flop and turn",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.5",
+        "title": "Scare cards and acting last raise bluff probabilities",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.6",
+        "title": "Playtest CLI reports bluff figures per style",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.13",
+        "title": "Bot decisions and playtests stay fast with bluff rules",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.15",
+        "title": "Advice-following river calls against bot bets break even",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-17.1",
+        "title": "Flop and turn bet ranges keep the balanced bluff share",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-17.2",
+        "title": "River bet ranges keep the balanced share of Air and missed draws",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.13"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.15"
+      },
+      {
+        "from": "TASK-16.1",
+        "to": "TASK-17.2"
+      },
+      {
+        "from": "TASK-16.2",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.3",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.3",
+        "to": "TASK-17.1"
+      },
+      {
+        "from": "TASK-16.4",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.4"
+      },
+      {
+        "from": "TASK-16.6",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.9",
+        "to": "TASK-16.5"
+      },
+      {
+        "from": "TASK-16.9",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.13",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.9"
+      },
+      {
+        "from": "TASK-17.2",
+        "to": "TASK-17.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-303",
+    "doc-304"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a Rock with a flush draw on the flop, no one has bet, value decision check and a seeded roll below its semi-bluff probability, When it decides, Then it bets [REQ-111.2]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a Rock with a Draw hand facing a single bet on the flop or turn, When it decides with any seeded roll, Then it never raises as a bluff [REQ-111.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given a Rock semi-bluff bet spot (flush draw, unbet flop, value decision check, seeded roll below its probability) with 3 live opponents, When it decides, Then its move is its value decision; with 2 live opponents, Then it bets [REQ-110.3, REQ-111.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given a Rock that made the last preflop raise holding Air on an unbet flop, or holding Air or a missed draw on an unbet river, When it decides with any seeded roll, Then it makes no bluff [REQ-111.2]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given rock.json, When it is parsed, Then it holds the semi-bluff probability, its scare-card and acting-last factors, and zero continuation-bet and river-bluff probabilities, each with a justification of at least 10 words [REQ-110.6, REQ-110.7]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given the same Rock view and seeded generator, When it decides twice, Then the decisions are identical [REQ-110.8]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Given the Mixed 6-max 100,000-hand --check-styles playtest, When it finishes, Then the Rock shows 0 continuation-bet bluffs, 0 river bluffs and 0 semi-bluff raises, its VPIP, PFR and aggression are inside their REQ-027 bands, and any Rock c-bet or river bluff or semi-bluff raise makes the run exit 1 [REQ-111.2, REQ-111.6, REQ-111.8]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "No new network requests and no stored data format change [REQ-110.12]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

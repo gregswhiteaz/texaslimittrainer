@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T23:03:00Z'
-updated_date: '2026-11-25T04:20:00Z'
+updated_date: '2026-12-15T21:29:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -95,6 +95,8 @@ Locked test re-pinned by TASK-6.17 Q-3 (auto-accepted; assertion count kept).
 Locked style-bands test switched to shared style-stat functions by TASK-7.12 Q-1 (auto-accepted; count kept).
 
 Locked test(s) unlocked for TASK-6.25 (busted bot keeps its style; Maniac/Rock retune); expected values re-pinned one-for-one.
+
+TASK-16.9 Q-3 (auto-accepted): unlocked a locked test owned here so TASK-16.9 can re-pin expected values for the Rock's semi-bluffs and value bar 85; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

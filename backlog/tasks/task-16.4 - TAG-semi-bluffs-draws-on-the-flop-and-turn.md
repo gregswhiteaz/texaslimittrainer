@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T18:31:00Z'
+updated_date: '2026-12-15T21:29:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -85,6 +85,8 @@ Build: TAG semi-bluff (p 0.3) via semiBluffTrace/bluffTrace dispatch; independen
 Follow-ups (Step 6a): none created; check-styles-three-seats owned by TASK-16.7; TASK-16.5 must keep Mixed TAG aggression <= 66 (in scope).
 
 TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
+
+TASK-16.9 Q-3 (auto-accepted): unlocked a locked test owned here so TASK-16.9 can re-pin expected values for the Rock's semi-bluffs and value bar 85; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

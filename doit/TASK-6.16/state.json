@@ -1254,6 +1254,12 @@
       "event": "unlock",
       "file": "tests/bots/style-bands.acceptance.test.ts",
       "reason": "TASK-7.46 Q-1 (autopilot, recommended): TAG aggression band ceiling 65 -> 66 per reworded REQ-027.1; re-pin the band copy, no assertion dropped"
+    },
+    {
+      "t": "2026-12-15T14:29:30",
+      "event": "unlock",
+      "file": "tests/bots/rock-postflop.acceptance.test.ts",
+      "reason": "TASK-16.9 Q-3 auto-accepted (recommended): Rock semi-bluffs (and value bar 80->85, Q-1) change expected values; re-pin, same check count and exactness"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-6.16",
@@ -1271,6 +1277,7 @@
     "tests/bots/rock-postflop.acceptance.test.ts",
     "tests/bots/style-bands.acceptance.test.ts",
     "tests/bots/rock-postflop.acceptance.test.ts",
-    "tests/bots/style-bands.acceptance.test.ts"
+    "tests/bots/style-bands.acceptance.test.ts",
+    "tests/bots/rock-postflop.acceptance.test.ts"
   ]
 }

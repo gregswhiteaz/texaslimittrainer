@@ -1,10 +1,11 @@
 ---
 id: TASK-16.9
 title: The Rock semi-bluffs only by betting
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T21:30:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -61,3 +62,15 @@ Plan key: E01-S08 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Rock decides through decideRockTraced with a per-decision generator; semi-bluffs by betting only (semiBluffMayRaise false for Rock)
+2. rock.json: semi-bluff 0.5, scare 1.2, last 1.5, river/c-bet 0; postflop value bar 80 -> 85
+3. Playtest: Bluff limits line for Rock (c-bet bluffs, river bluffs, semi-bluff raises must be 0); Outside band + exit 1 on violation
+4. Re-pin locked tests per spec §5 (check counts kept); 100k test slow-only
+5. Docs
+
+Full spec: doit/TASK-16.9/spec.md
+<!-- SECTION:PLAN:END -->

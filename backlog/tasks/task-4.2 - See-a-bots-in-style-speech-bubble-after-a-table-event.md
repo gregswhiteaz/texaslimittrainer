@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T08:02:00Z'
+updated_date: '2026-12-15T21:29:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -87,6 +87,8 @@ Full spec: doit/TASK-4.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: in-style banter bubbles (4 events, own seeded RNG, 48 lines); seed word 0xba7f per A-11; gate PASS
+
+TASK-16.9 Q-3 (auto-accepted): unlocked a locked test owned here so TASK-16.9 can re-pin expected values for the Rock's semi-bluffs and value bar 85; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-01T09:44:00Z'
+updated_date: '2026-12-15T21:29:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -80,6 +80,8 @@ Full spec: doit/TASK-4.8/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: 10-hand banter cap per bot (BanterLog; resume mutes 10 hands), load-time content check for card/hand/strategy words; gate PASS
+
+TASK-16.9 Q-3 (auto-accepted): unlocked a locked test owned here so TASK-16.9 can re-pin expected values for the Rock's semi-bluffs and value bar 85; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
