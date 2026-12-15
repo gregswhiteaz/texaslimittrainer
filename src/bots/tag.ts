@@ -10,7 +10,7 @@ import type { PostflopOptions } from '../advice/postflop';
 import { SIX_MAX_CHART } from '../advice/preflop';
 import type { ChartSpot, PreflopChart } from '../advice/preflop-chart';
 import { adviceOptions, recommend, type RecommendOptions } from '../advice/recommend';
-import { riverBluffTrace, type StyleDecision } from './bluff';
+import { bluffTrace, type StyleDecision } from './bluff';
 import { drawMixed, parseStyle, type BotStyleData, type SpotType } from './style';
 // The JSON import stays last: the bots import-boundary test's regex can't read past its `with` clause.
 import tagStyle from './styles/tag.json' with { type: 'json' };
@@ -65,7 +65,8 @@ export function tagChartFor(dealtIn: number): PreflopChart | undefined {
  * The TAG decision: the advice engine's recommended move for `view`, except in a preflop cell with an acceptable
  * alternative in a spot type TAG_STYLE marks as mixed, where one draw from `random` picks between the two.
  * Preflop at 3 or 4 dealt-in seats it reads TAG_SHORT_HANDED_CHART unless `options.chart` is given.
- * Postflop, with `random`, the advice move passes through riverBluff (TASK-16.1).
+ * Postflop, with `random`, the advice move passes through the bluff rules: the continuation bet on the flop
+ * (TASK-16.3) and the river bluff (TASK-16.1).
  * Errors from recommend propagate.
  */
 export function decideTag(view: PlayerView, options: TagOptions = {}): Action {
@@ -83,7 +84,7 @@ export function decideTagTraced(view: PlayerView, options: TagOptions = {}): Sty
     equity: options.equity ?? BOT_EQUITY,
   });
   if (options.random !== undefined && advice.basis === 'equity') {
-    return riverBluffTrace(view, advice.move, TAG_STYLE, options.random);
+    return bluffTrace(view, advice.move, TAG_STYLE, options.random);
   }
   if (options.random === undefined || advice.basis !== 'chart' || advice.alternative === null) {
     return unbluffed(advice.move);

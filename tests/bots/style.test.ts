@@ -520,4 +520,35 @@ describe('bot style files', () => {
       expect(style.bluffs.size, style.style).toBe(0);
     }
   });
+
+  it('bluffs block accepts the continuation-bet rule', () => {
+    const bluff = (rule: string, probability: unknown) => ({
+      rule,
+      probability,
+      justification: JUSTIFICATION,
+    });
+    const parsed = parseStyle(
+      file({ bluffs: [bluff('river-bluff', 0.35), bluff('continuation-bet', 0.5)] }),
+      'x.json',
+    );
+    expect([...parsed.bluffs.keys()]).toEqual(['river-bluff', 'continuation-bet']);
+    expect(parsed.bluffs.get('river-bluff')).toEqual({
+      probability: 0.35,
+      justification: JUSTIFICATION,
+    });
+    expect(parsed.bluffs.get('continuation-bet')).toEqual({
+      probability: 0.5,
+      justification: JUSTIFICATION,
+    });
+    expect(Object.isFrozen(parsed.bluffs)).toBe(true);
+    expect(Object.isFrozen(parsed.bluffs.get('continuation-bet'))).toBe(true);
+    expect(
+      problemsOf(
+        file({ bluffs: [bluff('continuation-bet', 0.5), bluff('continuation-bet', 0.6)] }),
+      ),
+    ).toEqual(['x.json: style TAG lists bluff rule continuation-bet twice']);
+    expect(problemsOf(file({ bluffs: [bluff('continuation-bet', 1.5)] }))).toEqual([
+      'x.json: style TAG bluff rule continuation-bet has an invalid probability',
+    ]);
+  });
 });

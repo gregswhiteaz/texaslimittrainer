@@ -181,7 +181,8 @@ describe('TASK-16.2 playtest bet records', () => {
       expect(river.reason).toBe('river bluff');
       expect(river.style).toBe('TAG');
       const flop = records.find((r) => r.seat === 4 && r.street === 'flop');
-      expect(flop?.action).toEqual({ seat: 4, type: 'bet', amount: 4 });
+      // TASK-16.3: seat 6 (TAG) now c-bets the flop first, so seat 4's first flop record is a raise.
+      expect(flop?.action).toEqual({ seat: 4, type: 'raise', amount: 8 });
       expect(flop?.reason).toBe('value');
       expect(flop?.style).toBe('Maniac');
       const view = mixedRun().views.get(river) as PlayerView;
@@ -248,10 +249,11 @@ describe('TASK-16.2 playtest bet records', () => {
         (a) => a.street === 'river' && a.seat === 6 && a.type === 'bet',
       );
       const potBefore = final.actions.slice(0, at).reduce((sum, a) => sum + a.added, 0);
-      expect(potBefore).toBe(86);
+      // TASK-16.3: the flop c-bet grows the river pot (was 86, 8 / 94, 17 / 105).
+      expect(potBefore).toBe(98);
       expect(river.breakEvenFoldRate).toBeCloseTo(8 / (potBefore + 8), 9);
-      expect(river.breakEvenFoldRate).toBeCloseTo(8 / 94, 9);
-      expect(river.foldChance).toBeCloseTo(17 / 105, 9);
+      expect(river.breakEvenFoldRate).toBeCloseTo(8 / 106, 9);
+      expect(river.foldChance).toBeCloseTo(13 / 98, 9);
       expect(river.foldChance as number).toBeGreaterThanOrEqual(river.breakEvenFoldRate as number);
 
       const view = mixedRun().views.get(river) as PlayerView;

@@ -11,6 +11,7 @@ import { checkStep } from '../../src/engine/invariants';
 import { randomMovePolicy, seatGenerator, seededTagPolicy } from '../../src/playtest/policy';
 import { handReplayCode, runPlaytest } from '../../src/playtest/runner';
 import { handleAdviceRequest } from '../../src/table/advice-service';
+import { expectedFlopMove } from '../support/cbet-oracle';
 import tagStyle from '../../src/bots/styles/tag.json' with { type: 'json' };
 
 const TEST_TIMEOUT_MS = 120_000;
@@ -214,13 +215,12 @@ describe('TAG mixing from its style file', () => {
               advice.situation !== 're-raise';
             if (!mixed) {
               // TASK-16.1: the postflop advice move passes through riverBluff with the seat's seed.
+              const seed = botDecisionSeed(handReplayCode(6, hand), seen);
+              // TASK-16.3: on the flop the independent c-bet oracle gives the expected move.
               expect(step.action, `hand ${hand}`).toEqual(
-                riverBluff(
-                  seen,
-                  advice.move,
-                  TAG_STYLE,
-                  botRandom(botDecisionSeed(handReplayCode(6, hand), seen)),
-                ),
+                seen.street === 'flop'
+                  ? expectedFlopMove(seen, advice.move, seed)
+                  : riverBluff(seen, advice.move, TAG_STYLE, botRandom(seed)),
               );
               checked++;
               if (advice.basis === 'equity') postflop++;

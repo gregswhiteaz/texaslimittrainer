@@ -18,6 +18,7 @@ import { applyAction, createHand, type Action } from '../../src/engine/hand';
 import { checkStep } from '../../src/engine/invariants';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
 import { composeChecks, handReplayCode, runPlaytest } from '../../src/playtest/runner';
+import { expectedFlopMove } from '../support/cbet-oracle';
 import sixMax from '../../src/advice/charts/six-max.json' with { type: 'json' };
 
 const STAKES_4_8 = { smallBlind: 2, bigBlind: 4, smallBet: 4, bigBet: 8 };
@@ -144,8 +145,11 @@ describe('TAG at 3 and 4 seats (TASK-7.37)', () => {
       // TAG's postflop move is the advice engine's move with the bots' options: no short-handed rule, no mixing.
       const engine = recommend(view, { ...BOT_ADVICE, equity: BOT_EQUITY }).move;
       // TASK-16.1: the advice move passes through riverBluff with the same seed.
+      // TASK-16.3: on the flop the independent c-bet oracle gives the expected move.
       expect(actual, `postflop ${view.street} seat ${view.seat}`).toEqual(
-        riverBluff(view, engine, TAG_STYLE, botRandom(seed)),
+        view.street === 'flop'
+          ? expectedFlopMove(view, engine, seed)
+          : riverBluff(view, engine, TAG_STYLE, botRandom(seed)),
       );
       if (engine.type === 'bet' || engine.type === 'raise') aggressive++;
       if (recommend(view, { equity: BOT_EQUITY }).move.type !== engine.type) rangeSensitive++;

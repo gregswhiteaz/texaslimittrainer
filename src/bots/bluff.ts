@@ -8,6 +8,7 @@ import { drawDeviation, type BluffRule, type BotStyleData } from './style';
 export type BluffReason = 'continuation-bet bluff' | 'semi-bluff' | 'river bluff';
 export const BLUFF_REASON: Readonly<Record<BluffRule, BluffReason>> = {
   'river-bluff': 'river bluff',
+  'continuation-bet': 'continuation-bet bluff',
 };
 
 /** Why a bluff rule fired: pure bluffs carry the fold chance they met, every bluff its break-even fold rate. */
@@ -95,6 +96,62 @@ export function riverBluffTrace(
       breakEvenFoldRate: breakEven,
     },
   };
+}
+
+/** True iff the last preflop raise was made by `view.seat`; false when no one raised preflop. */
+export function madeLastPreflopRaise(view: PlayerView): boolean {
+  const raises = view.actions.filter((a) => a.street === 'preflop' && a.type === 'raise');
+  return raises.at(-1)?.seat === view.seat;
+}
+
+/**
+ * The continuation-bet bluff (REQ-110.1): `value` unless it is a flop check with no flop bet yet and a legal bet,
+ * the style has a continuation-bet rule, the bot made the last preflop raise, the hand is Air, at most
+ * MAX_BLUFF_OPPONENTS opponents are live, one draw from `random` is below the rule's probability and the fold chance
+ * meets the bet's break-even fold rate; then the bet, traced.
+ */
+export function continuationBetTrace(
+  view: PlayerView,
+  value: Action,
+  style: BotStyleData,
+  random: { nextUint32(): number },
+): StyleDecision {
+  const unchanged: StyleDecision = { action: value, value, bluff: null };
+  if (view.street !== 'flop' || value.type !== 'check') return unchanged;
+  if (view.actions.some((a) => a.street === 'flop' && a.type === 'bet')) return unchanged;
+  const bet = view.legalActions.find((a) => a.type === 'bet');
+  const rule = style.bluffs.get('continuation-bet');
+  if (bet === undefined || rule === undefined) return unchanged;
+  if (!madeLastPreflopRaise(view)) return unchanged;
+  if (classifyCombo(view.holeCards, view.board) !== 'air') return unchanged;
+  const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
+  if (live > MAX_BLUFF_OPPONENTS) return unchanged;
+  if (!drawDeviation(rule.probability, random)) return unchanged;
+  const chance = foldChance(view);
+  const breakEven = breakEvenFoldRate(view, bet);
+  if (chance + TIE_EPSILON < breakEven) return unchanged;
+  return {
+    action: bet,
+    value,
+    bluff: {
+      reason: BLUFF_REASON['continuation-bet'],
+      foldChance: chance,
+      breakEvenFoldRate: breakEven,
+    },
+  };
+}
+
+/** The bluff rule for the view's street: the continuation bet on the flop, else the river bluff (value off the
+ *  river). Draws from `random` at most once. */
+export function bluffTrace(
+  view: PlayerView,
+  value: Action,
+  style: BotStyleData,
+  random: { nextUint32(): number },
+): StyleDecision {
+  return view.street === 'flop'
+    ? continuationBetTrace(view, value, style, random)
+    : riverBluffTrace(view, value, style, random);
 }
 
 /** riverBluffTrace's action. */

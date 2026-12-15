@@ -59,7 +59,7 @@ export interface Deviation {
   readonly justification: string;
 }
 
-export const BLUFF_RULES = ['river-bluff'] as const;
+export const BLUFF_RULES = ['river-bluff', 'continuation-bet'] as const;
 export type BluffRule = (typeof BLUFF_RULES)[number];
 
 /** Where the bluff rule's conditions hold, bet with `probability` (one draw). */
