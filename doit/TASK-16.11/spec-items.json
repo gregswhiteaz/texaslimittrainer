@@ -3,72 +3,72 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-replay.acceptance.test.ts::replaying 1,000 seeded Mixed 6-max hands with the user's recorded actions reproduces every bot action, bluffs included`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-replay.acceptance.test.ts::the app's bot worker makes every recorded bluff again from the replay code and the hand so far`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2, DoD#1, DoD#7",
     "verification": "acceptance `tests/playtest/v110-deals.acceptance.test.ts::every v1.1.0 replay code deals the same hole cards to every seat and the same five-card board` (fixture `tests/fixtures/v1.1.0/deals.json`, helper `tests/support/v110-compat.ts`)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/playtest/v110-deals.acceptance.test.ts::replaying every v1.1.0 replay code against today's Mixed bots deals the same hole cards and board cards`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3, DoD#1, DoD#7",
     "verification": "acceptance `tests/storage/v110-stored-data.acceptance.test.ts::v1.1.0 stored data opens without running a migration step` (fixture `tests/fixtures/v1.1.0/stored-data.json`)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/storage/v110-stored-data.acceptance.test.ts::every stored hand, session, report and setting reads back with the v1.1.0 values`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/storage/v110-stored-data.acceptance.test.ts::the statistics, session report and resume views show the v1.1.0 values`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#3, DoD#7",
     "verification": "acceptance `tests/storage/v110-stored-data.acceptance.test.ts::loading v1.1.0 data leaves every stored record unchanged`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#4",
     "verification": "command `! grep -l \"TLH_SLOW_TESTS\\|performance.now\\|Date.now\" tests/playtest/bluff-replay.acceptance.test.ts tests/playtest/v110-deals.acceptance.test.ts tests/storage/v110-stored-data.acceptance.test.ts && git diff --exit-code 93a4bb7a -- package.json`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#5, DoD#6, DoD#7",
     "verification": "command `test -z \"$(git diff --name-only 93a4bb7a...HEAD -- src e2e tools)\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#8, DoD#9",
     "verification": "command `gh run list --branch doit/TASK-16.11 --limit 1 --json conclusion -q '.[0].conclusion'`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

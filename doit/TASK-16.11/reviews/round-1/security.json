@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "test-only change: new acceptance tests, test fixtures and helpers, one .prettierignore line, docs; no src, storage code, network, dependency or CI workflow change", "findings": []}

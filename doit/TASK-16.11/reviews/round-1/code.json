@@ -1,0 +1,9 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03/04 correctness","result":"pass"},{"item":"SPEC-03/04 test strength","result":"pass"},
+{"item":"SPEC-05..08 correctness","result":"pass"},{"item":"SPEC-05..08 test strength","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[],
+"summary":"No blocking findings. All 8 new tests pass. Fixtures are stored JSON read from disk (capturedAt 4254c346, tag v1.1.0 resolves to that commit) and compared to current output, never regenerated. Replay compares full action lists against the original, with each bluff located by index, so a changed bot action fails. The deal test compares against stored cards and boards. The storage test checks DB_VERSION against the stored version 6, a spy on migration steps, toEqual against stored views, and a final raw dump comparison. The .prettierignore line is acceptable (A-3). Capture provenance rests on build-log (not independently re-run: src/engine is unchanged since v1.1.0, so a HEAD regeneration would be byte-identical and cannot be told apart)."}
