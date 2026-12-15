@@ -4,17 +4,17 @@
   "branch": "doit/TASK-18.1",
   "base_commit": "95a71ff534f64f925f23d892574fd09e8758e49b",
   "started": "2026-12-14T22:47:15",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 3,
+  "gate_runs": 5,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
     "e2e/review-bluff.spec.ts": "ba43ff0fb470526cb7fc5b09ffab73523b8be31bc7de6bd12471f4cbd83c5870",
-    "tests/table/bluff-labels.acceptance.test.ts": "a707f86e2890bfbc2d3f4f346c6649c8a8d462c2a9c7c29d88c17bff7a788ce1",
+    "tests/table/bluff-labels.acceptance.test.ts": "b16ae986dc2141837f0a16f5b69c76066ff89ab0608ad490660518c09fe71949",
     "tests/ui/review-bluff.acceptance.test.tsx": "89bea05399e0bf527b9bdcc1b0157a1708d97782bdb2d9168e4892956b869539"
   },
   "test_snapshot": {
@@ -24,8 +24,8 @@
       "skips": 0
     },
     "tests/table/bluff-labels.acceptance.test.ts": {
-      "sha": "a707f86e2890bfbc2d3f4f346c6649c8a8d462c2a9c7c29d88c17bff7a788ce1",
-      "asserts": 23,
+      "sha": "b16ae986dc2141837f0a16f5b69c76066ff89ab0608ad490660518c09fe71949",
+      "asserts": 28,
       "skips": 0
     },
     "tests/ui/review-bluff.acceptance.test.tsx": {
@@ -3774,7 +3774,18 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-14T23:37:48",
+      "event": "unlock",
+      "file": "tests/table/bluff-labels.acceptance.test.ts",
+      "reason": "review round 1 MINOR: add a strengthening case (shown missed draw that only checked/called the river gets no label); strengthen only"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-18.1",
-  "spec_sha256": "90f6a3c43a5224ca93342f238dc1fc86fe8b018df26bd9d8670382880982ffe0"
+  "spec_sha256": "90f6a3c43a5224ca93342f238dc1fc86fe8b018df26bd9d8670382880982ffe0",
+  "review_findings": {
+    "1": 0
+  },
+  "relock_pending": []
 }

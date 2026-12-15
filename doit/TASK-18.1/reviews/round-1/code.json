@@ -1,0 +1,13 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..07 correctness (bluffLabels, missedDrawKind)","result":"pass"},
+{"item":"SPEC-08..09 correctness (panel, Table wiring)","result":"pass"},
+{"item":"SPEC-10..12 e2e, a11y sweep, docs","result":"pass"},
+{"item":"test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"tests/table/bluff-labels.acceptance.test.ts:no-test-for-river-bet-requirement","severity":"MINOR","file":"tests/table/bluff-labels.acceptance.test.ts","line":1,"issue":"No test has a shown bot with a missed draw that did not bet or raise the river (only checked or called). Removing the betRiver check in bluffLabels would still pass every test.","evidence":"Ben's draw scene always has a river bet; the only other shown seat is the user, who is skipped by userSeat.","fix":"Add a case that edits actions (drop Ben's river bet or change it to a check) and expects []. The file is locked, so do this only if the orchestrator allows it."},
+{"fingerprint":"src/advice/ranges.ts:inline-flush-count","severity":"NIT","file":"src/advice/ranges.ts","line":589,"issue":"The five-of-a-suit loop is written inline in missedDrawKind. If ranges.ts already has a made-flush helper, reuse it.","evidence":"for (suit 0..3) cards.filter(...).length >= 5","fix":"Reuse an existing made-flush helper if there is one; otherwise leave it."}],
+"summary":"All spec items are implemented. The wording matches REQ-115.3. The label comes only from shown cards, the board, river bet/raise actions and seat names. The input type excludes style and botId, review.ts has no bots/ or playtest/ imports, and a test guards that. The user's seat, folded or mucked hands and value bets get no label, and board-made straights and flushes get none (Q-1). Lean CI is met: one e2e journey plus one additive sweep test (Q-2). No assertion was removed or loosened; the diff shows only import and prop-line changes among the deletions. The gates passed (tests, lint, typecheck). One MINOR test gap and one NIT."}

@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "review text built from constant templates, bot names and card names, rendered as React text (no innerHTML/dangerouslySetInnerHTML); no storage, network, URL parsing, dependency or CI change", "findings": []}

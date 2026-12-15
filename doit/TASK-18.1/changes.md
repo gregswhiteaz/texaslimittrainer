@@ -8,7 +8,7 @@
 - `tests/support/table-scenarios.ts` — scenes `REVIEW_BEN_BLUFFS`, `REVIEW_BEN_BLUFF_FOLDED_TO`, `REVIEW_USER_BLUFFS`.
 - `e2e/support/table-scenes.tsx` — scene `'review-bluff'` (opens the review).
 - `e2e/support/table-harness-bundle.ts` — `'review-bluff'` in `TableScene`.
-- `tests/table/bluff-labels.acceptance.test.ts` — new acceptance tests SPEC-01, 02, 04, 05, 06, 07.
+- `tests/table/bluff-labels.acceptance.test.ts` — new acceptance tests SPEC-01, 02, 04, 05, 06, 07; FIX round 1 added the checked/called-river no-label case (`withRiver` helper).
 - `tests/ui/review-bluff.acceptance.test.tsx` — new acceptance tests SPEC-08, 09.
 - `tests/advice/ranges.test.ts` — unit test for `missedDrawKind` (SPEC-03).
 - `e2e/review-bluff.spec.ts` — new Playwright journey (SPEC-10).

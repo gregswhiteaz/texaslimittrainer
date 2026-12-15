@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { parseCard, type Card } from '../../src/engine/cards';
-import type { SeatNumber } from '../../src/engine/hand';
+import type { ActionRecord, SeatNumber } from '../../src/engine/hand';
 import { bluffLabels } from '../../src/table/review';
 import { completedHand, type CompletedHand, type TableState } from '../../src/table/session';
 import {
@@ -37,6 +37,11 @@ function withShown(hand: CompletedHand, seat: SeatNumber, codes: string): Comple
   };
 }
 
+/** `hand` with its river actions replaced by `river`. */
+function withRiver(hand: CompletedHand, river: readonly ActionRecord[]): CompletedHand {
+  return { ...hand, actions: [...hand.actions.filter((a) => a.street !== 'river'), ...river] };
+}
+
 const BEN_FLUSH_DRAW = { seat: 2, text: 'Ben bluffed the river with a missed flush draw.' };
 
 describe('bluffLabels', () => {
@@ -68,6 +73,31 @@ describe('bluffLabels', () => {
     );
     expect(bluffLabels(hand)).toEqual([]);
     expect(bluffLabels(withShown(hand, 2, 'Kd 9c'))).toEqual([]);
+  });
+
+  it('a missed draw that only checked or called the river gets no label', () => {
+    const hand = done(REVIEW_BEN_BLUFFS);
+    const benBet = hand.actions.find(
+      (a) => a.seat === 2 && a.street === 'river' && a.type === 'bet',
+    );
+    if (benBet === undefined) throw new Error('Ben did not bet the river');
+    expect(hand.shown?.shown.find((s) => s.seat === 2)?.holeCards).toEqual(hole('Qh 9h'));
+    expect(hand.shown?.shown.map((s) => s.seat)).toEqual([2, 5]);
+
+    const checked = withRiver(hand, [
+      { street: 'river', seat: 2, type: 'check', amount: 0, added: 0 },
+      { street: 'river', seat: 5, type: 'check', amount: 0, added: 0 },
+    ]);
+    expect(bluffLabels(checked)).toEqual([]);
+
+    const called = withRiver(hand, [
+      { street: 'river', seat: 2, type: 'check', amount: 0, added: 0 },
+      { street: 'river', seat: 5, type: 'bet', amount: benBet.amount, added: benBet.added },
+      { street: 'river', seat: 2, type: 'call', amount: benBet.amount, added: benBet.added },
+    ]);
+    expect(bluffLabels(called)).toEqual([]);
+
+    expect(bluffLabels(withRiver(hand, [benBet]))).toEqual([BEN_FLUSH_DRAW]);
   });
 
   it('no label after a fold-out or for a mucked or folded bettor', () => {

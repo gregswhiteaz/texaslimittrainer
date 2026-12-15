@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:21:00Z'
-updated_date: '2026-12-15T05:54:00Z'
+updated_date: '2026-12-15T06:37:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -76,3 +76,9 @@ Plan key: E03-S01 · Dream: bot-bluffing
 
 Full spec: doit/TASK-18.1/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: missedDrawKind (ranges.ts), bluffLabels (review.ts, from shown cards/board/river actions only), ReviewPanel label lines below Shown at showdown, e2e journey review-bluff + one a11y-sweep state (Q-2); npm test 2161, e2e 904; test:slow only check-styles-three-seats (TASK-16.7); gate PASS (build-1 failed only from overlap with the builder's own e2e run)
+<!-- SECTION:NOTES:END -->
