@@ -9,7 +9,7 @@ Type: feature
 Ordinal: 10000
 Assignee: @claude
 Created: 2026-12-14 16:22 (UTC)
-Updated: 2026-12-15 14:35 (UTC)
+Updated: 2026-12-15 16:13 (UTC)
 Labels: dream-bot-bluffing
 Milestone: m-6
 Parent: TASK-16 - Play against bots that bluff
@@ -66,7 +66,7 @@ Acceptance Criteria:
 - [ ] #4 Given `npm run playtest -- --hands 100000 --lineup mixed --size 6 --check-styles`, When it finishes, Then every style's VPIP, PFR and aggression is inside its REQ-027 band [REQ-111.6]
 - [ ] #5 Given the shards --strength run, When it finishes, Then the REQ-030.1 and REQ-030.3 checks pass [REQ-111.7]
 - [ ] #6 Given the all-TAG playtests at 6-max, 3 and 4 seats (tests/advice/postflop-folding.acceptance.test.ts, tests/bots/tag-short-handed-playtest.acceptance.test.ts in the opt-in slow group), When TAG bluffs per its profile, Then all-TAG WTSD is back within the healthy 6-max ceiling of 42 and both slow tests pass unedited
-- [ ] #7 Given tests/playtest/check-styles-three-seats.acceptance.test.ts (opt-in slow group), When TAG bluffs per its profile, Then the 3-seat TAG aggression is again above 65 and within 66 and the test passes unedited
+- [ ] #7 Given tests/playtest/check-styles-three-seats.acceptance.test.ts (opt-in slow group), When TAG bluffs per its profile, Then the 3-seat all-TAG run passes --check-styles with TAG aggression inside its REQ-027 band 45-66 (user-approved re-pin of the former > 65 check, Q-1)
 
 Definition of Done:
 --------------------------------------------------
@@ -80,6 +80,16 @@ Definition of Done:
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 
+Implementation Plan:
+--------------------------------------------------
+1. Optional riverBluffShare / headsUpCbetRate bands on StyleBands; TAG's bands judged on all-TAG 6-max cash --check-styles runs
+2. Judged figures print their band; out-of-band figures print 'Outside band' lines and fail the style check (exit 1); help line updated
+3. tag.json values unchanged; river-bluff and c-bet justifications name the bands they keep
+4. Re-pin check-styles-three-seats to TAG's REQ-027 band 45-66 (user-approved Q-1, TASK-7.46)
+5. New 100k all-TAG profile test in test:slow; docs sentence fixed (62.0%)
+
+Full spec: doit/TASK-16.7/spec.md
+
 Implementation Notes:
 --------------------------------------------------
 AC added from TASK-17.1 Q-4: after REQ-113 bluff-share narrowing (TASK-17.1) bots credit bettors with bluffs before bots bluff, so all-TAG WTSD rose to 46.9 (6-max), 49.0 (3 seats), 48.5 (4 seats); these slow tests stay red until this story.
@@ -91,4 +101,6 @@ From TASK-16.3 spec: 3-seat TAG aggression (check-styles-three-seats) falls 62.8
 From TASK-16.4 spec: with semi-bluffs (p 0.3) short-handed WTSD passes (41.7/41.5); check-styles-three-seats 3-seat TAG aggression 62.1 still needs > 65; Mixed TAG aggression 62.8 vs ceiling 66.
 
 doit: parked — AC#7 cannot be met by tuning (3-seat all-TAG aggression 62.0-62.6 for every bluff setting; cause is TAG calling more after REQ-113, not bluffing). The recommended fix loosens the locked check-styles-three-seats '> 65' assertion (TASK-7.46) and amends AC#7, which needs the user's decision. Current tag.json already meets AC#1, #2, #4, #6. See doit/TASK-16.7/spec.md (Q-1, Q-2) and qa.md.
+
+Build: TAG river-bluff share (8-20%) and HU c-bet (60-80%) bands judged on all-TAG 6-max --check-styles; Outside band lines + exit 1; tag.json values unchanged; user-approved re-pin of check-styles-three-seats (>=45, <=66). 100k all-TAG: river share 11.0%, HU c-bet 74.3%, Style check passed; Mixed passed. SPEC-03 test timeout 60s->240s (no assertion change). gate PASS
 

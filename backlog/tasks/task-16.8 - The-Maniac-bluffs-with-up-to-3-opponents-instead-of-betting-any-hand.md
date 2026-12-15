@@ -4,7 +4,7 @@ title: The Maniac bluffs with up to 3 opponents instead of betting any hand
 status: To Do
 assignee: []
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T16:15:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -64,3 +64,9 @@ Plan key: E01-S09 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User decision 2026-12-15 (Q-1): YES — the Maniac's river bluffs and continuation bets skip the fold-chance (break-even) check; REQ-110.4 to be amended (baseline v1.4) to say so. Resume after TASK-16.7 merges, using settings row 5 (river 0.6, c-bet 1.0, semi 1.0, scare 1.3, last 1.2).
+<!-- SECTION:NOTES:END -->
