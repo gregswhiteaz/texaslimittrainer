@@ -1,0 +1,4 @@
+# Q&A — TASK-16.8 (autopilot)
+
+- Q-1: Under REQ-110.4 (pure bluff only when fold chance ≥ break-even) no maniac.json setting meets AC#4 + AC#6: Maniac river share tops out at 23.0% (floor 25%), and removing the check-to-bet deviation pushes TAG aggression > 66 and Rock > 55 (spec §3 table, rows 1–3). Recommended (a): amend REQ-110.4 for the Maniac only — its river bluffs and c-bet bluffs skip the fold-chance condition (row 5: river 0.6, c-bet 1.0, semi 1.0, scare 1.3, last 1.2; every band passes). **Not auto-accepted: changes a Must requirement the user approved → PARKED for the user's decision.**
+- Q-2: Locked re-pins in spec §5 (maniac examples A/D and deviation list, river-bluff AC#6, continuation-bet/semi-bluff/bluff-factors "Maniac has no rule" lines, bet-record, sit-and-go-levels and lone-fold-stats words). Pending with Q-1.

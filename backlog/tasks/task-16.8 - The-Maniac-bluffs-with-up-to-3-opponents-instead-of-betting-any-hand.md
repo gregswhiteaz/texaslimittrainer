@@ -1,10 +1,11 @@
 ---
 id: TASK-16.8
 title: The Maniac bluffs with up to 3 opponents instead of betting any hand
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T15:00:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -64,3 +65,9 @@ Plan key: E01-S09 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+doit: parked — under REQ-110.4 no maniac.json setting meets AC#4 (river share max 23.0% vs floor 25%) together with AC#6 (removing the check-to-bet deviation pushes TAG aggression >66 and Rock >55). Recommended: amend REQ-110.4 so the Maniac's river and c-bet bluffs skip the fold-chance condition (row 5 passes every band). Needs the user's decision. See doit/TASK-16.8/spec.md and qa.md.
+<!-- SECTION:NOTES:END -->
