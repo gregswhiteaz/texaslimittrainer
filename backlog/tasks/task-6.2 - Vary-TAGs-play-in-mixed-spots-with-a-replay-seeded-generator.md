@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-15T02:13:00Z'
+updated_date: '2026-12-15T04:21:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -104,6 +104,8 @@ Locked test(s) unlocked for TASK-7.32 Q-1 (user-approved advice/bot fix; expecte
 tests/bots/tag-mixing.acceptance.test.ts unlocked by TASK-16.1 Q-2 (autopilot): re-pin for the TAG river bluff; exact equality kept, no assertion removed or loosened.
 
 tests/bots/tag-mixing.acceptance.test.ts unlocked by TASK-16.3 Q-2 (autopilot): re-pin for the TAG continuation-bet bluff; independent oracle, no assertion removed or loosened.
+
+tests/bots/tag-mixing.acceptance.test.ts unlocked by TASK-16.4 Q-2 (autopilot): re-pin for the TAG semi-bluff; independent oracle/values, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

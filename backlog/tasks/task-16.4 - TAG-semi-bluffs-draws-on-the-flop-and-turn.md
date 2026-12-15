@@ -1,10 +1,11 @@
 ---
 id: TASK-16.4
 title: TAG semi-bluffs draws on the flop and turn
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T04:21:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -63,3 +64,14 @@ Plan key: E01-S04 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. semi-bluff rule in src/bots/bluff.ts (Draw, flop/turn, checked to or facing a single bet, <=2 live opponents, no check-raise, seeded roll < 0.3, never replaces a value bet); BLUFF_RULES + tag.json entry
+2. bluffTrace dispatch: flop c-bet then semi-bluff; turn semi-bluff; river bluff
+3. Independent tests/support/semi-bluff-oracle.ts; 7 locked re-pins + bot-turn.test.ts fix (Q-2)
+4. Acceptance tests; npm test, e2e, test:slow, Mixed --check-styles and all-TAG measurements
+
+Full spec: doit/TASK-16.4/spec.md
+<!-- SECTION:PLAN:END -->

@@ -4,7 +4,7 @@ title: TAG meets its bluff profile and keeps its bands and strength
 status: To Do
 assignee: []
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T02:13:00Z'
+updated_date: '2026-12-15T04:21:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -73,4 +73,6 @@ AC added from TASK-17.1 Q-4: after REQ-113 bluff-share narrowing (TASK-17.1) bot
 AC added from TASK-17.1 Q-7: the balanced-bluff-share narrowing lowered 3-seat TAG aggression to 62.1; the test's >65 check was not loosened (edit denied as weakening), so it stays red in the slow group until this story.
 
 From TASK-16.3 spec: 3-seat TAG aggression (check-styles-three-seats) falls 62.8 -> 61.9 with c-bets (needs > 65); short-handed WTSD 42.10 (3 seats) / 42.02 (4 seats), limit 42; Mixed TAG aggression 61.7 vs ceiling 66.
+
+From TASK-16.4 spec: with semi-bluffs (p 0.3) short-handed WTSD passes (41.7/41.5); check-styles-three-seats 3-seat TAG aggression 62.1 still needs > 65; Mixed TAG aggression 62.8 vs ceiling 66.
 <!-- SECTION:NOTES:END -->

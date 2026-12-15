@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T03:30:00Z'
+updated_date: '2026-12-15T04:21:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -84,6 +84,8 @@ Full spec: doit/TASK-16.3/spec.md
 Build: TAG continuation-bet bluff (prob 0.6) via bluffTrace; independent cbet oracle; 4 re-pins; npm test 2141, e2e 900; test:slow only 3 TASK-16.7 failures (WTSD 42.10/42.02, 3-seat agg 61.9); Mixed --check-styles passes (TAG agg 61.7); all-TAG HU c-bet 69.0%, river-bluff share 10.4%; gate PASS
 
 Follow-ups (Step 6a): none created; slow failures owned by TASK-16.7 (noted).
+
+tests/bots/continuation-bet.acceptance.test.ts unlocked by TASK-16.4 Q-2 (autopilot): re-pin for the TAG semi-bluff; independent oracle/values, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

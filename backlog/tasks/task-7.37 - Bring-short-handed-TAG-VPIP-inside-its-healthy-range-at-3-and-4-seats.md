@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-26T10:09:00Z'
-updated_date: '2026-12-15T02:13:00Z'
+updated_date: '2026-12-15T04:21:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -57,6 +57,8 @@ Step 6a: TASK-7.40 AC added (re-measure 3/4-seat TAG stats after chart reshape);
 tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.1 Q-2 (autopilot): re-pin for the TAG river bluff; exact equality kept, no assertion removed or loosened.
 
 tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.3 Q-2 (autopilot): re-pin for the TAG continuation-bet bluff; independent oracle, no assertion removed or loosened.
+
+tests/bots/tag-short-handed.acceptance.test.ts unlocked by TASK-16.4 Q-2 (autopilot): re-pin for the TAG semi-bluff; independent oracle/values, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

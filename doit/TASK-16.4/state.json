@@ -1,0 +1,20 @@
+{
+  "task": "TASK-16.4",
+  "stage": "build",
+  "branch": "doit/TASK-16.4",
+  "base_commit": "b8733bd7fad5064a187a0bfc456bdf3903213de9",
+  "started": "2026-12-14T20:38:10",
+  "review_round": 0,
+  "judge_round": 0,
+  "sendbacks": 0,
+  "gate_runs": 0,
+  "questions": 0,
+  "assumptions": 0,
+  "escalations": 0,
+  "item_failures": {},
+  "locked_tests": {},
+  "test_snapshot": {},
+  "history": [],
+  "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.4",
+  "spec_sha256": "baa7b7ed9cbaba87d8b166be45d6ead3eb8675f60527a73b6706c11e475e6b6a"
+}

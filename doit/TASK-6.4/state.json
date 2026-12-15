@@ -1034,6 +1034,12 @@
       "event": "unlock",
       "file": "tests/bots/maniac.acceptance.test.ts",
       "reason": "TASK-17.2 re-pin for river balanced bluff share (autopilot, auto-accepted)"
+    },
+    {
+      "t": "2026-12-14T21:21:30",
+      "event": "unlock",
+      "file": "tests/bots/maniac.acceptance.test.ts",
+      "reason": "TASK-16.4 Q-2 re-pin for TAG semi-bluff (autopilot, auto-accepted)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-6.4",
@@ -1053,6 +1059,7 @@
     ]
   },
   "relock_pending": [
+    "tests/bots/maniac.acceptance.test.ts",
     "tests/bots/maniac.acceptance.test.ts",
     "tests/bots/maniac.acceptance.test.ts",
     "tests/bots/maniac.acceptance.test.ts",

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T02:13:00Z'
+updated_date: '2026-12-15T04:21:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -86,6 +86,8 @@ Build: src/bots/bluff.ts riverBluff (≤2 opponents, fold chance ≥ break-even,
 Follow-ups (Step 6a): none created; heads-up bluff share 21.7% owned by TASK-16.7 (factors TASK-16.5); MINOR/LOW/NIT below value bar.
 
 tests/bots/river-bluff.acceptance.test.ts unlocked by TASK-16.3 Q-2 (autopilot): re-pin for the TAG continuation-bet bluff; independent oracle, no assertion removed or loosened.
+
+tests/bots/river-bluff.acceptance.test.ts unlocked by TASK-16.4 Q-2 (autopilot): re-pin for the TAG semi-bluff; independent oracle/values, no assertion removed or loosened.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
