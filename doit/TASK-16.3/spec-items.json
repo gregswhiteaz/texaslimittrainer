@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::AC#1 TAG bets the flop with Air when it made the last preflop raise and the fold share covers the break-even rate`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::AC#2 a TAG that only called or was re-raised preflop makes no c-bet bluff`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::AC#3 after an opponent bets the flop TAG plays its value move`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::AC#4 Draw and Pair hands whose value decision is check are not c-bet bluffed`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::AC#5 fold share 0.16 against a break-even rate of 1/6 checks`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::AC#6 an opponent's flop fold share is the Air share of its narrowed range`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::AC#7 three live opponents never get a c-bet bluff and two get one when the product of fold shares covers break-even`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::AC#8 tag.json holds the c-bet probability with a justification and a copy without one is rejected`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1, AC#2, AC#3, AC#4, AC#7, DoD#1",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::REQ-110.5 in a playtest every c-bet bluff is a flop check turned into the legal bet in a c-bet spot`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#1",
     "verification": "acceptance `tests/bots/continuation-bet.acceptance.test.ts::REQ-110.11 the playtest records each c-bet bluff with its audit fields`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#8",
     "verification": "unit `tests/bots/style.test.ts::bluffs block accepts the continuation-bet rule`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#2, DoD#3, DoD#4, DoD#7, DoD#8",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:slow`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#5, DoD#6, DoD#9",
     "verification": "command `npm run -s playtest -- --hands 100000 --seed 42 --size 6 --lineup mixed --check-styles`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
