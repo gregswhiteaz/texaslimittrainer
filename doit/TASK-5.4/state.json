@@ -2937,6 +2937,12 @@
       "event": "unlock",
       "file": "tests/table/sit-and-go-levels.acceptance.test.ts",
       "reason": "TASK-16.1 Q-2 re-pin for TAG river bluff (autopilot, auto-accepted)"
+    },
+    {
+      "t": "2026-12-15T01:34:48",
+      "event": "unlock",
+      "file": "tests/table/sit-and-go-levels.acceptance.test.ts",
+      "reason": "TASK-16.5 Q-2 auto-accepted: replay words 13\u219226 so the S&G deals 100 hands after bluff factors; no assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-5.4",
@@ -2949,6 +2955,7 @@
   },
   "doc_id": "doc-242",
   "relock_pending": [
+    "tests/table/sit-and-go-levels.acceptance.test.ts",
     "tests/table/sit-and-go-levels.acceptance.test.ts",
     "tests/table/sit-and-go-levels.acceptance.test.ts",
     "tests/table/sit-and-go-levels.acceptance.test.ts"

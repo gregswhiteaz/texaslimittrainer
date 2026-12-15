@@ -1,10 +1,11 @@
 ---
 id: TASK-16.5
 title: Scare cards and acting last raise bluff probabilities
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T08:35:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -65,3 +66,15 @@ Plan key: E01-S05 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add bluffFactors (scare-card 1.5, acting-last 1.3) to tag.json and parse them in style.ts (empty map for other styles)
+2. In bluff.ts, detect scare cards (suit, rank-window, A/K over the board) and acting last (no live opponent after the bot), and multiply each rule's probability, capped at 1
+3. Extend the independent test oracles (new bluff-factor-oracle.ts; cbet and semi-bluff oracles use it)
+4. Acceptance test per rule clause; re-pin sit-and-go-levels replay words 13→26 (TASK-5.4)
+5. Record style playtest figures; keep all bands
+
+Full spec: doit/TASK-16.5/spec.md
+<!-- SECTION:PLAN:END -->

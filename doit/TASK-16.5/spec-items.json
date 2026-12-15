@@ -1,0 +1,98 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#1 a turn that makes three hearts multiplies the semi-bluff probability by the scare-card factor`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#1 a non-scare turn leaves the semi-bluff probability unchanged`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#2 a turn making four ranks within five is a scare card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#2 an ace or king higher than every earlier card is a scare card and a king on an ace board is not`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#2 a third card of a suit is a scare card and an off-suit card is not`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#3 no scare-card factor is applied on the flop`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#4 a c-bet checked to with no live player after TAG uses the acting-last factor`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#4 a c-bet with one live player after TAG has no acting-last factor`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#5",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#5 a turn semi-bluff bet with the only later player folded uses the acting-last factor`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#6",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#6 a flop semi-bluff raise uses the acting-last factor only when no live player is after TAG`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#7",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#7 both factors multiply to 0.9 and 0.4 is capped at 1`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#8",
+    "verification": "acceptance `tests/bots/bluff-factors.acceptance.test.ts::AC#8 tag.json holds both factors with justifications and rejects a missing justification or a factor below 1`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "AC#8, DoD#2",
+    "verification": "unit `tests/bots/style.test.ts::bluffFactors`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#1, DoD#2, DoD#3, DoD#7, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#9",
+    "verification": "command `npm run -s playtest -- --hands 100000 --seed 42 --size 6 --lineup mixed --check-styles`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "AC#4, AC#5",
+    "verification": "unit `tests/bots/bluff-factors.test.ts::actsLast`",
+    "status": "pending"
+  }
+]
