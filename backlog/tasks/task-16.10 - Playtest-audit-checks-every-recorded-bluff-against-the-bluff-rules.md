@@ -4,7 +4,7 @@ title: Playtest audit checks every recorded bluff against the bluff rules
 status: To Do
 assignee: []
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T10:11:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -58,3 +58,9 @@ Plan key: E01-S11 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-16.5 (doc-314): bluff traces and bet records don't record which bluff factors (scare card, acting last) fired. If this audit needs per-factor figures, add a factors field.
+<!-- SECTION:NOTES:END -->

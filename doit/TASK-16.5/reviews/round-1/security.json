@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure bot logic (src/bots), style JSON data and tests; no storage, network, URL parsing, HTML rendering, dependency or CI change", "findings": []}

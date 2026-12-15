@@ -3,12 +3,13 @@ File: /Users/gregwhite/Documents/claudeworkspaces/limitholdem/backlog/tasks/task
 Task TASK-16.5 - Scare cards and acting last raise bluff probabilities
 ==================================================
 
-Status: ○ To Do
+Status: ◒ In Progress
 Priority: High
 Type: feature
 Ordinal: 8000
+Assignee: @claude
 Created: 2026-12-14 16:22 (UTC)
-Updated: 2026-12-14 16:32 (UTC)
+Updated: 2026-12-15 09:37 (UTC)
 Labels: dream-bot-bluffing
 Milestone: m-6
 Parent: TASK-16 - Play against bots that bluff
@@ -86,4 +87,18 @@ Definition of Done:
 - [ ] #7 No new network requests and no stored data format change [REQ-110.12]
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
+
+Implementation Plan:
+--------------------------------------------------
+1. Add bluffFactors (scare-card 1.5, acting-last 1.3) to tag.json and parse them in style.ts (empty map for other styles)
+2. In bluff.ts, detect scare cards (suit, rank-window, A/K over the board) and acting last (no live opponent after the bot), and multiply each rule's probability, capped at 1
+3. Extend the independent test oracles (new bluff-factor-oracle.ts; cbet and semi-bluff oracles use it)
+4. Acceptance test per rule clause; re-pin sit-and-go-levels replay words 13→26 (TASK-5.4)
+5. Record style playtest figures; keep all bands
+
+Full spec: doit/TASK-16.5/spec.md
+
+Implementation Notes:
+--------------------------------------------------
+Build: bluffFactors (scare-card 1.5, acting-last 1.3) in tag.json/style.ts; isScareCard, actsLast, bluffProbability in bluff.ts; independent bluff-factor oracle; sit-and-go-levels words 13→26 (TASK-5.4). Mixed TAG agg 63.2, HU c-bet 74.9%, river share 10.9%; gate PASS (build #3)
 

@@ -1,0 +1,4 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC correctness (A-1..A-5, parser, tag.json)","result":"pass"},{"item":"test strength","result":"pass"},{"item":"oracle independence","result":"pass"},{"item":"locked-test re-pin limited to 13->26","result":"pass"},{"item":"scope / lean CI","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[],
+"summary":"Implementation matches spec; oracle does not import bluff.ts and reimplements scare/last independently; targeted tests pass; only sit-and-go words changed in locked test; no CI/e2e changes."}

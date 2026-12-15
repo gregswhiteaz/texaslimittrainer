@@ -1,12 +1,14 @@
 {
   "id": "TASK-16.5",
   "title": "Scare cards and acting last raise bluff probabilities",
-  "status": "To Do",
+  "status": "In Progress",
   "archived": false,
   "type": "feature",
   "priority": "high",
   "project": null,
-  "assignees": [],
+  "assignees": [
+    "@claude"
+  ],
   "reporter": null,
   "labels": [
     "dream-bot-bluffing"
@@ -21,7 +23,7 @@
   "modifiedFiles": [],
   "ordinal": 8000,
   "createdAt": "2026-12-14T16:22:00Z",
-  "updatedAt": "2026-12-14T16:32:00Z",
+  "updatedAt": "2026-12-15T09:37:00Z",
   "dueDate": null,
   "isReady": true,
   "path": "backlog/tasks/task-16.5 - Scare-cards-and-acting-last-raise-bluff-probabilities.md",
@@ -37,7 +39,7 @@
       {
         "id": "TASK-16.5",
         "title": "Scare cards and acting last raise bluff probabilities",
-        "status": "To Do",
+        "status": "In Progress",
         "state": "resolved",
         "completed": false,
         "dependencyDepth": 0,
@@ -372,8 +374,8 @@
       "checked": false
     }
   ],
-  "implementationPlan": null,
-  "implementationNotes": null,
+  "implementationPlan": "1. Add bluffFactors (scare-card 1.5, acting-last 1.3) to tag.json and parse them in style.ts (empty map for other styles)\n2. In bluff.ts, detect scare cards (suit, rank-window, A/K over the board) and acting last (no live opponent after the bot), and multiply each rule's probability, capped at 1\n3. Extend the independent test oracles (new bluff-factor-oracle.ts; cbet and semi-bluff oracles use it)\n4. Acceptance test per rule clause; re-pin sit-and-go-levels replay words 13\u219226 (TASK-5.4)\n5. Record style playtest figures; keep all bands\n\nFull spec: doit/TASK-16.5/spec.md",
+  "implementationNotes": "Build: bluffFactors (scare-card 1.5, acting-last 1.3) in tag.json/style.ts; isScareCard, actsLast, bluffProbability in bluff.ts; independent bluff-factor oracle; sit-and-go-levels words 13\u219226 (TASK-5.4). Mixed TAG agg 63.2, HU c-bet 74.9%, river share 10.9%; gate PASS (build #3)",
   "comments": [],
   "finalSummary": null
 }
