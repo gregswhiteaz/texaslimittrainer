@@ -307,11 +307,7 @@ describe('bot style files', () => {
     ).toEqual(['x.json: style Maniac lists deviation preflop fold twice']);
     expect(parseStyle(tagJson, 'tag.json')).toEqual(TAG_STYLE);
     expect(parseStyle(callingStationJson, 'calling-station.json')).toEqual(CALLING_STATION_STYLE);
-    expect(findDeviation(MANIAC_STYLE, 'postflop', 'check')).toMatchObject({
-      street: 'postflop',
-      advice: 'check',
-      instead: 'bet',
-    });
+    expect(findDeviation(MANIAC_STYLE, 'postflop', 'check')).toBeUndefined();
     expect(findDeviation(MANIAC_STYLE, 'postflop', 'fold')).toMatchObject({
       street: 'postflop',
       advice: 'fold',
@@ -516,9 +512,10 @@ describe('bot style files', () => {
     expect(() =>
       (plain.bluffs as Map<string, unknown>).set('river-bluff', { probability: 1 }),
     ).toThrow(TypeError);
-    for (const style of [ROCK_STYLE, MANIAC_STYLE, CALLING_STATION_STYLE]) {
+    for (const style of [ROCK_STYLE, CALLING_STATION_STYLE]) {
       expect(style.bluffs.size, style.style).toBe(0);
     }
+    expect(MANIAC_STYLE.bluffs.size).toBe(3);
   });
 
   it('bluffs block accepts the continuation-bet rule', () => {

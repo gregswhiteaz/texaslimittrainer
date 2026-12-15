@@ -4,7 +4,7 @@ import { recommend } from '../../src/advice/recommend';
 import { CALLING_STATION_STYLE, decideCallingStation } from '../../src/bots/calling-station';
 import { MANIAC_STYLE } from '../../src/bots/maniac';
 import { ROCK_STYLE } from '../../src/bots/rock';
-import { StyleValidationError, parseStyle } from '../../src/bots/style';
+import { StyleValidationError, findDeviation, parseStyle } from '../../src/bots/style';
 import { BOT_EQUITY, TAG_STYLE, type BotRandom } from '../../src/bots/tag';
 import { parseCards, type Card } from '../../src/engine/cards';
 import {
@@ -180,17 +180,17 @@ describe('Calling station postflop value bar (TASK-6.17)', () => {
     expect(words(CALLING_STATION_STYLE.description)).toBeGreaterThanOrEqual(15);
     expect(CALLING_STATION_STYLE.description).toContain('hardly ever bets on its own');
 
+    // TASK-16.8: the Maniac's postflop check-to-bet 0.6 deviation is removed (REQ-111.4); its checked-to bets now
+    // come from its bluff rules, so the title's "at 0.6" is kept only for the test's identity.
     const postflop = MANIAC_STYLE.deviations.filter((d) => d.street === 'postflop');
     expect(
       postflop.map(({ advice, instead, probability }) => ({ advice, instead, probability })),
     ).toEqual([
-      { advice: 'check', instead: 'bet', probability: 0.6 },
       { advice: 'call', instead: 'raise', probability: 0.2 },
       { advice: 'fold', instead: 'call', probability: 0.8 },
     ]);
-    const checkBet = postflop[0]?.justification as string;
-    expect(checkBet).toContain('more often than not');
-    expect(checkBet).not.toContain('almost every time');
+    expect(findDeviation(MANIAC_STYLE, 'postflop', 'check')).toBeUndefined();
+    expect(MANIAC_STYLE.bluffs.get('river-bluff')?.probability).toBe(0.8);
 
     expect(ROCK_STYLE.postflopValue?.thresholdPct).toBe(80);
     expect(TAG_STYLE.postflopValue).toBeNull();

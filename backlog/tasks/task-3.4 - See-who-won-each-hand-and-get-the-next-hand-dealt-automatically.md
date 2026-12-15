@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-14T17:42:00Z'
+updated_date: '2026-12-15T20:12:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -116,6 +116,8 @@ Locked test(s) unlocked for TASK-7.32 Q-1 (user-approved advice/bot fix; expecte
 Locked test e2e/next-hand.spec.ts amended by TASK-3.16 Q-5: duplicated helpers moved to e2e/support (no assertion, expected value or test name changed); unlocked under TASK-3.4 with reason logged.
 
 Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
+
+TASK-16.8 Q-3 (auto-accepted): unlocked a locked e2e spec owned here so TASK-16.8 can re-pin seeded Maniac (Cal) results changed by the approved Maniac bluffs; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

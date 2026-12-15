@@ -328,9 +328,11 @@ describe('TASK-16.3 TAG continuation-bet bluff', () => {
     expect(problems).toEqual([
       'tag.json: style TAG bluff rule continuation-bet has no justification (at least 10 words)',
     ]);
-    for (const style of [ROCK_STYLE, MANIAC_STYLE, CALLING_STATION_STYLE]) {
+    // TASK-16.8: the Maniac now has the continuation-bet rule (REQ-111.3); Rock and Calling station still have none.
+    for (const style of [ROCK_STYLE, CALLING_STATION_STYLE]) {
       expect(style.bluffs.has('continuation-bet'), style.style).toBe(false);
     }
+    expect(MANIAC_STYLE.bluffs.has('continuation-bet')).toBe(true);
   });
 
   it('REQ-110.5 in a playtest every c-bet bluff is a flop check turned into the legal bet in a c-bet spot', () => {

@@ -556,6 +556,12 @@
       "event": "unlock",
       "file": "e2e/review.spec.ts",
       "reason": "TASK-17.2 re-pin for river balanced bluff share (autopilot, auto-accepted)"
+    },
+    {
+      "t": "2026-12-15T13:12:07",
+      "event": "unlock",
+      "file": "e2e/review.spec.ts",
+      "reason": "TASK-16.8 Q-3 auto-accepted (recommended): Maniac bluffs (user-approved Q-1) change seeded Cal outcomes; re-pin expected values, same assertion count and exactness"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-9.1",
@@ -568,6 +574,7 @@
     "1": "PASS"
   },
   "relock_pending": [
+    "e2e/review.spec.ts",
     "e2e/review.spec.ts",
     "e2e/review.spec.ts"
   ]

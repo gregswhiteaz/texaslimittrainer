@@ -26,7 +26,8 @@ const WORDS = [0x9e3779b9, 1, 2, 3];
 /** Dealt with the button on seat 3, every bot folds to the user's big blind (A-8). */
 const WALK_WORDS = [0x9e3779b9, 1, 2, 7];
 /** TASK-17.1: replay code 9e3779b9 00000001 00000002 00000139, whose check/call hand still grades as §5 pins
- *  (flop Fold graded Minor error, turn and river Major error) once flop and turn bets carry the bluff share. */
+ *  (flop Fold graded Minor error, turn and river Major error) once flop and turn bets carry the bluff share.
+ *  TASK-16.8: with Maniac bluffs (Q-1/Q-3) Cal checks flop and turn, so those entries are now Check / Correct. */
 const REVIEW_WORDS = [0x9e3779b9, 1, 2, 0x139];
 const HEADER = 'Cash · 6 players · $4/$8 · Hand #';
 
@@ -174,21 +175,23 @@ async function entries(page: Page): Promise<EntryText[]> {
 }
 
 /** The pinned check/call hand of the spec (§5), dealt from REVIEW_WORDS (TASK-17.1: board re-pointed). */
+// TASK-16.8: Maniac bluffs (Q-1/Q-3) changed this seeded result: flop and turn were Call $4 / Call $8,
+// advice Fold, Minor error / Major error; river was Minor error.
 const PINNED_ENTRIES: EntryText[] = [
   { street: 'Preflop', cards: [], you: 'Call $4', advice: 'Fold', grade: 'Major error' },
   {
     street: 'Flop',
     cards: ['Qs', 'Js', '8c'],
-    you: 'Call $4',
-    advice: 'Fold',
-    grade: 'Minor error',
+    you: 'Check',
+    advice: 'Check',
+    grade: 'Correct',
   },
   {
     street: 'Turn',
     cards: ['Qs', 'Js', '8c', 'Qh'],
-    you: 'Call $8',
-    advice: 'Fold',
-    grade: 'Major error',
+    you: 'Check',
+    advice: 'Check',
+    grade: 'Correct',
   },
   {
     street: 'River',
@@ -196,7 +199,7 @@ const PINNED_ENTRIES: EntryText[] = [
     you: 'Call $8',
     advice: 'Fold',
     // TASK-17.2: Major error before river bet ranges kept the bluff share.
-    grade: 'Minor error',
+    grade: 'Major error',
   },
 ];
 
@@ -238,7 +241,8 @@ test('after a played hand the review opens beside the table, holds the next hand
   await installPausedClock(page);
   await openApp(page, [REVIEW_WORDS]);
   await checkOrCallToResult(page);
-  await expect(winnerLines(page)).toContainText('Cal wins $50');
+  // TASK-16.8: Maniac bluffs (Q-1/Q-3) changed this seeded result
+  await expect(winnerLines(page)).toContainText('Cal wins $26');
 
   const panel = page.getByRole('complementary', { name: 'Hand #1 review' });
   await expect(panel).toBeVisible();
@@ -249,12 +253,13 @@ test('after a played hand the review opens beside the table, holds the next hand
   const backgrounds = await badges.evaluateAll((spans) =>
     spans.map((s) => getComputedStyle(s).backgroundColor),
   );
+  // TASK-16.8: Maniac bluffs (Q-1/Q-3) changed this seeded result (was Major, Minor, Major, Minor).
   expect(backgrounds).toEqual([
     'rgb(163, 21, 28)',
-    'rgb(154, 91, 0)',
-    'rgb(163, 21, 28)',
+    'rgb(47, 111, 224)',
+    'rgb(47, 111, 224)',
     // TASK-17.2: rgb(163, 21, 28) (Major) before river bet ranges kept the bluff share.
-    'rgb(154, 91, 0)',
+    'rgb(163, 21, 28)',
   ]);
   for (const badge of await badges.all()) await expect(badge).toBeVisible();
 
@@ -277,7 +282,8 @@ test('after a played hand the review opens beside the table, holds the next hand
   await expect(header(page)).toHaveText(`${HEADER}2`);
   expect(await draws(page)).toBe(2);
   expect(await dealerSeats(page)).toEqual(['1']);
-  expect(await seatStacks(page)).toEqual(['$158', '$184', '$156', '$160', '$136', '$160']);
+  // TASK-16.8: Maniac bluffs (Q-1/Q-3) changed this seeded result
+  expect(await seatStacks(page)).toEqual(['$158', '$172', '$156', '$160', '$148', '$160']);
   await expect(page.getByRole('status')).toHaveCount(0);
 
   expect(requests.length).toBeGreaterThan(0);

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-14T20:35:00Z'
+updated_date: '2026-12-15T20:12:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-0
@@ -113,6 +113,8 @@ Locked test e2e/review.spec.ts amended by TASK-3.16 Q-5: duplicated helpers move
 e2e/review.spec.ts unlocked by TASK-17.1 Q-8 (autopilot): re-point the hand-1 review scenario so it keeps its Fold/Minor/Major/Major claim after the balanced bluff share change; no assertion removed or loosened.
 
 e2e/review.spec.ts unlocked by TASK-17.2 (autopilot): re-pin for the river balanced bluff share; no assertion removed or loosened.
+
+TASK-16.8 Q-3 (auto-accepted): unlocked a locked e2e spec owned here so TASK-16.8 can re-pin seeded Maniac (Cal) results changed by the approved Maniac bluffs; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

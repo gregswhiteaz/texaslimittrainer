@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-14T17:42:00Z'
+updated_date: '2026-12-15T20:12:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-1
@@ -104,6 +104,8 @@ Judge r1 PASS 15/15; live Chromium+WebKit: review = hint = stored record; no mai
 Follow-ups: TASK-9.10 created (failed grade handling, pending-grades test); TASK-9.8 AC added (worker queue latency at 10 seats).
 
 Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
+
+TASK-16.8 Q-3 (auto-accepted): unlocked a locked e2e spec owned here so TASK-16.8 can re-pin seeded Maniac (Cal) results changed by the approved Maniac bluffs; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

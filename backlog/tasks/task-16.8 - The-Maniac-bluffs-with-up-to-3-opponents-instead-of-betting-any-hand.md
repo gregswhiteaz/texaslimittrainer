@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T18:58:00Z'
+updated_date: '2026-12-15T20:12:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -85,4 +85,6 @@ Full spec: doit/TASK-16.8/spec.md
 User decision 2026-12-15 (Q-1): YES — the Maniac's river bluffs and continuation bets skip the fold-chance (break-even) check; REQ-110.4 to be amended (baseline v1.4) to say so. Resume after TASK-16.7 merges, using settings row 5 (river 0.6, c-bet 1.0, semi 1.0, scare 1.3, last 1.2).
 
 doit: was parked 2026-12-15 — under REQ-110.4 no maniac.json setting met AC#4 (river share max 23.0% vs 25%) with AC#6 (TAG AGG >66, Rock >55). Resumed after the user's Q-1 yes (REQ-110.4 v1.4).
+
+Build blocked (blocked-1.json): 3 seeded e2e replays changed by Maniac bluffs; gate budget counted merged main lines. Auto-accepted Q-3 (re-pin the 3 e2e results, recorded deviation from SPEC-14; unlocked under TASK-3.4/9.3/9.1/15.2) and Q-4 (base_commit -> 9b2d747d).
 <!-- SECTION:NOTES:END -->

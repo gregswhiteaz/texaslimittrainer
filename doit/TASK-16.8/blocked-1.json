@@ -1,0 +1,11 @@
+{
+  "spec": "SPEC-14 (and SPEC-13)",
+  "reason": "1) `npm run e2e` fails 3 Playwright tests in both Chromium and WebKit, all seeded hands that pin the Maniac seat (Cal) and that this story's AC (the Maniac bluffs instead of check-to-bet 0.6) changes. SPEC-14 requires `git diff main...HEAD -- e2e` to print nothing, and §5 says a failing file not in its re-pin table is reported, not edited, so I have not touched them. 2) Separately, the gate's scope budget (lines) fails at 1360 vs 1200, because state.json base_commit bf395feb predates the main merge 9b2d747d; about 490 of the counted lines are TASK-16.7 / dream v1.4 files this build never touched.",
+  "evidence": "e2e (scratchpad log e2e-168.log; 900 passed, 48 skipped, 6 failed): (a) e2e/next-hand.spec.ts:146 expects 'Cal wins $50 · Two pair, eights and threes', got 'Cal wins $34 · Two pair, eights and threes'; (b) e2e/review-numbers.spec.ts:167 expects clicked ['call','call','call','call'], got ['call','call','check','call']; (c) e2e/review.spec.ts:241 expects 'Cal wins $50', got 'Cal wins $26 · Pair of queens'. The same three fail in WebKit. Before this change (TASK-16.7 build) e2e was 906 passed. Budget: doit/TASK-16.8/gates/build-4.json; this build's own diff is 20 tracked files +194/-104 plus two new test files (299 + 274 lines), about 870 lines. Every other gate check passes. npm test: 561 files / 2244 tests passed; test:slow: 36 files / 164 tests passed; Mixed 100k seeds 42/7/1234 all exit 0.",
+  "options": [
+    "e2e (recommended): amend the spec to allow re-pinning the three e2e tests (owners to unlock: next-hand, review-numbers, review specs) to the new seeded outcomes, keeping each assertion's count and exactness, commented `// TASK-16.8:`; SPEC-14's e2e clause becomes 'only these three re-pins'.",
+    "e2e: change the e2e fixtures (e.g. the seat's style or seed) instead of the expected values.",
+    "Budget (recommended): set state.json base_commit to 9b2d747d and re-run the gate (about 870 lines: warn, not fail).",
+    "Budget: accept the overrun as caused by the merge."
+  ]
+}

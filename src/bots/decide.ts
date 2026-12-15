@@ -2,7 +2,7 @@ import type { Action } from '../engine/hand';
 import type { PlayerView } from '../engine/player-view';
 import type { StyleDecision } from './bluff';
 import { decideCallingStation } from './calling-station';
-import { decideManiac } from './maniac';
+import { decideManiacTraced } from './maniac';
 import { decideRock } from './rock';
 import type { StyleName } from './style';
 import { decideTagTraced, type BotRandom } from './tag';
@@ -20,11 +20,7 @@ export function decideStyleTraced(
   random: BotRandom,
 ): StyleDecision {
   if (style === 'TAG') return decideTagTraced(view, { random });
-  const action =
-    style === 'Rock'
-      ? decideRock(view)
-      : style === 'Maniac'
-        ? decideManiac(view, { random })
-        : decideCallingStation(view, { random });
+  if (style === 'Maniac') return decideManiacTraced(view, { random });
+  const action = style === 'Rock' ? decideRock(view) : decideCallingStation(view, { random });
   return { action, value: action, bluff: null };
 }

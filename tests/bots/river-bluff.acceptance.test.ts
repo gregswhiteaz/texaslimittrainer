@@ -372,9 +372,11 @@ describe('TASK-16.1 TAG river bluff', () => {
   });
 
   it('AC#6 only TAG has a river-bluff rule', () => {
-    for (const style of [ROCK_STYLE, MANIAC_STYLE, CALLING_STATION_STYLE]) {
+    // TASK-16.8: the Maniac now has the three bluff rules (REQ-111.3); Rock and Calling station still have none.
+    for (const style of [ROCK_STYLE, CALLING_STATION_STYLE]) {
       expect(style.bluffs.size, style.style).toBe(0);
     }
+    expect(MANIAC_STYLE.bluffs.size).toBe(3);
     const view = headsUp('Kc 9d');
     // With SB_RANGE TAG bluffs; with an all-Pair range (fold share 0) it cannot. Other styles play the same move
     // under both ranges, so no river-bluff rule acts for them.
@@ -385,7 +387,12 @@ describe('TASK-16.1 TAG river bluff', () => {
       seat: 3,
       type: 'check',
     });
-    for (const style of ['Rock', 'Maniac', 'Calling station'] as const) {
+    // TASK-16.8: the Maniac's river bluff has no fold-chance condition (REQ-110.4 v1.4), so it bets under the
+    // all-Pair range too.
+    expect(
+      withRanges([[2, valueOnly]], () => decideStyle(view, 'Maniac', botRandom(BELOW))),
+    ).toEqual(tagBluff);
+    for (const style of ['Rock', 'Calling station'] as const) {
       const bluffable = withRanges([[2, SB_RANGE]], () =>
         decideStyle(view, style, botRandom(BELOW)),
       );

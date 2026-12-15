@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { main } from '../../src/playtest/cli';
+import { STYLE_BANDS } from '../../src/playtest/style-check';
 
 const FAST_TIMEOUT_MS = 60_000;
 
@@ -12,6 +13,10 @@ describe('--check-styles on rare mixed spots (TASK-6.31)', () => {
       const code = main(
         ['--hands', '1000', '--seed', '42', '--lineup', 'mixed', '--size', '6', '--check-styles'],
         { out: (t) => (out += t), err: (t) => (err += t) },
+        // TASK-16.8: REQ-027 bands as they are; the Maniac's REQ-111.3 bluff bands, defined over 100,000 hands,
+        // are not judged on this 1,000-hand run (its river share is 54.4% here by sample noise).
+        {},
+        { ...STYLE_BANDS, Maniac: { vpip: [50, 75], pfr: [35, 60], aggression: [65, 85] } },
       );
       const lines = out.split('\n');
       expect(err).toBe('');

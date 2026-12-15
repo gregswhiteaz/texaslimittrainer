@@ -30,7 +30,7 @@ export interface StyleBands {
 }
 export type StyleBandTable = Readonly<Record<StyleName, StyleBands>>;
 /** REQ-027.1 (TAG), REQ-027.2 (Calling station), REQ-027.3 (Maniac) and REQ-027.4 (Rock); TAG's bluff bands
- *  are REQ-111.1. */
+ *  are REQ-111.1, the Maniac's REQ-111.3. */
 export const STYLE_BANDS: StyleBandTable = {
   TAG: {
     vpip: [18, 26],
@@ -40,7 +40,13 @@ export const STYLE_BANDS: StyleBandTable = {
     headsUpCbetRate: [60, 80],
   },
   'Calling station': { vpip: [45, 65], pfr: [3, 10], aggression: [10, 25] },
-  Maniac: { vpip: [50, 75], pfr: [35, 60], aggression: [65, 85] },
+  Maniac: {
+    vpip: [50, 75],
+    pfr: [35, 60],
+    aggression: [65, 85],
+    riverBluffShare: [25, 50],
+    headsUpCbetRate: [80, 95],
+  },
   Rock: { vpip: [8, 15], pfr: [6, 12], aggression: [35, 55] },
 };
 export const STYLE_ORDER: readonly StyleName[] = ['TAG', 'Calling station', 'Maniac', 'Rock'];

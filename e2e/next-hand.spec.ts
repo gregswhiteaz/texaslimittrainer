@@ -143,7 +143,8 @@ test('the result shows the winner, amount and hand name, and nothing of an uncon
   await expect(handOver(page)).toBeVisible();
   await expect(tableSection(page)).toHaveAttribute('data-street', 'showdown');
   await expect(winnerLines(page)).toHaveCount(1);
-  await expect(winnerLines(page)).toHaveText('Cal wins $50 · Two pair, eights and threes');
+  // TASK-16.8: Maniac bluffs (Q-1/Q-3) changed this seeded result
+  await expect(winnerLines(page)).toHaveText('Cal wins $34 · Two pair, eights and threes');
   expect(await faceUpCards(page, true)).toEqual(['3h', '8h']);
   await expect(handOver(page).getByRole('group', { name: "Cal's cards" })).toBeVisible();
   expect((await faceUpCards(page, false)).sort()).toEqual(

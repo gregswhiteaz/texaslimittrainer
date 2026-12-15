@@ -280,9 +280,11 @@ describe('TASK-16.4 TAG semi-bluff', () => {
     expect(problems).toEqual([
       'tag.json: style TAG bluff rule semi-bluff has no justification (at least 10 words)',
     ]);
-    for (const style of [ROCK_STYLE, MANIAC_STYLE, CALLING_STATION_STYLE]) {
+    // TASK-16.8: the Maniac now has the semi-bluff rule (REQ-111.3); Rock and Calling station still have none.
+    for (const style of [ROCK_STYLE, CALLING_STATION_STYLE]) {
       expect(style.bluffs.has('semi-bluff'), style.style).toBe(false);
     }
+    expect(MANIAC_STYLE.bluffs.has('semi-bluff')).toBe(true);
   });
 
   it('REQ-110.5 in a playtest every semi-bluff is a check, call or fold with a Draw turned into a bet or raise', () => {

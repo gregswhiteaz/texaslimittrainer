@@ -29,8 +29,25 @@ export interface StyleDecision {
   readonly bluff: BluffTrace | null;
 }
 
-/** A bluff rule fires only with at most this many live opponents. */
+/** Every style but the Maniac bluffs only with at most this many live opponents. */
 export const MAX_BLUFF_OPPONENTS = 2;
+/** The Maniac's bluff rules fire with up to this many live opponents (REQ-110.3). */
+export const MANIAC_MAX_BLUFF_OPPONENTS = 3;
+
+/** The most live opponents `style`'s bluff rules allow: MANIAC_MAX_BLUFF_OPPONENTS for the Maniac, else
+ *  MAX_BLUFF_OPPONENTS. */
+export function maxBluffOpponents(style: BotStyleData): number {
+  return style.style === 'Maniac' ? MANIAC_MAX_BLUFF_OPPONENTS : MAX_BLUFF_OPPONENTS;
+}
+
+/** False iff `style`'s pure bluffs under `rule` skip the fold-chance condition: the Maniac's river bluffs and
+ *  continuation bets (REQ-110.4 v1.4). */
+export function needsFoldChance(
+  style: BotStyleData,
+  rule: 'river-bluff' | 'continuation-bet',
+): boolean {
+  return !(style.style === 'Maniac' && (rule === 'river-bluff' || rule === 'continuation-bet'));
+}
 
 /** The epsilon only absorbs float error in exact ties (fold chance = break-even), as TASK-17.1 D-1. */
 const TIE_EPSILON = 1e-9;
@@ -125,8 +142,9 @@ export function bluffProbability(
 
 /**
  * The river bluff (REQ-110): `value` unless it is a river check with a legal bet, the style has a river-bluff
- * rule, the hand is Air or a missed draw, at most MAX_BLUFF_OPPONENTS opponents are live, one draw from `random`
- * is below bluffProbability and the fold chance meets the bet's break-even fold rate; then the bet, traced.
+ * rule, the hand is Air or a missed draw, at most maxBluffOpponents(style) opponents are live, one draw from
+ * `random` is below bluffProbability and, where needsFoldChance, the fold chance meets the bet's break-even fold
+ * rate; then the bet, traced.
  */
 export function riverBluffTrace(
   view: PlayerView,
@@ -142,11 +160,11 @@ export function riverBluffTrace(
   const cls = classifyCombo(view.holeCards, view.board);
   if (cls !== 'air' && cls !== 'draw') return unchanged;
   const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
-  if (live > MAX_BLUFF_OPPONENTS) return unchanged;
+  if (live > maxBluffOpponents(style)) return unchanged;
   if (!drawDeviation(bluffProbability(view, rule.probability, style), random)) return unchanged;
   const chance = foldChance(view);
   const breakEven = breakEvenFoldRate(view, bet);
-  if (chance + TIE_EPSILON < breakEven) return unchanged;
+  if (needsFoldChance(style, 'river-bluff') && chance + TIE_EPSILON < breakEven) return unchanged;
   return {
     action: bet,
     value,
@@ -167,8 +185,8 @@ export function madeLastPreflopRaise(view: PlayerView): boolean {
 /**
  * The continuation-bet bluff (REQ-110.1): `value` unless it is a flop check with no flop bet yet and a legal bet,
  * the style has a continuation-bet rule, the bot made the last preflop raise, the hand is Air, at most
- * MAX_BLUFF_OPPONENTS opponents are live, one draw from `random` is below bluffProbability and the fold chance
- * meets the bet's break-even fold rate; then the bet, traced.
+ * maxBluffOpponents(style) opponents are live, one draw from `random` is below bluffProbability and, where
+ * needsFoldChance, the fold chance meets the bet's break-even fold rate; then the bet, traced.
  */
 export function continuationBetTrace(
   view: PlayerView,
@@ -185,11 +203,12 @@ export function continuationBetTrace(
   if (!madeLastPreflopRaise(view)) return unchanged;
   if (classifyCombo(view.holeCards, view.board) !== 'air') return unchanged;
   const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
-  if (live > MAX_BLUFF_OPPONENTS) return unchanged;
+  if (live > maxBluffOpponents(style)) return unchanged;
   if (!drawDeviation(bluffProbability(view, rule.probability, style), random)) return unchanged;
   const chance = foldChance(view);
   const breakEven = breakEvenFoldRate(view, bet);
-  if (chance + TIE_EPSILON < breakEven) return unchanged;
+  if (needsFoldChance(style, 'continuation-bet') && chance + TIE_EPSILON < breakEven)
+    return unchanged;
   return {
     action: bet,
     value,
@@ -211,7 +230,7 @@ export function checkedThisStreet(view: PlayerView): boolean {
 /**
  * The semi-bluff (REQ-110.1): `value` unless, on the flop or turn with no earlier check by the bot on the street
  * (REQ-110.2), it is a check with no bet yet and a legal bet, or a call or fold facing exactly one bet with a legal
- * raise; the style has a semi-bluff rule, the hand is a Draw, at most MAX_BLUFF_OPPONENTS opponents are live and
+ * raise; the style has a semi-bluff rule, the hand is a Draw, at most maxBluffOpponents(style) opponents are live and
  * one draw from `random` is below bluffProbability; then the bet or raise, traced. No fold-chance condition
  * (REQ-110.4).
  */
@@ -237,7 +256,7 @@ export function semiBluffTrace(
   if (move === undefined || rule === undefined) return unchanged;
   if (classifyCombo(view.holeCards, view.board) !== 'draw') return unchanged;
   const live = view.players.filter((p) => p.seat !== view.seat && !p.folded).length;
-  if (live > MAX_BLUFF_OPPONENTS) return unchanged;
+  if (live > maxBluffOpponents(style)) return unchanged;
   if (!drawDeviation(bluffProbability(view, rule.probability, style), random)) return unchanged;
   return {
     action: move,

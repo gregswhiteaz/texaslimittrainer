@@ -31,11 +31,9 @@ function capture(argv: string[], bands?: StyleBandTable) {
 /** STYLE_BANDS with every VPIP/PFR/aggression band [0, 100] and TAG's bluff bands set as given. */
 function bandsWith(riverBluffShare: Band, headsUpCbetRate: Band): StyleBandTable {
   const table = {} as Record<StyleName, StyleBandTable[StyleName]>;
-  for (const [style, b] of Object.entries(STYLE_BANDS) as [
-    StyleName,
-    StyleBandTable[StyleName],
-  ][]) {
-    table[style] = { ...b, vpip: WIDE, pfr: WIDE, aggression: WIDE };
+  // TASK-16.8: the other styles' bluff bands are cleared, since the Maniac's are judged on Mixed 6-max checks.
+  for (const style of Object.keys(STYLE_BANDS) as StyleName[]) {
+    table[style] = { vpip: WIDE, pfr: WIDE, aggression: WIDE };
   }
   table.TAG = { ...table.TAG, riverBluffShare, headsUpCbetRate };
   return table;

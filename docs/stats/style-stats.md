@@ -111,9 +111,11 @@ Bluff bands (TASK-16.7, REQ-111.1): on an all-TAG 6-max cash `--check-styles` ru
 TAG's river bluff share must be 8–20% and its heads-up c-bet rate 60–80% (`STYLE_BANDS.TAG`, inclusive, after
 rounding to 0.1). Each judged figure prints with its band, e.g. `river bluff share 11.0% (…) (band 8.0-20.0%)`; a
 figure outside its band, or `n/a`, adds a line such as `Outside band: TAG river bluff share 7.9% (band
-8.0-20.0%)` after the style `Outside band` lines and fails the style check (exit 1). Other runs (no
-`--check-styles`, other sizes, line-ups, Sit & Go) print the bluff lines without bands. Bands for the other styles
-come with TASK-16.8 (Maniac), 16.9 (Rock) and 16.14 (Calling station), and the all-TAG pass bar with TASK-16.12.
+8.0-20.0%)` after the style `Outside band` lines and fails the style check (exit 1). On a Mixed 6-max cash
+`--check-styles` run (`--lineup mixed`, `--size 6`; TASK-16.8, REQ-111.3) the Maniac's river bluff share must be
+25–50% and its heads-up c-bet rate 80–95% (`STYLE_BANDS.Maniac`), judged the same way. Other runs (no
+`--check-styles`, other sizes, other line-ups and per-seat lists, Sit & Go) print the bluff lines without bands.
+Bands for the Rock and Calling station come with TASK-16.9 and 16.14, and the all-TAG pass bar with TASK-16.12.
 
 ## Display
 

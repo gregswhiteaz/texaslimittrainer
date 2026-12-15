@@ -162,7 +162,7 @@ describe('Maniac from its style file', () => {
         { street: 'preflop', advice: 'fold', instead: 'raise', probability: 0.45 },
         { street: 'preflop', advice: 'call', instead: 'raise', probability: 0.6 },
         { street: 'preflop', advice: 'check', instead: 'raise', probability: 0.6 },
-        { street: 'postflop', advice: 'check', instead: 'bet', probability: 0.6 },
+        // TASK-16.8: the postflop check-to-bet 0.6 deviation is removed (REQ-111.4); the Maniac bluffs instead.
         { street: 'postflop', advice: 'call', instead: 'raise', probability: 0.2 },
         { street: 'postflop', advice: 'fold', instead: 'call', probability: 0.8 },
       ]);
@@ -227,18 +227,19 @@ describe('Maniac from its style file', () => {
       );
       expect(bets).toBeGreaterThan(tag);
 
-      // Example A: check[7] (TASK-16.4: check[8] before seat 1's TAG semi-bluffs moved the points; check[0] with
-      // 7h Qh before TASK-7.40: TAG now folds that hand preflop), flop with 6d 9c, nothing bet; u < 0.6 threshold,
-      // the Maniac bets 4.
-      const a = at(check, 6401, 7);
-      expect(a.code).toBe('00000000000019010000000000000008');
+      // Example A: check[14] (TASK-16.8: check[7], flop 6d 9c with Air and no preflop raiser, was the
+      // check-to-bet deviation, now removed, and is no bluff spot; TASK-16.4: check[8] before seat 1's TAG
+      // semi-bluffs moved the points; check[0] with 7h Qh before TASK-7.40: TAG now folds that hand preflop), flop
+      // with 8s As, nothing bet; the Maniac makes a continuation-bet bluff of 4.
+      const a = at(check, 6401, 14);
+      expect(a.code).toBe('0000000000001901000000000000000f');
       expect(a.view.street).toBe('flop');
-      expect(a.view.holeCards.map(formatCard)).toEqual(['6d', '9c']);
+      expect(a.view.holeCards.map(formatCard)).toEqual(['8s', 'As']);
       expect(a.view.currentBet).toBe(0);
       expect(a.view.betCount).toBe(0);
       expect(botDecisionIndex(a.view)).toBe(1);
-      expect(a.seed).toBe(1807093382);
-      expect(botRandom(a.seed).nextUint32()).toBe(135638424);
+      expect(a.seed).toBe(2098061339);
+      expect(botRandom(a.seed).nextUint32()).toBe(2636943727);
       expect(maniacAt(a)).toEqual({ seat: 1, type: 'bet', amount: 4 });
       expect(tagAt(a)).toEqual({ seat: 1, type: 'check' });
 

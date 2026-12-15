@@ -164,13 +164,15 @@ test('review entries show the grade replies the worker sent during the hand', as
     return (await handOver(page).count()) > 0;
   });
   await expect(handOver(page)).toBeVisible();
-  expect(clicked).toEqual(['call', 'call', 'call', 'call']);
+  // TASK-16.8: Maniac bluffs (Q-1/Q-3) changed this seeded result
+  expect(clicked).toEqual(['call', 'call', 'check', 'call']);
 
   const grades = await gradeRequests(page);
   await expect.poll(async () => (await adviceLog(page)).gradesAtResult).not.toBeNull();
   expect((await adviceLog(page)).gradesAtResult).toBe(4);
   expect(grades.map((r) => r.street)).toEqual(['preflop', 'flop', 'turn', 'river']);
-  expect(grades.map((r) => r.userAction)).toEqual(['call', 'call', 'call', 'call']);
+  // TASK-16.8: Maniac bluffs (Q-1/Q-3) changed this seeded result
+  expect(grades.map((r) => r.userAction)).toEqual(['call', 'call', 'check', 'call']);
 
   const panel = page.getByRole('complementary', { name: 'Hand #1 review' });
   await runUntil(page, async () => (await panel.count()) > 0);

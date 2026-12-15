@@ -1589,6 +1589,12 @@
       "event": "unlock",
       "file": "tests/ui/review-numbers.acceptance.test.tsx",
       "reason": "TASK-17.1 Q-3 re-pin for balanced bluff share (auto-accepted, autopilot)"
+    },
+    {
+      "t": "2026-12-15T13:12:07",
+      "event": "unlock",
+      "file": "e2e/review-numbers.spec.ts",
+      "reason": "TASK-16.8 Q-3 auto-accepted (recommended): Maniac bluffs (user-approved Q-1) change seeded Cal outcomes; re-pin expected values, same assertion count and exactness"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-9.3",
@@ -1602,6 +1608,7 @@
   "doc_id": "doc-117",
   "relock_pending": [
     "tests/ui/review-numbers.acceptance.test.tsx",
-    "tests/ui/review-numbers.acceptance.test.tsx"
+    "tests/ui/review-numbers.acceptance.test.tsx",
+    "e2e/review-numbers.spec.ts"
   ]
 }

@@ -411,8 +411,10 @@ describe('TASK-16.5 bluff factors', () => {
       'tag.json: style TAG bluff factor acting-last has an invalid multiplier (a number of at least 1)',
     ]);
     expect(tagWith({ scare: 1, last: 1 }).bluffFactors.get('acting-last')?.multiplier).toBe(1);
-    for (const style of [MANIAC_STYLE, ROCK_STYLE, CALLING_STATION_STYLE]) {
+    // TASK-16.8: the Maniac now has both factors (REQ-110.7); Rock and Calling station still have none.
+    for (const style of [ROCK_STYLE, CALLING_STATION_STYLE]) {
       expect(style.bluffFactors.size, style.style).toBe(0);
     }
+    expect(MANIAC_STYLE.bluffFactors.size).toBe(2);
   });
 });
