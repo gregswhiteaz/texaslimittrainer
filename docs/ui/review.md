@@ -1,4 +1,4 @@
-# Hand Review panel (TASK-9.1, TASK-9.3, TASK-9.4, TASK-9.5, TASK-9.6, TASK-9.7)
+# Hand Review panel (TASK-9.1, TASK-9.3, TASK-9.4, TASK-9.5, TASK-9.6, TASK-9.7, TASK-18.1)
 
 After a hand in which the user made a decision (other than a lone preflop fold), the Hand Review panel opens beside
 the table with one entry per user decision, in order (REQ-043). Each entry shows the numbers and the reason behind
@@ -45,6 +45,30 @@ opponent who turned their cards face up at showdown, in showdown order:
 - **Never revealed.** Mucked and folded hands never appear in the panel: not in its text, its accessible names,
   its card image labels or the data passed to it. There is no way to ask for them (REQ-043.6). The replay code is
   never used to deal cards again for display.
+
+## Bluff labels (TASK-18.1)
+
+Directly below the "Shown at showdown" list, one line names each shown bot that bluffed the river with a missed
+draw (REQ-115):
+
+> Ben bluffed the river with a missed flush draw.
+
+- **Texts.** "<Name> bluffed the river with a missed flush draw.", "… missed straight draw." or "… missed flush and
+  straight draw." (a four-flush and an open-ended four-card run at once).
+- **Who is labelled.** A bot whose cards were shown at showdown, who bet or raised on the river (a `bet` or `raise`
+  action on the river in the hand's public actions), and whose hand on the 5-card board is Draw class in the range
+  model (`classifyCombo` in `src/advice/ranges.ts`: a four-flush or an open-ended four-card run) and missed: its
+  seven cards make no straight and no flush. Never the user, even when the user showed; never folded or mucked
+  hands; never a bot that only checked or called the river; never a Pair or Strong hand. Air bluffs and flop/turn
+  semi-bluffs are not labelled yet (TASK-18.2). After a fold-out there is no label.
+- **Source.** `bluffLabels(hand)` in `src/table/review.ts` reads only the hand's `shown` cards, `board`, public
+  `actions` and seat names; the draw kind comes from `missedDrawKind(hole, board)` in `src/advice/ranges.ts`. It never
+  reads a bot's style, bot id or the playtest harness record (REQ-115.1, REQ-110.11), so two hands with the same
+  cards and actions get the same labels whatever bot sat in the seat.
+- **Placement.** One `<p class="review-bluff" data-review-bluff="<seat>">` per labelled bot, in ascending seat order,
+  after `ul.review-shown` and before the Decisions list; plain text (no role, no extra accessible name), styled like
+  the shown list (14 px, `#a7aeb8`). With no label nothing is rendered.
+- **Stored data.** Labels are computed when the review renders; nothing new is stored.
 
 ## What an entry shows
 

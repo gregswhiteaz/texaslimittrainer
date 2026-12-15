@@ -1,4 +1,9 @@
-import type { ReviewSummary, ShownOpponent, StoredReviewEntry } from '../../table/review';
+import type {
+  BluffLabel,
+  ReviewSummary,
+  ShownOpponent,
+  StoredReviewEntry,
+} from '../../table/review';
 import { PlayingCard } from '../cards/PlayingCard';
 import { useHeadingFocus } from '../useHeadingFocus';
 
@@ -10,6 +15,8 @@ export interface ReviewPanelProps {
   readonly summary?: ReviewSummary | null;
   /** Opponents who showed at showdown (TASK-9.5); no list when empty. */
   readonly shown?: readonly ShownOpponent[];
+  /** Bluff labels shown below the shown list (TASK-18.1); nothing when empty. */
+  readonly bluffs?: readonly BluffLabel[];
 }
 
 /** The Hand Review panel (REQ-043): one graded entry per user decision, in order, read from the stored
@@ -20,6 +27,7 @@ export function ReviewPanel({
   onClose,
   summary = null,
   shown = [],
+  bluffs = [],
 }: ReviewPanelProps): React.JSX.Element {
   const heading = useHeadingFocus(true);
   return (
@@ -68,6 +76,11 @@ export function ReviewPanel({
           ))}
         </ul>
       )}
+      {bluffs.map((b) => (
+        <p key={b.seat} className="review-bluff" data-review-bluff={b.seat}>
+          {b.text}
+        </p>
+      ))}
       <ol aria-label="Decisions" className="review-entries">
         {entries.map((entry, i) => (
           <li key={i} data-entry={i + 1} data-street={entry.street} className="review-entry">

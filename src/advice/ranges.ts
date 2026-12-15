@@ -575,6 +575,23 @@ export function classifyCombo(hole: HoleCards, board: readonly Card[]): Strength
   return 'air';
 }
 
+export type MissedDraw = 'flush draw' | 'straight draw' | 'flush and straight draw';
+
+/** The draw a Draw-class hand missed on a 5-card board: null on a shorter board, for any other class, or when the
+ *  seven cards make a straight or a flush (a board-made hand the range model still calls Draw). */
+export function missedDrawKind(hole: HoleCards, board: readonly Card[]): MissedDraw | null {
+  if (board.length !== 5 || classifyCombo(hole, board) !== 'draw') return null;
+  const cards = [...hole, ...board];
+  if (hasStraight(cards)) return null;
+  for (let suit = 0; suit < 4; suit++) {
+    if (cards.filter((c) => cardSuit(c) === suit).length >= 5) return null;
+  }
+  const flush = hasFlushDraw(hole, board);
+  const straight = hasOpenEnder(hole, board);
+  if (flush && straight) return 'flush and straight draw';
+  return flush ? 'flush draw' : 'straight draw';
+}
+
 /** Air order (A-4): high card's rank, low card's rank, high card's suit, low card's suit (c < d < h < s). */
 function airKey([x, y]: HoleCards): number {
   const hi = Math.max(x, y);

@@ -1692,6 +1692,13 @@ h1[tabindex='-1']:focus {
   cursor: pointer;
 }
 
+/* TASK-18.1: one bluff label per shown bot, below the shown list. */
+.review-bluff {
+  margin: 0;
+  font-size: 14px;
+  color: #a7aeb8;
+}
+
 /* TASK-9.5: opponents who showed at showdown, one line each. */
 .review-shown {
   margin: 0;

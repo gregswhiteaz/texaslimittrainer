@@ -15,7 +15,7 @@ import {
 } from './support/hold-writes';
 import { delayWorkerReplies, runUntil, runUntilMyTurn } from './support/paused-clock';
 import { SCREEN_LIST } from './support/screen-list';
-import { stubReplayWords } from './support/table-harness-bundle';
+import { buildTableScenes, openTableScene, stubReplayWords } from './support/table-harness-bundle';
 import { armWriteFault, installWriteFaults } from './support/write-faults';
 
 // TASK-13.11: every screen, dialog and state passes axe (no serious or critical violation) and the play-money
@@ -325,6 +325,15 @@ test('every screen and dialog of a session', async ({ page }) => {
   await check('unexpected-error');
 
   expect(sweptScreenIds(states)).toEqual(SCREEN_LIST.map((e) => e.id));
+});
+
+test('Hand Review with a bluff label', async ({ page }) => {
+  const scenes = await buildTableScenes();
+  await openTableScene(page, scenes, 'review-bluff');
+  await expect(
+    page.getByText('Ben bluffed the river with a missed flush draw.', { exact: true }),
+  ).toBeVisible();
+  await checkState(page, 'table:review-bluff-label', 'real');
 });
 
 test('a fixture screen with an unlabelled button fails naming the screen and the rule', async ({

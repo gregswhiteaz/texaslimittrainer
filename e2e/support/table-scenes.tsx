@@ -37,6 +37,7 @@ import {
   PREFLOP,
   RAISE_ALL_IN,
   RAISE_TAKES_BLINDS,
+  REVIEW_BEN_BLUFFS,
   REVIEW_DEE_MUCKS,
   REVIEW_LOST_48,
   SEAT_1_DEALT,
@@ -81,6 +82,7 @@ const SCENES: Partial<Record<string, TableState>> = {
   'review-header': REVIEW_LOST_48,
   'review-shown': REVIEW_DEE_MUCKS,
   'review-fold-out': RAISE_TAKES_BLINDS,
+  'review-bluff': REVIEW_BEN_BLUFFS,
   'big-pot': BIG_POT,
   'big-blind-999': BIG_BLIND_999,
   'sit-and-go-dealt': SIT_AND_GO_DEALT,
@@ -198,7 +200,13 @@ const hint =
   (labelTable === undefined ? null : { status: 'ready' as const, card: labelCard(labelTable) });
 if (!root || table === undefined)
   throw new Error('Table scenes need #root with a known data-scene');
-const REVIEW_SCENES = ['ten-seat-review', 'review-header', 'review-shown', 'review-fold-out'];
+const REVIEW_SCENES = [
+  'ten-seat-review',
+  'review-header',
+  'review-shown',
+  'review-fold-out',
+  'review-bluff',
+];
 /** A closed held review (as after Close review), so Deal next hand shows (TASK-3.16 SPEC-06). */
 const HELD_SCENES = [
   'side-pot-held',

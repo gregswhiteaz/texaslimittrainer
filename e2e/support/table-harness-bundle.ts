@@ -472,6 +472,7 @@ export type TableScene =
   | 'review-header'
   | 'review-shown'
   | 'review-fold-out'
+  | 'review-bluff'
   | 'stats-20'
   | 'stats-10'
   | 'stats-9'

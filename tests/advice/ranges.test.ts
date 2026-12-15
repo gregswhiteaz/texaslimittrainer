@@ -17,6 +17,7 @@ import {
   FULL_RING_RANGES,
   HEADS_UP_RANGES,
   KEEP,
+  missedDrawKind,
   narrowRange,
   parseDefaultRanges,
   parseHandRange,
@@ -609,6 +610,28 @@ describe('classifyCombo', () => {
     expect(classify('7c 2d', '5h 6s 7h 8d')).toBe('pair');
     expect(classify('9h 8h', '7h 6h 2h')).toBe('strong');
   });
+});
+
+it('missedDrawKind names a missed river draw and nothing else', () => {
+  const kind = (hole: string, board: string) => missedDrawKind(combo(hole), parseCards(board));
+  const board = 'Kh 7h 2c 4d Js';
+  expect(kind('Qh 9h', board)).toBe('flush draw');
+  expect(kind('6c 5d', board)).toBe('straight draw');
+  expect(kind('6h 5h', board)).toBe('flush and straight draw');
+  // Air: no four-card run or four-flush; A234 is not open-ended.
+  expect(kind('9c 8d', board)).toBeNull();
+  expect(kind('Ah 2c', '3d 4s Kh 9c 7d')).toBeNull();
+  // Pair and Strong.
+  expect(kind('Kd 7c', 'Ks 9d 4c 2h 6s')).toBeNull();
+  expect(kind('Kd 9c', 'Ks 9d 4c 2h 6s')).toBeNull();
+  // Classed Draw, but the seven cards make a straight or a flush.
+  expect(classify('Tc Jd', '5c 6d 7h 8s 9c')).toBe('draw');
+  expect(kind('Tc Jd', '5c 6d 7h 8s 9c')).toBeNull();
+  expect(classify('Ah 3c', '2h 5h 8h Jh Kh')).toBe('draw');
+  expect(kind('Ah 3c', '2h 5h 8h Jh Kh')).toBeNull();
+  // Only a 5-card board.
+  expect(kind('Qh 9h', 'Kh 7h 2c')).toBeNull();
+  expect(kind('Qh 9h', 'Kh 7h 2c 4d')).toBeNull();
 });
 
 describe('drawOuts', () => {

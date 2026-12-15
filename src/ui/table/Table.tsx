@@ -21,11 +21,13 @@ import { opponentStats, type OpponentStatsView } from '../../table/opponent-stat
 import {
   afterGradedLoneFold,
   afterHandReview,
+  bluffLabels,
   isLonePreflopFold,
   reviewBadge as summaryBadge,
   reviewSummary,
   shownOpponents,
   storedReviewEntries,
+  type BluffLabel,
   type ReviewBadge,
   type ReviewSummary,
   type ShownOpponent,
@@ -380,13 +382,15 @@ function HandResult({
 function reviewHeader(table: TableState): {
   summary: ReviewSummary | null;
   shown: readonly ShownOpponent[];
+  bluffs: readonly BluffLabel[];
 } {
   const hand = completedHand(table);
   return hand === null
-    ? { summary: null, shown: [] }
+    ? { summary: null, shown: [], bluffs: [] }
     : {
         summary: reviewSummary(hand, table.handNumber, amountUnit(table.config)),
         shown: shownOpponents(hand),
+        bluffs: bluffLabels(hand),
       };
 }
 
