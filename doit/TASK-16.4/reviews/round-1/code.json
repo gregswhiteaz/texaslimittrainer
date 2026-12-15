@@ -1,0 +1,13 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01..SPEC-10 correctness", "result": "pass"},
+  {"item": "SPEC-01..SPEC-11 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}],
+ "findings": [
+  {"fingerprint": "src/bots/bluff.ts:semi-bluff-reason-literal", "severity": "NIT", "file": "src/bots/bluff.ts", "line": 186,
+   "issue": "semiBluffTrace writes the literal 'semi-bluff' instead of BLUFF_REASON['semi-bluff'], leaving that map entry unused except for the Record type.",
+   "evidence": "Recorded builder deviation (type widening); behaviour identical.",
+   "fix": "Optional: leave as is, or narrow BLUFF_REASON's type so the map value can be used."}],
+ "summary": "All spec items implemented; oracle independent; re-pins are literal/oracle changes with no assertion removed or loosened; c-bet and river paths unchanged; no BLOCKER or MAJOR."}
