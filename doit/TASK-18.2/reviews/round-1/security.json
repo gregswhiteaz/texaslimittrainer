@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure logic (src/advice/ranges.ts, src/table/review.ts) producing constant-template review text rendered as React text nodes; no storage, network, URL parsing, innerHTML, dependency or CI change", "findings": []}

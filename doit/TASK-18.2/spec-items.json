@@ -3,96 +3,96 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::a river air bet names the higher hole card`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::air labels use the higher hole card's rank word, not the board's`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::a flop air bet followed by checks and calls names the flop`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::a turn raise with a four-flush is a flush draw semi-bluff`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::flop semi-bluffs name a straight draw or a flush and straight draw`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::a bot that bluffed the flop and the river gets one line naming the river`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::a flop air bet then value bets after pairing names the flop`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::strong or pair bets and preflop raises get no label`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#8",
     "verification": "acceptance `tests/table/bluff-streets.acceptance.test.ts::a board-made straight or flush is not a bluff street`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#1, AC#4, AC#5",
     "verification": "unit `tests/advice/ranges.test.ts::bluffHand names air or the draw on each street's board`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#3",
     "verification": "acceptance `tests/ui/review-air-bluff.acceptance.test.tsx::the table review shows a flop air bluff label`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#1, DoD#8, DoD#9",
     "verification": "command `npm run e2e -- e2e/a11y-sweep.spec.ts e2e/review-bluff.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#2",
     "verification": "manual `docs/ui/review.md` section \"Bluff labels\" read against this SPEC",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#3, DoD#4, DoD#5",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#6, DoD#7, DoD#9",
     "verification": "command `git diff --name-only 30d8da13 -- src/bots src/playtest src/storage src/table/hand-record.ts src/table/session.ts package.json .github` prints nothing",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#10, DoD#11",
     "verification": "command `npm run e2e` then `gh run list --branch doit/TASK-18.2 --limit 1` shows success; manual story doc published (`backlog doc list`)",
-    "status": "pending"
+    "status": "pass"
   }
 ]

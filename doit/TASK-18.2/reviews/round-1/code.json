@@ -1,0 +1,4 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01..09 correctness","result":"pass"},{"item":"SPEC-01..13 test strength","result":"pass"},{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"src/table/review.ts:rank-names-cast","severity":"NIT","file":"src/table/review.ts","line":338,"issue":"RANK_NAMES lookup needs an `as { one: string }` cast.","evidence":"line 338","fix":"Optional: a typed accessor in explanations.ts; leave as is."}],
+"summary":"Latest-street rule, higher-hole-card rank word, preflop exclusion, Strong/Pair no-label and D-3 fallback all correct. missedDrawKind unchanged in results. Locked TASK-18.1 tests untouched; a11y-sweep change purely additive. Targeted vitest (4 files, 37 tests) pass."}
