@@ -1,6 +1,6 @@
 # Requirements: TLH Trainer — Bot Bluffing
 
-Baseline: v1.3 APPROVED by user on 2026-12-14 (v1.0–v1.2 approved 2026-12-14)
+Baseline: v1.4 APPROVED by user on 2026-12-15 (v1.0–v1.3 approved 2026-12-14)
 Dream slug: bot-bluffing   ·   Vision: dreams/bot-bluffing/vision.md
 Builds on: dreams/limit-holdem-trainer/requirements.md (baseline v1.9) and dreams/tlh-fixes-and-prefs/requirements.md (v1.0). IDs here start at REQ-110 so they never collide with REQ-001..REQ-072 or REQ-101..REQ-105. A clause here that names an original REQ amends that original clause.
 
@@ -49,7 +49,7 @@ Builds on: dreams/limit-holdem-trainer/requirements.md (baseline v1.9) and dream
   - REQ-110.1: The only bluff types are the continuation-bet bluff (flop, the bot made the last preflop raise, no one has bet the flop yet, hand class Air), the semi-bluff (flop or turn, hand class Draw, a bet when no one has bet or a raise of a single bet) and the river bluff (river, no one has bet the river yet, hand class Air or Draw).
   - REQ-110.2: A bot never makes a check-raise bluff: having checked on a street, it does not bet or raise as a bluff later on that street.
   - REQ-110.3: A bot bluffs only with at most 2 live opponents; the Maniac bluffs with at most 3 (REQ-111.3).
-  - REQ-110.4: A bot makes a pure bluff only when the estimated fold chance, the product of the fold shares of its live opponents (each opponent's current range as the bot's typical-player range model narrows it), is at least the bet's break-even fold rate; semi-bluffs have no fold-chance condition.
+  - REQ-110.4: A bot makes a pure bluff only when the estimated fold chance, the product of the fold shares of its live opponents (each opponent's current range as the bot's typical-player range model narrows it), is at least the bet's break-even fold rate; semi-bluffs have no fold-chance condition. Exception: the Maniac's river bluffs and continuation bets have no fold-chance condition (user decision Q-25, 2026-12-15).
   - REQ-110.5: A bluff never replaces a value decision of bet or raise, and a bot never folds or calls because of a bluff rule.
   - REQ-110.6: Each bluff rule's probability per style is authored data in that style's data file, with a written justification for each value, in the same way as the existing style deviations.
   - REQ-110.7: A scare card on the turn or river and acting last on the street (no live player acts after the bot on that street, whether checked to or facing a bet; v1.3, Q-23) each raise a rule's probability by a factor authored in the style file, with its justification; each factor is at least 1, and when both apply they multiply, with the result capped at a probability of 1 (v1.2, Q-21).
@@ -236,3 +236,4 @@ Builds on: dreams/limit-holdem-trainer/requirements.md (baseline v1.9) and dream
 | 1.1 | 2026-12-14 | Weaver clarifications: REQ-115.4 rank = higher hole card; REQ-115.6 placement below "Shown at showdown"; REQ-116.3 raise amount, w, rounding; REQ-113.1 fractional P; REQ-113.3 tie order (Q-17..Q-20) | User |
 | 1.2 | 2026-12-14 | Weaver clarifications: REQ-111.1 c-bet denominator; REQ-110.7 factor combination; REQ-114.3 call result definition (Q-21) | User |
 | 1.3 | 2026-12-14 | Judge round 1: REQ-116.8 tip unit (Q-22); REQ-110.7 acting-last definition (Q-23) | User |
+| 1.4 | 2026-12-15 | REQ-110.4: Maniac river bluffs and continuation bets exempt from the fold-chance condition; no Maniac settings met REQ-111 under it (TASK-16.8, Q-25) | User |
