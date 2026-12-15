@@ -73,6 +73,10 @@ show only the user's cards and cards shown at showdown, and must never deal card
 for display. Records never hold the user's decision views (`PlayerView`) or the observed-stats snapshots.
 Extra fields from a later version are ignored on read.
 
+A stored replay code deals the same cards in every later version (REQ-110.12): the same hole cards to every seat
+and the same board. Bot actions can differ, because the bots may have changed. `tests/playtest/v110-deals.acceptance.test.ts`
+checks 40 replay codes captured at tag `v1.1.0` (`tests/fixtures/v1.1.0/deals.json`).
+
 ### Decision entries
 
 Each entry is graded at the moment of the decision, off the main thread (TASK-9.3). Right after the user acts,

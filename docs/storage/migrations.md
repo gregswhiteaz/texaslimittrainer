@@ -90,3 +90,12 @@ N+1.` and a line saying nothing was changed. It shows no error detail and has no
    (`tests/support/schema-fixture.ts`, `tests/storage/migrations.test.ts`).
 4. Add a Playwright check that seeds the old version before the app loads (`e2e/schema-migration.spec.ts`).
 5. Update this table and the store's doc.
+
+## v1.1.0 stored data
+
+TASK-16.11 (REQ-110.12). `tests/storage/v110-stored-data.acceptance.test.ts` seeds a fresh database with the raw
+stores captured once at tag `v1.1.0` (`tests/fixtures/v1.1.0/stored-data.json`: two Mixed 6-max sessions, a
+report, settings and meta records). It checks that the app opens it with no migration step, that every stored
+hand, session, report, setting and statistics view reads back with the v1.1.0 values, and that loading rewrites
+nothing. A schema version bump makes it fail by design: re-pin it in that story, expecting exactly the new
+steps to run and checking the migrated values. Never regenerate the fixture.
