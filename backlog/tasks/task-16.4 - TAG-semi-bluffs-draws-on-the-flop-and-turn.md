@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T05:38:00Z'
+updated_date: '2026-12-15T18:31:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -83,6 +83,8 @@ Full spec: doit/TASK-16.4/spec.md
 Build: TAG semi-bluff (p 0.3) via semiBluffTrace/bluffTrace dispatch; independent semi-bluff oracle; 7 locked re-pins + bot-turn fix; npm test 2152, e2e 900; test:slow only check-styles-three-seats fails (3-seat agg 62.1, TASK-16.7) — short-handed WTSD now passes (41.7/41.5); Mixed --check-styles passes (TAG agg 62.8); all-TAG HU c-bet 69.9%, river share 10.1%; gate PASS. Deviation: trace reason written as literal 'semi-bluff' (BLUFF_REASON lookup didn't typecheck).
 
 Follow-ups (Step 6a): none created; check-styles-three-seats owned by TASK-16.7; TASK-16.5 must keep Mixed TAG aggression <= 66 (in scope).
+
+TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

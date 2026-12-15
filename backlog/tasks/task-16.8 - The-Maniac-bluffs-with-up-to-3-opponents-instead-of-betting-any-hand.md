@@ -1,10 +1,11 @@
 ---
 id: TASK-16.8
 title: The Maniac bluffs with up to 3 opponents instead of betting any hand
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T16:15:00Z'
+updated_date: '2026-12-15T18:58:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -65,8 +66,23 @@ Plan key: E01-S09 · Dream: bot-bluffing
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Maniac: drop postflop check->bet deviation; bluff rules via decideManiacTraced; up to 3 opponents (maxBluffOpponents)
+2. needsFoldChance: Maniac river bluffs and c-bets skip the fold-chance check (REQ-110.4 v1.4)
+3. maniac.json: river 0.8, c-bet 1, semi 1, scare 1.3, last 1.2, with justifications
+4. STYLE_BANDS.Maniac river share 25-50, HU c-bet 80-95, judged on Mixed 6-max cash --check-styles (extends TASK-16.7)
+5. Help line; docs/stats/style-stats.md
+6. Re-pin locked tests per spec §5 (check counts kept); 100k profile test in test:slow
+
+Full spec: doit/TASK-16.8/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 User decision 2026-12-15 (Q-1): YES — the Maniac's river bluffs and continuation bets skip the fold-chance (break-even) check; REQ-110.4 to be amended (baseline v1.4) to say so. Resume after TASK-16.7 merges, using settings row 5 (river 0.6, c-bet 1.0, semi 1.0, scare 1.3, last 1.2).
+
+doit: was parked 2026-12-15 — under REQ-110.4 no maniac.json setting met AC#4 (river share max 23.0% vs 25%) with AC#6 (TAG AGG >66, Rock >55). Resumed after the user's Q-1 yes (REQ-110.4 v1.4).
 <!-- SECTION:NOTES:END -->

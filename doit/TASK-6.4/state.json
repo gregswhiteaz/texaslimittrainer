@@ -1040,6 +1040,12 @@
       "event": "unlock",
       "file": "tests/bots/maniac.acceptance.test.ts",
       "reason": "TASK-16.4 Q-2 re-pin for TAG semi-bluff (autopilot, auto-accepted)"
+    },
+    {
+      "t": "2026-12-15T11:30:55",
+      "event": "unlock",
+      "file": "tests/bots/maniac.acceptance.test.ts",
+      "reason": "TASK-16.8 Q-2 auto-accepted (recommended) after user-approved Q-1 (REQ-110.4 v1.4): Maniac gains bluff rules; re-pin expected values, no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-6.4",
@@ -1059,6 +1065,7 @@
     ]
   },
   "relock_pending": [
+    "tests/bots/maniac.acceptance.test.ts",
     "tests/bots/maniac.acceptance.test.ts",
     "tests/bots/maniac.acceptance.test.ts",
     "tests/bots/maniac.acceptance.test.ts",

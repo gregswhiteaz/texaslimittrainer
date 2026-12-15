@@ -3804,7 +3804,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-15T11:30:55",
+      "event": "unlock",
+      "file": "tests/bots/bluff-factors.acceptance.test.ts",
+      "reason": "TASK-16.8 Q-2 auto-accepted (recommended) after user-approved Q-1 (REQ-110.4 v1.4): Maniac gains bluff rules; re-pin expected values, no assertion removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.5",
   "spec_sha256": "8225cab1cc8f71aaeec90ba87407889b409f57aee84e32dd90d00f5139ae855c",
   "review_findings": {
@@ -3813,5 +3820,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-314"
+  "doc_id": "doc-314",
+  "relock_pending": [
+    "tests/bots/bluff-factors.acceptance.test.ts"
+  ]
 }

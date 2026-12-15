@@ -3869,7 +3869,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-15T11:58:23",
+      "event": "unlock",
+      "file": "tests/playtest/tag-bluff-profile.acceptance.test.ts",
+      "reason": "TASK-16.8 Q-2 auto-accepted (recommended) after user-approved Q-1 (REQ-110.4 v1.4): Maniac bluff bands/rules; re-pin setup/expected values, no assertion removed or loosened"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.7",
   "spec_sha256": "4912c2fb0c36416086c36dec5998dcff7637cf4cd853c98aeb2bff957f532838",
   "review_findings": {
@@ -3878,5 +3885,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-319"
+  "doc_id": "doc-319",
+  "relock_pending": [
+    "tests/playtest/tag-bluff-profile.acceptance.test.ts"
+  ]
 }

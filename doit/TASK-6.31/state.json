@@ -2360,6 +2360,12 @@
       "event": "unlock",
       "file": "tests/playtest/check-styles-three-seats.acceptance.test.ts",
       "reason": "TASK-17.1 Q-3 re-pin for balanced bluff share (auto-accepted, autopilot)"
+    },
+    {
+      "t": "2026-12-15T11:58:23",
+      "event": "unlock",
+      "file": "tests/playtest/check-styles-not-judged.acceptance.test.ts",
+      "reason": "TASK-16.8 Q-2 auto-accepted (recommended) after user-approved Q-1 (REQ-110.4 v1.4): Maniac bluff bands/rules; re-pin setup/expected values, no assertion removed or loosened"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-6.31",
@@ -2372,6 +2378,7 @@
   },
   "doc_id": "doc-205",
   "relock_pending": [
-    "tests/playtest/check-styles-three-seats.acceptance.test.ts"
+    "tests/playtest/check-styles-three-seats.acceptance.test.ts",
+    "tests/playtest/check-styles-not-judged.acceptance.test.ts"
   ]
 }

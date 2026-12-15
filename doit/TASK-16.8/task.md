@@ -8,7 +8,7 @@ Priority: High
 Type: feature
 Ordinal: 11000
 Created: 2026-12-14 16:22 (UTC)
-Updated: 2026-12-14 16:32 (UTC)
+Updated: 2026-12-15 18:30 (UTC)
 Labels: dream-bot-bluffing
 Milestone: m-6
 Parent: TASK-16 - Play against bots that bluff
@@ -78,4 +78,10 @@ Definition of Done:
 - [ ] #7 No new network requests and no stored data format change [REQ-110.12]
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
+
+Implementation Notes:
+--------------------------------------------------
+User decision 2026-12-15 (Q-1): YES — the Maniac's river bluffs and continuation bets skip the fold-chance (break-even) check; REQ-110.4 to be amended (baseline v1.4) to say so. Resume after TASK-16.7 merges, using settings row 5 (river 0.6, c-bet 1.0, semi 1.0, scare 1.3, last 1.2).
+
+doit: was parked 2026-12-15 — under REQ-110.4 no maniac.json setting met AC#4 (river share max 23.0% vs 25%) with AC#6 (TAG AGG >66, Rock >55). Resumed after the user's Q-1 yes (REQ-110.4 v1.4).
 

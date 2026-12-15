@@ -21,7 +21,7 @@
   "modifiedFiles": [],
   "ordinal": 11000,
   "createdAt": "2026-12-14T16:22:00Z",
-  "updatedAt": "2026-12-14T16:32:00Z",
+  "updatedAt": "2026-12-15T18:30:00Z",
   "dueDate": null,
   "isReady": true,
   "path": "backlog/tasks/task-16.8 - The-Maniac-bluffs-with-up-to-3-opponents-instead-of-betting-any-hand.md",
@@ -326,7 +326,7 @@
     }
   ],
   "implementationPlan": null,
-  "implementationNotes": null,
+  "implementationNotes": "User decision 2026-12-15 (Q-1): YES \u2014 the Maniac's river bluffs and continuation bets skip the fold-chance (break-even) check; REQ-110.4 to be amended (baseline v1.4) to say so. Resume after TASK-16.7 merges, using settings row 5 (river 0.6, c-bet 1.0, semi 1.0, scare 1.3, last 1.2).\n\ndoit: was parked 2026-12-15 \u2014 under REQ-110.4 no maniac.json setting met AC#4 (river share max 23.0% vs 25%) with AC#6 (TAG AGG >66, Rock >55). Resumed after the user's Q-1 yes (REQ-110.4 v1.4).",
   "comments": [],
   "finalSummary": null
 }

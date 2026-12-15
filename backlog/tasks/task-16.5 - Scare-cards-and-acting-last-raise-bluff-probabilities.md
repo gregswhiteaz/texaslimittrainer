@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T10:11:00Z'
+updated_date: '2026-12-15T18:31:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -88,6 +88,8 @@ Build: bluffFactors (scare-card 1.5, acting-last 1.3) in tag.json/style.ts; isSc
 Review r1 clean (security skipped: pure bot logic). Judge r1 PASS: 16/16 SPEC items; holdout models of isScareCard (400k boards) and actsLast (100k tables) agree; all-TAG replay 3,189 bluffs consistent with factored probability.
 
 Follow-ups: none created; factor tracing noted on TASK-16.10; three-seat aggression stays with TASK-16.7.
+
+TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

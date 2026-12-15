@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-12T17:45:00Z'
-updated_date: '2026-12-15T04:21:00Z'
+updated_date: '2026-12-15T18:31:00Z'
 labels:
   - dream-tlh-fixes-and-prefs
 milestone: m-3
@@ -89,6 +89,8 @@ e2e/review.spec.ts unlocked by TASK-17.1 Q-8 (autopilot): re-point the hand-1 re
 e2e/review.spec.ts unlocked by TASK-17.2 (autopilot): re-pin for the river balanced bluff share; no assertion removed or loosened.
 
 tests/table/lone-fold-stats.acceptance.test.ts unlocked by TASK-16.4 Q-2 (autopilot): re-pin for the TAG semi-bluff; independent oracle/values, no assertion removed or loosened.
+
+TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

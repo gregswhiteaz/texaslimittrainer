@@ -2943,6 +2943,12 @@
       "event": "unlock",
       "file": "tests/table/sit-and-go-levels.acceptance.test.ts",
       "reason": "TASK-16.5 Q-2 auto-accepted: replay words 13\u219226 so the S&G deals 100 hands after bluff factors; no assertion changed"
+    },
+    {
+      "t": "2026-12-15T11:30:55",
+      "event": "unlock",
+      "file": "tests/table/sit-and-go-levels.acceptance.test.ts",
+      "reason": "TASK-16.8 Q-2 auto-accepted (recommended) after user-approved Q-1 (REQ-110.4 v1.4): Maniac gains bluff rules; re-pin expected values, no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-5.4",
@@ -2955,6 +2961,7 @@
   },
   "doc_id": "doc-242",
   "relock_pending": [
+    "tests/table/sit-and-go-levels.acceptance.test.ts",
     "tests/table/sit-and-go-levels.acceptance.test.ts",
     "tests/table/sit-and-go-levels.acceptance.test.ts",
     "tests/table/sit-and-go-levels.acceptance.test.ts",

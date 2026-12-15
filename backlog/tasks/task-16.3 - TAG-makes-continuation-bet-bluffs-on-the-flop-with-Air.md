@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T04:21:00Z'
+updated_date: '2026-12-15T18:31:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -86,6 +86,8 @@ Build: TAG continuation-bet bluff (prob 0.6) via bluffTrace; independent cbet or
 Follow-ups (Step 6a): none created; slow failures owned by TASK-16.7 (noted).
 
 tests/bots/continuation-bet.acceptance.test.ts unlocked by TASK-16.4 Q-2 (autopilot): re-pin for the TAG semi-bluff; independent oracle/values, no assertion removed or loosened.
+
+TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T17:18:00Z'
+updated_date: '2026-12-15T18:58:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -93,6 +93,8 @@ From TASK-16.4 spec: with semi-bluffs (p 0.3) short-handed WTSD passes (41.7/41.
 doit: parked — AC#7 cannot be met by tuning (3-seat all-TAG aggression 62.0-62.6 for every bluff setting; cause is TAG calling more after REQ-113, not bluffing). The recommended fix loosens the locked check-styles-three-seats '> 65' assertion (TASK-7.46) and amends AC#7, which needs the user's decision. Current tag.json already meets AC#1, #2, #4, #6. See doit/TASK-16.7/spec.md (Q-1, Q-2) and qa.md.
 
 Build: TAG river-bluff share (8-20%) and HU c-bet (60-80%) bands judged on all-TAG 6-max --check-styles; Outside band lines + exit 1; tag.json values unchanged; user-approved re-pin of check-styles-three-seats (>=45, <=66). 100k all-TAG: river share 11.0%, HU c-bet 74.3%, Style check passed; Mixed passed. SPEC-03 test timeout 60s->240s (no assertion change). gate PASS
+
+TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin it for the Maniac's new bluff rules; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

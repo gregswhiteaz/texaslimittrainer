@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T02:13:00Z'
+updated_date: '2026-12-15T18:31:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -83,6 +83,8 @@ Build: traced bot decisions + playtest BetRecord via PlaytestSeams.onBet (value 
 Follow-ups (Step 6a): none created; record consumers owned by TASK-16.6/16.10; reference-equality note below value bar.
 
 tests/playtest/bet-record.acceptance.test.ts unlocked by TASK-16.3 Q-2 (autopilot): re-pin for the TAG continuation-bet bluff; independent oracle, no assertion removed or loosened.
+
+TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

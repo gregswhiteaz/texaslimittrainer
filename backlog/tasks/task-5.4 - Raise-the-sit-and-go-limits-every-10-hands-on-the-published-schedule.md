@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-15T08:34:00Z'
+updated_date: '2026-12-15T18:31:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -102,6 +102,8 @@ TASK-5.6 Q-3: sit-and-go-levels.acceptance Resume subtitle re-pinned to Level n 
 tests/table/sit-and-go-levels.acceptance.test.ts unlocked by TASK-16.1 Q-2 (autopilot): re-pin for the TAG river bluff; exact equality kept, no assertion removed or loosened.
 
 TASK-16.5 Q-2: sit-and-go-levels replay words [13,1,2,hand] → [26,1,2,hand] (bluff factors end the S&G early with 13); assertions unchanged.
+
+TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-27T22:04:00Z'
-updated_date: '2026-12-14T17:42:00Z'
+updated_date: '2026-12-15T18:58:00Z'
 labels:
   - dream-limit-holdem-trainer
   - follow-up
@@ -60,6 +60,8 @@ Build: MIN_JUDGED_DECISIONS = 10 in style-check.ts with Not judged line; help te
 Step 6a: none (line-order test gap below the value bar; follow-up story).
 
 Locked test unlocked by TASK-17.1 Q-3 (autopilot, auto-accepted): re-pin of moved numbers for the balanced bluff share; no assertion removed or loosened.
+
+TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin it for the Maniac's new bluff rules; no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
