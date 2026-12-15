@@ -1,0 +1,66 @@
+File: /Users/gregwhite/Documents/claudeworkspaces/limitholdem/backlog/tasks/task-18.2 - Bluff-labels-for-Air-bluffs-and-flop-turn-semi-bluffs-naming-the-latest-street.md
+
+Task TASK-18.2 - Bluff labels for Air bluffs and flop/turn semi-bluffs, naming the latest street
+==================================================
+
+Status: ○ To Do
+Priority: High
+Type: feature
+Ordinal: 18000
+Created: 2026-12-14 16:22 (UTC)
+Updated: 2026-12-14 16:32 (UTC)
+Labels: dream-bot-bluffing
+Milestone: m-6
+Parent: TASK-18 - Review the hand
+References: dreams/bot-bluffing/requirements.md
+Documentation: doc-303, doc-304
+
+Dependency Graph:
+--------------------------------------------------
+Depends on (1 direct, 1 total):
+└─ TASK-18.1 - Bluff label for a bot's missed draw bet on the river and shown at showdown [completed]
+
+Dependents (1 direct, 1 total):
+└─ TASK-18 - Review the hand [To Do]
+
+Description:
+--------------------------------------------------
+As a player, I want to see every kind of shown bot bluff named with the street it happened on, so that I recognise air bluffs and semi-bluffs on any street, not only missed river draws.
+
+REQ-115.2–.4, .7: one label per shown bot, naming the latest street on which it bet or raised while its hand was Air or Draw on that street's board (flop 3 cards, turn 4, river 5). Texts: Air on any street: "<Name> bluffed the <street> with <rank> high." (rank as a word, e.g. "queen high", and always the higher of the bot's two hole cards, even when a board card is higher); Draw on flop or turn: "<Name> semi-bluffed the <street> with a flush draw|a straight draw|a flush and straight draw."; Draw on the river: the missed-draw text of E03-S01. Bets and raises both count; preflop raises have no board and never make a label. A bot that bet or raised only with Strong or Pair hands gets no label. Builds on the label pipeline of E03-S01.
+
+## Requirements covered
+- REQ-115 (Must): Bluff label at showdown — When a hand reaches showdown and a bot whose cards are shown bet or raised on a street while its hand was Air or Draw on that street's board, the Hand Review panel shall show one bluff label for that bot.
+
+Covers: REQ-115
+
+## Notes
+Rank words for 2..A: two, three, four, five, six, seven, eight, nine, ten, jack, queen, king, ace.
+
+Plan key: E03-S02 · Dream: bot-bluffing
+
+Acceptance Criteria:
+--------------------------------------------------
+- [ ] #1 Given a shown bot that bet the river holding K♣8♦ classed Air on a board whose highest card is a jack, When the review opens, Then its line reads "<Name> bluffed the river with king high." [REQ-115.3, REQ-115.4]
+- [ ] #2 Given a shown bot that bet the river holding J♠7♦ classed Air on a board that holds an ace, When the review opens, Then its line reads "<Name> bluffed the river with jack high." (the higher hole card, not the board's ace) [REQ-115.4]
+- [ ] #3 Given a shown bot that bet the flop with an Air hand whose highest card is a queen, then only checked or called on the turn and river, When the review opens, Then its line reads "<Name> bluffed the flop with queen high." [REQ-115.2, REQ-115.3, REQ-115.4]
+- [ ] #4 Given a shown bot that raised the turn holding a four-flush, When the review opens, Then its line reads "<Name> semi-bluffed the turn with a flush draw." [REQ-115.3, REQ-115.4]
+- [ ] #5 Given a shown bot that bet the flop with an open-ended straight draw, or with a flush and straight draw, When the review opens, Then its line reads "<Name> semi-bluffed the flop with a straight draw." or "<Name> semi-bluffed the flop with a flush and straight draw." respectively [REQ-115.3, REQ-115.4]
+- [ ] #6 Given a shown bot that semi-bluffed the flop with a draw and then bet the river with Air, When the review opens, Then exactly one line is shown for it and it names the river [REQ-115.2]
+- [ ] #7 Given a shown bot that bet the flop with Air and then bet the turn and river after pairing, When the review opens, Then its one line names the flop [REQ-115.2]
+- [ ] #8 Given a shown bot that raised preflop and bet or raised on the flop, turn and river only with Strong or Pair hands, When the review opens, Then no bluff label is shown for it [REQ-115.7]
+
+Definition of Done:
+--------------------------------------------------
+- [ ] #1 Label cases are unit/component tests; any e2e change stays within the E03-S01 journey (at most one new e2e journey)
+- [ ] #2 docs/ui/review.md lists every label text with an example
+- [ ] #3 Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes
+- [ ] #4 `npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]
+- [ ] #5 Coverage thresholds from the original baseline still hold
+- [ ] #6 100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]
+- [ ] #7 Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]
+- [ ] #8 Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]
+- [ ] #9 No new network requests and no stored data format change [REQ-110.12]
+- [ ] #10 CI workflow is green on the story's branch
+- [ ] #11 Story documentation is written and published to Backlog.md
+

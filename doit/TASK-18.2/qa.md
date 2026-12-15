@@ -1,0 +1,5 @@
+# Q&A — TASK-18.2 (autopilot)
+
+- Q-1: Board-made straight/flush on the river (e.g. A♦2♥ on 5-6-7-8-9). **Answer: auto-accepted (recommended)** — extend TASK-18.1 Q-1 to every class: that street doesn't count as a bluff street; the label falls back to an earlier bluff street if any.
+- Q-2: AC#6 premise is impossible in the range model (a flop Draw is never Air on the river). **Answer: auto-accepted (recommended)** — verify AC#6 with two hands that keep its point (one line, river named): flop flush-draw bet then river bet with the missed draw → "… bluffed the river with a missed flush draw."; flop Air bet then river Air bet → "… bluffed the river with queen high." AC#6 text is NOT reworded (keeps AC numbering); the reading is recorded in the task notes.
+- Q-3: Playwright/axe coverage. **Answer: auto-accepted (recommended)** — one additive test "Hand Review with an air bluff label" in locked e2e/a11y-sweep.spec.ts (owner TASK-13.11) on a new 'review-air-bluff' scene; unlocked under TASK-13.11.

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-17T22:46:00Z'
-updated_date: '2026-12-15T05:54:00Z'
+updated_date: '2026-12-15T13:48:00Z'
 labels:
   - dream-limit-holdem-trainer
 milestone: m-2
@@ -107,6 +107,8 @@ Locked e2e/a11y-sweep.spec.ts unlocked for TASK-13.16 (user decision, version 1.
 Release v1.1.0 (user request 2026-12-12): a11y sweep update-notice text re-pinned to 1.1.0.
 
 e2e/a11y-sweep.spec.ts unlocked by TASK-18.1 Q-2 (autopilot): one added sweep state for the bluff label; no assertion removed or loosened.
+
+TASK-18.2 Q-3: one additive a11y-sweep test 'Hand Review with an air bluff label' (scene review-air-bluff); no existing check changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

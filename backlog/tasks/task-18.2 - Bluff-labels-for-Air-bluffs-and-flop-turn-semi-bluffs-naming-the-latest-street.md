@@ -3,10 +3,11 @@ id: TASK-18.2
 title: >-
   Bluff labels for Air bluffs and flop/turn semi-bluffs, naming the latest
   street
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T13:48:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -67,3 +68,21 @@ Plan key: E03-S02 · Dream: bot-bluffing
 - [ ] #10 CI workflow is green on the story's branch
 - [ ] #11 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. bluffHand(hole, board) in ranges.ts (Air / Draw kind / null, board-made straight or flush excluded); missedDrawKind built on it
+2. bluffLabels checks flop, turn and river bets or raises; the latest qualifying street wins; Air: '<rank> high' from the higher hole card; flop/turn Draw: semi-bluff text; river Draw: missed-draw text
+3. Acceptance and unit tests for AC#1-8 (AC#6 via two equivalent hands)
+4. New review-air-bluff scene; one additive a11y-sweep test (TASK-13.11 unlocked)
+5. Docs: Bluff labels section
+
+Full spec: doit/TASK-18.2/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Q-2 (auto-accepted): AC#6's literal premise (flop Draw then river Air) cannot occur in the range model. AC#6 is verified, without renumbering ACs, by two hands that keep its point (exactly one line, naming the river): flop flush-draw bet + river missed-draw bet; flop Air bet + river Air bet.
+<!-- SECTION:NOTES:END -->
