@@ -1,10 +1,11 @@
 ---
 id: TASK-16.11
 title: Replays reproduce every bot bluff
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-15T11:54:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -59,3 +60,15 @@ Plan key: E01-S12 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Capture v1.1.0 fixtures from tag v1.1.0 (40 replay-code deals; a scripted stored history at schema v6) into tests/fixtures/v1.1.0/
+2. AC#1: replay 1,000 seeded Mixed 6-max hands and compare every bot action, bluffs included (normal suite)
+3. AC#2: replay the v1.1.0 codes and compare hole cards and boards
+4. AC#3: load the v1.1.0 stored history at HEAD with no migration; compare records, stats views, report tiles, resume
+5. .prettierignore line for fixtures; doc paragraphs; no src change
+
+Full spec: doit/TASK-16.11/spec.md
+<!-- SECTION:PLAN:END -->
