@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..09 correctness","result":"pass"},
+{"item":"SPEC-01..09 test strength","result":"pass"},
+{"item":"SPEC-10 correctness and test","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"tests/bots/tag-short-handed.acceptance.test.ts:repin-uses-unit-under-test","severity":"MINOR","file":"tests/bots/tag-short-handed.acceptance.test.ts","line":146,"issue":"The three re-pinned tests now compute the expectation by calling riverBluff, the same function decideTag calls, so they no longer catch a wrong riverBluff. Q-2 says each bluff is pinned, but the diffs show no pin.","evidence":"expect(actual).toEqual(riverBluff(view, engine, TAG_STYLE, botRandom(seed))). No assertion was removed or loosened, and river-bluff.acceptance.test.ts covers the rule's behaviour directly.","fix":"Optional: also assert that any move differing from the advice move is a bet replacing a check."},
+{"fingerprint":"src/bots/bluff.ts:breakeven-street-contribution","severity":"NIT","file":"src/bots/bluff.ts","line":38,"issue":"The river bet only happens when nobody has bet the river, so hero's streetContribution is 0 and the subtraction is dead.","evidence":"riverBluff fires only when value is a check, so the street contribution is 0.","fix":"Leave as is, or drop it."}],
+"summary":"Every SPEC item is implemented and the tests would fail on broken behaviour. Bluff code reads only the bot's own view and the typical-player ranges: estimateOpponentRanges(view) is called with no observed stats, and AC#8 checks that. No assertion was removed or loosened; the 4 re-pins only change expected values (the SnG replay word 12 -> 13). Gates pass: fix-2.json shows PASS, with lines at 667 against a budget of 520, a warn rather than a fail. Scope is clean: 10 files, all listed in changes.md. I did not run the tests myself."}
