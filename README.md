@@ -320,6 +320,14 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
   ADVICE_PERF_SCALE=1 npx vitest run tests/advice/postflop.perf.test.ts -t headroom
   ```
 
+  Bluff-share check: hint advice with an opponent's bet on the flop, turn and river (one and two
+  opponents) within a fixed 1000 ms p95 bound at any scale, after proving the bet keeps the
+  balanced bluff share.
+
+  ```sh
+  ADVICE_PERF_SCALE=1 npx vitest run tests/advice/postflop.perf.test.ts -t bluff-share
+  ```
+
 - Playtest: 100,000 6-max hands in at most 60 minutes, and the 100,000-hand Mixed 6-max playtest
   (seed 42) takes at most 20% longer than on v1.1.0. The comparison checks out the `v1.1.0` tag
   into a temporary git worktree (no install, no network) and runs the playtest four times in ABBA

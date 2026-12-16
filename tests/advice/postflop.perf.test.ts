@@ -2,7 +2,10 @@
 //   ADVICE_PERF_SCALE=1 npx vitest run tests/advice/postflop.perf.test.ts
 // and the 25% headroom check (TASK-7.34 AC#2, TASK-7.39) by
 //   ADVICE_PERF_SCALE=1 npx vitest run tests/advice/postflop.perf.test.ts -t headroom
-// run with CI unset on the reference machine (Apple-silicon Mac, Node 22.18.0). Opt-in: the tests run
+// run with CI unset on the reference machine (Apple-silicon Mac, Node 22.18.0). The bluff-share hint
+// scenarios (TASK-17.3, REQ-117.2) use a fixed 1000 ms bound at any scale:
+//   ADVICE_PERF_SCALE=1 npx vitest run tests/advice/postflop.perf.test.ts -t bluff-share
+// Opt-in: the tests run
 // only with TLH_SLOW_TESTS=1 (`npm run test:slow`, at the slack scale below) or with ADVICE_PERF_SCALE
 // set; plain `npm test` skips them. CI (CI=true) prints the numbers but enforces no speed limit.
 // Times are process CPU time (cpuNowMs in tests/support/speed.ts), so other busy processes do not inflate them.
@@ -13,9 +16,23 @@ import {
   recommendPostflop,
   type PostflopOptions,
 } from '../../src/advice/postflop';
-import { callingRange, unseenCombos } from '../../src/advice/ranges';
+import {
+  callingRange,
+  classifyCombo,
+  estimateOpponentRanges,
+  narrowRange,
+  potInBetsBefore,
+  unseenCombos,
+} from '../../src/advice/ranges';
 import { ACTION_RANGE_ADVICE } from '../../src/advice/recommend';
-import { applyAction, createHand, type Action, type SeatNumber } from '../../src/engine/hand';
+import { parseCards, type Card } from '../../src/engine/cards';
+import {
+  applyAction,
+  createHand,
+  type Action,
+  type HandState,
+  type SeatNumber,
+} from '../../src/engine/hand';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
 import { cpuNowMs, SPEED_LIMITS_NOT_ENFORCED, speedLimitsEnforced } from '../support/speed';
 
@@ -27,15 +44,17 @@ const OPT_IN = process.env.TLH_SLOW_TESTS === '1' || process.env.ADVICE_PERF_SCA
 const HEADROOM = 0.75;
 const ENFORCED = speedLimitsEnforced();
 const STAKES_4_8 = { smallBlind: 2, bigBlind: 4, smallBet: 4, bigBet: 8 };
-const ORDERED_DECK = Array.from({ length: 52 }, (_, i) => i);
+const ORDERED_DECK: readonly Card[] = Array.from({ length: 52 }, (_, i) => i);
 
-/** Button 1; plays `steps` and returns the view of the seat then to act. */
-function viewAfter(seats: number, steps: [SeatNumber, Action['type'], number?][]): PlayerView {
+type Step = [SeatNumber, Action['type'], number?];
+
+/** Button 1; plays `steps` and returns the hand state. */
+function stateAfter(seats: number, steps: Step[], deck = ORDERED_DECK): HandState {
   let state = createHand({
     stakes: STAKES_4_8,
     seats: Array.from({ length: seats }, (_, i) => ({ seat: i + 1, stack: 160 })),
     button: 1,
-    deck: ORDERED_DECK,
+    deck,
   });
   for (const [seat, type, amount] of steps) {
     const action = (amount === undefined ? { seat, type } : { seat, type, amount }) as Action;
@@ -43,11 +62,26 @@ function viewAfter(seats: number, steps: [SeatNumber, Action['type'], number?][]
     if (!result.ok) throw new Error(result.error.message);
     state = result.state;
   }
+  return state;
+}
+
+/** Button 1; plays `steps` and returns the view of the seat then to act. */
+function viewAfter(seats: number, steps: Step[], deck = ORDERED_DECK): PlayerView {
+  const state = stateAfter(seats, steps, deck);
   return playerView(state, state.toAct as SeatNumber);
 }
 
+/** A deck with seat 3's cards at deck 1 and 7 and the board at 13-15, 17, 19; other cards fill in order. */
+function bluffDeck(hero: string, board: string): Card[] {
+  const positions = [1, 7, 13, 14, 15, 17, 19];
+  const fixed = new Map(parseCards(`${hero} ${board}`).map((card, i) => [positions[i], card]));
+  const used = new Set(fixed.values());
+  const filler = ORDERED_DECK.filter((card) => !used.has(card));
+  return Array.from({ length: 52 }, (_, i) => fixed.get(i) ?? (filler.shift() as Card));
+}
+
 /** `seats` seats, button 1: UTG (4) to the button call, SB (2) completes, BB (3) checks. */
-function limpedPreflop(seats: number): [SeatNumber, Action['type'], number?][] {
+function limpedPreflop(seats: number): Step[] {
   const limpers = Array.from({ length: seats - 3 }, (_, i) => i + 4).concat(1);
   return [
     ...limpers.map((seat): [SeatNumber, Action['type'], number] => [seat, 'call', 4]),
@@ -101,6 +135,7 @@ function slowScenarios(
   scenarios: [string, PlayerView, number][],
   options?: PostflopOptions,
   owed = true,
+  scale = SCALE,
 ): string[] {
   const failures: string[] = [];
   if (!ENFORCED) console.log(SPEED_LIMITS_NOT_ENFORCED);
@@ -117,9 +152,9 @@ function slowScenarios(
     }
     times.sort((a, b) => a - b);
     const p95 = times[RUNS - 2] ?? Infinity;
-    const limit = targetMs * SCALE;
+    const limit = targetMs * scale;
     console.log(
-      `${name}: ${first.opponents} opponents, ${first.equityMethod}, p95 ${p95.toFixed(2)} ms (target ${targetMs} ms x ${SCALE} = ${limit} ms)`,
+      `${name}: ${first.opponents} opponents, ${first.equityMethod}, p95 ${p95.toFixed(2)} ms (target ${targetMs} ms x ${scale} = ${limit} ms)`,
     );
     if (ENFORCED && p95 > limit) failures.push(`${name}: p95 ${p95.toFixed(2)} ms > ${limit} ms`);
   }
@@ -160,6 +195,80 @@ const ACTION_SCENARIOS: [string, PlayerView, number][] = [
     ]),
     50,
   ],
+];
+
+/** REQ-117.2: the hint card within 1.0 s at p95; fixed at any ADVICE_PERF_SCALE (TASK-17.3 A-2). */
+const BLUFF_HINT_BOUND_MS = 1000;
+const BLUFF_DECK = bluffDeck('Ah Qd', 'Kc 8d 4s 2h 9c');
+const HU: Step[] = [
+  [4, 'fold'],
+  [5, 'fold'],
+  [6, 'fold'],
+  [1, 'fold'],
+  [2, 'call', 2],
+  [3, 'check'],
+];
+const THREE: Step[] = [
+  [4, 'fold'],
+  [5, 'fold'],
+  [6, 'call', 4],
+  [1, 'fold'],
+  [2, 'call', 2],
+  [3, 'check'],
+];
+
+/** Six seats, hero seat 3 (BB) facing seat 2's (SB) bet: the bet that keeps the balanced bluff share. */
+const BLUFF_SCENARIOS: {
+  name: string;
+  steps: Step[];
+  street: 'flop' | 'turn' | 'river';
+  opponents: 1 | 2;
+}[] = [
+  {
+    name: 'bluff share: flop bet, 1 opponent',
+    steps: [...HU, [2, 'bet', 4]],
+    street: 'flop',
+    opponents: 1,
+  },
+  {
+    name: 'bluff share: flop bet, 2 opponents',
+    steps: [...THREE, [2, 'bet', 4]],
+    street: 'flop',
+    opponents: 2,
+  },
+  {
+    name: 'bluff share: turn bet, 1 opponent',
+    steps: [...HU, [2, 'bet', 4], [3, 'call', 4], [2, 'bet', 8]],
+    street: 'turn',
+    opponents: 1,
+  },
+  {
+    name: 'bluff share: turn bet, 2 opponents',
+    steps: [...THREE, [2, 'bet', 4], [3, 'call', 4], [6, 'call', 4], [2, 'bet', 8]],
+    street: 'turn',
+    opponents: 2,
+  },
+  {
+    name: 'bluff share: river bet, 1 opponent',
+    steps: [...HU, [2, 'bet', 4], [3, 'call', 4], [2, 'bet', 8], [3, 'call', 8], [2, 'bet', 8]],
+    street: 'river',
+    opponents: 1,
+  },
+  {
+    name: 'bluff share: river bet, 2 opponents',
+    steps: [
+      ...THREE,
+      [2, 'bet', 4],
+      [3, 'call', 4],
+      [6, 'call', 4],
+      [2, 'bet', 8],
+      [3, 'call', 8],
+      [6, 'call', 8],
+      [2, 'bet', 8],
+    ],
+    street: 'river',
+    opponents: 2,
+  },
 ];
 
 describe('postflop advice performance', { timeout: 120_000 }, () => {
@@ -208,4 +317,32 @@ describe('postflop advice performance', { timeout: 120_000 }, () => {
       ]).toEqual([]);
     },
   );
+
+  it.runIf(OPT_IN)('bluff-share hint advice within 1.0 s at p95 (REQ-117.2)', () => {
+    for (const { name, steps, street, opponents } of BLUFF_SCENARIOS) {
+      const view = viewAfter(6, steps, BLUFF_DECK);
+      const before = playerView(stateAfter(6, steps.slice(0, -1), BLUFF_DECK), 3);
+      expect(view.seat, name).toBe(3);
+      expect(view.street, name).toBe(street);
+      expect(recommendPostflop(view, ACTION_RANGE_ADVICE).opponents, name).toBe(opponents);
+      const bettor = (v: PlayerView) =>
+        estimateOpponentRanges(v).find((r) => r.seat === 2)?.combos ?? [];
+      const prev = bettor(before);
+      const kept = narrowRange(prev, view.board, 'bet', potInBetsBefore(view, 2, street));
+      const plain = narrowRange(prev, view.board, 'bet');
+      expect(bettor(view), name).toEqual(kept);
+      const pool = street === 'river' ? ['air', 'draw'] : ['air'];
+      expect(
+        kept.some((c) => pool.includes(classifyCombo(c, view.board))),
+        name,
+      ).toBe(true);
+      expect(kept, name).not.toEqual(plain);
+    }
+    const scenarios = BLUFF_SCENARIOS.map(({ name, steps }): [string, PlayerView, number] => [
+      name,
+      viewAfter(6, steps, BLUFF_DECK),
+      BLUFF_HINT_BOUND_MS,
+    ]);
+    expect(slowScenarios(scenarios, ACTION_RANGE_ADVICE, true, 1)).toEqual([]);
+  });
 });
