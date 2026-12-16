@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "playtest audit tooling (src/playtest) and an exported constant in src/bots; no storage, network, URL parsing, HTML rendering, dependency or CI change", "findings": []}

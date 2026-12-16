@@ -3,84 +3,84 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-audit.acceptance.test.ts::AC#1 a Mixed 6-max check run audits every recorded bluff and reports 0 violations`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, DoD#4, DoD#5",
     "verification": "command `out=$(npm run -s playtest -- --hands 100000 --seed 42 --lineup mixed --size 6 --check-styles); code=$?; printf '%s\\n' \"$out\" | grep -E '^(Bluff audit|Style check)'; test $code -eq 0`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-audit.acceptance.test.ts::AC#2 an injected TAG river bluff with 3 live opponents names the hand and the live-opponents condition`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-audit.acceptance.test.ts::AC#2 an injected c-bet bluff with a Pair hand names the hand and the hand-class condition`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-audit.acceptance.test.ts::AC#3 an injected pure bluff below its break-even fold rate names the fold-chance condition`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-audit.acceptance.test.ts::AC#4 an injected bluff after a check on the same street names the check-raise condition`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#5, DoD#1",
     "verification": "acceptance `tests/playtest/bluff-audit.acceptance.test.ts::AC#5 a bluff whose value decision was a bet, or a bluff rule that called, names the value-decision condition`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, DoD#7",
     "verification": "acceptance `tests/playtest/bluff-audit.acceptance.test.ts::the bluff audit line prints on check runs only, after the style and limit lines`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#2, AC#3, AC#4, AC#5",
     "verification": "unit `tests/playtest/bluff-audit.test.ts::auditBluff judges each condition and respects the per-style rules`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#1",
     "verification": "unit `tests/playtest/bluff-audit.test.ts::violating hands are not audited`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#5",
     "verification": "unit `tests/playtest/bet-record.test.ts::a traced bluff that is not a bet or raise is recorded but not tallied`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#1, DoD#2",
     "verification": "unit `tests/playtest/cli.test.ts::rejects every invalid argument with its fixed message`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#2, DoD#3, DoD#8",
     "verification": "command `npm run lint && npm run typecheck && npm test && gh run list --branch doit/TASK-16.10 --limit 1`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#5, DoD#6, DoD#7, DoD#9",
     "verification": "command `git diff --stat main...HEAD -- src/ui src/storage src/table src/engine` prints nothing; manual `backlog doc list --plain` shows the TASK-16.10 document",
-    "status": "pending"
+    "status": "pass"
   }
 ]
