@@ -1,4 +1,4 @@
-# Hand Review panel (TASK-9.1, TASK-9.3, TASK-9.4, TASK-9.5, TASK-9.6, TASK-9.7, TASK-18.1, TASK-18.2)
+# Hand Review panel (TASK-9.1, TASK-9.3, TASK-9.4, TASK-9.5, TASK-9.6, TASK-9.7, TASK-18.1, TASK-18.2, TASK-18.3)
 
 After a hand in which the user made a decision (other than a lone preflop fold), the Hand Review panel opens beside
 the table with one entry per user decision, in order (REQ-043). Each entry shows the numbers and the reason behind
@@ -95,11 +95,46 @@ which it did (REQ-115):
 | `chart`                   | the chart basis, e.g. "From the 6-max chart: raise A9o from the cutoff"  | absent                                                                                                    |
 | `equity`, `required`      | absent                                                                   | "Equity 37.1%" and "Required equity 11.8%"                                                                |
 | `explanation`             | the stored explanation, exactly as stored                                | same                                                                                                      |
+| `bluff-check`             | absent                                                                   | river only: the bluff check tip after a call of the river's single bet (see "Bluff check tip")            |
 | "Opponent ranges" list    | one line per live opponent: "Ava: typical player"                        | one line per opponent the advice read: "Ben: based on 40 hands of this opponent" or "Eli: typical player" |
 
 Opponent lines are `<li data-opponent="<seat>">` items (not `data-seat`, which the table's own seat and winner
 lists use). Long explanations and many opponent lines wrap inside the 400 px panel; at 1280 × 720 the page scrolls
 vertically, never horizontally, even at a ten-seat table.
+
+## Bluff check tip (TASK-18.3)
+
+On the entry of a river decision where the user **called** the river's only bet, one line directly after the
+explanation shows how often that bet has to work as a bluff and how often the bettor must be bluffing for the call
+to pay (REQ-116):
+
+> Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays if
+> Ben is bluffing at least 14.3% of the time (1 in 7).
+
+- **Text.** "Bluff check: <Name>'s <b> <bet|raise> into <P> must make you fold <f> of the time (1 in <n>). Calling
+  <c> to win <w> pays if <Name> is bluffing at least <r> of the time (1 in <m>)."
+- **Numbers.** `b` = the chips the bettor added with the bet; `P` = the chips in the middle before it (the sum of
+  every earlier action's chips); `c` = the legal call amount; `w` = the pot the call can win (all pots plus all
+  street contributions, or the capped pot on a short all-in call) — `c` and `w` come from `callOdds(view)` in
+  `src/advice/postflop.ts`, the same numbers the advice uses.
+  - `f = b ÷ (P + b)` — the bet's break-even fold share.
+  - `r = c ÷ (w + c)` — always the entry's Required equity, character for character.
+  - Percentages have one decimal, rounded half up, as Required equity is.
+  - "1 in n" is the nearest whole number of (P + b) ÷ b (and "1 in m" of (w + c) ÷ c), halves rounded up, computed
+    from the exact fraction: 36 ÷ 8 = 4.5 reads "1 in 5", 44 ÷ 8 = 5.5 reads "1 in 6".
+- **Units.** Cash amounts in dollars ("$8", "$1,240"); Sit & Go amounts in chips with thousands separators ("Ben's
+  400 bet into 1,200 … Calling 400 to win 1,600").
+- **When it shows.** Only on a river entry where the user's action is Call, something is owed, and the river holds
+  exactly one bet or raise. No tip on preflop, flop or turn entries, or on a river check or bet (nothing owed). River
+  folds, raises and calls facing a bet and a raise show no tip yet (TASK-18.4).
+- **Same either way.** The tip reads only the decision's public actions, pots and legal call, the seat names and the
+  unit — never shown cards, bot styles or the replay code — so it is identical whether the bettor was bluffing or
+  not (REQ-116.7).
+- **Placement.** A plain `<p data-part="bluff-check">` directly after `<p data-part="explanation">`, before the
+  short-stack note and the "Opponent ranges" list; no role, no live region; styled like the explanation (14 px,
+  `#c9ced6`, wraps inside the panel).
+- **Stored data.** `bluffCheckTip(view, action, names, unit)` in `src/table/review.ts` runs when the review entries
+  are built (`StoredReviewEntry.bluffCheck`); nothing is stored and the hand record format is unchanged.
 
 ## Hinted tag
 

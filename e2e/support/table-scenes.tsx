@@ -39,6 +39,7 @@ import {
   RAISE_TAKES_BLINDS,
   REVIEW_BEN_AIR_FLOP,
   REVIEW_BEN_BLUFFS,
+  REVIEW_BLUFF_CHECK,
   REVIEW_DEE_MUCKS,
   REVIEW_LOST_48,
   SEAT_1_DEALT,
@@ -85,6 +86,7 @@ const SCENES: Partial<Record<string, TableState>> = {
   'review-fold-out': RAISE_TAKES_BLINDS,
   'review-bluff': REVIEW_BEN_BLUFFS,
   'review-air-bluff': REVIEW_BEN_AIR_FLOP,
+  'review-bluff-check': REVIEW_BLUFF_CHECK,
   'big-pot': BIG_POT,
   'big-blind-999': BIG_BLIND_999,
   'sit-and-go-dealt': SIT_AND_GO_DEALT,
@@ -209,6 +211,7 @@ const REVIEW_SCENES = [
   'review-fold-out',
   'review-bluff',
   'review-air-bluff',
+  'review-bluff-check',
 ];
 /** A closed held review (as after Close review), so Deal next hand shows (TASK-3.16 SPEC-06). */
 const HELD_SCENES = [

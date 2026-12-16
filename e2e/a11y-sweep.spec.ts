@@ -345,6 +345,32 @@ test('Hand Review with an air bluff label', async ({ page }) => {
   await checkState(page, 'table:review-air-bluff-label', 'real');
 });
 
+test('Hand Review with a bluff-catching tip', async ({ page }) => {
+  const tipText =
+    "Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 " +
+    'pays if Ben is bluffing at least 14.3% of the time (1 in 7).';
+  const requests: string[] = [];
+  page.on('request', (request) => requests.push(request.url()));
+  expect(page.viewportSize()).toEqual({ width: 1280, height: 720 });
+  const scenes = await buildTableScenes();
+  await openTableScene(page, scenes, 'review-bluff-check');
+  await expect(page.locator('li[data-street="river"] [data-part="bluff-check"]')).toHaveText(
+    tipText,
+  );
+  await expect(page.locator('[data-part="bluff-check"]')).toHaveCount(1);
+  const layout = await page
+    .getByRole('complementary', { name: 'Hand #1 review' })
+    .evaluate((aside) => ({
+      next: aside
+        .querySelector('li[data-street="river"] [data-part="explanation"]')
+        ?.nextElementSibling?.getAttribute('data-part'),
+      overflow: aside.scrollWidth - aside.clientWidth,
+    }));
+  expect(layout).toEqual({ next: 'bluff-check', overflow: 0 });
+  expect(requests.filter((url) => /^https?:/.test(url))).toEqual([]);
+  await checkState(page, 'table:review-bluff-check', 'real');
+});
+
 test('a fixture screen with an unlabelled button fails naming the screen and the rule', async ({
   page,
 }) => {

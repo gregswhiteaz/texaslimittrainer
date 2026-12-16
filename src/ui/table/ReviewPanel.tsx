@@ -120,6 +120,7 @@ export function ReviewPanel({
               </p>
             )}
             <p data-part="explanation">{entry.explanation}</p>
+            {entry.bluffCheck !== undefined && <p data-part="bluff-check">{entry.bluffCheck}</p>}
             {entry.shortStackNote !== undefined && (
               <p data-part="short-stack">{entry.shortStackNote}</p>
             )}

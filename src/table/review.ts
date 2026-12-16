@@ -1,6 +1,7 @@
 import { chartBasisText, formatPct } from '../advice/explain';
 import { GRADE_LABELS, gradeView, type Grade, type GradeResult } from '../advice/grade';
 import { handClassOf } from '../advice/hand-class';
+import { callOdds, toPct } from '../advice/postflop';
 import { chartSpotOf, referenceSizeOf, type PreflopAdvice } from '../advice/preflop';
 import {
   ACTION_RANGE_ADVICE,
@@ -13,7 +14,7 @@ import { RANK_NAMES } from '../advice/explanations';
 import { bluffHand, type BluffHand } from '../advice/ranges';
 import { cardRank, RANK_CHARS, type Card } from '../engine/cards';
 import type { ReplayCode } from '../engine/deck';
-import type { Action, SeatNumber } from '../engine/hand';
+import type { Action, ActionRecord, SeatNumber } from '../engine/hand';
 import type { PlayerView } from '../engine/player-view';
 import { actionLabel } from './action-bar';
 import { handName } from './hand-result';
@@ -168,6 +169,8 @@ export interface StoredReviewEntry {
   readonly approximateLabel?: ApproximateLabel;
   /** shortStackNote(view); present only when it is not null (REQ-041.2, A-2). */
   readonly shortStackNote?: string;
+  /** bluffCheckTip(view, action, names, unit); present only when it is not null (REQ-116, TASK-18.3). */
+  readonly bluffCheck?: string;
 }
 
 /** The chart line of a preflop decision, from the inputs recommendPreflop uses (A-4). */
@@ -179,6 +182,45 @@ function chartLine(view: PlayerView, recommended: Action): string {
     handClass: handClassOf(view.holeCards),
     action: recommended.type as PreflopAdvice,
   });
+}
+
+/** Nearest whole number of num ÷ den, halves up, in integers (A-3). */
+function oneIn(num: number, den: number): number {
+  return Math.floor((2 * num + den) / (2 * den));
+}
+
+/**
+ * The river bluff-catching tip (REQ-116): only for a call of the river's single bet or raise (A-2), from the
+ * view's public actions and the call odds the advice uses, so the bluffing share equals the Required equity.
+ * RangeError('Seat <n> is not at the table') if the bettor has no name.
+ */
+export function bluffCheckTip(
+  view: PlayerView,
+  action: Action,
+  names: ReadonlyMap<SeatNumber, string>,
+  unit: AmountUnit = 'dollars',
+): string | null {
+  if (view.street !== 'river' || action.type !== 'call') return null;
+  const { owed, callAmount: c, pot: w } = callOdds(view);
+  if (owed <= 0) return null;
+  const bets = view.actions.flatMap((a, i) =>
+    a.street === 'river' && (a.type === 'bet' || a.type === 'raise') ? [i] : [],
+  );
+  if (bets.length !== 1) return null;
+  const i = bets[0] as number;
+  const x = view.actions[i] as ActionRecord;
+  const name = names.get(x.seat);
+  if (name === undefined) throw new RangeError(`Seat ${x.seat} is not at the table`);
+  const b = x.added;
+  const p = view.actions.slice(0, i).reduce((sum, a) => sum + a.added, 0);
+  const $ = (n: number) => amountText(n, unit);
+  const f = formatPct(toPct(b / (p + b)));
+  const r = formatPct(toPct(c / (w + c)));
+  return (
+    `Bluff check: ${name}'s ${$(b)} ${x.type} into ${$(p)} must make you fold ${f} of the time ` +
+    `(1 in ${oneIn(p + b, b)}). Calling ${$(c)} to win ${$(w)} pays if ${name} is bluffing at least ${r} ` +
+    `of the time (1 in ${oneIn(w + c, c)}).`
+  );
 }
 
 /** One entry per stored decision, same order. RangeError('Review needs one stored decision per user decision')
@@ -201,6 +243,7 @@ export function storedReviewEntries(
     const chart = decision.basis === 'chart';
     const label = approximateLabel(view.players.length);
     const note = shortStackNote(view);
+    const bluffCheck = bluffCheckTip(view, decision.action, names, unit);
     return {
       street,
       streetLabel: STREET_LABELS[street],
@@ -218,6 +261,7 @@ export function storedReviewEntries(
       decision,
       ...(label === null ? {} : { approximateLabel: label }),
       ...(note === null ? {} : { shortStackNote: note }),
+      ...(bluffCheck === null ? {} : { bluffCheck }),
     };
   });
 }

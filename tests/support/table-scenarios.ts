@@ -12,6 +12,7 @@ import {
   type Stakes,
 } from '../../src/engine/hand';
 import type { PlayerView } from '../../src/engine/player-view';
+import { sitAndGoStakes } from '../../src/engine/sit-and-go';
 import { EMPTY_STYLE_COUNTS, type StyleCounts } from '../../src/stats/style-stats';
 import { handResultView, type HandResultView } from '../../src/table/hand-result';
 import { hintedAt, NO_HINT, toggleHint } from '../../src/table/hint';
@@ -417,6 +418,31 @@ export function userTableAfter(
   return playUserMoves(table, moves, observed, hints);
 }
 
+/** A sit-and-go hand at `level` stakes (button 6, 1,500 chips each), dealt from fixedDeck(fixed) and played
+ *  through `moves` as in userTableAfter. */
+export function sitAndGoTableAfter(
+  level: number,
+  fixed: Readonly<Record<number, string>>,
+  moves: string,
+): TableState {
+  const session = seatSession({ gameType: 'sit-and-go', button: 6 });
+  const stakes = sitAndGoStakes(level);
+  const table: TableState = {
+    ...session,
+    stakes,
+    hand: createHand({
+      stakes,
+      seats: session.stacks,
+      button: 6,
+      deck: fixedDeck(fixed),
+      gameType: 'sit-and-go',
+      level,
+    }),
+    replayCode: SCENARIO_CODE,
+  };
+  return playUserMoves(table, moves);
+}
+
 /** `table` played through `moves`: the user's (seat 5) through applyUserAction, the rest through play. */
 function playUserMoves(
   start: TableState,
@@ -690,6 +716,18 @@ const BEN_BLUFF_MOVES =
 export const REVIEW_BEN_BLUFFS: TableState = userTableAfter(
   BEN_BLUFF_DECK,
   `${BEN_BLUFF_MOVES} 5:call`,
+);
+
+/** As REVIEW_BEN_BLUFFS, but Ben (Kc Jd) bets the river with two pair: no bluff label, the same bluff check. */
+export const REVIEW_BEN_VALUE_CALLED: TableState = userTableAfter(
+  { ...BEN_BLUFF_DECK, 1: 'Kc', 7: 'Jd' },
+  `${BEN_BLUFF_MOVES} 5:call`,
+);
+
+/** TASK-18.3 AC#1: the user (Ah 9s) calls Ben's $8 river bet into $40 after Ava folds. */
+export const REVIEW_BLUFF_CHECK: TableState = userTableAfter(
+  REVIEW_DECK,
+  '3:fold 4:fold 5:raise 6:fold 1:call 2:call 1:check 2:check 5:check 1:check 2:bet 5:call 1:fold 2:bet 5:call',
 );
 
 /** As REVIEW_BEN_BLUFFS, but the user folds to Ben's river bet (no showdown). */

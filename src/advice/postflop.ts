@@ -120,27 +120,14 @@ function withFallbacks(
   }
 }
 
-/**
- * Bet when the rounded equity against the ranges that would call is above VALUE_THRESHOLD_PCT (raise, when a bet is
- * owed, above VALUE_RAISE_THRESHOLD_PCT) and the move is legal; else check when free, else call when the rounded
- * equity % reaches the rounded required % (on the turn counting one river big bet), else call when it reaches the
- * rounded implied required % (a drawing hand), else fold.
- */
-export function recommendPostflop<O extends object = PostflopOptions>(
-  view: PlayerView,
-  options?: ExactOptions<O, PostflopOptions>,
-): PostflopRecommendation {
-  const {
-    equity = computeEquity,
-    opponentRanges = 'unseen',
-    observedOpponents,
-  }: PostflopOptions = options ?? {};
-  const street = view.street;
-  if (street !== 'flop' && street !== 'turn' && street !== 'river') {
-    throw new RangeError(`Postflop advice needs a flop, turn or river view, got ${street}`);
-  }
-  if (view.toAct !== view.seat) throw new RangeError(`Seat ${view.seat} is not to act`);
+export interface CallOdds {
+  readonly owed: number;
+  readonly callAmount: number;
+  readonly pot: number;
+}
 
+/** Chips owed, the legal call's amount and the pot the call can win (capped on a short all-in call). */
+export function callOdds(view: PlayerView): CallOdds {
   const hero = view.players.find((p) => p.seat === view.seat) as PublicPlayer;
   const owed = view.currentBet - hero.streetContribution;
   let callAmount = 0;
@@ -163,6 +150,33 @@ export function recommendPostflop<O extends object = PostflopOptions>(
         )
       : view.pots.reduce((sum, p) => sum + p.amount, 0) +
         view.players.reduce((sum, p) => sum + p.streetContribution, 0);
+
+  return { owed, callAmount, pot };
+}
+
+/**
+ * Bet when the rounded equity against the ranges that would call is above VALUE_THRESHOLD_PCT (raise, when a bet is
+ * owed, above VALUE_RAISE_THRESHOLD_PCT) and the move is legal; else check when free, else call when the rounded
+ * equity % reaches the rounded required % (on the turn counting one river big bet), else call when it reaches the
+ * rounded implied required % (a drawing hand), else fold.
+ */
+export function recommendPostflop<O extends object = PostflopOptions>(
+  view: PlayerView,
+  options?: ExactOptions<O, PostflopOptions>,
+): PostflopRecommendation {
+  const {
+    equity = computeEquity,
+    opponentRanges = 'unseen',
+    observedOpponents,
+  }: PostflopOptions = options ?? {};
+  const street = view.street;
+  if (street !== 'flop' && street !== 'turn' && street !== 'river') {
+    throw new RangeError(`Postflop advice needs a flop, turn or river view, got ${street}`);
+  }
+  if (view.toAct !== view.seat) throw new RangeError(`Seat ${view.seat} is not to act`);
+
+  const hero = view.players.find((p) => p.seat === view.seat) as PublicPlayer;
+  const { owed, callAmount, pot } = callOdds(view);
 
   const run = (opponents: readonly Range[]) =>
     equity({ hero: view.holeCards, board: view.board, opponents });
