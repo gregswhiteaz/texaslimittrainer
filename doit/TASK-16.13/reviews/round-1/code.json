@@ -1,0 +1,9 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01..03 correctness (bot speed)","result":"pass"},{"item":"SPEC-01..03 test strength","result":"pass"},
+{"item":"SPEC-04..06 correctness (ABBA deviation judged on substance; no assertion dropped, worktree-gone checks run after withWorktree returns)","result":"pass"},{"item":"SPEC-04..06 test strength","result":"pass"},
+{"item":"SPEC-07 opt-in (test:slow list + && comparison; AC#3 checks accept it)","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"README.md:long-wrapped-line-playtest-bullet","severity":"NIT","file":"README.md","line":333,"issue":"One line in the Playtest bullet is far longer than its neighbours.","evidence":"'...adds about 13 minutes on an idle machine. They are speed guards...' runs past the wrap width.","fix":"Re-wrap the paragraph."},
+{"fingerprint":"tests/support/playtest-runtime.test.ts:abba-order-tautology","severity":"NIT","file":"tests/support/playtest-runtime.test.ts","line":48,"issue":"Compares ABBA_ORDER to the recorded calls, so it only checks that runAbba follows the constant.","evidence":"expect(ABBA_ORDER).toEqual(calls)","fix":"Assert the literal ['baseline','current','current','baseline']."}],
+"summary":"No blockers. The ABBA deviation is sound: min/min against the unchanged 1.20 limit, the 3,600 s timeout, and the worktree-gone checks moved after withWorktree returns with nothing dropped. D-5 is implemented. AC#3 is met: the comparison is appended with && and the checks are skipped without TLH_SLOW_TESTS. No src, CI or e2e changes."}

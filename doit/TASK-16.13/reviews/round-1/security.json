@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "test-only change (tests/support, tests/playtest, tests/bots), package.json test:slow script and README; spawns local git worktree of a fixed tag and node playtests with no input from untrusted sources; no src, storage, network, dependency or CI change", "findings": []}

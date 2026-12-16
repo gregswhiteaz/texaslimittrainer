@@ -1,17 +1,26 @@
 {
   "task": "TASK-16.13",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-16.13",
   "base_commit": "19893a1c35396ea4c9053d7abcc6cb93d45d2294",
   "started": "2026-12-15T19:56:32",
-  "review_round": 0,
-  "judge_round": 0,
+  "review_round": 1,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 11,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 1,
+  "assumptions": 5,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0
+  },
   "locked_tests": {
     "tests/bots/bluff-speed.acceptance.test.ts": "4bb159f4a21786ae867ab1187b9392a841ab6017ec2ee199d66a66d58e8e28f2",
     "tests/playtest/runtime-vs-v110.acceptance.test.ts": "ae067bf0930dcf7b1e7fe95f859ae1b81f9cadb05c3ca66061a1f3226f805330"
@@ -3943,5 +3952,12 @@
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.13",
   "spec_sha256": "aeceb68750b604aafe5d0f67e962a2ae8e4dea980f1304744ae16b421fa90c53",
-  "relock_pending": []
+  "relock_pending": [],
+  "review_findings": {
+    "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-325"
 }
