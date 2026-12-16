@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/bots/bluff-speed.acceptance.test.ts::AC#1 each style decides within the limit at p95 including 2-opponent flop and river bluff spots`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "acceptance `tests/bots/bluff-speed.acceptance.test.ts::AC#1 TAG and Maniac bluff spots compute the fold chance`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1",
+    "verification": "unit `tests/support/bluff-speed.test.ts::bluff-speed helpers`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `tests/playtest/runtime-vs-v110.acceptance.test.ts::AC#2 the 100,000-hand Mixed 6-max playtest takes at most 20% longer than v1.1.0`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#2",
+    "verification": "unit `tests/support/playtest-runtime.test.ts::runtime ratio helpers`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#2",
+    "verification": "integration `tests/playtest/runtime-vs-v110.acceptance.test.ts::the baseline worktree is removed when the run fails`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3, DoD#4, DoD#8",
+    "verification": "acceptance `tests/bots/bluff-speed.acceptance.test.ts::AC#3 timing checks are opt-in and listed in test:slow`; acceptance `tests/playtest/runtime-vs-v110.acceptance.test.ts::AC#3 the runtime comparison runs only under test:slow`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#2, DoD#3, DoD#5, DoD#6, DoD#7, DoD#9",
+    "verification": "command `npm run lint && npm run typecheck && npm test && git diff --name-only 19893a1c -- src | wc -l` (the last must print 0)",
+    "status": "pending"
+  }
+]

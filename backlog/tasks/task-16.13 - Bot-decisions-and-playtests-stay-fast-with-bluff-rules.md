@@ -1,10 +1,11 @@
 ---
 id: TASK-16.13
 title: Bot decisions and playtests stay fast with bluff rules
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-16T03:12:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -60,3 +61,14 @@ Plan key: E01-S16 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Node bot-speed helper (ported sampling from the e2e harness) + slow acceptance test: every style timed on 2-opponent flop and river spots (TAG/Maniac only where the fold chance is computed; Rock/Calling station on the same spots, Q-1 auto-accepted); prints each p95 against BOT_DECISION_LIMIT_MS.
+2. Slow runtime comparison: temporary v1.1.0 worktree (no npm ci) and HEAD each run the 100k Mixed 6-max seed-42 playtest back to back; CPU-time ratio printed with both runtimes; fails above 1.20; worktree always removed.
+3. package.json test:slow: bot-speed file in the parallel list; comparison runs alone after it. Skipped in npm test/CI.
+4. README Performance section updated.
+
+Full spec: doit/TASK-16.13/spec.md
+<!-- SECTION:PLAN:END -->
