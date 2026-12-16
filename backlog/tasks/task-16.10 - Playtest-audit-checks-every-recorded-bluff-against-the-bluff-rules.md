@@ -1,10 +1,11 @@
 ---
 id: TASK-16.10
 title: Playtest audit checks every recorded bluff against the bluff rules
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T10:11:00Z'
+updated_date: '2026-12-16T00:24:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -58,6 +59,17 @@ Plan key: E01-S11 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. New src/playtest/bluff-audit.ts (auditBluff, BluffAudit, bluffAuditLines) re-deriving each recorded bluff's fields from the hand log and checking 8 conditions (record, style-rule, bluff-type, hand-class, live-opponents, check-raise, fold-chance, value-decision), reusing maxBluffOpponents/needsFoldChance/semiBluffMayRaise/TIE_EPSILON.
+2. Wire into every --check-styles run: summary line after Bluff limits lines; violation lines (max 20) fail the run via extraOutside; help clause.
+3. Tests: fast 3,000-hand audit (0 violations) and injected-violation tests for AC#2-#5 on Mixed seed 42; no new 100k test.
+4. Docs: style-stats.md audit paragraph.
+
+Full spec: doit/TASK-16.10/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

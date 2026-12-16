@@ -1,0 +1,292 @@
+{
+  "id": "TASK-16.10",
+  "title": "Playtest audit checks every recorded bluff against the bluff rules",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-bot-bluffing"
+  ],
+  "milestone": "m-6",
+  "parentTaskId": "TASK-16",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 5,
+  "references": [
+    "dreams/bot-bluffing/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 13000,
+  "createdAt": "2026-12-14T16:22:00Z",
+  "updatedAt": "2026-12-15T10:11:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-16.10 - Playtest-audit-checks-every-recorded-bluff-against-the-bluff-rules.md",
+  "description": "As a maintainer tuning bot styles, I want the playtest to audit every recorded bluff against the bluff-rule conditions, so that I can prove bots bluff only where the rules allow.\n\nREQ-110 fit criterion / G-2: a seeded 100,000-hand Mixed 6-max playtest audit finds 100% of recorded bluffs meeting REQ-110.1-.5. For each recorded bluff the audit reads the E01-S02 harness record (hand class, live opponents, bets on the street, checked-earlier flag, value decision, fold chance, break-even fold rate) and recomputes from the hand log what it can (street and bluff type, last preflop raiser, bets already made on the street, live opponents, whether the bot had already checked that street, hand class from the bot's cards and board), failing on any mismatch. It then checks: live opponents at most 2 (3 for the Maniac), the rule's street and hand-class conditions, no earlier check on the street, fold chance at least the break-even fold rate for pure bluffs, and a value decision of check, call or fold. It fails with the hand number and the broken condition.\n\n## Requirements covered\n- REQ-110 (Must): Bluff rules \u2014 When a bot's value decision on the flop, turn or river is check, call or fold, the bot shall replace it with a bet or raise only through one of the three bluff rules (continuation bet, semi-bluff, river bluff) and only when that rule's conditions hold.\n\nCovers: REQ-110\n\nPlan key: E01-S11 \u00b7 Dream: bot-bluffing",
+  "dependencies": [
+    "TASK-16.2",
+    "TASK-16.8"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-16.10",
+    "nodes": [
+      {
+        "id": "TASK-16.10",
+        "title": "Playtest audit checks every recorded bluff against the bluff rules",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-16",
+        "title": "Play against bots that bluff",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.1",
+        "title": "TAG bluffs the river with Air or a missed draw when a fold is likely enough",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.2",
+        "title": "Playtest records whether each bot bet or raise was value or a bluff rule",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.3",
+        "title": "TAG makes continuation-bet bluffs on the flop with Air",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.4",
+        "title": "TAG semi-bluffs draws on the flop and turn",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.5",
+        "title": "Scare cards and acting last raise bluff probabilities",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.6",
+        "title": "Playtest CLI reports bluff figures per style",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.8",
+        "title": "The Maniac bluffs with up to 3 opponents instead of betting any hand",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-17.1",
+        "title": "Flop and turn bet ranges keep the balanced bluff share",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-17.2",
+        "title": "River bet ranges keep the balanced share of Air and missed draws",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.10"
+      },
+      {
+        "from": "TASK-16.1",
+        "to": "TASK-17.2"
+      },
+      {
+        "from": "TASK-16.2",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.3",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.3",
+        "to": "TASK-17.1"
+      },
+      {
+        "from": "TASK-16.4",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.5",
+        "to": "TASK-16.4"
+      },
+      {
+        "from": "TASK-16.6",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.8",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.8",
+        "to": "TASK-16.5"
+      },
+      {
+        "from": "TASK-16.8",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.10",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.10",
+        "to": "TASK-16.8"
+      },
+      {
+        "from": "TASK-17.2",
+        "to": "TASK-17.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-303",
+    "doc-304"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the Mixed 6-max 100,000-hand playtest with the audit, When it finishes, Then it reports the number of audited bluffs and 0 violations, and exits 0 [REQ-110.1, REQ-110.3, REQ-110.4]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given an injected recorded river bluff by a TAG with 3 live opponents, or a c-bet bluff with a Pair hand, When the audit runs, Then it exits 1 naming the hand number and the broken condition [REQ-110.1, REQ-110.3]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given an injected recorded pure bluff whose fold chance was below its break-even fold rate, When the audit runs, Then it exits 1 naming the fold-chance condition [REQ-110.4]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given an injected recorded bluff on a street where the bot had already checked, When the audit runs, Then it exits 1 naming the check-raise condition [REQ-110.2]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given an injected recorded bluff whose value decision was a bet, or a bluff-rule decision that was a fold or call, When the audit runs, Then it exits 1 naming the value-decision condition [REQ-110.5]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "No new network requests and no stored data format change [REQ-110.12]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "From TASK-16.5 (doc-314): bluff traces and bet records don't record which bluff factors (scare card, acting last) fired. If this audit needs per-factor figures, add a factors field.",
+  "comments": [],
+  "finalSummary": null
+}
