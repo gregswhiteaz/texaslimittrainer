@@ -1,10 +1,11 @@
 ---
 id: TASK-18.4
 title: Bluff-catching tip on river folds and raises, naming the last river bettor
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-16T07:45:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -58,3 +59,13 @@ Plan key: E03-S04 · Dream: bot-bluffing
 - [ ] #9 CI workflow is green on the story's branch
 - [ ] #10 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/table/review.ts: bluffCheckTip shows the tip on every river decision where the user owes chips (fold, call, raise), naming the last river bet/raise in view.actions (b = its added chips, P = sum of earlier added, word = its type); drops the action parameter; c and w still from callOdds so r = Required equity.
+2. Tests: acceptance tests for all five AC strings incl. bet entry with no tip; component test for fold and raise entries; re-pin unlocked tests/table/bluff-check.test.ts (TASK-18.3), same check count.
+3. Docs: docs/ui/review.md. No UI, e2e, storage or CI change; existing a11y sweep registration covers Playwright/axe.
+
+Full spec: doit/TASK-18.4/spec.md
+<!-- SECTION:PLAN:END -->
