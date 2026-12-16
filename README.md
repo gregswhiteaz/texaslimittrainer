@@ -320,13 +320,21 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
   ADVICE_PERF_SCALE=1 npx vitest run tests/advice/postflop.perf.test.ts -t headroom
   ```
 
-- Playtest: 100,000 6-max hands in at most 60 minutes. Measured 4.8 s (real) on an Apple M4 Pro
-  with Node 22.18.0. The 60-minute check is opt-in: run `npm run test:slow` (it sets
-  `TLH_SLOW_TESTS=1`). It is a speed guard, not a real play scenario, so it is kept out of
-  `npm test` and every push.
+- Playtest: 100,000 6-max hands in at most 60 minutes, and the 100,000-hand Mixed 6-max playtest
+  (seed 42) takes at most 20% longer than on v1.1.0. The comparison checks out the `v1.1.0` tag
+  into a temporary git worktree (no install, no network), runs the playtest there and then on the
+  current build, prints both runtimes and their ratio, judges the ratio on process CPU time and
+  always removes the worktree. Measured on an Apple-silicon Mac with Node 22.18.0: v1.1.0 184.8 s
+  CPU, current 199.4 s CPU, ratio 1.079. Both checks are opt-in: run `npm run test:slow` (it sets
+  `TLH_SLOW_TESTS=1`); the comparison runs alone after the other slow tests and adds about 6.5
+  minutes. They are speed guards, not real play scenarios, so they are kept out of `npm test` and
+  every push. Set `PLAYTEST_RUNTIME_RATIO_LIMIT` to try another limit (for example `1.0` to see it
+  fail). A run killed mid-way can leave a `tlh-baseline-*` folder in the OS temp folder; the next
+  run prunes its git worktree entry.
 
   ```sh
   time npm run playtest -- --hands 100000 --size 6
+  TLH_SLOW_TESTS=1 npx vitest run tests/playtest/runtime-vs-v110.acceptance.test.ts
   ```
 
 - Responsive table: while bots decide in the advice worker, no main-thread task over 100 ms,
@@ -349,8 +357,17 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
 - Bot decisions: each bot style (TAG, Calling station, Maniac, Rock) computes a decision in at
   most 100 ms at the 95th percentile, over 200 decision points spanning preflop to river at 2,
   6 and 10 players. The Playwright check (Chromium only) prints each style's p95 and is opt-in:
-  run `npm run e2e:slow`. Set `BOT_DECISION_LIMIT_MS` to try another limit (for example `0.01`
-  to see it fail).
+  run `npm run e2e:slow`. With the bluff rules, a Node check in `npm run test:slow` times the
+  same 200 points plus 40 flop and river spots per style with exactly 2 live opponents, taken
+  from a Mixed 6-max playtest. For TAG and the Maniac these are spots where the bluff rules
+  compute the fold chance; the Rock and the Calling station never compute one, so they are timed
+  on the same kind of spots. It prints each style's p95 overall and on the bluff spots (measured
+  about 1–2 ms). Set `BOT_DECISION_LIMIT_MS` to try another limit (for example `0.01` to see it
+  fail).
+
+  ```sh
+  TLH_SLOW_TESTS=1 npx vitest run tests/bots/bluff-speed.acceptance.test.ts
+  ```
 
 - Hint card: the hint card shows at most 1.0 s after clicking Hint at the 95th percentile, over
   200 hints spanning preflop to river at 2, 6 and 10 players, timed from the click to the first
