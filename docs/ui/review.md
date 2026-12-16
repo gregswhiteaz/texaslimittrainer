@@ -1,4 +1,4 @@
-# Hand Review panel (TASK-9.1, TASK-9.3, TASK-9.4, TASK-9.5, TASK-9.6, TASK-9.7, TASK-18.1, TASK-18.2, TASK-18.3)
+# Hand Review panel (TASK-9.1, TASK-9.3, TASK-9.4, TASK-9.5, TASK-9.6, TASK-9.7, TASK-18.1, TASK-18.2, TASK-18.3, TASK-18.4)
 
 After a hand in which the user made a decision (other than a lone preflop fold), the Hand Review panel opens beside
 the table with one entry per user decision, in order (REQ-043). Each entry shows the numbers and the reason behind
@@ -87,34 +87,37 @@ which it did (REQ-115):
 
 ## What an entry shows
 
-| Part (`data-part`)        | Preflop                                                                  | Flop, turn, river                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `street`, board, `grade`  | "Preflop", no cards, the grade badge                                     | street name, the board at that decision, the badge                                                        |
-| `hinted`                  | a "hinted" tag after the badge, only if Hint was opened at this decision | same                                                                                                      |
-| `moves` (`you`, `advice`) | "You: Raise to $8 · Advice: Raise to $8"                                 | same                                                                                                      |
-| `chart`                   | the chart basis, e.g. "From the 6-max chart: raise A9o from the cutoff"  | absent                                                                                                    |
-| `equity`, `required`      | absent                                                                   | "Equity 37.1%" and "Required equity 11.8%"                                                                |
-| `explanation`             | the stored explanation, exactly as stored                                | same                                                                                                      |
-| `bluff-check`             | absent                                                                   | river only: the bluff check tip after a call of the river's single bet (see "Bluff check tip")            |
-| "Opponent ranges" list    | one line per live opponent: "Ava: typical player"                        | one line per opponent the advice read: "Ben: based on 40 hands of this opponent" or "Eli: typical player" |
+| Part (`data-part`)        | Preflop                                                                  | Flop, turn, river                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `street`, board, `grade`  | "Preflop", no cards, the grade badge                                     | street name, the board at that decision, the badge                                                         |
+| `hinted`                  | a "hinted" tag after the badge, only if Hint was opened at this decision | same                                                                                                       |
+| `moves` (`you`, `advice`) | "You: Raise to $8 · Advice: Raise to $8"                                 | same                                                                                                       |
+| `chart`                   | the chart basis, e.g. "From the 6-max chart: raise A9o from the cutoff"  | absent                                                                                                     |
+| `equity`, `required`      | absent                                                                   | "Equity 37.1%" and "Required equity 11.8%"                                                                 |
+| `explanation`             | the stored explanation, exactly as stored                                | same                                                                                                       |
+| `bluff-check`             | absent                                                                   | river only: the bluff check tip whenever the user owed chips — call, fold or raise (see "Bluff check tip") |
+| "Opponent ranges" list    | one line per live opponent: "Ava: typical player"                        | one line per opponent the advice read: "Ben: based on 40 hands of this opponent" or "Eli: typical player"  |
 
 Opponent lines are `<li data-opponent="<seat>">` items (not `data-seat`, which the table's own seat and winner
 lists use). Long explanations and many opponent lines wrap inside the 400 px panel; at 1280 × 720 the page scrolls
 vertically, never horizontally, even at a ten-seat table.
 
-## Bluff check tip (TASK-18.3)
+## Bluff check tip (TASK-18.3, TASK-18.4)
 
-On the entry of a river decision where the user **called** the river's only bet, one line directly after the
-explanation shows how often that bet has to work as a bluff and how often the bettor must be bluffing for the call
-to pay (REQ-116):
+On the entry of every river decision where the user owed chips — whether the user called, folded or raised — one
+line directly after the explanation shows how often the last bet or raise has to work as a bluff and how often that
+player must be bluffing for a call to pay (REQ-116):
 
 > Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays if
 > Ben is bluffing at least 14.3% of the time (1 in 7).
 
 - **Text.** "Bluff check: <Name>'s <b> <bet|raise> into <P> must make you fold <f> of the time (1 in <n>). Calling
   <c> to win <w> pays if <Name> is bluffing at least <r> of the time (1 in <m>)."
-- **Numbers.** `b` = the chips the bettor added with the bet; `P` = the chips in the middle before it (the sum of
-  every earlier action's chips); `c` = the legal call amount; `w` = the pot the call can win (all pots plus all
+- **Who is named.** The last player who bet or raised on the river before the user acted, with "bet" or "raise" as
+  that player's action was. After "Ava bets $8, Ben raises to $16" the tip names Ben.
+- **Numbers.** `b` = the chips that player added with that bet or raise (a raise-to minus the raiser's earlier river
+  chips); `P` = the chips in the middle before it (the sum of every earlier action's chips); `c` = the legal call
+  amount; `w` = the pot the call can win (all pots plus all
   street contributions, or the capped pot on a short all-in call) — `c` and `w` come from `callOdds(view)` in
   `src/advice/postflop.ts`, the same numbers the advice uses.
   - `f = b ÷ (P + b)` — the bet's break-even fold share.
@@ -124,16 +127,22 @@ to pay (REQ-116):
     from the exact fraction: 36 ÷ 8 = 4.5 reads "1 in 5", 44 ÷ 8 = 5.5 reads "1 in 6".
 - **Units.** Cash amounts in dollars ("$8", "$1,240"); Sit & Go amounts in chips with thousands separators ("Ben's
   400 bet into 1,200 … Calling 400 to win 1,600").
-- **When it shows.** Only on a river entry where the user's action is Call, something is owed, and the river holds
-  exactly one bet or raise. No tip on preflop, flop or turn entries, or on a river check or bet (nothing owed). River
-  folds, raises and calls facing a bet and a raise show no tip yet (TASK-18.4).
+- **Fixed when the user acts.** `c` and `w` come from the decision's view, taken before the user acts, so a fold, a
+  call and a raise of the same bet show the same tip — a raise does not change "Calling $8 to win $48".
+- **Re-raise example.** Ben bets $8 into $40, the user raises to $16, Ben re-raises to $24, and the user calls: the
+  call's entry reads "Bluff check: Ben's $16 raise into $64 must make you fold 20.0% of the time (1 in 5). Calling $8
+  to win $80 pays if Ben is bluffing at least 9.1% of the time (1 in 11)." — Ben's re-raise adds $24 − $8 = $16, and
+  the user's raise entry keeps the $8-bet tip above.
+- **When it shows.** On every river entry where something is owed (the user called, folded or raised). No tip on
+  preflop, flop or turn entries, or on a river check or bet (nothing owed); a river with two user decisions shows each
+  entry's own tip, or none.
 - **Same either way.** The tip reads only the decision's public actions, pots and legal call, the seat names and the
   unit — never shown cards, bot styles or the replay code — so it is identical whether the bettor was bluffing or
   not (REQ-116.7).
 - **Placement.** A plain `<p data-part="bluff-check">` directly after `<p data-part="explanation">`, before the
   short-stack note and the "Opponent ranges" list; no role, no live region; styled like the explanation (14 px,
   `#c9ced6`, wraps inside the panel).
-- **Stored data.** `bluffCheckTip(view, action, names, unit)` in `src/table/review.ts` runs when the review entries
+- **Stored data.** `bluffCheckTip(view, names, unit)` in `src/table/review.ts` runs when the review entries
   are built (`StoredReviewEntry.bluffCheck`); nothing is stored and the hand record format is unchanged.
 
 ## Hinted tag

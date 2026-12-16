@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { EquityInput, EquityResult } from '../../src/advice/equity';
 import { callOdds, recommendPostflop } from '../../src/advice/postflop';
-import type { Action, HandState } from '../../src/engine/hand';
+import type { HandState } from '../../src/engine/hand';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
 import { bluffCheckTip } from '../../src/table/review';
 import type { TableState } from '../../src/table/session';
@@ -34,6 +34,9 @@ const NAMES = new Map([
 const AC1_TIP =
   "Bluff check: Ben's $8 bet into $40 must make you fold 16.7% of the time (1 in 6). Calling $8 to win $48 pays " +
   'if Ben is bluffing at least 14.3% of the time (1 in 7).';
+
+const RIVER40 =
+  '3:fold 4:fold 5:raise 6:fold 1:call 2:call 1:check 2:check 5:check 1:check 2:bet 5:call 1:fold';
 
 const AC_HANDS: readonly TableState[] = [
   REVIEW_BLUFF_CHECK,
@@ -86,13 +89,9 @@ describe('callOdds', () => {
 });
 
 describe('bluffCheckTip', () => {
-  it('bluffCheckTip covers only a river call of a single bet', () => {
+  it('bluffCheckTip names the last river bettor on every river decision that owes chips', () => {
     const river = decisionOn(REVIEW_BLUFF_CHECK, 'river');
-    expect(bluffCheckTip(river.view, river.action, NAMES)).toBe(AC1_TIP);
-    const fold: Action = { seat: 5, type: 'fold' };
-    const raise: Action = { seat: 5, type: 'raise', amount: 16 };
-    expect(bluffCheckTip(river.view, fold, NAMES)).toBeNull();
-    expect(bluffCheckTip(river.view, raise, NAMES)).toBeNull();
+    expect(bluffCheckTip(river.view, NAMES)).toBe(AC1_TIP);
 
     const betThenRaise = userView(
       userTableAfter(
@@ -101,20 +100,32 @@ describe('bluffCheckTip', () => {
       ),
     );
     expect(betThenRaise.street).toBe('river');
-    expect(bluffCheckTip(betThenRaise, { seat: 5, type: 'call', amount: 16 }, NAMES)).toBeNull();
+    expect(bluffCheckTip(betThenRaise, NAMES)).toBe(
+      "Bluff check: Ben's $16 raise into $32 must make you fold 33.3% of the time (1 in 3). Calling $16 to win $48 " +
+        'pays if Ben is bluffing at least 25.0% of the time (1 in 4).',
+    );
+
+    const reRaise = userView(userTableAfter(REVIEW_DECK, `${RIVER40} 2:bet 5:raise 2:raise`));
+    expect(bluffCheckTip(reRaise, NAMES)).toBe(
+      "Bluff check: Ben's $16 raise into $64 must make you fold 20.0% of the time (1 in 5). Calling $8 to win $80 " +
+        'pays if Ben is bluffing at least 9.1% of the time (1 in 11).',
+    );
+
+    const nothingOwed = userView(userTableAfter(REVIEW_DECK, `${RIVER40} 2:check`));
+    expect(bluffCheckTip(nothingOwed, NAMES)).toBeNull();
 
     for (const street of ['preflop', 'flop', 'turn'] as const) {
       const { view } = decisionOn(REVIEW_BLUFF_CHECK, street);
-      expect(bluffCheckTip(view, { seat: 5, type: 'call', amount: 8 }, NAMES)).toBeNull();
+      expect(bluffCheckTip(view, NAMES)).toBeNull();
     }
   });
 
   it('bluffCheckTip names the bettor and defaults to dollars', () => {
-    const { view, action } = decisionOn(REVIEW_BLUFF_CHECK, 'river');
+    const { view } = decisionOn(REVIEW_BLUFF_CHECK, 'river');
     const withoutBen = new Map([...NAMES].filter(([seat]) => seat !== 2));
-    expect(() => bluffCheckTip(view, action, withoutBen)).toThrow(
+    expect(() => bluffCheckTip(view, withoutBen)).toThrow(
       new RangeError('Seat 2 is not at the table'),
     );
-    expect(bluffCheckTip(view, action, NAMES)).toBe(AC1_TIP);
+    expect(bluffCheckTip(view, NAMES)).toBe(AC1_TIP);
   });
 });

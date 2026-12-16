@@ -169,7 +169,7 @@ export interface StoredReviewEntry {
   readonly approximateLabel?: ApproximateLabel;
   /** shortStackNote(view); present only when it is not null (REQ-041.2, A-2). */
   readonly shortStackNote?: string;
-  /** bluffCheckTip(view, action, names, unit); present only when it is not null (REQ-116, TASK-18.3). */
+  /** bluffCheckTip(view, names, unit); present only when it is not null (REQ-116, TASK-18.3, TASK-18.4). */
   readonly bluffCheck?: string;
 }
 
@@ -190,24 +190,23 @@ function oneIn(num: number, den: number): number {
 }
 
 /**
- * The river bluff-catching tip (REQ-116): only for a call of the river's single bet or raise (A-2), from the
- * view's public actions and the call odds the advice uses, so the bluffing share equals the Required equity.
+ * The river bluff-catching tip (REQ-116): on every river decision that owes chips, naming the last river bettor
+ * or raiser (TASK-18.4, A-2), from the view's public actions and the call odds the advice uses, so the bluffing
+ * share equals the Required equity whatever the user chose.
  * RangeError('Seat <n> is not at the table') if the bettor has no name.
  */
 export function bluffCheckTip(
   view: PlayerView,
-  action: Action,
   names: ReadonlyMap<SeatNumber, string>,
   unit: AmountUnit = 'dollars',
 ): string | null {
-  if (view.street !== 'river' || action.type !== 'call') return null;
+  if (view.street !== 'river') return null;
   const { owed, callAmount: c, pot: w } = callOdds(view);
   if (owed <= 0) return null;
-  const bets = view.actions.flatMap((a, i) =>
-    a.street === 'river' && (a.type === 'bet' || a.type === 'raise') ? [i] : [],
+  const i = view.actions.findLastIndex(
+    (a) => a.street === 'river' && (a.type === 'bet' || a.type === 'raise'),
   );
-  if (bets.length !== 1) return null;
-  const i = bets[0] as number;
+  if (i < 0) return null;
   const x = view.actions[i] as ActionRecord;
   const name = names.get(x.seat);
   if (name === undefined) throw new RangeError(`Seat ${x.seat} is not at the table`);
@@ -243,7 +242,7 @@ export function storedReviewEntries(
     const chart = decision.basis === 'chart';
     const label = approximateLabel(view.players.length);
     const note = shortStackNote(view);
-    const bluffCheck = bluffCheckTip(view, decision.action, names, unit);
+    const bluffCheck = bluffCheckTip(view, names, unit);
     return {
       street,
       streetLabel: STREET_LABELS[street],
