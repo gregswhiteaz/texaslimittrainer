@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure display-time text logic in src/table/review.ts rendered via existing React text node; no storage, network, URL parsing, HTML rendering, dependency or CI change", "findings": []}
