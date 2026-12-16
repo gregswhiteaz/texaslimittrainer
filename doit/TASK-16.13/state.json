@@ -7,14 +7,14 @@
   "review_round": 0,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 7,
+  "gate_runs": 11,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
     "tests/bots/bluff-speed.acceptance.test.ts": "4bb159f4a21786ae867ab1187b9392a841ab6017ec2ee199d66a66d58e8e28f2",
-    "tests/playtest/runtime-vs-v110.acceptance.test.ts": "8069574bb0ff5cbfc82d15c0d72d40eeb32f235123908b776fc53678885e7875"
+    "tests/playtest/runtime-vs-v110.acceptance.test.ts": "ae067bf0930dcf7b1e7fe95f859ae1b81f9cadb05c3ca66061a1f3226f805330"
   },
   "test_snapshot": {
     "tests/bots/bluff-speed.acceptance.test.ts": {
@@ -23,8 +23,8 @@
       "skips": 0
     },
     "tests/playtest/runtime-vs-v110.acceptance.test.ts": {
-      "sha": "8069574bb0ff5cbfc82d15c0d72d40eeb32f235123908b776fc53678885e7875",
-      "asserts": 21,
+      "sha": "ae067bf0930dcf7b1e7fe95f859ae1b81f9cadb05c3ca66061a1f3226f805330",
+      "asserts": 22,
       "skips": 0
     },
     "tests/support/bluff-speed.test.ts": {
@@ -3933,7 +3933,15 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-15T21:04:13",
+      "event": "unlock",
+      "file": "tests/playtest/runtime-vs-v110.acceptance.test.ts",
+      "reason": "TASK-16.13 fix-brief deviation (autopilot, not a user decision): AC#2 test runs ABBA in one worktree and judges min(current)/min(v1.1.0) against the unchanged 1.20 limit; worktree-removed check kept after withWorktree returns; timeout 3,600 s; no assertion dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.13",
-  "spec_sha256": "aeceb68750b604aafe5d0f67e962a2ae8e4dea980f1304744ae16b421fa90c53"
+  "spec_sha256": "aeceb68750b604aafe5d0f67e962a2ae8e4dea980f1304744ae16b421fa90c53",
+  "relock_pending": []
 }

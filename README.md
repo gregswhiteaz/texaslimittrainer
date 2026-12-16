@@ -322,12 +322,14 @@ machine (Apple-silicon Mac, Node 22.18.0) with `CI` unset:
 
 - Playtest: 100,000 6-max hands in at most 60 minutes, and the 100,000-hand Mixed 6-max playtest
   (seed 42) takes at most 20% longer than on v1.1.0. The comparison checks out the `v1.1.0` tag
-  into a temporary git worktree (no install, no network), runs the playtest there and then on the
-  current build, prints both runtimes and their ratio, judges the ratio on process CPU time and
-  always removes the worktree. Measured on an Apple-silicon Mac with Node 22.18.0: v1.1.0 184.8 s
-  CPU, current 199.4 s CPU, ratio 1.079. Both checks are opt-in: run `npm run test:slow` (it sets
-  `TLH_SLOW_TESTS=1`); the comparison runs alone after the other slow tests and adds about 6.5
-  minutes. They are speed guards, not real play scenarios, so they are kept out of `npm test` and
+  into a temporary git worktree (no install, no network) and runs the playtest four times in ABBA
+  order: v1.1.0, current, current, v1.1.0. It prints all four runtimes, the smallest process CPU
+  time of each build and their ratio, judges that ratio (minimum current / minimum v1.1.0), and
+  always removes the worktree. Taking the minimum of two runs per build keeps a load spike on the
+  machine from failing the check. Measured on an Apple-silicon Mac with Node 22.18.0: minimum v1.1.0
+  180.7 s CPU, minimum current 193.4 s CPU, ratio 1.070.
+  Both checks are opt-in: run `npm run test:slow` (it sets `TLH_SLOW_TESTS=1`); the comparison
+  runs alone after the other slow tests and adds about 13 minutes on an idle machine. They are speed guards, not real play scenarios, so they are kept out of `npm test` and
   every push. Set `PLAYTEST_RUNTIME_RATIO_LIMIT` to try another limit (for example `1.0` to see it
   fail). A run killed mid-way can leave a `tlh-baseline-*` folder in the OS temp folder; the next
   run prunes its git worktree entry.

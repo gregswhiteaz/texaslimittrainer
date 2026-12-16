@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-16T03:12:00Z'
+updated_date: '2026-12-16T04:04:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -72,3 +72,11 @@ Plan key: E01-S16 · Dream: bot-bluffing
 
 Full spec: doit/TASK-16.13/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build gate fix #7 PASS (697 lines, 9 files). Recorded mid-build deviation (approved by autopilot, not the user): the runtime comparison gave false failures under load (ratios ~1.6 in 2 of 3 runs vs ~1.08 idle), so spec A-3 (each build once) changes to ABBA order judged on the minimum CPU time per build; the 1.20 limit is unchanged. See doit/TASK-16.13/fix-brief.md.
+
+FIX blocked (blocked-1.json): the brief's ABBA change needs this story's own locked AC#2 test. Autopilot chose builder option 1 (recommended; not a user decision): unlocked tests/playtest/runtime-vs-v110.acceptance.test.ts under TASK-16.13 for the ABBA/min-of-two edit; limit 1.20 unchanged, worktree-removed check kept.
+<!-- SECTION:NOTES:END -->

@@ -3,7 +3,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ABBA_ORDER,
   BASELINE_TAG,
+  minCpuMs,
+  runAbba,
   runtimeFailure,
   runtimeRatio,
   runtimeRatioLimit,
@@ -16,7 +19,7 @@ import { REPO_ROOT } from '../support/sandbox';
 
 const SLOW = process.env.TLH_SLOW_TESTS === '1';
 const THIS_FILE = 'tests/playtest/runtime-vs-v110.acceptance.test.ts';
-const COMPARISON_TIMEOUT_MS = 2_000_000;
+const COMPARISON_TIMEOUT_MS = 3_600_000;
 const CLEANUP_TIMEOUT_MS = 120_000;
 
 function worktreePaths(): string[] {
@@ -44,17 +47,17 @@ describe.runIf(SLOW)('REQ-117.3 playtest runtime vs v1.1.0', () => {
     () => {
       const limit = runtimeRatioLimit(process.env);
       let worktree = '';
-      const baseline = withWorktree(BASELINE_TAG, (dir) => {
+      const runs = withWorktree(BASELINE_TAG, (dir) => {
         worktree = dir;
-        return timePlaytest(dir);
+        return runAbba((build) => timePlaytest(build === 'baseline' ? dir : REPO_ROOT));
       });
       expect(existsSync(worktree)).toBe(false);
       expect(worktreePaths().some((path) => path.endsWith(worktree))).toBe(false);
-      const current = timePlaytest(REPO_ROOT);
-      expectCleanRun(baseline);
-      expectCleanRun(current);
-      console.log(runtimeReport(baseline, current, limit).join('\n'));
-      expect(runtimeFailure(runtimeRatio(baseline.cpuMs, current.cpuMs), limit)).toBeNull();
+      expect(runs.map((run) => run.build)).toEqual(ABBA_ORDER);
+      for (const run of runs) expectCleanRun(run);
+      console.log(runtimeReport(runs, limit).join('\n'));
+      const ratio = runtimeRatio(minCpuMs(runs, 'baseline'), minCpuMs(runs, 'current'));
+      expect(runtimeFailure(ratio, limit)).toBeNull();
     },
     COMPARISON_TIMEOUT_MS,
   );

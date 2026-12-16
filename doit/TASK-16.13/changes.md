@@ -10,4 +10,10 @@
 - `package.json` (modified): `test:slow` lists the bot-speed file and appends `&& TLH_SLOW_TESTS=1 vitest run tests/playtest/runtime-vs-v110.acceptance.test.ts` (D-2).
 - `README.md` (modified): Performance section, "Playtest" bullet (v1.1.0 ratio check, measured figures, replaces the stale 4.8 s figure) and "Bot decisions" bullet (Node slow check with bluff spots).
 
+FIX (ABBA deviation from spec A-3, approved by autopilot):
+- `tests/support/playtest-runtime.ts` (modified): `ABBA_ORDER`, `runAbba`, `minCpuMs`; `runtimeReport` now prints the four labelled runs, both minimums and the min/min ratio.
+- `tests/support/playtest-runtime.test.ts` (modified): unit tests for the ABBA order, the min-of-two selection and the new report.
+- `tests/playtest/runtime-vs-v110.acceptance.test.ts` (modified, locked file unlocked for this edit only): AC#2 runs v1.1.0, current, current, v1.1.0 inside one worktree, checks the worktree is gone afterwards, checks every run is clean, judges min(current)/min(v1.1.0) against the unchanged 1.20 limit; `COMPARISON_TIMEOUT_MS` raised to 3,600 s.
+- `README.md` (modified): Performance "Playtest" bullet describes ABBA/min-of-two, new measured figures, about 13 minutes.
+
 No new dependencies. No `src/` changes.

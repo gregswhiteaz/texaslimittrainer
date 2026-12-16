@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-04",
+  "reason": "fix-brief.md items 1, 2 and 4 (ABBA order, min-of-two judging, timeout raised to ~3,600 s, one worktree kept for all four runs) all require changing tests/playtest/runtime-vs-v110.acceptance.test.ts, which is a locked acceptance test (state.json locked_tests, sha 8069574b...). The brief's Rules section also says 'No locked-test edits'. The two cannot both be met.",
+  "evidence": "The locked test hard-codes the A-3 flow: COMPARISON_TIMEOUT_MS = 2_000_000 (2,000 s) is a constant in the locked file; the test runs withWorktree(BASELINE_TAG, dir => timePlaytest(dir)) once, then asserts the worktree is already removed (existsSync(worktree) false, not in git worktree list) BEFORE running timePlaytest(REPO_ROOT) once, and judges runtimeRatio(baseline.cpuMs, current.cpuMs) on single runs. An ABBA run with one worktree needs the worktree alive across the current-build runs, so this order and these assertions must change. The only way to get ABBA without editing the file is to make timePlaytest(dir) secretly run other builds and return a min, which hides behaviour from the acceptance test. That is a workaround, not a fix.",
+  "options": [
+    "Recommended: allow a locked-test edit of tests/playtest/runtime-vs-v110.acceptance.test.ts limited to the AC#2 test: open the worktree once; inside it run timePlaytest in order v1.1.0, current, current, v1.1.0; check each run is clean; after withWorktree returns, assert the worktree is gone; print a new runtimeAbbaReport (four labelled runs, both minimums, ratio); judge runtimeFailure(runtimeRatio(min(v1.1.0), min(current)), limit); COMPARISON_TIMEOUT_MS = 3_600_000. The cleanup test and the AC#3 test stay unchanged. Helper and unit-test changes go in tests/support/playtest-runtime.ts and its .test.ts, then re-lock the hash.",
+    "Keep A-3 as built (single back-to-back runs) and document that the comparison is reliable only on an idle machine; no code change.",
+    "Send back to spec: amend A-3/SPEC-04 to ABBA + min-of-two so the acceptance test is regenerated and re-locked by the spec stage."
+  ]
+}

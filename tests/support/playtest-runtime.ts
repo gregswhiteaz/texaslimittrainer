@@ -54,17 +54,38 @@ export function runtimeRatio(baselineCpuMs: number, currentCpuMs: number): numbe
 
 const seconds = (ms: number): string => (ms / 1000).toFixed(1);
 
-export function runtimeReport(
-  baseline: PlaytestTiming,
-  current: PlaytestTiming,
-  limit: number,
-): string[] {
-  const ratio = runtimeRatio(baseline.cpuMs, current.cpuMs);
+export type Build = 'baseline' | 'current';
+/** ABBA: v1.1.0, current, current, v1.1.0, so a load spike in one half hits both builds. */
+export const ABBA_ORDER: readonly Build[] = ['baseline', 'current', 'current', 'baseline'];
+
+export interface BuildTiming extends PlaytestTiming {
+  build: Build;
+}
+
+/** Calls time(build) once per entry of ABBA_ORDER, in that order. */
+export function runAbba(time: (build: Build) => PlaytestTiming): BuildTiming[] {
+  return ABBA_ORDER.map((build) => ({ build, ...time(build) }));
+}
+
+/** Smallest CPU time among the runs of one build. */
+export function minCpuMs(runs: readonly BuildTiming[], build: Build): number {
+  return Math.min(...runs.filter((run) => run.build === build).map((run) => run.cpuMs));
+}
+
+const buildLabel = (build: Build): string => (build === 'baseline' ? BASELINE_TAG : 'current');
+
+export function runtimeReport(runs: readonly BuildTiming[], limit: number): string[] {
+  const baseline = minCpuMs(runs, 'baseline');
+  const current = minCpuMs(runs, 'current');
   return [
-    'Playtest runtime, 100,000-hand Mixed 6-max, seed 42:',
-    `${BASELINE_TAG}: ${seconds(baseline.cpuMs)} s CPU (${seconds(baseline.wallMs)} s wall)`,
-    `current: ${seconds(current.cpuMs)} s CPU (${seconds(current.wallMs)} s wall)`,
-    `Ratio current / ${BASELINE_TAG} (CPU): ${ratio.toFixed(3)} (limit ${limit.toFixed(2)})`,
+    'Playtest runtime, 100,000-hand Mixed 6-max, seed 42 (ABBA order):',
+    ...runs.map(
+      (run, i) =>
+        `Run ${i + 1} ${buildLabel(run.build)}: ${seconds(run.cpuMs)} s CPU (${seconds(run.wallMs)} s wall)`,
+    ),
+    `Minimum ${BASELINE_TAG}: ${seconds(baseline)} s CPU`,
+    `Minimum current: ${seconds(current)} s CPU`,
+    `Ratio min current / min ${BASELINE_TAG} (CPU): ${runtimeRatio(baseline, current).toFixed(3)} (limit ${limit.toFixed(2)})`,
   ];
 }
 
