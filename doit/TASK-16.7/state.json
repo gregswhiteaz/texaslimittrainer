@@ -3875,6 +3875,12 @@
       "event": "unlock",
       "file": "tests/playtest/tag-bluff-profile.acceptance.test.ts",
       "reason": "TASK-16.8 Q-2 auto-accepted (recommended) after user-approved Q-1 (REQ-110.4 v1.4): Maniac bluff bands/rules; re-pin setup/expected values, no assertion removed or loosened"
+    },
+    {
+      "t": "2026-12-15T19:14:05",
+      "event": "unlock",
+      "file": "tests/playtest/tag-bluff-profile.acceptance.test.ts",
+      "reason": "TASK-16.12 Q-1 (auto-accepted, recommended): judged all-TAG TAG line suffix changes from '(reported, no pass bar)' to the REQ-112.1 pass-bar suffix; same check count"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.7",
@@ -3887,6 +3893,7 @@
   },
   "doc_id": "doc-319",
   "relock_pending": [
+    "tests/playtest/tag-bluff-profile.acceptance.test.ts",
     "tests/playtest/tag-bluff-profile.acceptance.test.ts"
   ]
 }

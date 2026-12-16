@@ -1,10 +1,11 @@
 ---
 id: TASK-16.12
 title: TAG pure bluffs pay for themselves
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-16T02:14:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -55,3 +56,14 @@ Plan key: E01-S14 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. bluff-check.ts: pureBluffProfit flag on judged TAG entry; judgePureBluffProfit compares the one-decimal pure-bluff win-without-showdown share with the mean break-even fold rate; judged line suffix '(REQ-112.1 pass bar: won without showdown must be at least the mean)'.
+2. cli.ts: set the flag on all-TAG 6-max cash --check-styles runs; a miss adds an 'Outside band: TAG pure bluffs ... (REQ-112.1)' line and exit 1; Mixed runs stay reported only; help clause and (REQ-027, REQ-111, REQ-112).
+3. Tests: fast all-TAG acceptance test, forced-miss seam test, unit tests; re-pin locked tag-bluff-profile:56 (Q-1 auto-accepted) and cli.test help strings. No new 100k test.
+4. Docs: style-stats.md.
+
+Full spec: doit/TASK-16.12/spec.md
+<!-- SECTION:PLAN:END -->
