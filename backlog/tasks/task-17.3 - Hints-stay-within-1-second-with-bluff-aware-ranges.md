@@ -1,10 +1,11 @@
 ---
 id: TASK-17.3
 title: Hints stay within 1 second with bluff-aware ranges
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-16T06:17:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -57,3 +58,19 @@ Plan key: E02-S03 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. tests/advice/postflop.perf.test.ts: new opt-in bluff-share scenarios (one and two opponents betting on flop, turn and river; 3-way where one opponent bets), each first proving the bluff-share narrowing ran (final range = narrowRange(..., 'bet', P), keeps a bluff combo, differs from the plain bet filter), then timing recommendPostflop at a fixed 1000 ms p95 bound and printing each p95.
+2. Skipped in plain npm test/CI; runs under npm run test:slow (file already listed).
+3. README perf note. No src change; existing scenario targets untouched (failing scale-1 headroom spot tracked in TASK-17.4).
+
+Full spec: doit/TASK-17.3/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Spec Q-1: pre-existing failing scale-1 headroom check left untouched (autopilot chose (c), not a user decision); user-decision task TASK-17.4 created.
+<!-- SECTION:NOTES:END -->
