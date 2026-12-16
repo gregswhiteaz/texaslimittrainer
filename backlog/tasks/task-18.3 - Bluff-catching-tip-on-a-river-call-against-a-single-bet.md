@@ -1,10 +1,11 @@
 ---
 id: TASK-18.3
 title: Bluff-catching tip on a river call against a single bet
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-16T06:59:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -64,3 +65,15 @@ Plan key: E03-S03 · Dream: bot-bluffing
 - [ ] #10 CI workflow is green on the story's branch
 - [ ] #11 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Extract the owed/call/pot block of recommendPostflop into an exported callOdds (identical code; golden spots guard it).
+2. src/table/review.ts: pure bluffCheckTip from the decision's view and public actions (b = bettor's added chips, P = sum of earlier added, c and w from callOdds, r = Required equity, 1 in n halves up), only for a river call against a single bet; amounts via amountText/amountUnit; optional in-memory StoredReviewEntry field (no stored format change).
+3. ReviewPanel: <p data-part="bluff-check"> right after the explanation, same style (Q-1/Q-2 auto-accepted).
+4. Tests: unit tests for every AC text incl. Sit & Go and rounding, no tip on flop/turn/no-owe, bluff vs value identical; one added a11y-sweep test with a new review-bluff-check scene registered with axe (Q-3 auto-accepted; locked file unlocked under TASK-13.11, additive only).
+5. Docs.
+
+Full spec: doit/TASK-18.3/spec.md
+<!-- SECTION:PLAN:END -->

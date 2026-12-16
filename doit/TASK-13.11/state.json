@@ -3553,6 +3553,12 @@
       "event": "unlock",
       "file": "e2e/a11y-sweep.spec.ts",
       "reason": "TASK-18.2 Q-3 auto-accepted: one additive sweep test for the air bluff label scene; nothing removed"
+    },
+    {
+      "t": "2026-12-15T23:58:27",
+      "event": "unlock",
+      "file": "e2e/a11y-sweep.spec.ts",
+      "reason": "TASK-18.3 Q-3 (auto-accepted, recommended): add one sweep test and register table:review-bluff-check with axe; additive only, no existing assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-13.11",
@@ -3565,6 +3571,7 @@
   },
   "doc_id": "doc-279",
   "relock_pending": [
+    "e2e/a11y-sweep.spec.ts",
     "e2e/a11y-sweep.spec.ts",
     "e2e/a11y-sweep.spec.ts",
     "e2e/a11y-sweep.spec.ts",
