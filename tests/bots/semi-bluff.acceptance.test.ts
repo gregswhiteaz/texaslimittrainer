@@ -282,9 +282,8 @@ describe('TASK-16.4 TAG semi-bluff', () => {
     ]);
     // TASK-16.8: the Maniac now has the semi-bluff rule (REQ-111.3); Rock and Calling station still have none.
     // TASK-16.9: the Rock now has the semi-bluff rule (REQ-111.2).
-    for (const style of [CALLING_STATION_STYLE]) {
-      expect(style.bluffs.has('semi-bluff'), style.style).toBe(false);
-    }
+    // TASK-16.14: the Calling station now authors a semi-bluff rule with probability 0 (REQ-111.5).
+    expect(CALLING_STATION_STYLE.bluffs.get('semi-bluff')?.probability).toBe(0);
     expect(ROCK_STYLE.bluffs.get('semi-bluff')?.probability).toBe(0.5);
     expect(MANIAC_STYLE.bluffs.has('semi-bluff')).toBe(true);
   });

@@ -121,8 +121,11 @@ Rock seat (any line-up, size or game) the line `Bluff limits: Rock, continuation
 semi-bluff raises 0 (each must be 0)` prints right after the `Style:` lines. Any of those counts above 0 adds a
 line such as `Outside band: Rock semi-bluff raises 1 (must be 0)` and fails the style check (exit 1). Runs without
 `--check-styles`, or with no Rock seat, print no limits line. A semi-bluff raise is a `semi-bluff` bet record whose
-action is a raise. The Calling station's bluff rules come with TASK-16.14, and the all-TAG pass bar with
-TASK-16.12.
+action is a raise. The Calling station never bluffs (TASK-16.14, REQ-111.5): `calling-station.json` authors
+zero continuation-bet, semi-bluff and river-bluff probabilities, and every `--check-styles` run with a Calling
+station seat fails (exit 1) on any Calling station continuation-bet bluff, semi-bluff or river bluff with a line
+such as `Outside band: Calling station semi-bluffs 1 (must be 0)`. It prints no limits line; its counts are on its
+`Bluffs:` line. The all-TAG pass bar comes with TASK-16.12.
 
 Bluff audit (TASK-16.10, REQ-110): every `--check-styles` run (`src/playtest/bluff-audit.ts`) checks each recorded
 bluff (a bet record whose reason is not `value`) against its hand log and prints `Bluff audit: <n> bluffs audited,

@@ -374,9 +374,8 @@ describe('TASK-16.1 TAG river bluff', () => {
   it('AC#6 only TAG has a river-bluff rule', () => {
     // TASK-16.8: the Maniac now has the three bluff rules (REQ-111.3); Rock and Calling station still have none.
     // TASK-16.9: the Rock now authors its rules, with a river-bluff probability of 0 (REQ-111.2).
-    for (const style of [CALLING_STATION_STYLE]) {
-      expect(style.bluffs.size, style.style).toBe(0);
-    }
+    // TASK-16.14: the Calling station now authors a river-bluff rule with probability 0 (REQ-111.5).
+    expect(CALLING_STATION_STYLE.bluffs.get('river-bluff')?.probability).toBe(0);
     expect(ROCK_STYLE.bluffs.get('river-bluff')?.probability).toBe(0);
     expect(MANIAC_STYLE.bluffs.size).toBe(3);
     const view = headsUp('Kc 9d');

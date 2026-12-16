@@ -11,6 +11,8 @@ import {
   EMPTY_BLUFF_TALLY,
   formatBluffReport,
   judgeBluffBands,
+  judgeForbiddenBluffs,
+  NO_BLUFFS,
   type BluffTally,
   type JudgedBluffBands,
 } from '../../src/playtest/bluff-check';
@@ -461,5 +463,26 @@ describe('formatStyleReport extra Outside band lines', () => {
     expect(lines[lastStyle + 1]).toBe('X');
     const unchecked = formatStyleReport(counts, new Map(), false, STYLE_BANDS, [], ['X']);
     expect(unchecked.text.split('\n')).not.toContain('X');
+  });
+
+  it('a style that never bluffs is judged on every bluff count without a limits line', () => {
+    expect(
+      judgeForbiddenBluffs(
+        new Map([['TAG', { ...EMPTY_BLUFF_TALLY, semiBluffs: 3 }]]),
+        new Map([['TAG', ['semiBluffs']]]),
+      ),
+    ).toEqual(['Outside band: TAG semi-bluffs 3 (must be 0)']);
+    const station = new Map<StyleName, BluffTally>([
+      [
+        'Calling station',
+        { ...EMPTY_BLUFF_TALLY, continuationBetBluffs: 5, semiBluffs: 5, riverBluffs: 5 },
+      ],
+    ]);
+    expect(judgeForbiddenBluffs(station, NO_BLUFFS)).toEqual([
+      'Outside band: Calling station continuation-bet bluffs 5 (must be 0)',
+      'Outside band: Calling station semi-bluffs 5 (must be 0)',
+      'Outside band: Calling station river bluffs 5 (must be 0)',
+    ]);
+    expect(bluffLimitLines(station)).toEqual([]);
   });
 });

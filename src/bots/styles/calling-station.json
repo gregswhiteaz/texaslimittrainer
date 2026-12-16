@@ -27,6 +27,23 @@
       "justification": "Calling half the time when the pot odds say fold is the station's defining leak: it pays off value bets with weak pairs and missed draws, which the learner should exploit."
     }
   ],
+  "bluffs": [
+    {
+      "rule": "continuation-bet",
+      "probability": 0,
+      "justification": "The Calling station never continuation-bets with Air after its rare preflop raise, so a station flop bet always shows a real hand."
+    },
+    {
+      "rule": "semi-bluff",
+      "probability": 0,
+      "justification": "The Calling station never bets or raises a flush or straight draw; it just calls along, so its bets and raises are made hands."
+    },
+    {
+      "rule": "river-bluff",
+      "probability": 0,
+      "justification": "The Calling station never bluffs the river, not even with a missed draw, so every station river bet is a made hand worth respecting."
+    }
+  ],
   "postflopValue": {
     "thresholdPct": 88,
     "justification": "After the flop the station bets or raises only when it expects to win nearly nine times in ten against the hands that would call, so it checks or calls with everything else and its postflop aggression stays inside its 10 to 25 percent band."

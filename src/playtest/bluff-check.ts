@@ -185,13 +185,19 @@ export function judgeBluffBands(
 }
 
 /** A bluff count a style must never have (REQ-111.2). */
-export type ForbiddenBluff = 'continuationBetBluffs' | 'riverBluffs' | 'semiBluffRaises';
+export type ForbiddenBluff =
+  'continuationBetBluffs' | 'semiBluffs' | 'riverBluffs' | 'semiBluffRaises';
 /** Per style, the bluff counts that must be 0 on a --check-styles run. */
 export const FORBIDDEN_BLUFFS: ReadonlyMap<StyleName, readonly ForbiddenBluff[]> = new Map([
   ['Rock', ['continuationBetBluffs', 'riverBluffs', 'semiBluffRaises']],
 ]);
+/** Styles that never bluff: every bluff count must be 0 on a --check-styles run; no Bluff limits line (REQ-111.5). */
+export const NO_BLUFFS: ReadonlyMap<StyleName, readonly ForbiddenBluff[]> = new Map([
+  ['Calling station', ['continuationBetBluffs', 'semiBluffs', 'riverBluffs']],
+]);
 const FORBIDDEN_LABEL: Readonly<Record<ForbiddenBluff, string>> = {
   continuationBetBluffs: 'continuation-bet bluffs',
+  semiBluffs: 'semi-bluffs',
   riverBluffs: 'river bluffs',
   semiBluffRaises: 'semi-bluff raises',
 };

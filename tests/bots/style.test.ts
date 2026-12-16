@@ -513,9 +513,8 @@ describe('bot style files', () => {
       (plain.bluffs as Map<string, unknown>).set('river-bluff', { probability: 1 }),
     ).toThrow(TypeError);
     // TASK-16.9: the Rock now authors three bluff rules.
-    for (const style of [CALLING_STATION_STYLE]) {
-      expect(style.bluffs.size, style.style).toBe(0);
-    }
+    // TASK-16.14: the Calling station now authors three zero-probability bluff rules.
+    expect(CALLING_STATION_STYLE.bluffs.size).toBe(3);
     expect(ROCK_STYLE.bluffs.size).toBe(3);
     expect(MANIAC_STYLE.bluffs.size).toBe(3);
   });

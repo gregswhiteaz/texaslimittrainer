@@ -14,6 +14,7 @@ import {
   judgeBluffBands,
   judgeForbiddenBluffs,
   type JudgedBluffBands,
+  NO_BLUFFS,
 } from './bluff-check';
 import {
   composeChecks,
@@ -72,7 +73,7 @@ export const USAGE =
   '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--level <1-10>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
   'Defaults: --hands 10000 --seed 42 --size 6 --button 1 --game cash; --stacks gives every seat $160 (cash) or 1500 (sng)\n' +
   "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles, or the listed style of each seat (seat 1 must be tag); without it every seat plays TAG\n" +
-  "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band, every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged), and TAG's river bluff share and heads-up c-bet rate on an all-TAG 6-max cash run, and the Maniac's on a Mixed 6-max cash run, are inside their REQ-111 bands, and the Rock never makes a continuation-bet bluff, river bluff or semi-bluff raise, and every recorded bluff meets the bluff rules' conditions (REQ-110 audit, listed as Bluff audit violation lines); the bands are judged over 100,000 hands (REQ-027, REQ-111), so shorter runs can fail from sample noise\n" +
+  "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band, every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged), and TAG's river bluff share and heads-up c-bet rate on an all-TAG 6-max cash run, and the Maniac's on a Mixed 6-max cash run, are inside their REQ-111 bands, and the Rock never makes a continuation-bet bluff, river bluff or semi-bluff raise, and the Calling station never bluffs, and every recorded bluff meets the bluff rules' conditions (REQ-110 audit, listed as Bluff audit violation lines); the bands are judged over 100,000 hands (REQ-027, REQ-111), so shorter runs can fail from sample noise\n" +
   '--check-advice: recompute the advice and grade at every decision point and exit 1 if any recomputation differs from the first\n';
 
 const VALUE_OPTIONS = [
@@ -537,6 +538,7 @@ export function main(
       [
         ...judgeBluffBands(bluffs.tallies(), judged),
         ...judgeForbiddenBluffs(bluffs.tallies()),
+        ...judgeForbiddenBluffs(bluffs.tallies(), NO_BLUFFS),
         ...(checking ? auditLines.violations : []),
       ],
       [...bluffLimitLines(bluffs.tallies()), ...(checking ? [auditLines.summary] : [])],
