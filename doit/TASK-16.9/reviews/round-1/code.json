@@ -1,0 +1,16 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC correctness (semi-bluff bet only, no raise, c-bet/river 0, seeded roll, check-styles limits, rock.json)", "result": "pass"},
+  {"item": "SPEC test strength (rock-bluff AC#1-6, bluff-check unit, slow profile test; TAG contrast proves spots are bluff spots)", "result": "pass"},
+  {"item": "locked-test re-pins keep check count and replace values only", "result": "pass"},
+  {"item": "Lean CI: 100k test only under it.runIf(SLOW) and test:slow; timeout 600s vs ~300s run", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}],
+ "findings": [
+  {"fingerprint": "tests/playtest/rock-bluff-profile.acceptance.test.ts:source-text-assertion", "severity": "NIT", "file": "tests/playtest/rock-bluff-profile.acceptance.test.ts", "line": 241,
+   "issue": "The test greps its own source text for 'it.runIf(SLOW)(' to prove the slow gate, which breaks on any reformat.",
+   "evidence": "lines 238-241 read package.json and the test source",
+   "fix": "Optional: keep the package.json script check and drop the source-text match."}
+ ],
+ "summary": "Implementation matches the spec: semiBluffMayRaise gates the raise branch, decideRockTraced threads the seeded generator, rock.json authors the rules with justifications, and --check-styles prints and fails on forbidden bluffs. The 85 threshold re-pins and rule-presence re-pins replace values without dropping checks. No BLOCKER or MAJOR findings."}

@@ -3,12 +3,13 @@ File: /Users/gregwhite/Documents/claudeworkspaces/limitholdem/backlog/tasks/task
 Task TASK-16.9 - The Rock semi-bluffs only by betting
 ==================================================
 
-Status: ○ To Do
+Status: ◒ In Progress
 Priority: High
 Type: feature
 Ordinal: 12000
+Assignee: @claude
 Created: 2026-12-14 16:22 (UTC)
-Updated: 2026-12-14 16:32 (UTC)
+Updated: 2026-12-15 23:22 (UTC)
 Labels: dream-bot-bluffing
 Milestone: m-6
 Parent: TASK-16 - Play against bots that bluff
@@ -73,4 +74,18 @@ Definition of Done:
 - [ ] #7 No new network requests and no stored data format change [REQ-110.12]
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
+
+Implementation Plan:
+--------------------------------------------------
+1. Rock decides through decideRockTraced with a per-decision generator; semi-bluffs by betting only (semiBluffMayRaise false for Rock)
+2. rock.json: semi-bluff 0.5, scare 1.2, last 1.5, river/c-bet 0; postflop value bar 80 -> 85
+3. Playtest: Bluff limits line for Rock (c-bet bluffs, river bluffs, semi-bluff raises must be 0); Outside band + exit 1 on violation
+4. Re-pin locked tests per spec §5 (check counts kept); 100k test slow-only
+5. Docs
+
+Full spec: doit/TASK-16.9/spec.md
+
+Implementation Notes:
+--------------------------------------------------
+Build: Rock semi-bluffs (0.5, flush draws + OESD), no river/c-bet bluffs, no semi-bluff raises (semiBluffMayRaise false); Bluff limits line + Outside band check in --check-styles; value bar 80→85; 8 locked re-pins per spec §5 (auto-accepted). 100k Mixed seeds 42/7/1234 pass, all-TAG pass, million strength PASS. Gate fix #9 PASS (849 lines, 22 files).
 
