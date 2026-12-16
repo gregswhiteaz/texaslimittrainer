@@ -33,6 +33,7 @@ import {
   type PlaytestSummary,
 } from './runner';
 import { seatStylesPolicyFactory } from './policy';
+import { formatRiverCallReport, RiverCallCheck } from './river-calls';
 import { formatSitAndGoLines, SitAndGoCheck } from './sng-check';
 import { formatStyleReport, STYLE_BANDS, StyleCheck, type StyleBandTable } from './style-check';
 import { BotResults, formatBotResults } from './winrate';
@@ -49,6 +50,8 @@ export type ParsedArgs =
       readonly checkStyles?: true;
       /** Present only when --check-advice is given. */
       readonly checkAdvice?: true;
+      /** Present only when --check-river-calls is given. */
+      readonly checkRiverCalls?: true;
     }
   | {
       readonly kind: 'replay';
@@ -70,12 +73,13 @@ export type ParsedArgs =
   | { readonly kind: 'error'; readonly message: string };
 
 export const USAGE =
-  'Usage: npm run playtest -- [--hands <1-1000000000>] [--seed <0-9007199254740991>] [--size <2-10>] [--game <cash|sng>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--check-styles] [--check-advice]\n' +
+  'Usage: npm run playtest -- [--hands <1-1000000000>] [--seed <0-9007199254740991>] [--size <2-10>] [--game <cash|sng>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--check-river-calls] [--check-styles] [--check-advice]\n' +
   '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--level <1-10>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
   'Defaults: --hands 10000 --seed 42 --size 6 --button 1 --game cash; --stacks gives every seat $160 (cash) or 1500 (sng)\n' +
   "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles, or the listed style of each seat (seat 1 must be tag); without it every seat plays TAG\n" +
   "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band, every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged), and TAG's river bluff share and heads-up c-bet rate on an all-TAG 6-max cash run, and the Maniac's on a Mixed 6-max cash run, are inside their REQ-111 bands, and TAG's pure bluffs on an all-TAG 6-max cash run win without a showdown at least as often as their mean break-even fold rate (REQ-112.1), and the Rock never makes a continuation-bet bluff, river bluff or semi-bluff raise, and the Calling station never bluffs, and every recorded bluff meets the bluff rules' conditions (REQ-110 audit, listed as Bluff audit violation lines); the bands are judged over 100,000 hands (REQ-027, REQ-111, REQ-112), so shorter runs can fail from sample noise\n" +
-  '--check-advice: recompute the advice and grade at every decision point and exit 1 if any recomputation differs from the first\n';
+  '--check-advice: recompute the advice and grade at every decision point and exit 1 if any recomputation differs from the first\n' +
+  "--check-river-calls: seat 1 follows the advice (the hint's recommended move) instead of playing TAG; print its river calls of a bot bet or raise with their mean result in big bets per call (net chips from the call to the end of the hand) and 95% confidence interval, and exit 1 unless the mean is at least 0 (REQ-114.3); needs --lineup\n";
 
 const VALUE_OPTIONS = [
   '--hands',
@@ -148,6 +152,7 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
   let help = false;
   let checkStyles = false;
   let checkAdvice = false;
+  let checkRiverCalls = false;
   for (let i = 0; i < argv.length; i++) {
     const name = argv[i] as string;
     if (name === '--help') {
@@ -165,6 +170,11 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
       checkAdvice = true;
       continue;
     }
+    if (name === '--check-river-calls') {
+      if (checkRiverCalls) return error('Error: --check-river-calls given more than once.');
+      checkRiverCalls = true;
+      continue;
+    }
     const option = VALUE_OPTIONS.find((o) => o === name);
     if (option === undefined) return error('Error: unknown option.');
     const value = argv[i + 1];
@@ -176,7 +186,7 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
     i++;
   }
   if (help) {
-    return values.size > 0 || checkStyles || checkAdvice
+    return values.size > 0 || checkStyles || checkAdvice || checkRiverCalls
       ? error('Error: --help cannot be combined with other options.')
       : { kind: 'help' };
   }
@@ -216,6 +226,9 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
   if (replayCode !== undefined) {
     if (checkStyles) return error('Error: --check-styles is only valid without --replay-code.');
     if (checkAdvice) return error('Error: --check-advice is only valid without --replay-code.');
+    if (checkRiverCalls) {
+      return error('Error: --check-river-calls is only valid without --replay-code.');
+    }
     if (values.has('--hands') || values.has('--seed')) {
       return error('Error: --replay-code cannot be combined with --hands or --seed.');
     }
@@ -281,11 +294,17 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
   if (size === undefined) return error(SIZE_ERROR);
   const withLineUp = lineUpFields(size);
   if (withLineUp === undefined) return error(listError(size));
+  if (checkRiverCalls && lineUpText === undefined) {
+    return error(
+      'Error: --check-river-calls needs --lineup (seat 1 follows the advice, seats 2 and up are bots).',
+    );
+  }
   const run = { kind: 'run', options: { hands, seed, size, game, ...withLineUp } } as const;
   return {
     ...run,
     ...(checkStyles ? { checkStyles } : {}),
     ...(checkAdvice ? { checkAdvice } : {}),
+    ...(checkRiverCalls ? { checkRiverCalls } : {}),
   };
 }
 
@@ -427,8 +446,8 @@ function lineUpLines(seats: readonly LineUpSeat[], name: string): string {
   return `Line-up: ${name}, seat 1 plays the user${bots.join('')}\n`;
 }
 
-/** Returns the exit code: 0 clean, 1 violations (advice mismatches included), a failed --check-styles or a
- *  sit-and-go structure problem, 2 usage
+/** Returns the exit code: 0 clean, 1 violations (advice mismatches included), a failed --check-styles or
+ *  --check-river-calls or a sit-and-go structure problem, 2 usage
  *  error. Writes everything through io. seams, bands and advise are test seams; the entry never passes them. */
 export function main(
   argv: readonly string[],
@@ -470,13 +489,17 @@ export function main(
   let stylesPassed = true;
   let sngLines = '';
   let sngProblems = 0;
+  let riverCallsPassed = true;
   if (parsed.kind === 'run') {
     const { hands, seed, size, game } = parsed.options;
     const checking = parsed.checkStyles === true;
     const checkingAdvice = parsed.checkAdvice === true;
+    const riverCalls = parsed.checkRiverCalls === true ? new RiverCallCheck(advise) : undefined;
     const sng = game === 'sng' ? ' --game sng' : '';
     const checkOption =
-      (checking ? ' --check-styles' : '') + (checkingAdvice ? ' --check-advice' : '');
+      (riverCalls !== undefined ? ' --check-river-calls' : '') +
+      (checking ? ' --check-styles' : '') +
+      (checkingAdvice ? ' --check-advice' : '');
     header += `Options: --hands ${hands} --seed ${seed} --size ${size}${sng}${option}${checkOption}\n${table(size, game)}`;
     const bots = new BotResults(game);
     const styles = new StyleCheck(checking);
@@ -491,7 +514,9 @@ export function main(
     ];
     let count = 0;
     summary = runPlaytest(
-      parsed.options,
+      riverCalls === undefined
+        ? parsed.options
+        : { ...parsed.options, userPolicy: riverCalls.userPolicy },
       (hand) => {
         bots.add(hand);
         styles.add(hand);
@@ -502,6 +527,7 @@ export function main(
           advice.add(hand);
           advice.startHand(hand.number + 1, handReplayCode(seed, hand.number + 1, game));
         }
+        riverCalls?.add(hand);
         count += hand.replaced?.length ?? 0;
       },
       {
@@ -556,6 +582,11 @@ export function main(
         header += `First advice mismatch: hand ${first.handNumber}, replay code ${first.replayCode}, player action ${first.actionNumber} (${describeAction(first.action)}), ${first.path} differs\n`;
       }
     }
+    if (riverCalls !== undefined) {
+      const report = formatRiverCallReport(riverCalls.summary());
+      header += report.text;
+      riverCallsPassed = report.passed;
+    }
   } else {
     const { replayCode, size, button, game, level, stacks, styles } = parsed;
     const seats = lineUpName === undefined ? undefined : seatsAt(size, styles);
@@ -570,5 +601,5 @@ export function main(
     summary = summarize([hand]);
   }
   io.out(formatReport(header, summary, parsed.kind, lineUpName, replaced, sngLines));
-  return summary.violations > 0 || !stylesPassed || sngProblems > 0 ? 1 : 0;
+  return summary.violations > 0 || !stylesPassed || sngProblems > 0 || !riverCallsPassed ? 1 : 0;
 }
