@@ -1,10 +1,11 @@
 ---
 id: TASK-16.15
 title: Advice-following river calls against bot bets break even
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-16T05:16:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -63,3 +64,14 @@ Plan key: E01-S15 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. New src/playtest/river-calls.ts: seat-1 advice-following userPolicy (recommend() on the hint's options with the observed snapshot), per-call results (net chips from the call to end of hand, in big bets), summary with mean and 95% CI (mean ± 1.96·s/√n), report lines.
+2. cli.ts: --check-river-calls flag (needs --lineup; errors for duplicates and --replay-code); prints the River calls line and River call check line; exit 1 when the mean is below 0 or there are no calls; USAGE and help (Q-1 auto-accepted).
+3. Tests: fast 600-hand acceptance test, call-counting and result unit tests (AC#3/#4), failure formatter (AC#2), advice-vs-bluff spot test (AC#5), no change without the flag. No new 100k test.
+4. Docs: docs/advice/river-calls.md.
+
+Full spec: doit/TASK-16.15/spec.md
+<!-- SECTION:PLAN:END -->
