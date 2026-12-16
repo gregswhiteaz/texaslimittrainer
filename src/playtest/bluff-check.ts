@@ -85,6 +85,8 @@ export class BluffCheck {
     if (seats === null || result === null) return;
     for (const style of seats.values()) this.tally(style);
     for (const record of records) {
+      // A traced bluff that was not a bet or raise is the audit's concern, never a tally (TASK-16.10 A-5).
+      if (record.action.type !== 'bet' && record.action.type !== 'raise') continue;
       const t = this.tally(record.style);
       if (record.reason === 'continuation-bet bluff') t.continuationBetBluffs++;
       else if (record.reason === 'semi-bluff') {

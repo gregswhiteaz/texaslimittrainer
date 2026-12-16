@@ -124,6 +124,29 @@ line such as `Outside band: Rock semi-bluff raises 1 (must be 0)` and fails the 
 action is a raise. The Calling station's bluff rules come with TASK-16.14, and the all-TAG pass bar with
 TASK-16.12.
 
+Bluff audit (TASK-16.10, REQ-110): every `--check-styles` run (`src/playtest/bluff-audit.ts`) checks each recorded
+bluff (a bet record whose reason is not `value`) against its hand log and prints `Bluff audit: <n> bluffs audited,
+<v> violations` right after the `Bluff limits:` lines (after the `Style:` lines when there are none). Hands with an
+invariant violation are not audited. Each broken condition adds a line `Bluff audit violation: hand <h>, player
+action <a>, seat <s> <style> <reason>, <condition> condition: <detail>` and fails the style check (exit 1); at most 20
+are listed, then `Bluff audit: <k> more violations not listed`. The eight conditions:
+
+- `record`: the logged player action must match the record's seat, street and action, and the record's style (the
+  line-up's seat, TAG without one), hand class (the seat's cards and the board so far), live opponents (no earlier
+  fold), bets on the street, earlier check on the street and break-even fold rate (chips added ÷ all chips so far
+  plus those, within 1e-9) must equal what the hand log gives;
+- `style-rule`: the style has the rule with a probability above 0, and only styles that may semi-bluff raise do;
+- `bluff-type`: a c-bet is the last preflop raiser's first flop bet, a semi-bluff a flop or turn bet with no bet
+  yet or a raise of exactly one bet, a river bluff a river bet with no bet yet;
+- `hand-class`: Air for a c-bet, a Draw for a semi-bluff, Air or a Draw for a river bluff;
+- `live-opponents`: at most 2 (3 for the Maniac);
+- `check-raise`: the seat had not checked on the street;
+- `fold-chance`: for c-bets and river bluffs, the recorded fold chance meets the break-even fold rate (the bot's
+  1e-9 tie tolerance); the Maniac's c-bets and river bluffs are exempt (REQ-110.4 v1.4);
+- `value-decision`: the recorded value decision is check, call or fold, and a bluff rule's action is a bet or raise.
+
+The fold chance and value decision need the bot's own view and advice, so they come from the record.
+
 ## Display
 
 `formatStat` shows `—` when the denominator is 0 (for example W$SD before any showdown) and otherwise the

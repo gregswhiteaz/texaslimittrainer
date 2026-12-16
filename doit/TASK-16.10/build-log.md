@@ -1,0 +1,11 @@
+# Build log — TASK-16.10
+
+## BUILD
+- Added `src/playtest/bluff-audit.ts` (auditBluff, BluffAudit, bluffAuditLines). Wired it into every `--check-styles` run in `cli.ts` (summary in `extraLines` after `Bluff limits:`, violations in `extraOutside`) and added the help clause. Made the A-5 seam changes in runner/bet-record/bluff-check and exported `TIE_EPSILON`. Wrote the tests and the docs paragraph.
+- Judgment call: spec §5 step 3 says "the checks below use the log values", but SPEC-09 expects a real Maniac bluff into 3 live opponents relabelled `style: 'TAG'` to give `record` + `live-opponents`. That only works if the per-style conditions (style-rule, live-opponents limit, needsFoldChance) use the **recorded** style. So I implemented it that way, and the module doc says so. All other conditions use the log values. When the two styles agree (every real run), the result is the same. A style mismatch already gives a `record` line.
+- Fast audit run (`npm run -s playtest -- --hands 3000 --seed 42 --lineup mixed --size 6 --check-styles`, real bands): `Bluff audit: 1195 bluffs audited, 0 violations` (matches the spec prototype). Exit 1 only because the Rock's VPIP of 7.5% is under its band at 3,000 hands (sample noise; with wide bands the SPEC-01 test exits 0).
+- `npx vitest run tests/playtest/bluff-audit.acceptance.test.ts`: 7 passed (≈23 s). `tests/playtest/bluff-audit.test.ts`: 2 passed. bet-record/cli/bluff-check unit files: 27 passed.
+- `npm run lint`, `npm run typecheck`, `npm run format`: pass.
+- `npm test` (alone): 565 files passed, 12 skipped; 2264 tests passed, 72 skipped; exit 0. Gate build-1 failed spuriously: it started while this run held the coverage-folder lock ("coverage report directory already in use"). No test failed.
+- 100,000-hand Mixed 6-max `--check-styles`, seed 42, run alone: exit 0, 193 s. `Bluff audit: 36032 bluffs audited, 0 violations`, `Style check: passed`, `Invariant violations: 0`, no Outside band line. `Bluff limits: Rock, continuation-bet bluffs 0, river bluffs 0, semi-bluff raises 0 (each must be 0)`. Style lines: TAG VPIP 18.8 / PFR 14.4 / AGG 65.2; Calling station 59.7 / 7.1 / 18.6; Maniac 55.6 / 53.0 / 77.7; Rock 8.4 / 7.0 / 50.7.
+- Scope: 904 changed lines against a budget of 850 (warn only), 11 files.

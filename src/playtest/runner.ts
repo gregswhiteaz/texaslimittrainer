@@ -139,7 +139,8 @@ export interface PlaytestSeams {
   readonly onAction?: ActionHook;
   /** Default: the real engine. */
   readonly engine?: PlaytestEngine;
-  /** Called once per accepted bot bet or raise, in action order. Default: no records are built. */
+  /** Called once per accepted bot bet or raise, or traced bluff of another action, in action order. Default: no
+   *  records are built. */
   readonly onBet?: (record: BetRecord) => void;
 }
 export interface HandViolation {
@@ -291,8 +292,8 @@ export function playHand(
     if (
       onBet !== undefined &&
       result.ok &&
-      (action.type === 'bet' || action.type === 'raise') &&
-      traced?.decision.action === action
+      traced?.decision.action === action &&
+      (action.type === 'bet' || action.type === 'raise' || traced.decision.bluff !== null)
     ) {
       onBet(betRecord(number, actionNumber, traced));
     }

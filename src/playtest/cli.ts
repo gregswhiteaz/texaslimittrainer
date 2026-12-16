@@ -6,6 +6,7 @@ import type { ActionRecord, SeatNumber } from '../engine/hand';
 import { checkStep, describeAction, INVARIANTS } from '../engine/invariants';
 import { SIT_AND_GO_LEVELS } from '../engine/sit-and-go';
 import { AdviceCheck, userAdvice, type AdviseFn } from './advice-check';
+import { BluffAudit, bluffAuditLines } from './bluff-audit';
 import {
   BluffCheck,
   bluffLimitLines,
@@ -71,7 +72,7 @@ export const USAGE =
   '       npm run playtest -- --replay-code <32 lowercase hex characters> [--size <2-10>] [--button <seat>] [--game <cash|sng>] [--level <1-10>] [--stacks <one stack per seat, comma-separated, 0 = empty seat>] [--lineup <mixed|tough|soft|style of each seat, comma-separated: tag|calling-station|maniac|rock>] [--styles <style of each seat from 2 up, comma-separated: tag|calling-station|maniac|rock>]\n' +
   'Defaults: --hands 10000 --seed 42 --size 6 --button 1 --game cash; --stacks gives every seat $160 (cash) or 1500 (sng)\n' +
   "--lineup: seat 1 plays the user (TAG) and seats 2 and up play the preset's styles, or the listed style of each seat (seat 1 must be tag); without it every seat plays TAG\n" +
-  "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band, every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged), and TAG's river bluff share and heads-up c-bet rate on an all-TAG 6-max cash run, and the Maniac's on a Mixed 6-max cash run, are inside their REQ-111 bands, and the Rock never makes a continuation-bet bluff, river bluff or semi-bluff raise; the bands are judged over 100,000 hands (REQ-027, REQ-111), so shorter runs can fail from sample noise\n" +
+  "--check-styles: exit 1 unless every seated bot style's VPIP, PFR and aggression is inside its target band, every mixed spot that came up at least 10 times used both actions (rarer spots are listed as not judged), and TAG's river bluff share and heads-up c-bet rate on an all-TAG 6-max cash run, and the Maniac's on a Mixed 6-max cash run, are inside their REQ-111 bands, and the Rock never makes a continuation-bet bluff, river bluff or semi-bluff raise, and every recorded bluff meets the bluff rules' conditions (REQ-110 audit, listed as Bluff audit violation lines); the bands are judged over 100,000 hands (REQ-027, REQ-111), so shorter runs can fail from sample noise\n" +
   '--check-advice: recompute the advice and grade at every decision point and exit 1 if any recomputation differs from the first\n';
 
 const VALUE_OPTIONS = [
@@ -480,6 +481,7 @@ export function main(
     const advice = new AdviceCheck(advise);
     const sngCheck = new SitAndGoCheck();
     const bluffs = new BluffCheck();
+    const audit = new BluffAudit();
     advice.startHand(1, handReplayCode(seed, 1, game));
     const hooks = [
       ...(checking ? [styles.onAction] : []),
@@ -492,6 +494,7 @@ export function main(
         bots.add(hand);
         styles.add(hand);
         bluffs.add(hand);
+        if (checking) audit.add(hand);
         sngCheck.add(hand);
         if (checkingAdvice) {
           advice.add(hand);
@@ -506,6 +509,7 @@ export function main(
         onBet: (record) => {
           seams.onBet?.(record);
           bluffs.onBet(record);
+          if (checking) audit.onBet(record);
         },
       },
     );
@@ -524,13 +528,18 @@ export function main(
         : judgedRun && lineUpName === 'mixed'
           ? new Map([['Maniac', bands.Maniac]])
           : new Map();
+    const auditLines = bluffAuditLines(audit);
     const styleReport = formatStyleReport(
       styles.counts(),
       styles.mixed(),
       checking,
       bands,
-      [...judgeBluffBands(bluffs.tallies(), judged), ...judgeForbiddenBluffs(bluffs.tallies())],
-      bluffLimitLines(bluffs.tallies()),
+      [
+        ...judgeBluffBands(bluffs.tallies(), judged),
+        ...judgeForbiddenBluffs(bluffs.tallies()),
+        ...(checking ? auditLines.violations : []),
+      ],
+      [...bluffLimitLines(bluffs.tallies()), ...(checking ? [auditLines.summary] : [])],
     );
     stylesPassed = styleReport.passed;
     header += formatBluffReport(bluffs.tallies(), judged);

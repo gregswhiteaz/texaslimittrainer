@@ -56,7 +56,7 @@ export function needsFoldChance(
 }
 
 /** The epsilon only absorbs float error in exact ties (fold chance = break-even), as TASK-17.1 D-1. */
-const TIE_EPSILON = 1e-9;
+export const TIE_EPSILON = 1e-9;
 
 /** Share of `combos` that fold to a bet: Air, or Air or Draw (a missed draw) on a 5-card board; 0 when empty. */
 export function foldShare(combos: readonly HoleCards[], board: PlayerView['board']): number {

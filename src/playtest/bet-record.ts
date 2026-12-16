@@ -21,7 +21,8 @@ export interface DecisionTrace {
 }
 export type DecisionSink = (trace: DecisionTrace) => void;
 
-/** The harness-only record of one bot bet or raise (never reaches the app). */
+/** The harness-only record of one bot bet or raise, or of a traced bluff that was neither (never reaches the
+ *  app). */
 export interface BetRecord {
   /** PlayedHand.number. */
   readonly hand: number;
@@ -30,7 +31,7 @@ export interface BetRecord {
   readonly seat: SeatNumber;
   readonly style: StyleName;
   readonly street: Exclude<Street, 'showdown'>;
-  /** The bet or raise played. */
+  /** The action played: a bet or raise, unless a bluff rule traced another action (TASK-16.10 A-5). */
   readonly action: Action;
   readonly reason: BetReason;
   /** classifyCombo of the bot's cards; null preflop. */
@@ -49,11 +50,14 @@ export interface BetRecord {
   readonly breakEvenFoldRate: number | null;
 }
 
-/** Builds the record of `trace`'s bet or raise. Throws RangeError if its action is neither. */
+/** Builds the record of `trace`'s bet or raise, or of a traced bluff whose action is neither (TASK-16.10 A-5).
+ *  Throws RangeError for any other action. */
 export function betRecord(hand: number, actionNumber: number, trace: DecisionTrace): BetRecord {
   const { view, style, decision } = trace;
   const { action, value, bluff } = decision;
-  if (action.type !== 'bet' && action.type !== 'raise') throw new RangeError('Not a bet or raise');
+  if (action.type !== 'bet' && action.type !== 'raise' && bluff === null) {
+    throw new RangeError('Not a bet or raise');
+  }
   const street = view.street as Exclude<Street, 'showdown'>;
   const onStreet = view.actions.filter((a) => a.street === street);
   return {

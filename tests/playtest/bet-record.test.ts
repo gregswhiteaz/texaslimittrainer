@@ -9,6 +9,7 @@ import { applyAction, createHand, type Action, type SeatNumber } from '../../src
 import { checkStep } from '../../src/engine/invariants';
 import { playerView, type PlayerView } from '../../src/engine/player-view';
 import { betRecord, type BetRecord } from '../../src/playtest/bet-record';
+import { BluffCheck, EMPTY_BLUFF_TALLY } from '../../src/playtest/bluff-check';
 import { seededTagPolicy } from '../../src/playtest/policy';
 import {
   handReplayCode,
@@ -182,4 +183,43 @@ describe('TASK-16.2 betRecord', () => {
     });
     expect(bluffs).toBeGreaterThan(0);
   }, 60_000);
+
+  it('a traced bluff that is not a bet or raise is recorded but not tallied', () => {
+    // TASK-16.10 A-5: a bluff rule's call reaches the audit as a record but never the bluff tallies.
+    const preflop = viewAfter([], 4);
+    const call: Action = { seat: 4, type: 'call', amount: 4 };
+    const traced = {
+      view: preflop,
+      style: 'TAG' as const,
+      decision: {
+        action: call,
+        value: call,
+        bluff: { reason: 'semi-bluff' as const, breakEvenFoldRate: 0 },
+      },
+    };
+    const record = betRecord(1, 1, traced);
+    expect(record.action.type).toBe('call');
+    expect(record.reason).toBe('semi-bluff');
+    expect(() => betRecord(1, 1, valueTrace(preflop, call))).toThrow(
+      new RangeError('Not a bet or raise'),
+    );
+
+    // A hand whose own tally is empty (no flop raiser heads-up), fed the call record.
+    let n = 1;
+    let hand = playHand(handReplayCode(42, n), 6, 1, n);
+    const emptyAlone = () => {
+      const plain = new BluffCheck();
+      plain.add(hand);
+      return plain.tallies().get('TAG');
+    };
+    while (n < 50 && JSON.stringify(emptyAlone()) !== JSON.stringify(EMPTY_BLUFF_TALLY)) {
+      n++;
+      hand = playHand(handReplayCode(42, n), 6, 1, n);
+    }
+    expect(emptyAlone()).toEqual(EMPTY_BLUFF_TALLY);
+    const check = new BluffCheck();
+    check.onBet({ ...record, hand: n });
+    check.add(hand);
+    expect(check.tallies().get('TAG')).toEqual(EMPTY_BLUFF_TALLY);
+  });
 });
