@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-15T21:29:00Z'
+updated_date: '2026-12-16T01:10:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-5
@@ -87,6 +87,8 @@ Follow-ups (Step 6a): none created; check-styles-three-seats owned by TASK-16.7;
 TASK-16.8 Q-2 (auto-accepted, after user-approved Q-1): unlocked a locked test owned here so TASK-16.8 can re-pin its expected values for the Maniac's new bluff rules; no assertion removed.
 
 TASK-16.9 Q-3 (auto-accepted): unlocked a locked test owned here so TASK-16.9 can re-pin expected values for the Rock's semi-bluffs and value bar 85; no assertion removed.
+
+Locked test tests/bots/semi-bluff.acceptance.test.ts unlocked for re-pin by TASK-16.14 Q-1 (autopilot, auto-accepted recommended; not a user decision): Calling station bluff entries absent -> probability 0, same check count.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

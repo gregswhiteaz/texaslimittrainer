@@ -1,0 +1,267 @@
+{
+  "id": "TASK-16.14",
+  "title": "The Calling station never bluffs",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-bot-bluffing"
+  ],
+  "milestone": "m-6",
+  "parentTaskId": "TASK-16",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 4,
+  "references": [
+    "dreams/bot-bluffing/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 20000,
+  "createdAt": "2026-12-14T16:22:00Z",
+  "updatedAt": "2026-12-14T16:32:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-16.14 - The-Calling-station-never-bluffs.md",
+  "description": "As a player, I want Calling station bots that never bluff, so that I learn that a Calling station's bets mean a real hand.\n\nREQ-111.5: 0 bluffs from the Calling station in the 100,000-hand Mixed 6-max playtest. calling-station.json authors zero probabilities for all three bluff rules, each with a justification (REQ-110.6). --check-styles fails on any Calling station bluff (REQ-111.8). Its REQ-027 bands still hold (REQ-111.6).\n\n## Requirements covered\n- REQ-110 (Must): Bluff rules \u2014 When a bot's value decision on the flop, turn or river is check, call or fold, the bot shall replace it with a bet or raise only through one of the three bluff rules (continuation bet, semi-bluff, river bluff) and only when that rule's conditions hold.\n- REQ-111 (Must): Style bluff profiles \u2014 In seeded headless playtests, each bot style shall bluff according to its profile, measured against the bands below.\n\nCovers: REQ-110, REQ-111\n\nPlan key: E01-S10 \u00b7 Dream: bot-bluffing",
+  "dependencies": [
+    "TASK-16.3",
+    "TASK-16.4",
+    "TASK-16.6"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-16.14",
+    "nodes": [
+      {
+        "id": "TASK-16.14",
+        "title": "The Calling station never bluffs",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-16",
+        "title": "Play against bots that bluff",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-16.1",
+        "title": "TAG bluffs the river with Air or a missed draw when a fold is likely enough",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.2",
+        "title": "Playtest records whether each bot bet or raise was value or a bluff rule",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.3",
+        "title": "TAG makes continuation-bet bluffs on the flop with Air",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.4",
+        "title": "TAG semi-bluffs draws on the flop and turn",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.6",
+        "title": "Playtest CLI reports bluff figures per style",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-16.15",
+        "title": "Advice-following river calls against bot bets break even",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-17.1",
+        "title": "Flop and turn bet ranges keep the balanced bluff share",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-17.2",
+        "title": "River bet ranges keep the balanced share of Air and missed draws",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.14"
+      },
+      {
+        "from": "TASK-16",
+        "to": "TASK-16.15"
+      },
+      {
+        "from": "TASK-16.1",
+        "to": "TASK-17.2"
+      },
+      {
+        "from": "TASK-16.2",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.3",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.3",
+        "to": "TASK-17.1"
+      },
+      {
+        "from": "TASK-16.4",
+        "to": "TASK-16.1"
+      },
+      {
+        "from": "TASK-16.6",
+        "to": "TASK-16.2"
+      },
+      {
+        "from": "TASK-16.14",
+        "to": "TASK-16.3"
+      },
+      {
+        "from": "TASK-16.14",
+        "to": "TASK-16.4"
+      },
+      {
+        "from": "TASK-16.14",
+        "to": "TASK-16.6"
+      },
+      {
+        "from": "TASK-16.15",
+        "to": "TASK-16.14"
+      },
+      {
+        "from": "TASK-17.2",
+        "to": "TASK-17.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-303",
+    "doc-304"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given calling-station.json, When it is parsed, Then it holds zero continuation-bet, semi-bluff and river-bluff probabilities, each with a justification of at least 10 words [REQ-110.6, REQ-111.5]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a Calling station in spots with 1, 2 and 3 live opponents that otherwise meet every condition of each bluff rule, When it decides with any seeded roll, Then its move is its value decision [REQ-111.5]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the Mixed 6-max 100,000-hand --check-styles playtest, When it finishes, Then the Calling station's bluff counts are all 0 and its VPIP, PFR and aggression are inside their REQ-027 bands [REQ-111.5, REQ-111.6]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given Calling station figures with 1 recorded bluff, When --check-styles judges them, Then it prints an 'Outside band' line and exits 1 [REQ-111.8]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Every acceptance criterion has at least one automated test (unit, property, playtest or Playwright) that passes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "`npm run lint`, `npm run typecheck` and `npm test` pass with zero errors, including the golden-spot suite [REQ-114.1]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Coverage thresholds from the original baseline still hold",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "100,000-hand playtests and timing checks stay in the opt-in slow group (`npm run test:slow` / playtest CLI), never in every CI push [REQ-117.4]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Stories that change bot behaviour run the Mixed 6-max `--check-styles` playtest and record its figures in the story document [REQ-111.6]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Stories that add review text: Playwright test of the flow in Chromium and WebKit, and axe reports zero serious or critical violations [REQ-115.6]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "No new network requests and no stored data format change [REQ-110.12]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "CI workflow is green on the story's branch",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Story documentation is written and published to Backlog.md",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

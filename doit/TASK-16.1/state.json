@@ -3765,6 +3765,12 @@
       "event": "unlock",
       "file": "tests/bots/river-bluff.acceptance.test.ts",
       "reason": "TASK-16.9 Q-3 auto-accepted (recommended): Rock semi-bluffs (and value bar 80->85, Q-1) change expected values; re-pin, same check count and exactness"
+    },
+    {
+      "t": "2026-12-15T18:10:49",
+      "event": "unlock",
+      "file": "tests/bots/river-bluff.acceptance.test.ts",
+      "reason": "TASK-16.14 Q-1 (auto-accepted, recommended): Calling station now authors zero bluff probabilities; re-pin 'no entry' to probability === 0, same check count"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.1",
@@ -3777,6 +3783,7 @@
   },
   "doc_id": "doc-309",
   "relock_pending": [
+    "tests/bots/river-bluff.acceptance.test.ts",
     "tests/bots/river-bluff.acceptance.test.ts",
     "tests/bots/river-bluff.acceptance.test.ts",
     "tests/bots/river-bluff.acceptance.test.ts",

@@ -1,10 +1,11 @@
 ---
 id: TASK-16.14
 title: The Calling station never bluffs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-14T16:22:00Z'
-updated_date: '2026-12-14T16:32:00Z'
+updated_date: '2026-12-16T01:11:00Z'
 labels:
   - dream-bot-bluffing
 milestone: m-6
@@ -59,3 +60,14 @@ Plan key: E01-S10 · Dream: bot-bluffing
 - [ ] #8 CI workflow is green on the story's branch
 - [ ] #9 Story documentation is written and published to Backlog.md
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. calling-station.json: zero continuation-bet, semi-bluff and river-bluff probabilities, each with a >=10-word justification (no bot code change; decision code never reads bluffs).
+2. bluff-check.ts: NO_BLUFFS map (Calling station) judged by judgeForbiddenBluffs; 'Outside band: Calling station <kind> <n> (must be 0)' fails --check-styles; help clause.
+3. Tests: zero-probability parse test, value-move spots with 1/2/3 live opponents, fast 3,000-hand check, injected-bluff Outside band test; re-pin 3 locked tests (Q-1 auto-accepted) + 2 unit tests. No new 100k test.
+4. Docs: style-stats.md paragraph.
+
+Full spec: doit/TASK-16.14/spec.md
+<!-- SECTION:PLAN:END -->
