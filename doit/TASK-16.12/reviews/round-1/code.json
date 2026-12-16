@@ -1,0 +1,19 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness and test strength (19.9 vs 20.0, equal passes, n/a fails)", "result": "pass"},
+  {"item": "SPEC-03 correctness and test strength (forced failure, exit 1)", "result": "pass"},
+  {"item": "SPEC-04 Mixed reported only", "result": "pass"},
+  {"item": "SPEC-05 other runs not judged", "result": "pass"},
+  {"item": "SPEC-06 no new 100k test", "result": "pass"},
+  {"item": "SPEC-08/09 suffix only with flag; help text", "result": "pass"},
+  {"item": "locked re-pin keeps every assertion", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}],
+ "findings": [
+  {"fingerprint": "docs/stats/style-stats.md:odd-line-wrap", "severity": "NIT", "file": "docs/stats/style-stats.md", "line": 134,
+   "issue": "Sentence wrapped early (\"is described\" / \"under Bluff figures above\").",
+   "evidence": "Short line break in the TASK-16.12 sentence.", "fix": "Reflow the two lines."}],
+ "summary": "Pass bar applies only when the CLI sets pureBluffProfit for the all-TAG judged run (checking, size 6, cash, no lineup). Comparison uses the rounded one-decimal values, equal passes, n/a fails. Mixed and other runs keep the reported suffix. The :56 re-pin only swaps the suffix regex, so nothing was dropped or weakened. No new 100k test (new file caps --hands at 2000 and checks test:slow is unchanged). Not run: tests (gate passed)."}

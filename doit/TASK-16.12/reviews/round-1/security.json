@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "playtest CLI reporting and pass-bar judging only (src/playtest); no storage, network, URL parsing, HTML rendering, dependency or CI change", "findings": []}
