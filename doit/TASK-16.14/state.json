@@ -1,17 +1,29 @@
 {
   "task": "TASK-16.14",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-16.14",
   "base_commit": "2a169768713c6b76dd3a1204297b73b195618cd5",
   "started": "2026-12-15T17:58:19",
-  "review_round": 0,
-  "judge_round": 0,
+  "review_round": 1,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 1,
   "questions": 0,
-  "assumptions": 0,
+  "assumptions": 5,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0
+  },
   "locked_tests": {
     "tests/bots/calling-station-bluff.acceptance.test.ts": "445545bf72b2dba0057148f4ecc715ca980a43eec6e90167fdd2c2bcfa831d70",
     "tests/playtest/calling-station-bluff-profile.acceptance.test.ts": "d0cfab684e44915ac2c860931a1046249e6b1c74bd78dd16620d5bebd15c8c18"
@@ -3895,5 +3907,12 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitholdem/TASK-16.14",
-  "spec_sha256": "af2b2271749fb37983f909434b133d3bd2ac66e3b7e2fe853fd538d006a842fb"
+  "spec_sha256": "af2b2271749fb37983f909434b133d3bd2ac66e3b7e2fe853fd538d006a842fb",
+  "review_findings": {
+    "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-323"
 }

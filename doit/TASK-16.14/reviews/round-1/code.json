@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02/03 correctness","result":"pass"},{"item":"SPEC-02/03 test strength","result":"pass"},
+{"item":"SPEC-04/05/06 correctness","result":"pass"},{"item":"SPEC-04/05/06 test strength","result":"pass"},
+{"item":"SPEC-08 unit tests and help text","result":"pass"},
+{"item":"locked re-pins one-for-one, nothing dropped","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"tests/playtest/calling-station-bluff-profile.acceptance.test.ts:source-text-scan-test","severity":"NIT","file":"tests/playtest/calling-station-bluff-profile.acceptance.test.ts","line":175,"issue":"The 'stays in the opt-in slow group' test scans package.json and its own source text for the digits 100000. It is brittle and only guards a convention.","evidence":"It builds the number from ['100','000'] to avoid matching itself.","fix":"Optional: drop it, or keep it as the spec asks."},
+{"fingerprint":"tests/bots/river-bluff.acceptance.test.ts:size-check-replaced-by-rule-check","severity":"NIT","file":"tests/bots/river-bluff.acceptance.test.ts","line":378,"issue":"The old size===0 check became a probability===0 check on the river-bluff rule only, so the locked test no longer notices extra rules. This is the spec'd re-pin, and style.test.ts pins size 3.","evidence":"One check swapped for one check, as §5 says.","fix":"None needed."}],
+"summary":"Implementation matches the spec. JSON zeros carry justifications of at least 10 words. NO_BLUFFS and the semiBluffs label are added with no new helper. cli.ts judges NO_BLUFFS after the Rock lines and before the audit lines. The help text matches in the source and both cli tests. The three locked re-pins and the style.test re-pin each swap one 'rule absent' check for one 'probability === 0' (size 3 in style.test), with nothing dropped or weakened. The new tests would fail on a broken implementation. The relabel seam proves the exact Outside line, exit 1 and the audit violation. The AC#2 test checks that each spot is a real bluff spot, by showing TAG or Maniac bluffs it. No 100k test was added. The duplicated helpers in the new test files are justified because test files cannot export, and the spec lists the reuse."}
