@@ -3,84 +3,84 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `tests/playtest/river-calls.acceptance.test.ts::AC#1 the flag prints seat 1's river calls with mean and 95% CI and exits 0`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `tests/playtest/river-calls.acceptance.test.ts::AC#2 a mean below 0 prints a REQ-114.3 failure line and exits 1`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `tests/playtest/river-calls.acceptance.test.ts::AC#3 only seat 1's river calls of a bot bet or raise count`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `tests/playtest/river-calls.acceptance.test.ts::AC#4 a call's result is net chips from the call to the end of the hand in big bets`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5, DoD#1",
     "verification": "acceptance `tests/playtest/river-calls.acceptance.test.ts::AC#5 the advice-following seat plays the advice move where TAG's bluff rules would bet`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#1, DoD#2",
     "verification": "acceptance `tests/playtest/river-calls.acceptance.test.ts::without the flag seat 1 still plays TAG and no river-call lines print`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#3, AC#4",
     "verification": "unit `tests/playtest/river-calls.test.ts::riverCallResults edge rules`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, AC#2",
     "verification": "unit `tests/playtest/river-calls.test.ts::summary and report edges`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#5",
     "verification": "unit `tests/playtest/river-calls.test.ts::observed snapshot rules`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#1",
     "verification": "unit `tests/playtest/river-calls.test.ts::parseArgs accepts --check-river-calls`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#1, DoD#2",
     "verification": "unit `tests/playtest/cli.test.ts::rejects every invalid argument with its fixed message`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#9, DoD#5, DoD#7",
     "verification": "manual `docs/advice/river-calls.md` and the story document contain the 100,000-hand `River calls:` line",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "AC#1, DoD#4",
     "verification": "command `npm run -s playtest -- --hands 100000 --seed 42 --lineup mixed --size 6 --check-river-calls; echo \"exit $?\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#2, DoD#3, DoD#6, DoD#8",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

@@ -1,0 +1,7 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC correctness (all items)","result":"pass"},{"item":"SPEC test strength","result":"pass"},{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/playtest/river-calls.ts:ci-formula-duplicated","severity":"MINOR","file":"src/playtest/river-calls.ts","line":52,"issue":"The CI half-width 1.96*sqrt(m2/(n-1))/sqrt(n) repeats the formula in winrate.ts winRateOfTally.","evidence":"winrate.ts:42-47 has the same computation; the spec only asked to reuse the Tally.","fix":"Optional: export a small half-width helper from winrate.ts and use it in both. Acceptable as is."},
+{"fingerprint":"tests/playtest/cli.test.ts:extra-usage-regex-update","severity":"NIT","file":"tests/playtest/cli.test.ts","line":1,"issue":"An extra USAGE regex in the --check-styles test was updated; it is not listed in spec section 3.","evidence":"Builder note. The change is needed because USAGE changed.","fix":"None needed."}
+],
+"summary":"Per-call result (won incl. returned uncalled bet and split shares, minus own chips added from the call on, over the hand's big bet), the CI (n-1), the unrounded mean >= 0 bar, the 0-calls failure, and the flag-only userPolicy are all correct. Existing runs are unchanged without the flag. No new slow test. The line count overrun is test volume, not code bloat."}
