@@ -1,0 +1,107 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 2312,
+  "failed": 0,
+  "notes": "577 files passed, 12 skipped; 2312 tests passed, 77 skipped; exit 0; coverage All files 91.47% stmts / 91.55% branches. npm run e2e (run alone afterwards): 908 passed, 48 skipped, 0 failed, exit 0; 'Hand Review with a bluff-catching tip' passed in Chromium and WebKit."
+ },
+ "end_to_end": {
+  "command": "npm run dev (vite) driven by Playwright in Chromium and WebKit at 1280x720: New game -> Start game, check/call every user decision, read each Hand Review; plus npx playwright e2e/a11y-sweep.spec.ts bluff-catching tip test",
+  "result": "PASS",
+  "expected": "Tip only on river entries where the user called; text matches REQ-116 template; f, n from b,P and r, m from c,w with half-up rounding; r equals the entry's Required equity; tip is the element right after the explanation; river Check entries show no tip; axe clean",
+  "actual": "Chromium: 6 tips over hands 1-3 (e.g. \"Bluff check: Ava's $8 bet into $32 must make you fold 20.0% of the time (1 in 5). Calling $8 to win $40 pays if Ava is bluffing at least 16.7% of the time (1 in 6).\" with Required equity 16.7%), WebKit: 3+ tips; every tip on a river 'Call $8' entry, arithmetic self-consistent, r == Required equity, placed directly after the explanation; river Check entries (2 Chromium, 4 WebKit) had no tip; axe no serious/critical with tip on screen in both browsers; no horizontal overflow on scenes."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity exit 0. Diff vs base 96b20104: callOdds is a verbatim move of recommendPostflop's owed/callAmount/pot block; bluffCheckTip reads only view.actions/pots/players/legalActions, names and unit; no test-input recognition, hard-coded expected values, early returns dodging checks, or mocks of the unit under test. a11y-sweep.spec.ts edit is purely additive (0 removed lines). No changes to hand-record.ts, storage, workers, bots, playtest, package.json, .github, golden suite or other locked tests."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "acceptance test passes and asserts exact AC#1 string on the river call entry; holdout: browser scene 'review-bluff-check' shows exact AC#1 text in Chromium and WebKit; holdout random model check agrees"
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "acceptance test passes (asserts equality to requiredEquity across AC#1-4 hands); holdout: ~5,350 random river single-bet calls (cash $2/$4 and $4/$8, Sit & Go levels 1-10, 2-6 seats, short stacks) -> bluffing share equals formatPct(recommendPostflop.requiredEquityPct) every time, incl. 158 short all-in calls; storedReviewEntries short all-in (user $5-$7 left vs $8 bet) gives e.g. 'Calling $5 to win $17 ... 22.7%' = Required equity 22.7%; real app: r equal to Required equity on all observed tips"
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "acceptance asserts exact AC#3 text (4.5->5, 5.5->6); holdout independent integer model of half-up '1 in n' agrees on all random cases; multiway holdout hand 36/8=4.5 -> '1 in 5' and 20/8=2.5 -> '1 in 3' as expected"
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "acceptance asserts both exact AC#4 strings and no '$'; holdout: 8,000 Sit & Go hands across levels 1-10 with unit 'chips' match an independent formatter (thousands separators, no $)"
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "acceptance asserts flop/turn 'Call $4'/'Call $8' entries lack bluffCheck; holdout: every preflop/flop/turn user view with every legal action returns null; real app: no tip on non-river entries"
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "acceptance asserts river Check and Bet $8 entries lack bluffCheck; holdout: river check entries in real app have no tip; random fuzz: no tip when nothing owed"
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "UI acceptance asserts one <p data-part=bluff-check> right after the explanation, explanation <=3 sentences and free of 'Bluff check'; holdout browser: tip is a <p> with no role/aria-live, nextElementSibling of the explanation, same computed font-size/color as explanation, explanation 2-3 sentences; random tips are exactly 2 sentences by sentencesOf"
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "acceptance compares REVIEW_BEN_BLUFFS vs REVIEW_BEN_VALUE_CALLED (bluffLabels differ) and asserts identical tip without bluff/value words, cards or hand name; function signature takes only the view, action, names, unit so it cannot depend on shown cards"
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "npm run e2e: 'Hand Review with a bluff-catching tip' passed in Chromium and WebKit; holdout browser spec on review-bluff-check and review-bluff scenes: exact text, single tip, overflow 0, axe no serious/critical in both browsers"
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "unit test compares callOdds to recommendPostflop on >10 views incl. CALL_ALL_IN {owed 4, callAmount 3, pot 13}; golden suite passes in npm test; diff shows verbatim move"
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "unit test asserts null for river fold/raise, bet-then-raise call, preflop/flop/turn; holdout fuzz: 8,196 river calls facing 2+ river bets/raises all returned null; fold/raise/check actions always null; real app user-bet-then-raised-then-call hand shows no tip on either river entry"
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "unit test asserts RangeError('Seat 2 is not at the table') and the dollars default; holdout: storedReviewEntries called with no unit gives dollar amounts ('$5', '$17') on short all-in river calls"
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "git diff --quiet main -- src/table/hand-record.ts src/storage src/workers src/bots src/playtest package.json .github -> exit 0 (also vs base commit)"
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "docs/ui/review.md has 'Bluff check tip (TASK-18.3)' section with template, f and r formulas, half-up rule with 4.5/5.5 examples, units, when shown/not (TASK-18.4), placement, display-time/no storage, AC#1 example, and a bluff-check row in the entry table. The Backlog story document is not yet listed by 'backlog doc list' \u2014 per the doit flow it is published at the docs stage after the judge (as TASK-17.3's docs commit did); orchestrator should confirm at docs stage."
+  },
+  {
+   "spec": "SPEC-15",
+   "result": "PASS",
+   "evidence": "npm test exit 0 (2312 passed) and npm run e2e exit 0 (908 passed) run by judge one at a time; lint/typecheck PASS per build gate build-1.json; CI not observable by judge"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-1-01",
+   "severity": "LOW",
+   "spec": "SPEC-14",
+   "expected_vs_actual": "Expected the TASK-18.3 story document listed by 'backlog doc list --plain'; actually not listed yet (normally done at the docs stage).",
+   "fix": "Publish the TASK-18.3 story document to Backlog.md at the docs stage."
+  }
+ ],
+ "summary": "All 15 SPEC items PASS. npm test (2312 passed) and npm run e2e (908 passed, 0 failed) green. Independent model over ~5,350 random river single-bet calls (cash + Sit & Go levels 1-10, multiway, short all-ins) matches bluffCheckTip exactly and r always equals Required equity; out-of-scope river spots return null. Real-app journey in Chromium and WebKit shows correct, placed, axe-clean tips only on river calls. No tampering. One LOW finding: Backlog story doc not yet published (expected at docs stage)."
+}

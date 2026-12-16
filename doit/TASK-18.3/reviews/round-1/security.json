@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "display-time review text rendered as a React text node (no dangerouslySetInnerHTML/innerHTML); inputs are engine amounts and fixed seat names; no storage, network, URL parsing, dependency or CI change; advice refactor is pure", "findings": []}

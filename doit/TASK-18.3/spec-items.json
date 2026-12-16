@@ -3,90 +3,90 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `tests/table/bluff-check.acceptance.test.ts::a river call of Ben's $8 bet into $40 shows the bluff check`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `tests/table/bluff-check.acceptance.test.ts::the bluffing share equals the entry's required equity`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `tests/table/bluff-check.acceptance.test.ts::one in n rounds 4.5 and 5.5 up`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `tests/table/bluff-check.acceptance.test.ts::sit and go tips use chips with thousands separators`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `tests/table/bluff-check.acceptance.test.ts::flop and turn calls show no tip`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `tests/table/bluff-check.acceptance.test.ts::a river check or bet shows no tip`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "acceptance `tests/ui/review-bluff-check.acceptance.test.tsx::the tip is a separate line right after the explanation`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8",
     "verification": "acceptance `tests/table/bluff-check.acceptance.test.ts::the tip is the same whether the bettor bluffed or not`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#1, DoD#8, DoD#9",
     "verification": "acceptance `e2e/a11y-sweep.spec.ts::Hand Review with a bluff-catching tip`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#4",
     "verification": "unit `tests/table/bluff-check.test.ts::callOdds matches recommendPostflop`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#6",
     "verification": "unit `tests/table/bluff-check.test.ts::bluffCheckTip covers only a river call of a single bet`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#1",
     "verification": "unit `tests/table/bluff-check.test.ts::bluffCheckTip names the bettor and defaults to dollars`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#2, DoD#6, DoD#7, DoD#9",
     "verification": "command `git diff --quiet main -- src/table/hand-record.ts src/storage src/workers src/bots src/playtest package.json .github`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#2, DoD#11",
     "verification": "manual `grep -n \"Bluff check\" docs/ui/review.md` and `backlog doc list --plain` shows the TASK-18.3 story document",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#3, DoD#4, DoD#5, DoD#10",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
