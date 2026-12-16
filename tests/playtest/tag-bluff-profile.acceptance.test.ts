@@ -53,7 +53,8 @@ function bluffLines(lines: readonly string[]): string[] {
 function tagBluffLine(lines: readonly string[]): string {
   const line = bluffLines(lines).find((l) => l.startsWith('Bluffs: TAG, '));
   expect(line).toBeDefined();
-  expect(line).toMatch(/\(reported, no pass bar\)$/);
+  // TASK-16.12 (Q-1): the judged all-TAG line carries the REQ-112.1 pass bar.
+  expect(line).toMatch(/\(REQ-112\.1 pass bar: won without showdown must be at least the mean\)$/);
   return line as string;
 }
 

@@ -105,7 +105,13 @@ violation count for nothing). Each line gives the continuation-bet bluff, semi-b
 - mean break-even fold rate: the plain mean of bet / (pot + bet) over the same pure bluffs.
 
 Shares are rounded to one decimal and read `n/a` when the denominator is 0. Every line ends with
-`(reported, no pass bar)`: the profit figures (won without showdown, mean break-even fold rate) are printed only.
+`(reported, no pass bar)`: the profit figures (won without showdown, mean break-even fold rate) are printed only,
+except TAG's on an all-TAG 6-max cash `--check-styles` run (TASK-16.12, REQ-112.1). That line ends `(REQ-112.1 pass
+bar: won without showdown must be at least the mean)`, and when the one-decimal share is below the one-decimal mean
+(or either is `n/a`) the run adds `Outside band: TAG pure bluffs won without showdown 19.9% (199/1000), must be at
+least the mean break-even fold rate 20.0% (REQ-112.1)` and fails the style check (exit 1); an equal share passes.
+Mixed and every other run report the figures only (REQ-112.2). Over 100,000 all-TAG hands TAG's share is about
+36.5% against a mean of 17.9% (seeds 42, 7 and 1234).
 
 Bluff bands (TASK-16.7, REQ-111.1): on an all-TAG 6-max cash `--check-styles` run (no `--lineup`, `--size 6`),
 TAG's river bluff share must be 8–20% and its heads-up c-bet rate 60–80% (`STYLE_BANDS.TAG`, inclusive, after
@@ -125,7 +131,8 @@ action is a raise. The Calling station never bluffs (TASK-16.14, REQ-111.5): `ca
 zero continuation-bet, semi-bluff and river-bluff probabilities, and every `--check-styles` run with a Calling
 station seat fails (exit 1) on any Calling station continuation-bet bluff, semi-bluff or river bluff with a line
 such as `Outside band: Calling station semi-bluffs 1 (must be 0)`. It prints no limits line; its counts are on its
-`Bluffs:` line. The all-TAG pass bar comes with TASK-16.12.
+`Bluffs:` line. The all-TAG pure-bluff pass bar (TASK-16.12, REQ-112.1) is described
+under Bluff figures above.
 
 Bluff audit (TASK-16.10, REQ-110): every `--check-styles` run (`src/playtest/bluff-audit.ts`) checks each recorded
 bluff (a bet record whose reason is not `value`) against its hand log and prints `Bluff audit: <n> bluffs audited,

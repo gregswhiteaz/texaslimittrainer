@@ -12,6 +12,7 @@ import {
   formatBluffReport,
   judgeBluffBands,
   judgeForbiddenBluffs,
+  judgePureBluffProfit,
   NO_BLUFFS,
   type BluffTally,
   type JudgedBluffBands,
@@ -484,5 +485,68 @@ describe('formatStyleReport extra Outside band lines', () => {
       'Outside band: Calling station river bluffs 5 (must be 0)',
     ]);
     expect(bluffLimitLines(station)).toEqual([]);
+  });
+});
+
+describe('REQ-112.1 pure-bluff pass bar', () => {
+  const PASS_BAR = '(REQ-112.1 pass bar: won without showdown must be at least the mean)';
+  const tagTally = (pureBluffsWon: number, pureBluffs = 1000): Map<StyleName, BluffTally> =>
+    new Map([
+      [
+        'TAG',
+        {
+          ...EMPTY_BLUFF_TALLY,
+          pureBluffs,
+          pureBluffsWon,
+          breakEvenTotal: 200 * (pureBluffs / 1000),
+        },
+      ],
+    ]);
+  const flagged: JudgedBluffBands = new Map([['TAG', { pureBluffProfit: true }]]);
+
+  it('judgePureBluffProfit fails 19.9% against a 20.0% mean, passes at equal and fails n/a', () => {
+    const miss =
+      'Outside band: TAG pure bluffs won without showdown 19.9% (199/1000), must be at least the mean break-even fold rate 20.0% (REQ-112.1)';
+    expect(judgePureBluffProfit(tagTally(199), flagged)).toEqual([miss]);
+    expect(judgePureBluffProfit(tagTally(200), flagged)).toEqual([]);
+    expect(judgePureBluffProfit(tagTally(400), flagged)).toEqual([]);
+    expect(judgePureBluffProfit(tagTally(0, 0), flagged)).toEqual([
+      'Outside band: TAG pure bluffs won without showdown n/a, must be at least the mean break-even fold rate n/a (REQ-112.1)',
+    ]);
+    expect(judgePureBluffProfit(new Map(), flagged)).toEqual([]);
+
+    const counts = new Map<StyleName, StyleCounts>([
+      [
+        'TAG',
+        {
+          ...EMPTY_STYLE_COUNTS,
+          handsDealt: 1000,
+          voluntary: 220,
+          preflopRaised: 180,
+          postflopAggressive: 55,
+          postflopCalls: 45,
+        },
+      ],
+    ]);
+    const report = formatStyleReport(counts, new Map(), true, STYLE_BANDS, [miss]);
+    expect(report.passed).toBe(false);
+    const lines = report.text.split('\n');
+    expect(lines.indexOf('Style check: failed')).toBe(lines.indexOf(miss) + 1);
+  });
+
+  it('formatBluffReport marks only flagged styles with the REQ-112.1 pass bar', () => {
+    const tallies = tagTally(199);
+    const line = (judged: JudgedBluffBands): string =>
+      formatBluffReport(tallies, judged).split('\n')[1] ?? '';
+    expect(line(flagged)).toBe(
+      'Bluffs: TAG, continuation-bet bluffs 0, semi-bluffs 0, river bluffs 0, river bluff share n/a, heads-up c-bet rate n/a, ' +
+        `pure bluffs won without showdown 19.9% (199/1000), mean break-even fold rate 20.0% ${PASS_BAR}`,
+    );
+    const unflagged: JudgedBluffBands = new Map([['TAG', { riverBluffShare: [8, 20] }]]);
+    const rockFlagged: JudgedBluffBands = new Map([['Rock', { pureBluffProfit: true }]]);
+    for (const judged of [unflagged, rockFlagged, new Map()] as JudgedBluffBands[]) {
+      expect(line(judged)).toMatch(/mean break-even fold rate 20\.0% \(reported, no pass bar\)$/);
+      expect(judgePureBluffProfit(tallies, judged)).toEqual([]);
+    }
   });
 });
