@@ -1,10 +1,10 @@
 ---
 id: TASK-16
 title: Play against bots that bluff
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T16:21:00Z'
-updated_date: '2026-12-14T16:31:00Z'
+updated_date: '2026-12-18T00:40:00Z'
 labels:
   - epic
   - dream-bot-bluffing
@@ -50,3 +50,9 @@ Plan key: E01 · Dream: bot-bluffing
 - [ ] #4 Every style band holds and each style meets its bluff profile [G-4]
 - [ ] #5 An advice-following seat's river calls against bot bets break even or better [G-5]
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Closed by user decision on 2026-12-17. All stories are Done except spike TASK-16.17, closed as will not do. Epic acceptance criteria were not re-verified at closure and are left unchecked.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -3,13 +3,15 @@ id: TASK-16.17
 title: >-
   Decide whether to strengthen the river-call check and review river calls
   against the Rock
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-16T06:07:00Z'
+updated_date: '2026-12-18T00:43:00Z'
 labels:
   - spike
   - follow-up
   - dream-bot-bluffing
+  - wont-do
 milestone: m-6
 dependencies:
   - TASK-16.15
@@ -32,3 +34,9 @@ Spike from TASK-16.15 (doc-326). Two findings need a user decision:
 <!-- AC:BEGIN -->
 - [ ] #1 Given the two findings above, When the user has reviewed sized-up measurements, Then the user decides whether to change REQ-114.3 and/or the advice against non-bluffing styles, and the decision is recorded in this task
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Will not do: closed by user decision on 2026-12-17. No measurements were run; REQ-114.3 and the advice are unchanged.
+<!-- SECTION:FINAL_SUMMARY:END -->

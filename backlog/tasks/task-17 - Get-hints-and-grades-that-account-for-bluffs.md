@@ -1,10 +1,10 @@
 ---
 id: TASK-17
 title: Get hints and grades that account for bluffs
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T16:21:00Z'
-updated_date: '2026-12-14T16:31:00Z'
+updated_date: '2026-12-18T00:40:00Z'
 labels:
   - epic
   - dream-bot-bluffing
@@ -34,3 +34,9 @@ Plan key: E02 · Dream: bot-bluffing
 - [ ] #1 Bet ranges keep the balanced bluff share of Air (river: Air and Draw) hands, deterministically [G-5]
 - [ ] #2 The golden-spot suite passes at 100% with every re-pinned spot justified and grading rules unchanged [G-5]
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Closed by user decision on 2026-12-17. All stories are Done except spike TASK-17.4, closed as will not do. Epic acceptance criteria were not re-verified at closure and are left unchecked.
+<!-- SECTION:FINAL_SUMMARY:END -->
